@@ -1,31 +1,4 @@
 {
-  "yex": {
-    "HL3": [
-      {
-        "portaEquipamento": 4,
-        "direcao": "XBC",
-        "dgo": "3",
-        "tx": 2,
-        "rx": 3
-      },
-      {
-        "portaEquipamento": 5,
-        "direcao": "asd",
-        "dgo": "4",
-        "tx": 1,
-        "rx": 2
-      }
-    ],
-    "hl4": [
-      {
-        "portaEquipamento": 5,
-        "direcao": "mim",
-        "dgo": "7",
-        "tx": 6,
-        "rx": 3
-      }
-    ]
-  },
   "ALA": {
     "HL1": [
       {
