@@ -143,5 +143,16 @@
         "rx": 12
       }
     ]
+  },
+  "BMM": {
+    "I-BR-PB-JPA-BMM-HL5G-01": [
+      {
+        "portaEquipamento": "0/0/0/18",
+        "direcao": "BOA",
+        "dgo": "01 | GABINETE DELTA | FILA UNICA | BT UNICO",
+        "tx": 1,
+        "rx": 2
+      }
+    ]
   }
 }
