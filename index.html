@@ -1,212 +1,521 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cadastro de Informações</title>
+<title>Optical Manager | Cadastro</title>
 
 <style>
-:root{font:16px system-ui,Arial;color-scheme:light dark}
-body{max-width:720px;margin:25px auto;padding:16px}
-section{border:1px solid #aaa;border-radius:12px;padding:20px;margin:16px 0}
-h1{font-size:1.6rem}
-label{display:block;font-weight:650;margin:14px 0 5px}
-input,button{font:inherit;width:100%;padding:11px;border:1px solid #999;border-radius:8px;box-sizing:border-box}
-input:not([type="number"]):not([type="password"]){text-transform:uppercase}
-button{border:0;background:#245ed3;color:#fff;font-weight:700;cursor:pointer;margin-top:14px}
-button:disabled{opacity:.6}
-.hint{opacity:.8;font-size:.9rem}
-#status{white-space:pre-wrap}
-pre{max-height:270px;overflow:auto;background:#eee;color:#222;padding:12px;border-radius:8px}
-button.alt{background:#3c6b59}
+:root {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  color: #e5eaf2;
+  background: #0b1120;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 28px 16px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top left,#172b48 0,transparent 45%),
+    #0b1120;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.subtitle {
+  color: #91a1b9;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.online {
+  color: #4ade80;
+  background: #123525;
+  border: 1px solid #236743;
+  border-radius: 30px;
+  padding: 7px 13px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.heading {
+  margin-bottom: 18px;
+}
+
+.heading h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.heading p {
+  color: #91a1b9;
+  font-size: 14px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  background: #141e30;
+  border: 1px solid #26354c;
+  border-radius: 16px;
+  padding: 23px;
+  box-shadow: 0 12px 35px #0003;
+  min-width: 0;
+}
+
+.card h2 {
+  font-size: 17px;
+  margin: 0 0 20px;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 750;
+  color: #b8c5d8;
+  margin-bottom: 7px;
+  letter-spacing: .4px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 13px;
+  background: #0c1525;
+  border: 1px solid #34445d;
+  border-radius: 9px;
+  color: white;
+  outline: none;
+  font: inherit;
+  font-size: 14px;
+  transition: .2s;
+}
+
+input:focus {
+  border-color: #5794ff;
+  box-shadow: 0 0 0 3px #5794ff22;
+}
+
+input:not([type="number"]):not([type="password"]) {
+  text-transform: uppercase;
+}
+
+input::placeholder {
+  color: #64748b;
+}
+
+.porta {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border-color: #347b60;
+}
+
+.grid-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 13px;
+}
+
+.btn {
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover { filter: brightness(1.12); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.save {
+  background: #2563eb;
+  color: white;
+}
+
+.copy {
+  background: #26364d;
+  color: #dce8fb;
+  border: 1px solid #3b506e;
+}
+
+.json-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.json-header h2 { margin: 0; }
+
+.live {
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.json-file {
+  font-size: 12px;
+  color: #9eacc2;
+  margin-bottom: 9px;
+}
+
+pre {
+  margin: 0;
+  padding: 17px;
+  min-height: 320px;
+  max-height: 520px;
+  overflow: auto;
+  white-space: pre;
+  background: #080f1c;
+  border: 1px solid #283b54;
+  border-radius: 10px;
+  color: #b9d6ff;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  tab-size: 2;
+}
+
+.status {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #0c1525;
+  border: 1px solid #26354c;
+  color: #b8c5d8;
+  font-size: 13px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #8fa0b9;
+  margin: 10px 0;
+}
+
+footer {
+  text-align: center;
+  color: #61728a;
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+@media(max-width:760px) {
+  body { padding: 18px 12px; }
+  .layout { grid-template-columns: 1fr; }
+  header { margin-bottom: 22px; }
+  .card { padding: 18px; }
+  pre { min-height: 280px; }
+}
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<h1>Adicionar uma porta ao dados.json</h1>
+<header>
+  <div>
+    <div class="logo">OPTICAL MANAGER</div>
+    <div class="subtitle">Sistema de cadastro de enlaces ópticos</div>
+  </div>
+  <div class="online">● SISTEMA ONLINE</div>
+</header>
 
-<p>teste</p>
+<div class="heading">
+  <h1>Novo cadastro</h1>
+  <p>Preencha os dados do enlace e acompanhe o JSON em tempo real.</p>
+</div>
 
 <form id="form">
 
-<section>
-<h2>Dados para cadastrar</h2>
+<div class="layout">
 
-<label for="site">Site</label>
-<input id="site" placeholder="Ex.: YEX" required maxlength="80">
+<section class="card">
 
-<label for="equip">Equipamento</label>
-<input id="equip" placeholder="Ex.: HL5" required maxlength="80">
+<h2>01 — Dados do equipamento</h2>
 
-<label for="porta">Porta do equipamento</label>
-<input id="porta" type="text" maxlength="20" placeholder="Ex.: 0/6/6" required>
+<div class="field">
+<label for="site">SITE</label>
+<input id="site" maxlength="80" placeholder="EX.: YEX" required>
+</div>
 
-<label for="direcao">Direção</label>
-<input id="direcao" placeholder="Ex.: ALA" maxlength="150" required>
+<div class="field">
+<label for="equip">EQUIPAMENTO</label>
+<input id="equip" maxlength="80" placeholder="EX.: HL5" required>
+</div>
 
+<div class="field">
+<label for="porta">PORTA DO EQUIPAMENTO</label>
+<input id="porta" class="porta" maxlength="20"
+placeholder="EX.: 0/6/6" required>
+</div>
+
+<div class="grid-fields">
+
+<div class="field">
+<label for="direcao">DIREÇÃO</label>
+<input id="direcao" maxlength="150"
+placeholder="EX.: ALA" required>
+</div>
+
+<div class="field">
 <label for="dgo">DGO</label>
-<input id="dgo" placeholder="06 METROPOLITANO LADO A | GABINETE SWITCH | FILA F | BT 01" maxlength="100" required>
+<input id="dgo" maxlength="100"
+placeholder="EX.: ABC" required>
+</div>
 
-<label for="tx">Posição TX</label>
-<input id="tx" type="number" min="0" step="1" placeholder="Ex.: 1" required>
+<div class="field">
+<label for="tx">POSIÇÃO TX</label>
+<input id="tx" type="number" min="0" step="1"
+placeholder="EX.: 1" required>
+</div>
 
-<label for="rx">Posição RX</label>
-<input id="rx" type="number" min="0" step="1" placeholder="Ex.: 2" required>
+<div class="field">
+<label for="rx">POSIÇÃO RX</label>
+<input id="rx" type="number" min="0" step="1"
+placeholder="EX.: 2" required>
+</div>
 
-<button class="alt" type="button" id="preview">
-Visualizar registro JSON
-</button>
+</div>
 
-</section>
+<h2>02 — Autorização</h2>
 
-<section>
-<h2>Enviar ao GitHub</h2>
-
-<label for="key">Código de acesso</label>
-<input id="key" type="password" autocomplete="off" placeholder="Código definido no Worker">
+<div class="field">
+<label for="key">CÓDIGO DE ACESSO</label>
+<input id="key" type="password"
+autocomplete="off"
+placeholder="Código definido no Worker">
+</div>
 
 <p class="hint">
-O código é necessário apenas para salvar diretamente no repositório.
+O código é utilizado somente no envio ao GitHub.
 </p>
 
-<button id="save" type="submit">
-Adicionar ao dados.json no GitHub
+<button class="btn save" id="save" type="submit">
+SALVAR NO GITHUB
 </button>
 
 </section>
 
+<section class="card">
+
+<div class="json-header">
+<h2>03 — Visualização JSON</h2>
+<span class="live">● AO VIVO</span>
+</div>
+
+<div class="json-file">ARQUIVO: dados.json</div>
+
+<pre id="jsonview"></pre>
+
+<button class="btn copy" type="button" id="copy">
+COPIAR JSON
+</button>
+
+<div class="status" id="status" role="status" aria-live="polite">
+Aguardando preenchimento dos dados...
+</div>
+
+</section>
+
+</div>
 </form>
 
-<p id="status" role="status" aria-live="polite"></p>
-<pre id="jsonview" hidden></pre>
+<footer>
+OPTICAL MANAGER · CADASTRO DE ENLACES ÓPTICOS
+</footer>
+
+</div>
 
 <script>
 (()=>{
 'use strict';
 
-const API_URL='https://cadastro-json.somosmugiwara.workers.dev';
+const API_URL =
+'https://cadastro-json.somosmugiwara.workers.dev';
 
-const id=x=>document.getElementById(x);
-const status=id('status');
+const id = x => document.getElementById(x);
+const form = id('form');
+const status = id('status');
 
 function coletar(){
 
- if(!id('form').reportValidity())return null;
+const site = id('site').value.trim().toUpperCase();
+const equip = id('equip').value.trim().toUpperCase();
+const porta = id('porta').value.trim();
 
- const site=id('site').value.trim().toUpperCase();
- const equip=id('equip').value.trim().toUpperCase();
-
- if(
- !site||!equip||
- ['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(site)||
- ['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(equip)
- ){
- throw Error('Informe nomes válidos para site e equipamento.');
- }
-
- const porta=id('porta').value.trim();
-
- if(!/^(?:[0-9]{1,5}|[0-9]{1,5}\/[0-9]{1,5}\/[0-9]{1,5})$/.test(porta)){
- throw Error('Porta inválida. Use, por exemplo, 4 ou 0/6/6.');
- }
-
- return {
-   site,
-   equip,
-   portaEquipamento:porta,
-   direcao:id('direcao').value.trim().toUpperCase(),
-   dgo:id('dgo').value.trim().toUpperCase(),
-   tx:Number(id('tx').value),
-   rx:Number(id('rx').value)
- };
+if(
+!site || !equip ||
+['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(site) ||
+['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(equip)
+){
+throw Error('Informe nomes válidos para site e equipamento.');
 }
 
-id('preview').addEventListener('click',()=>{
+if(!/^(?:[0-9]{1,5}|[0-9]{1,5}\/[0-9]{1,5}\/[0-9]{1,5})$/.test(porta)){
+throw Error('Porta inválida. Utilize 4 ou 0/6/6.');
+}
 
- try{
+const direcao = id('direcao').value.trim().toUpperCase();
+const dgo = id('dgo').value.trim().toUpperCase();
 
- const p=coletar();
- if(!p)return;
+return {
+site,
+equip,
+portaEquipamento:porta,
+direcao,
+dgo,
+tx:Number(id('tx').value),
+rx:Number(id('rx').value)
+};
+}
 
- const {site,equip,...registro}=p;
+function montarJSON(){
 
- id('jsonview').hidden=false;
+const site = id('site').value.trim().toUpperCase();
+const equip = id('equip').value.trim().toUpperCase();
 
- id('jsonview').textContent=
- JSON.stringify({[site]:{[equip]:[registro]}},null,2);
+let registro = {
+portaEquipamento:id('porta').value.trim(),
+direcao:id('direcao').value.trim().toUpperCase(),
+dgo:id('dgo').value.trim().toUpperCase(),
+tx:id('tx').value === '' ? '' : Number(id('tx').value),
+rx:id('rx').value === '' ? '' : Number(id('rx').value)
+};
 
- status.textContent='Visualização do novo registro em MAIÚSCULAS.';
+const dados = {};
 
- }catch(e){
- status.textContent=e.message;
- }
+if(site && equip){
+
+dados[site] = {};
+dados[site][equip] = [registro];
+
+}
+
+id('jsonview').textContent =
+JSON.stringify(dados,null,2);
+
+}
+
+form.addEventListener('input',()=>{
+montarJSON();
+});
+
+id('copy').addEventListener('click',async()=>{
+
+try{
+await navigator.clipboard.writeText(id('jsonview').textContent);
+status.textContent='JSON copiado com sucesso!';
+}catch(e){
+status.textContent='Não foi possível copiar. Selecione e copie o JSON manualmente.';
+}
 
 });
 
-id('form').addEventListener('submit',async ev=>{
+form.addEventListener('submit',async ev=>{
 
- ev.preventDefault();
+ev.preventDefault();
 
- let registro;
+let registro;
 
- try{
+try{
 
- registro=coletar();
- if(!registro)return;
+if(!form.reportValidity())return;
 
- if(!id('key').value){
- throw Error('Preencha o código de acesso para salvar.');
- }
+registro=coletar();
 
- }catch(e){
- status.textContent=e.message;
- return;
- }
+if(!id('key').value){
+throw Error('Preencha o código de acesso.');
+}
 
- const button=id('save');
+}catch(e){
+status.textContent=e.message;
+return;
+}
 
- button.disabled=true;
- status.textContent='Enviando registro...';
+const button=id('save');
+button.disabled=true;
+status.textContent='Enviando registro ao GitHub...';
 
- try{
+try{
 
- const r=await fetch(API_URL+'/registro',{
- method:'POST',
- headers:{
- 'Content-Type':'application/json',
- 'X-Cadastro-Key':id('key').value
- },
- body:JSON.stringify(registro)
- });
+const r=await fetch(API_URL+'/registro',{
+method:'POST',
+headers:{
+'Content-Type':'application/json',
+'X-Cadastro-Key':id('key').value
+},
+body:JSON.stringify(registro)
+});
 
- const data=await r.json();
+const data=await r.json();
 
- if(!r.ok){
- throw new Error(
- (data.erro||'Erro no cadastro')+
- (data.detalhe?' | DETALHE: '+data.detalhe:'')+
- ' | HTTP: '+r.status
- );
- }
+if(!r.ok){
+throw Error(
+(data.erro || 'Erro no cadastro')+
+(data.detalhe ? ' | DETALHE: '+data.detalhe : '')+
+' | HTTP: '+r.status
+);
+}
 
- status.textContent='Registro adicionado com sucesso no banco de dados!';
+status.textContent='✓ Registro salvo com sucesso no GitHub!';
 
- id('form').reset();
- id('jsonview').hidden=true;
+form.reset();
+montarJSON();
 
- }catch(e){
+}catch(e){
 
- status.textContent='Não foi possível salvar: '+e.message;
+status.textContent='Não foi possível salvar: '+e.message;
 
- }finally{
+}finally{
 
- button.disabled=false;
+button.disabled=false;
 
- }
+}
 
 });
+
+montarJSON();
 
 })();
 </script>
