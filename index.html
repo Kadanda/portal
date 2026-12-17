@@ -4,7 +4,7 @@
 <form id="form"><section><h2>Dados para cadastrar</h2>
 <label for="site">Site</label><input id="site" placeholder="Ex.: yex" required maxlength="80">
 <label for="equip">Equipamento</label><input id="equip" placeholder="Ex.: hl5" required maxlength="80">
-<label for="porta">Porta do equipamento</label><input id="porta" maxlength="80" placeholder="Ex.: 4" required>
+<label for="porta">Porta do equipamento</label><input id="porta" type="text" maxlength="20" placeholder="Ex.: 4" required>
 <label for="direcao">Direção</label><input id="direcao" placeholder="Ex.: ALA ou XBC" maxlength="150" required>
 <label for="dgo">DGO</label><input id="dgo" placeholder="Ex.: 00" maxlength="100" required>
 <label for="tx">Posição TX</label><input id="tx" type="number" min="0" step="1" placeholder="Ex.: 1" required>
@@ -21,7 +21,7 @@ function coletar(){
  if(!id('form').reportValidity())return null;
  const site=id('site').value.trim(),equip=id('equip').value.trim();
  if(!site||!equip||site==='__proto__'||equip==='__proto__'||site==='constructor'||equip==='constructor'||site==='prototype'||equip==='prototype')throw Error('Informe nomes válidos para site e equipamento.');
- return {site,equip,portaEquipamento:Number(id('porta').value),direcao:id('direcao').value.trim(),dgo:id('dgo').value.trim(),tx:Number(id('tx').value),rx:Number(id('rx').value)};
+ return {site,equip,portaEquipamento:id('porta').value.trim(),direcao:id('direcao').value.trim(),dgo:id('dgo').value.trim(),tx:Number(id('tx').value),rx:Number(id('rx').value)};
 }
 id('preview').addEventListener('click',()=>{try{const p=coletar();if(!p)return;const {site,equip,...registro}=p;id('jsonview').hidden=false;id('jsonview').textContent=JSON.stringify({[site]:{[equip]:[registro]}},null,2);status.textContent='Visualização do novo registro. Isso não altera o GitHub.';}catch(e){status.textContent=e.message;}});
 id('form').addEventListener('submit',async ev=>{ev.preventDefault();let registro;try{registro=coletar();if(!registro)return;if(API_URL.includes('SEU-WORKER'))throw Error('A conexão ainda não está configurada: informe a URL do Worker no HTML.');if(!id('key').value)throw Error('Preencha o código de acesso para salvar.');}catch(e){status.textContent=e.message;return;}
