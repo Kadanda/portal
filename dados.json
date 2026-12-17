@@ -89,6 +89,13 @@
         "dgo": "02 | GABINETE SALA TX | FILA 01 | BT 01",
         "tx": 11,
         "rx": 12
+      },
+      {
+        "portaEquipamento": "0/3/4",
+        "direcao": "NGG",
+        "dgo": "02 | GABINETE SALA TX | FILA 01 | BT 01",
+        "tx": 1,
+        "rx": 2
       }
     ]
   },
