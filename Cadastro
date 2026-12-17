@@ -15,7 +15,7 @@
 <script>
 (()=>{'use strict';
 // CONFIGURE a URL do Worker após publicá-lo.
-const API_URL='https://SEU-WORKER.SEUSUBDOMINIO.workers.dev';
+const API_URL='https://cadastro-json.somosmugiwara.workers.dev/';
 const id=x=>document.getElementById(x),status=id('status');
 function coletar(){
  if(!id('form').reportValidity())return null;
