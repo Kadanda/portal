@@ -109,5 +109,16 @@
         "rx": 4
       }
     ]
+  },
+  "NGG": {
+    "I-BR-PB-JPA-NGG-HL5G-01": [
+      {
+        "portaEquipamento": "0/2/0",
+        "direcao": "JPG",
+        "dgo": "02 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": 11,
+        "rx": 12
+      }
+    ]
   }
 }
