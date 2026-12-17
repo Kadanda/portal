@@ -7,6 +7,13 @@
         "dgo": "3",
         "tx": 2,
         "rx": 3
+      },
+      {
+        "portaEquipamento": 5,
+        "direcao": "asd",
+        "dgo": "4",
+        "tx": 1,
+        "rx": 2
       }
     ],
     "hl4": [
