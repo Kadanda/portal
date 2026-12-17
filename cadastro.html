@@ -281,8 +281,14 @@ footer {
 
 <div class="field">
 <label for="porta">PORTA DO EQUIPAMENTO</label>
-<input id="porta" class="porta" maxlength="20"
-placeholder="EX.: 0/6/6" required>
+<input
+  id="porta"
+  class="porta"
+  type="text"
+  maxlength="12"
+  placeholder="EX.: A1/B2"
+  autocomplete="off"
+  required>
 </div>
 
 <div class="grid-fields">
@@ -387,8 +393,8 @@ if(
 throw Error('Informe nomes válidos para site e equipamento.');
 }
 
-if(!/^(?:[0-9]{1,5}|[0-9]{1,5}\/[0-9]{1,5}\/[0-9]{1,5})$/.test(porta)){
-throw Error('Porta inválida. Utilize 4 ou 0/6/6.');
+if(!porta || porta.length > 10){
+  throw Error('A porta deve conter de 1 a 12 caracteres.');
 }
 
 const direcao = id('direcao').value.trim().toUpperCase();
