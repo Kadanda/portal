@@ -1,14 +1,5 @@
 {
   "ALA": {
-    "HL1": [
-      {
-        "portaEquipamento": 8,
-        "direcao": "yex",
-        "dgo": "3",
-        "tx": 6,
-        "rx": 7
-      }
-    ],
     "I-BR-PB-JPA-HL5D-01": [
       {
         "portaEquipamento": "0/6/6",
