@@ -8,6 +8,15 @@
         "tx": 2,
         "rx": 3
       }
+    ],
+    "hl4": [
+      {
+        "portaEquipamento": 5,
+        "direcao": "mim",
+        "dgo": "7",
+        "tx": 6,
+        "rx": 3
+      }
     ]
   },
   "ALA": {
