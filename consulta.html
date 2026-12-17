@@ -354,9 +354,11 @@ tbody tr:hover { background: #f8faff; }
 .nav-card small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
 .nav-arrow{margin-left:auto;color:#94a3b8;font-size:20px}
 .detail-summary{display:flex;gap:10px;flex-wrap:wrap;padding:16px 20px 0}
+.detail-summary[hidden]{display:none!important}
 .summary-chip{background:#f4f7fc;border:1px solid var(--line);padding:8px 11px;border-radius:8px;font-size:11px;color:#52627a}
 .summary-chip b{color:var(--text)}
 .back-link{background:#eef3fb;color:#334766;margin:16px 20px 0}
+.equipment-group{margin:18px 20px 22px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}.equipment-group-heading{display:flex;align-items:center;gap:12px;padding:15px 18px;background:#f8fafd;border-bottom:1px solid var(--line)}.equipment-group-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:9px;background:var(--blue-light);color:var(--blue);font-size:18px}.equipment-group-heading h3{margin:0;color:#243653;font-size:14px}.equipment-group-heading p{margin:4px 0 0;color:var(--muted);font-size:11px}.ports-table{min-width:650px}.equipment-group .table-wrap{overflow-x:auto}.equipment-group td{padding-top:13px;padding-bottom:13px}.equipment-group tbody tr:last-child td{border-bottom:0}
 @media(max-width:850px){.cards-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));padding:14px}}
 
 @media(max-width: 850px) {
@@ -539,9 +541,10 @@ function renderizarTabela() {
   const breadcrumbs = document.getElementById("breadcrumbs");
   resumo.hidden = true;
 
+  // Tela inicial: mostra os sites disponíveis.
   if (!siteSelecionado) {
     titulo.textContent = "Sites cadastrados";
-    descricao.textContent = "Selecione um site para consultar seus equipamentos e portas.";
+    descricao.textContent = "Clique em um site para visualizar todos os equipamentos e suas portas na mesma tela.";
     breadcrumbs.innerHTML = '<button class="current" type="button" data-level="sites">Todos os sites</button>';
     const sites = [...new Set(todosRegistros.map(x => x.site))].sort((a,b) => String(a).localeCompare(String(b), "pt-BR"));
     const filtrados = sites.filter(site => String(site).toLocaleLowerCase("pt-BR").includes(busca));
@@ -554,44 +557,80 @@ function renderizarTabela() {
     return;
   }
 
+  // Ao selecionar um site, remove explicitamente qualquer lista de sites
+  // que ainda tenha ficado no DOM e mostra somente os detalhes desse site.
+  document.querySelectorAll(".nav-card").forEach(card => {
+    const grade = card.closest(".cards-grid");
+    if (grade) grade.remove();
+    else card.remove();
+  });
+
+  // Apresenta TODOS os equipamentos e TODAS as portas do site na mesma tela.
   const registrosSite = todosRegistros.filter(x => x.site === siteSelecionado);
-  if (!equipamentoSelecionado) {
-    titulo.textContent = siteSelecionado;
-    descricao.textContent = "Equipamentos cadastrados neste site. Selecione um equipamento para ver suas portas.";
-    breadcrumbs.innerHTML = `<button type="button" data-level="sites">Todos os sites</button><span>›</span><button class="current" type="button" data-level="equipments">${escapar(siteSelecionado)}</button>`;
-    const equipamentos = [...new Set(registrosSite.map(x => x.equipamento))].sort((a,b) => String(a).localeCompare(String(b), "pt-BR"));
-    const filtrados = equipamentos.filter(eq => String(eq).toLocaleLowerCase("pt-BR").includes(busca));
-    if (!filtrados.length) { body.innerHTML = '<div class="empty">Nenhum equipamento encontrado neste site.</div>'; return; }
-    body.innerHTML = '<div class="cards-grid">' + filtrados.map(eq => {
-      const regs = registrosSite.filter(x => x.equipamento === eq);
-      return `<button class="nav-card" type="button" data-equipment="${escapar(eq)}"><span class="nav-icon">▣</span><span><strong>${escapar(eq)}</strong><small>${regs.length} porta(s) cadastrada(s)</small></span><span class="nav-arrow">›</span></button>`;
-    }).join("") + '</div>';
+  titulo.textContent = "Equipamentos e portas — " + siteSelecionado;
+  descricao.textContent = "Todos os equipamentos e portas cadastrados neste site.";
+  breadcrumbs.innerHTML = `<button type="button" data-level="sites">Todos os sites</button><span>›</span><button class="current" type="button" data-level="selected-site">${escapar(siteSelecionado)}</button>`;
+
+  const equipamentos = [...new Set(registrosSite.map(x => x.equipamento))]
+    .sort((a,b) => String(a).localeCompare(String(b), "pt-BR"));
+  const equipamentosComPortas = equipamentos.map(equipamento => {
+    const portas = registrosSite.filter(x => x.equipamento === equipamento);
+    const filtradas = portas.filter(item =>
+      [equipamento, item.porta, item.direcao, item.dgo, item.tx, item.rx]
+        .join(" ").toLocaleLowerCase("pt-BR").includes(busca)
+    );
+    return { equipamento, portas: filtradas, total: portas.length };
+  }).filter(grupo => grupo.portas.length);
+
+  const totalPortas = registrosSite.length;
+  const totalEquipamentos = equipamentos.length;
+  resumo.hidden = false;
+  resumo.innerHTML = `<span class="summary-chip">SITE: <b>${escapar(siteSelecionado)}</b></span><span class="summary-chip">EQUIPAMENTOS: <b>${totalEquipamentos}</b></span><span class="summary-chip">PORTAS: <b>${totalPortas}</b></span>`;
+
+  if (!equipamentosComPortas.length) {
+    body.innerHTML = '<div class="empty">Nenhum equipamento ou porta corresponde à pesquisa.</div>';
     return;
   }
 
-  const portas = registrosSite.filter(x => x.equipamento === equipamentoSelecionado);
-  titulo.textContent = equipamentoSelecionado;
-  descricao.textContent = "Portas e informações dos enlaces cadastrados neste equipamento.";
-  breadcrumbs.innerHTML = `<button type="button" data-level="sites">Todos os sites</button><span>›</span><button type="button" data-level="equipments">${escapar(siteSelecionado)}</button><span>›</span><button class="current" type="button" data-level="ports">${escapar(equipamentoSelecionado)}</button>`;
-  resumo.hidden = false;
-  resumo.innerHTML = `<span class="summary-chip">SITE: <b>${escapar(siteSelecionado)}</b></span><span class="summary-chip">EQUIPAMENTO: <b>${escapar(equipamentoSelecionado)}</b></span><span class="summary-chip">PORTAS: <b>${portas.length}</b></span>`;
-  const filtradas = portas.filter(item => [item.porta,item.direcao,item.dgo,item.tx,item.rx].join(" ").toLocaleLowerCase("pt-BR").includes(busca));
-  if (!filtradas.length) { body.innerHTML = '<div class="empty">Nenhuma porta encontrada.</div>'; return; }
-  body.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Porta</th><th>Direção</th><th>DGO / Localização</th><th>TX</th><th>RX</th></tr></thead><tbody>${filtradas.map(item => `<tr><td><span class="port">${escapar(item.porta)}</span></td><td><span class="direction">${escapar(item.direcao)}</span></td><td><div class="dgo">${escapar(item.dgo)}</div></td><td><span class="signal">${escapar(item.tx)}</span></td><td><span class="signal">${escapar(item.rx)}</span></td></tr>`).join("")}</tbody></table></div>`;
+  body.innerHTML = equipamentosComPortas.map(grupo => `
+    <section class="equipment-group">
+      <div class="equipment-group-heading">
+        <div class="equipment-group-icon">▣</div>
+        <div><h3>${escapar(grupo.equipamento)}</h3><p>${grupo.portas.length} de ${grupo.total} porta(s) cadastrada(s)</p></div>
+      </div>
+      <div class="table-wrap">
+        <table class="ports-table">
+          <thead><tr><th>Porta</th><th>Direção</th><th>DGO / Localização</th><th>TX</th><th>RX</th></tr></thead>
+          <tbody>${grupo.portas.map(item => `
+            <tr>
+              <td><span class="port">${escapar(item.porta)}</span></td>
+              <td><span class="direction">${escapar(item.direcao)}</span></td>
+              <td><div class="dgo">${escapar(item.dgo)}</div></td>
+              <td><span class="signal">${escapar(item.tx)}</span></td>
+              <td><span class="signal">${escapar(item.rx)}</span></td>
+            </tr>`).join("")}</tbody>
+        </table>
+      </div>
+    </section>
+  `).join("");
 }
 
-// Navegação por clique nos cards e no caminho de navegação.
+// Clique no site abre todos os equipamentos e portas de uma só vez.
 document.getElementById("tableBody").addEventListener("click", event => {
   const siteCard = event.target.closest("[data-site]");
-  const equipmentCard = event.target.closest("[data-equipment]");
-  if (siteCard) { siteSelecionado = siteCard.dataset.site; equipamentoSelecionado = null; document.getElementById("search").value = ""; renderizarTabela(); }
-  if (equipmentCard) { equipamentoSelecionado = equipmentCard.dataset.equipment; document.getElementById("search").value = ""; renderizarTabela(); }
+  if (siteCard) {
+    siteSelecionado = siteCard.dataset.site;
+    document.getElementById("search").value = "";
+    renderizarTabela();
+  }
 });
 document.getElementById("breadcrumbs").addEventListener("click", event => {
   const btn = event.target.closest("[data-level]");
   if (!btn) return;
-  if (btn.dataset.level === "sites") { siteSelecionado = null; equipamentoSelecionado = null; }
-  if (btn.dataset.level === "equipments") equipamentoSelecionado = null;
+  if (btn.dataset.level === "sites") {
+    siteSelecionado = null;
+    equipamentoSelecionado = null;
+  }
   document.getElementById("search").value = "";
   renderizarTabela();
 });
