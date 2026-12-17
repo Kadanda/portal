@@ -45,5 +45,16 @@
         "rx": 2
       }
     ]
+  },
+  "YEX": {
+    "I-BR-PB-JPA-YEX-AGG-01": [
+      {
+        "portaEquipamento": "0/2/5",
+        "direcao": "CBD",
+        "dgo": "06 METROPOLITANO LADO A | GABINETE SWITCH | FILA F | BT 01",
+        "tx": 43,
+        "rx": 44
+      }
+    ]
   }
 }
