@@ -105,6 +105,13 @@
         "dgo": "02 | GABINETE SALA TX | FILA 01 | BT 01",
         "tx": 1,
         "rx": 2
+      },
+      {
+        "portaEquipamento": "0/3/2",
+        "direcao": "YEX",
+        "dgo": "01 | GABINETE SALA GPON | FILA B | BT 01",
+        "tx": 15,
+        "rx": 16
       }
     ]
   },
