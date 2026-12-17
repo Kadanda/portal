@@ -8,6 +8,15 @@
         "tx": 1,
         "rx": 2
       }
+    ],
+    "I-BR-PB-JPA-ALA-HL5D-02": [
+      {
+        "portaEquipamento": "0/3/1",
+        "direcao": "MZZ",
+        "dgo": "01 | GABINETE DELTA | FILA A | BT 02",
+        "tx": 17,
+        "rx": 18
+      }
     ]
   },
   "YEX": {
