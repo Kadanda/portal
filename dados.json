@@ -80,5 +80,16 @@
         "rx": 2
       }
     ]
+  },
+  "JPG": {
+    "I-BR-PB-JPA-JPG-HL5D-01": [
+      {
+        "portaEquipamento": "0/4/7",
+        "direcao": "NGP",
+        "dgo": "02 | GABINETE SALA TX | FILA 01 | BT 01",
+        "tx": 11,
+        "rx": 12
+      }
+    ]
   }
 }
