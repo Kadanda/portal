@@ -35,6 +35,15 @@
         "tx": 6,
         "rx": 7
       }
+    ],
+    "I-BR-PB-JPA-HL5D-01": [
+      {
+        "portaEquipamento": "0/6/6",
+        "direcao": "ONR",
+        "dgo": "1",
+        "tx": 1,
+        "rx": 2
+      }
     ]
   }
 }
