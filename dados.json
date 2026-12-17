@@ -16,6 +16,13 @@
         "dgo": "01 | GABINETE DELTA | FILA A | BT 02",
         "tx": 17,
         "rx": 18
+      },
+      {
+        "portaEquipamento": "0/6/3",
+        "direcao": "MLT",
+        "dgo": "02 | GABINETE DELTA | FILA A | BT 02",
+        "tx": 9,
+        "rx": 10
       }
     ]
   },
