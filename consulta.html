@@ -1,30 +1,662 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Adicionar dados ao JSON</title><style>
-:root{font:16px system-ui,Arial; color-scheme:light dark}body{max-width:720px;margin:25px auto;padding:16px}section{border:1px solid #aaa;border-radius:12px;padding:20px;margin:16px 0}h1{font-size:1.6rem}label{display:block;font-weight:650;margin:14px 0 5px}input,button{font:inherit;width:100%;padding:11px;border:1px solid #999;border-radius:8px;box-sizing:border-box}button{border:0;background:#245ed3;color:#fff;font-weight:700;cursor:pointer;margin-top:14px}button:disabled{opacity:.6}.hint{opacity:.8;font-size:.9rem}#status{white-space:pre-wrap}pre{max-height:270px;overflow:auto;background:#eee;color:#222;padding:12px;border-radius:8px}button.alt{background:#3c6b59}
-</style></head><body><h1>Adicionar uma porta ao dados.json</h1><p>Todos os campos abaixo são editáveis. Digite site, equipamento e os dados da porta. Os registros existentes serão preservados.</p>
-<form id="form"><section><h2>Dados para cadastrar</h2>
-<label for="site">Site</label><input id="site" placeholder="Ex.: yex" required maxlength="80">
-<label for="equip">Equipamento</label><input id="equip" placeholder="Ex.: hl5" required maxlength="80">
-<label for="porta">Porta do equipamento</label><input id="porta" type="number" min="0" max="99999" step="1" placeholder="Ex.: 4" required>
-<label for="direcao">Direção</label><input id="direcao" placeholder="Ex.: ALA ou XBC" maxlength="150" required>
-<label for="dgo">DGO</label><input id="dgo" placeholder="Ex.: 00" maxlength="100" required>
-<label for="tx">Posição TX</label><input id="tx" type="number" min="0" step="1" placeholder="Ex.: 1" required>
-<label for="rx">Posição RX</label><input id="rx" type="number" min="0" step="1" placeholder="Ex.: 2" required>
-<button class="alt" type="button" id="preview">Visualizar registro JSON</button>
-</section><section><h2>Enviar ao GitHub</h2><label for="key">Código de acesso</label><input id="key" type="password" autocomplete="off" placeholder="Código definido no Worker"><p class="hint">O código é necessário apenas para salvar diretamente no repositório. Não é necessário para preencher ou visualizar o JSON.</p><button id="save" type="submit">Adicionar ao dados.json no GitHub</button></section></form>
-<p id="status" role="status" aria-live="polite"></p><pre id="jsonview" hidden></pre>
-<script>
-(()=>{'use strict';
-// CONFIGURE a URL do Worker após publicá-lo.
-const API_URL='https://cadastro-json.somosmugiwara.workers.dev/';
-const id=x=>document.getElementById(x),status=id('status');
-function coletar(){
- if(!id('form').reportValidity())return null;
- const site=id('site').value.trim(),equip=id('equip').value.trim();
- if(!site||!equip||site==='__proto__'||equip==='__proto__'||site==='constructor'||equip==='constructor'||site==='prototype'||equip==='prototype')throw Error('Informe nomes válidos para site e equipamento.');
- return {site,equip,portaEquipamento:Number(id('porta').value),direcao:id('direcao').value.trim(),dgo:id('dgo').value.trim(),tx:Number(id('tx').value),rx:Number(id('rx').value)};
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optical Network | Consulta de Enlaces</title>
+
+<style>
+:root {
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --navy: #101c35;
+  --text: #18243a;
+  --muted: #718096;
+  --line: #e7edf5;
+  --blue: #2864dc;
+  --blue-light: #edf3ff;
+  --green: #15966a;
+  --shadow: 0 8px 30px rgba(24, 42, 75, .06);
 }
-id('preview').addEventListener('click',()=>{try{const p=coletar();if(!p)return;const {site,equip,...registro}=p;id('jsonview').hidden=false;id('jsonview').textContent=JSON.stringify({[site]:{[equip]:[registro]}},null,2);status.textContent='Visualização do novo registro. Isso não altera o GitHub.';}catch(e){status.textContent=e.message;}});
-id('form').addEventListener('submit',async ev=>{ev.preventDefault();let registro;try{registro=coletar();if(!registro)return;if(API_URL.includes('SEU-WORKER'))throw Error('A conexão ainda não está configurada: informe a URL do Worker no HTML.');if(!id('key').value)throw Error('Preencha o código de acesso para salvar.');}catch(e){status.textContent=e.message;return;}
- const button=id('save');button.disabled=true;status.textContent='Enviando registro...';try{const r=await fetch(API_URL+'/registro',{method:'POST',headers:{'Content-Type':'application/json','X-Cadastro-Key':id('key').value},body:JSON.stringify(registro)});const data=await r.json();if(!r.ok)throw Error(data.erro||'Erro HTTP '+r.status);status.textContent='Registro adicionado com sucesso no GitHub!';id('form').reset();id('jsonview').hidden=true;}catch(e){status.textContent='Não foi possível salvar: '+e.message;}finally{button.disabled=false;}
-});})();
-</script></body></html>
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+header {
+  background: var(--navy);
+  color: white;
+  padding: 24px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: #2864dc;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.brand h1 {
+  font-size: 19px;
+  margin: 0;
+  letter-spacing: .4px;
+}
+
+.brand p {
+  color: #aab8d0;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.connection {
+  font-size: 12px;
+  color: #b8c8df;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #24c78a;
+  margin-right: 6px;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  border-radius: 9px;
+  padding: 11px 16px;
+  transition: .2s;
+}
+
+.refresh {
+  background: #2864dc;
+  color: white;
+}
+
+.refresh:hover { background: #3978f4; }
+button:disabled { opacity: .6; cursor: wait; }
+
+main {
+  width: min(1450px, 92%);
+  margin: 30px auto 60px;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.page-heading h2 {
+  font-size: 25px;
+  margin: 0;
+  letter-spacing: -.6px;
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 7px 0 0;
+}
+
+.updated {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.stat {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.stat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--blue-light);
+  color: var(--blue);
+  font-size: 17px;
+}
+
+.stat-value {
+  font-size: 29px;
+  font-weight: 750;
+  margin-top: 12px;
+  letter-spacing: -1px;
+}
+
+.stat-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 20px 22px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.panel-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.panel-description {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+input, select {
+  height: 40px;
+  border: 1px solid #dce4ef;
+  border-radius: 9px;
+  padding: 0 12px;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+  font-size: 12px;
+}
+
+input { width: 260px; }
+select { min-width: 150px; }
+
+input:focus, select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(40,100,220,.1);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1050px;
+}
+
+thead { background: #f8fafd; }
+
+th {
+  color: #75839a;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+  text-align: left;
+  padding: 15px 17px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+td {
+  padding: 16px 17px;
+  border-top: 1px solid #edf1f6;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+tbody tr:hover { background: #f8faff; }
+
+.site-tag {
+  display: inline-block;
+  background: #edf3ff;
+  color: #2864dc;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-weight: 800;
+  font-size: 11px;
+}
+
+.equipment {
+  font-weight: 650;
+  color: #243653;
+  max-width: 220px;
+  overflow-wrap: anywhere;
+}
+
+.port {
+  font-family: Consolas, monospace;
+  font-weight: 700;
+  color: #34445e;
+  white-space: nowrap;
+}
+
+.direction {
+  display: inline-block;
+  background: #edf8f3;
+  color: #16865e;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.dgo {
+  max-width: 250px;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.signal {
+  font-family: Consolas, monospace;
+  font-weight: 700;
+  color: #34445e;
+  white-space: nowrap;
+}
+
+.empty, .loading, .error {
+  text-align: center;
+  padding: 55px 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error { color: #c24141; }
+
+.footer {
+  text-align: center;
+  color: #94a0b2;
+  font-size: 11px;
+  margin-top: 20px;
+}
+
+@media(max-width: 850px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .panel-header { align-items: stretch; }
+  .filters { width: 100%; }
+  input { flex: 1; min-width: 180px; }
+}
+
+@media(max-width: 480px) {
+  header { padding: 18px 4%; }
+  main { width: 94%; margin-top: 22px; }
+  .stats { gap: 10px; }
+  .stat { padding: 14px; }
+  .stat-value { font-size: 24px; }
+  .page-heading h2 { font-size: 21px; }
+  .header-right { width: 100%; justify-content: space-between; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">⌁</div>
+    <div>
+      <h1>OPTICAL NETWORK</h1>
+      <p>GERENCIAMENTO DE ENLACES ÓPTICOS</p>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <span class="connection" id="connection">
+      <span class="dot"></span> Conectando ao GitHub
+    </span>
+    <button class="refresh" id="refreshBtn" onclick="carregarDados()">
+      ↻ Atualizar dados
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <div class="page-heading">
+    <div>
+      <h2>Painel de enlaces</h2>
+      <p>Visualização e consulta dos registros de conectividade óptica.</p>
+    </div>
+    <div class="updated" id="updated">Aguardando dados...</div>
+  </div>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="stat-top">
+        <span class="stat-label">Total de enlaces</span>
+        <span class="stat-icon">⌁</span>
+      </div>
+      <div class="stat-value" id="totalEnlaces">—</div>
+      <div class="stat-sub">Registros cadastrados</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-top">
+        <span class="stat-label">Sites</span>
+        <span class="stat-icon">⌖</span>
+      </div>
+      <div class="stat-value" id="totalSites">—</div>
+      <div class="stat-sub">Localidades cadastradas</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-top">
+        <span class="stat-label">Equipamentos</span>
+        <span class="stat-icon">▣</span>
+      </div>
+      <div class="stat-value" id="totalEquip">—</div>
+      <div class="stat-sub">Equipamentos identificados</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-top">
+        <span class="stat-label">Direções</span>
+        <span class="stat-icon">⇄</span>
+      </div>
+      <div class="stat-value" id="totalDirecoes">—</div>
+      <div class="stat-sub">Destinos distintos</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <div class="panel-title">Registros cadastrados</div>
+        <div class="panel-description">
+          Consulte os enlaces por site, equipamento, porta ou direção.
+        </div>
+      </div>
+
+      <div class="filters">
+        <input
+          type="search"
+          id="search"
+          placeholder="⌕  Pesquisar enlace..."
+          oninput="renderizarTabela()"
+        >
+
+        <select id="siteFilter" onchange="renderizarTabela()">
+          <option value="">Todos os sites</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Site</th>
+            <th>Equipamento</th>
+            <th>Porta</th>
+            <th>Direção</th>
+            <th>DGO / Localização</th>
+            <th>TX</th>
+            <th>RX</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr><td colspan="7" class="loading">Carregando registros...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="footer">
+    OPTICAL NETWORK · Consulta de dados integrada ao GitHub
+  </div>
+
+</main>
+
+<script>
+const JSON_URL =
+  "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
+
+let todosRegistros = [];
+
+async function carregarDados() {
+  const btn = document.getElementById("refreshBtn");
+  const body = document.getElementById("tableBody");
+  const connection = document.getElementById("connection");
+
+  btn.disabled = true;
+  btn.textContent = "Carregando...";
+  body.innerHTML =
+    '<tr><td colspan="7" class="loading">Buscando dados no GitHub...</td></tr>';
+
+  try {
+    const resposta = await fetch(
+      JSON_URL + "?t=" + Date.now(),
+      { cache: "no-store" }
+    );
+
+    if (!resposta.ok) {
+      throw new Error("Não foi possível acessar o arquivo dados.json.");
+    }
+
+    const dados = await resposta.json();
+
+    if (!dados || typeof dados !== "object" || Array.isArray(dados)) {
+      throw new Error("Formato do arquivo JSON inválido.");
+    }
+
+    todosRegistros = [];
+
+    Object.entries(dados).forEach(([site, equipamentos]) => {
+      if (!equipamentos || typeof equipamentos !== "object") return;
+
+      Object.entries(equipamentos).forEach(([equipamento, registros]) => {
+        if (!Array.isArray(registros)) return;
+
+        registros.forEach(registro => {
+          if (!registro || typeof registro !== "object") return;
+
+          todosRegistros.push({
+            site,
+            equipamento,
+            porta: registro.portaEquipamento ?? "",
+            direcao: registro.direcao ?? "",
+            dgo: registro.dgo ?? "",
+            tx: registro.tx ?? "",
+            rx: registro.rx ?? ""
+          });
+        });
+      });
+    });
+
+    atualizarIndicadores();
+    atualizarFiltroSites();
+    renderizarTabela();
+
+    connection.innerHTML =
+      '<span class="dot"></span> Conectado ao GitHub';
+
+    document.getElementById("updated").textContent =
+      "Última atualização: " +
+      new Date().toLocaleString("pt-BR");
+
+  } catch (erro) {
+    body.innerHTML =
+      `<tr><td colspan="7" class="error">${escapar(erro.message)}</td></tr>`;
+
+    connection.innerHTML = "● Erro de conexão";
+    document.getElementById("updated").textContent =
+      "Falha ao atualizar os dados.";
+
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "↻ Atualizar dados";
+  }
+}
+
+function atualizarIndicadores() {
+  const sites = new Set(todosRegistros.map(x => x.site));
+  const equipamentos = new Set(
+    todosRegistros.map(x => x.site + "|" + x.equipamento)
+  );
+  const direcoes = new Set(
+    todosRegistros.map(x => String(x.direcao).trim()).filter(Boolean)
+  );
+
+  document.getElementById("totalEnlaces").textContent =
+    todosRegistros.length;
+
+  document.getElementById("totalSites").textContent =
+    sites.size;
+
+  document.getElementById("totalEquip").textContent =
+    equipamentos.size;
+
+  document.getElementById("totalDirecoes").textContent =
+    direcoes.size;
+}
+
+function atualizarFiltroSites() {
+  const select = document.getElementById("siteFilter");
+  const valorAtual = select.value;
+
+  const sites = [...new Set(todosRegistros.map(x => x.site))]
+    .sort((a, b) => a.localeCompare(b));
+
+  select.innerHTML = '<option value="">Todos os sites</option>';
+
+  sites.forEach(site => {
+    const option = document.createElement("option");
+    option.value = site;
+    option.textContent = site;
+    select.appendChild(option);
+  });
+
+  select.value = sites.includes(valorAtual) ? valorAtual : "";
+}
+
+function renderizarTabela() {
+  const body = document.getElementById("tableBody");
+  const busca = document.getElementById("search").value
+    .trim()
+    .toLowerCase();
+
+  const siteSelecionado = document.getElementById("siteFilter").value;
+
+  const filtrados = todosRegistros.filter(item => {
+    const texto = [
+      item.site,
+      item.equipamento,
+      item.porta,
+      item.direcao,
+      item.dgo,
+      item.tx,
+      item.rx
+    ].join(" ").toLowerCase();
+
+    return texto.includes(busca) &&
+      (!siteSelecionado || item.site === siteSelecionado);
+  });
+
+  if (!filtrados.length) {
+    body.innerHTML =
+      '<tr><td colspan="7" class="empty">Nenhum registro encontrado.</td></tr>';
+    return;
+  }
+
+  body.innerHTML = filtrados.map(item => `
+    <tr>
+      <td><span class="site-tag">${escapar(item.site)}</span></td>
+      <td><div class="equipment">${escapar(item.equipamento)}</div></td>
+      <td><span class="port">${escapar(item.porta)}</span></td>
+      <td><span class="direction">${escapar(item.direcao)}</span></td>
+      <td><div class="dgo">${escapar(item.dgo)}</div></td>
+      <td><span class="signal">${escapar(item.tx)}</span></td>
+      <td><span class="signal">${escapar(item.rx)}</span></td>
+    </tr>
+  `).join("");
+}
+
+function escapar(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[caractere]);
+}
+
+// Carregamento inicial
+carregarDados();
+
+// Atualização automática a cada 60 segundos
+setInterval(carregarDados, 60000);
+</script>
+
+</body>
+</html>
