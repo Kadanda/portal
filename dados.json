@@ -20,5 +20,16 @@
         "rx": 44
       }
     ]
+  },
+  "CBD": {
+    "OLT-HUAWEI-PBCBD-G1-01": [
+      {
+        "portaEquipamento": "0/9/0",
+        "direcao": "YEX",
+        "dgo": "01 | GABINETE ARMARIO GPON | FILA F | BT 01",
+        "tx": 11,
+        "rx": 12
+      }
+    ]
   }
 }
