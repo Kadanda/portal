@@ -35,6 +35,15 @@
         "tx": 43,
         "rx": 44
       }
+    ],
+    "I-BR-PB-JPA-YEX-HL4-01": [
+      {
+        "portaEquipamento": "7/0/4",
+        "direcao": "JPG",
+        "dgo": "06 | GABINETE SWITCH | FILA F | BT 01",
+        "tx": 33,
+        "rx": 34
+      }
     ]
   },
   "CBD": {
