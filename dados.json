@@ -62,5 +62,16 @@
         "rx": 10
       }
     ]
+  },
+  "MLT": {
+    "I-BR-PB-BEX-MLT-HL5G-01": [
+      {
+        "portaEquipamento": "0/2/0",
+        "direcao": "ALA",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": 1,
+        "rx": 2
+      }
+    ]
   }
 }
