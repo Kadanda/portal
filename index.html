@@ -25,6 +25,15 @@ function coletar(){
 }
 id('preview').addEventListener('click',()=>{try{const p=coletar();if(!p)return;const {site,equip,...registro}=p;id('jsonview').hidden=false;id('jsonview').textContent=JSON.stringify({[site]:{[equip]:[registro]}},null,2);status.textContent='Visualização do novo registro. Isso não altera o GitHub.';}catch(e){status.textContent=e.message;}});
 id('form').addEventListener('submit',async ev=>{ev.preventDefault();let registro;try{registro=coletar();if(!registro)return;if(API_URL.includes('SEU-WORKER'))throw Error('A conexão ainda não está configurada: informe a URL do Worker no HTML.');if(!id('key').value)throw Error('Preencha o código de acesso para salvar.');}catch(e){status.textContent=e.message;return;}
- const button=id('save');button.disabled=true;status.textContent='Enviando registro...';try{const r=await fetch(API_URL+'/registro',{method:'POST',headers:{'Content-Type':'application/json','X-Cadastro-Key':id('key').value},body:JSON.stringify(registro)});const data=await r.json();if(!r.ok)throw Error(data.erro||'Erro HTTP '+r.status);status.textContent='Registro adicionado com sucesso no GitHub!';id('form').reset();id('jsonview').hidden=true;}catch(e){status.textContent='Não foi possível salvar: '+e.message;}finally{button.disabled=false;}
+ const button=id('save');button.disabled=true;status.textContent='Enviando registro...';try{const r=await fetch(API_URL+'/registro',{method:'POST',headers:{'Content-Type':'application/json','X-Cadastro-Key':id('key').value},body:JSON.stringify(registro)});const data = await r.json();
+
+if (!r.ok) {
+  throw new Error(
+    data.erro +
+    ' | DETALHE: ' +
+    (data.detalhe || 'Detalhe não informado') +
+    ' | HTTP: ' + r.status
+  );
+}status.textContent='Registro adicionado com sucesso no GitHub!';id('form').reset();id('jsonview').hidden=true;}catch(e){status.textContent='Não foi possível salvar: '+e.message;}finally{button.disabled=false;}
 });})();
 </script></body></html>
