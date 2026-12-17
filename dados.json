@@ -76,6 +76,13 @@
         "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10
+      },
+      {
+        "portaEquipamento": "0/3/1",
+        "direcao": "BMM",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": 7,
+        "rx": 8
       }
     ]
   },
