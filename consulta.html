@@ -340,6 +340,25 @@ tbody tr:hover { background: #f8faff; }
   margin-top: 20px;
 }
 
+
+/* Navegação por site, equipamento e portas */
+.breadcrumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px;color:var(--muted);font-size:12px}
+.breadcrumbs button{background:transparent;color:var(--blue);padding:4px 2px;font-size:12px}
+.breadcrumbs button.current{color:var(--text);cursor:default}
+.breadcrumbs span{color:#aab4c3}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:20px}
+.nav-card{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;display:flex;align-items:center;gap:14px;color:var(--text);box-shadow:0 3px 12px rgba(24,42,75,.035);transition:.18s}
+.nav-card:hover{border-color:#b8cdf7;transform:translateY(-2px);box-shadow:var(--shadow)}
+.nav-icon{width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:var(--blue-light);color:var(--blue);display:grid;place-items:center;font-size:20px}
+.nav-card strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.nav-card small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.nav-arrow{margin-left:auto;color:#94a3b8;font-size:20px}
+.detail-summary{display:flex;gap:10px;flex-wrap:wrap;padding:16px 20px 0}
+.summary-chip{background:#f4f7fc;border:1px solid var(--line);padding:8px 11px;border-radius:8px;font-size:11px;color:#52627a}
+.summary-chip b{color:var(--text)}
+.back-link{background:#eef3fb;color:#334766;margin:16px 20px 0}
+@media(max-width:850px){.cards-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));padding:14px}}
+
 @media(max-width: 850px) {
   .stats { grid-template-columns: repeat(2, 1fr); }
   .panel-header { align-items: stretch; }
@@ -428,46 +447,23 @@ tbody tr:hover { background: #f8faff; }
     </div>
   </section>
 
+  <div class="breadcrumbs" id="breadcrumbs" aria-label="Navegação">
+    <button class="current" type="button" data-level="sites">Todos os sites</button>
+  </div>
+
   <section class="panel">
     <div class="panel-header">
       <div>
-        <div class="panel-title">Registros cadastrados</div>
-        <div class="panel-description">
-          Consulte os enlaces por site, equipamento, porta ou direção.
-        </div>
+        <div class="panel-title" id="panelTitle">Sites cadastrados</div>
+        <div class="panel-description" id="panelDescription">Selecione um site para consultar seus equipamentos e portas.</div>
       </div>
-
       <div class="filters">
-        <input
-          type="search"
-          id="search"
-          placeholder="⌕  Pesquisar enlace..."
-          oninput="renderizarTabela()"
-        >
-
-        <select id="siteFilter" onchange="renderizarTabela()">
-          <option value="">Todos os sites</option>
-        </select>
+        <input type="search" id="search" placeholder="⌕  Pesquisar..." oninput="renderizarTabela()">
       </div>
     </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Site</th>
-            <th>Equipamento</th>
-            <th>Porta</th>
-            <th>Direção</th>
-            <th>DGO / Localização</th>
-            <th>TX</th>
-            <th>RX</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody">
-          <tr><td colspan="7" class="loading">Carregando registros...</td></tr>
-        </tbody>
-      </table>
+    <div id="detailSummary" class="detail-summary" hidden></div>
+    <div id="tableBody">
+      <div class="loading">Carregando registros...</div>
     </div>
   </section>
 
@@ -478,80 +474,46 @@ tbody tr:hover { background: #f8faff; }
 </main>
 
 <script>
-const JSON_URL =
-  "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
-
+const JSON_URL = "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
 let todosRegistros = [];
+let siteSelecionado = null;
+let equipamentoSelecionado = null;
 
 async function carregarDados() {
   const btn = document.getElementById("refreshBtn");
   const body = document.getElementById("tableBody");
   const connection = document.getElementById("connection");
-
   btn.disabled = true;
   btn.textContent = "Carregando...";
-  body.innerHTML =
-    '<tr><td colspan="7" class="loading">Buscando dados no GitHub...</td></tr>';
-
+  body.innerHTML = '<div class="loading">Buscando dados no GitHub...</div>';
   try {
-    const resposta = await fetch(
-      JSON_URL + "?t=" + Date.now(),
-      { cache: "no-store" }
-    );
-
-    if (!resposta.ok) {
-      throw new Error("Não foi possível acessar o arquivo dados.json.");
-    }
-
+    const resposta = await fetch(JSON_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (!resposta.ok) throw new Error("Não foi possível acessar o arquivo dados.json.");
     const dados = await resposta.json();
-
-    if (!dados || typeof dados !== "object" || Array.isArray(dados)) {
-      throw new Error("Formato do arquivo JSON inválido.");
-    }
-
+    if (!dados || typeof dados !== "object" || Array.isArray(dados)) throw new Error("Formato do arquivo JSON inválido.");
     todosRegistros = [];
-
     Object.entries(dados).forEach(([site, equipamentos]) => {
-      if (!equipamentos || typeof equipamentos !== "object") return;
-
+      if (!equipamentos || typeof equipamentos !== "object" || Array.isArray(equipamentos)) return;
       Object.entries(equipamentos).forEach(([equipamento, registros]) => {
         if (!Array.isArray(registros)) return;
-
         registros.forEach(registro => {
           if (!registro || typeof registro !== "object") return;
-
-          todosRegistros.push({
-            site,
-            equipamento,
-            porta: registro.portaEquipamento ?? "",
-            direcao: registro.direcao ?? "",
-            dgo: registro.dgo ?? "",
-            tx: registro.tx ?? "",
-            rx: registro.rx ?? ""
-          });
+          todosRegistros.push({site, equipamento, porta: registro.portaEquipamento ?? "", direcao: registro.direcao ?? "", dgo: registro.dgo ?? "", tx: registro.tx ?? "", rx: registro.rx ?? ""});
         });
       });
     });
-
+    // Mantém a navegação atual se os itens ainda existirem após a atualização.
+    const sites = [...new Set(todosRegistros.map(x => x.site))];
+    if (siteSelecionado && !sites.includes(siteSelecionado)) { siteSelecionado = null; equipamentoSelecionado = null; }
+    if (siteSelecionado && equipamentoSelecionado && !todosRegistros.some(x => x.site === siteSelecionado && x.equipamento === equipamentoSelecionado)) equipamentoSelecionado = null;
     atualizarIndicadores();
-    atualizarFiltroSites();
     renderizarTabela();
-
-    connection.innerHTML =
-      '<span class="dot"></span> Conectado ao GitHub';
-
-    document.getElementById("updated").textContent =
-      "Última atualização: " +
-      new Date().toLocaleString("pt-BR");
-
+    connection.innerHTML = '<span class="dot"></span> Conectado ao GitHub';
+    document.getElementById("updated").textContent = "Última atualização: " + new Date().toLocaleString("pt-BR");
   } catch (erro) {
-    body.innerHTML =
-      `<tr><td colspan="7" class="error">${escapar(erro.message)}</td></tr>`;
-
-    connection.innerHTML = "● Erro de conexão";
-    document.getElementById("updated").textContent =
-      "Falha ao atualizar os dados.";
-
+    body.innerHTML = `<div class="error">${escapar(erro.message)}</div>`;
+    connection.textContent = "● Erro de conexão";
+    document.getElementById("updated").textContent = "Falha ao atualizar os dados.";
   } finally {
     btn.disabled = false;
     btn.textContent = "↻ Atualizar dados";
@@ -560,101 +522,85 @@ async function carregarDados() {
 
 function atualizarIndicadores() {
   const sites = new Set(todosRegistros.map(x => x.site));
-  const equipamentos = new Set(
-    todosRegistros.map(x => x.site + "|" + x.equipamento)
-  );
-  const direcoes = new Set(
-    todosRegistros.map(x => String(x.direcao).trim()).filter(Boolean)
-  );
-
-  document.getElementById("totalEnlaces").textContent =
-    todosRegistros.length;
-
-  document.getElementById("totalSites").textContent =
-    sites.size;
-
-  document.getElementById("totalEquip").textContent =
-    equipamentos.size;
-
-  document.getElementById("totalDirecoes").textContent =
-    direcoes.size;
-}
-
-function atualizarFiltroSites() {
-  const select = document.getElementById("siteFilter");
-  const valorAtual = select.value;
-
-  const sites = [...new Set(todosRegistros.map(x => x.site))]
-    .sort((a, b) => a.localeCompare(b));
-
-  select.innerHTML = '<option value="">Todos os sites</option>';
-
-  sites.forEach(site => {
-    const option = document.createElement("option");
-    option.value = site;
-    option.textContent = site;
-    select.appendChild(option);
-  });
-
-  select.value = sites.includes(valorAtual) ? valorAtual : "";
+  const equipamentos = new Set(todosRegistros.map(x => x.site + "|" + x.equipamento));
+  const direcoes = new Set(todosRegistros.map(x => String(x.direcao).trim()).filter(Boolean));
+  document.getElementById("totalEnlaces").textContent = todosRegistros.length;
+  document.getElementById("totalSites").textContent = sites.size;
+  document.getElementById("totalEquip").textContent = equipamentos.size;
+  document.getElementById("totalDirecoes").textContent = direcoes.size;
 }
 
 function renderizarTabela() {
   const body = document.getElementById("tableBody");
-  const busca = document.getElementById("search").value
-    .trim()
-    .toLowerCase();
+  const busca = document.getElementById("search").value.trim().toLocaleLowerCase("pt-BR");
+  const resumo = document.getElementById("detailSummary");
+  const titulo = document.getElementById("panelTitle");
+  const descricao = document.getElementById("panelDescription");
+  const breadcrumbs = document.getElementById("breadcrumbs");
+  resumo.hidden = true;
 
-  const siteSelecionado = document.getElementById("siteFilter").value;
-
-  const filtrados = todosRegistros.filter(item => {
-    const texto = [
-      item.site,
-      item.equipamento,
-      item.porta,
-      item.direcao,
-      item.dgo,
-      item.tx,
-      item.rx
-    ].join(" ").toLowerCase();
-
-    return texto.includes(busca) &&
-      (!siteSelecionado || item.site === siteSelecionado);
-  });
-
-  if (!filtrados.length) {
-    body.innerHTML =
-      '<tr><td colspan="7" class="empty">Nenhum registro encontrado.</td></tr>';
+  if (!siteSelecionado) {
+    titulo.textContent = "Sites cadastrados";
+    descricao.textContent = "Selecione um site para consultar seus equipamentos e portas.";
+    breadcrumbs.innerHTML = '<button class="current" type="button" data-level="sites">Todos os sites</button>';
+    const sites = [...new Set(todosRegistros.map(x => x.site))].sort((a,b) => String(a).localeCompare(String(b), "pt-BR"));
+    const filtrados = sites.filter(site => String(site).toLocaleLowerCase("pt-BR").includes(busca));
+    if (!filtrados.length) { body.innerHTML = '<div class="empty">Nenhum site encontrado.</div>'; return; }
+    body.innerHTML = '<div class="cards-grid">' + filtrados.map(site => {
+      const regs = todosRegistros.filter(x => x.site === site);
+      const equips = new Set(regs.map(x => x.equipamento)).size;
+      return `<button class="nav-card" type="button" data-site="${escapar(site)}"><span class="nav-icon">⌖</span><span><strong>${escapar(site)}</strong><small>${equips} equipamento(s) · ${regs.length} porta(s)</small></span><span class="nav-arrow">›</span></button>`;
+    }).join("") + '</div>';
     return;
   }
 
-  body.innerHTML = filtrados.map(item => `
-    <tr>
-      <td><span class="site-tag">${escapar(item.site)}</span></td>
-      <td><div class="equipment">${escapar(item.equipamento)}</div></td>
-      <td><span class="port">${escapar(item.porta)}</span></td>
-      <td><span class="direction">${escapar(item.direcao)}</span></td>
-      <td><div class="dgo">${escapar(item.dgo)}</div></td>
-      <td><span class="signal">${escapar(item.tx)}</span></td>
-      <td><span class="signal">${escapar(item.rx)}</span></td>
-    </tr>
-  `).join("");
+  const registrosSite = todosRegistros.filter(x => x.site === siteSelecionado);
+  if (!equipamentoSelecionado) {
+    titulo.textContent = siteSelecionado;
+    descricao.textContent = "Equipamentos cadastrados neste site. Selecione um equipamento para ver suas portas.";
+    breadcrumbs.innerHTML = `<button type="button" data-level="sites">Todos os sites</button><span>›</span><button class="current" type="button" data-level="equipments">${escapar(siteSelecionado)}</button>`;
+    const equipamentos = [...new Set(registrosSite.map(x => x.equipamento))].sort((a,b) => String(a).localeCompare(String(b), "pt-BR"));
+    const filtrados = equipamentos.filter(eq => String(eq).toLocaleLowerCase("pt-BR").includes(busca));
+    if (!filtrados.length) { body.innerHTML = '<div class="empty">Nenhum equipamento encontrado neste site.</div>'; return; }
+    body.innerHTML = '<div class="cards-grid">' + filtrados.map(eq => {
+      const regs = registrosSite.filter(x => x.equipamento === eq);
+      return `<button class="nav-card" type="button" data-equipment="${escapar(eq)}"><span class="nav-icon">▣</span><span><strong>${escapar(eq)}</strong><small>${regs.length} porta(s) cadastrada(s)</small></span><span class="nav-arrow">›</span></button>`;
+    }).join("") + '</div>';
+    return;
+  }
+
+  const portas = registrosSite.filter(x => x.equipamento === equipamentoSelecionado);
+  titulo.textContent = equipamentoSelecionado;
+  descricao.textContent = "Portas e informações dos enlaces cadastrados neste equipamento.";
+  breadcrumbs.innerHTML = `<button type="button" data-level="sites">Todos os sites</button><span>›</span><button type="button" data-level="equipments">${escapar(siteSelecionado)}</button><span>›</span><button class="current" type="button" data-level="ports">${escapar(equipamentoSelecionado)}</button>`;
+  resumo.hidden = false;
+  resumo.innerHTML = `<span class="summary-chip">SITE: <b>${escapar(siteSelecionado)}</b></span><span class="summary-chip">EQUIPAMENTO: <b>${escapar(equipamentoSelecionado)}</b></span><span class="summary-chip">PORTAS: <b>${portas.length}</b></span>`;
+  const filtradas = portas.filter(item => [item.porta,item.direcao,item.dgo,item.tx,item.rx].join(" ").toLocaleLowerCase("pt-BR").includes(busca));
+  if (!filtradas.length) { body.innerHTML = '<div class="empty">Nenhuma porta encontrada.</div>'; return; }
+  body.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Porta</th><th>Direção</th><th>DGO / Localização</th><th>TX</th><th>RX</th></tr></thead><tbody>${filtradas.map(item => `<tr><td><span class="port">${escapar(item.porta)}</span></td><td><span class="direction">${escapar(item.direcao)}</span></td><td><div class="dgo">${escapar(item.dgo)}</div></td><td><span class="signal">${escapar(item.tx)}</span></td><td><span class="signal">${escapar(item.rx)}</span></td></tr>`).join("")}</tbody></table></div>`;
 }
+
+// Navegação por clique nos cards e no caminho de navegação.
+document.getElementById("tableBody").addEventListener("click", event => {
+  const siteCard = event.target.closest("[data-site]");
+  const equipmentCard = event.target.closest("[data-equipment]");
+  if (siteCard) { siteSelecionado = siteCard.dataset.site; equipamentoSelecionado = null; document.getElementById("search").value = ""; renderizarTabela(); }
+  if (equipmentCard) { equipamentoSelecionado = equipmentCard.dataset.equipment; document.getElementById("search").value = ""; renderizarTabela(); }
+});
+document.getElementById("breadcrumbs").addEventListener("click", event => {
+  const btn = event.target.closest("[data-level]");
+  if (!btn) return;
+  if (btn.dataset.level === "sites") { siteSelecionado = null; equipamentoSelecionado = null; }
+  if (btn.dataset.level === "equipments") equipamentoSelecionado = null;
+  document.getElementById("search").value = "";
+  renderizarTabela();
+});
 
 function escapar(valor) {
-  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[caractere]);
+  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"})[caractere]);
 }
 
-// Carregamento inicial
 carregarDados();
-
-// Atualização automática a cada 60 segundos
 setInterval(carregarDados, 60000);
 </script>
 
