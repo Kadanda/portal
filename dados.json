@@ -31,5 +31,16 @@
         "rx": 12
       }
     ]
+  },
+  "MOR": {
+    "I-BR-PB-JPA-MOR-HL5-01": [
+      {
+        "portaEquipamento": "0/8/5",
+        "direcao": "BOA",
+        "dgo": "01 | GABINETE DELTA | FILA A | BT 02",
+        "tx": 25,
+        "rx": 26
+      }
+    ]
   }
 }
