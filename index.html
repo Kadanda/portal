@@ -3,517 +3,85 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cadastro de Informações</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal de Operações</title>
 <style>
-:root {
-  font-family: Inter, system-ui, Arial, sans-serif;
-  color: #e5eaf2;
-  background: #0b1120;
-  color-scheme: dark;
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Segoe UI,Arial,sans-serif;
+ background:linear-gradient(135deg,#071426,#102b4a);
+ color:#fff;min-height:100vh;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 28px 16px;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at top left,#172b48 0,transparent 45%),
-    #0b1120;
+.container{max-width:1100px;margin:auto;padding:35px 22px}
+header{display:flex;justify-content:space-between;align-items:center;
+ padding-bottom:25px;border-bottom:1px solid #ffffff20}
+.logo{font-size:20px;font-weight:800;letter-spacing:2px}
+.status{color:#5ee5b0;font-size:13px}
+.hero{padding:65px 0 35px}
+.hero small{color:#42baff;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(32px,5vw,52px);margin:15px 0}
+.hero p{color:#a9bfd8;line-height:1.7;max-width:600px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{
+ background:#ffffff0c;border:1px solid #ffffff20;
+ border-radius:18px;padding:28px;transition:.25s;
+ display:flex;flex-direction:column;min-height:250px
 }
-
-.container {
-  max-width: 1150px;
-  margin: auto;
+.card:hover{transform:translateY(-7px);border-color:#39aaff}
+.icon{font-size:35px;margin-bottom:22px}
+h2{font-size:20px}
+.card p{color:#a9bfd8;line-height:1.6;font-size:14px;flex:1}
+a{
+ display:block;text-align:center;text-decoration:none;
+ background:linear-gradient(90deg,#1688f8,#16b5d0);
+ color:white;padding:14px;border-radius:10px;
+ font-weight:bold;font-size:14px
 }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 28px;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 850;
-  letter-spacing: 1px;
-  color: #fff;
-}
-
-.subtitle {
-  color: #91a1b9;
-  font-size: 13px;
-  margin-top: 4px;
-}
-
-.online {
-  color: #4ade80;
-  background: #123525;
-  border: 1px solid #236743;
-  border-radius: 30px;
-  padding: 7px 13px;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.heading {
-  margin-bottom: 18px;
-}
-
-.heading h1 {
-  margin: 0;
-  font-size: 25px;
-}
-
-.heading p {
-  color: #91a1b9;
-  font-size: 14px;
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-  align-items: start;
-}
-
-.card {
-  background: #141e30;
-  border: 1px solid #26354c;
-  border-radius: 16px;
-  padding: 23px;
-  box-shadow: 0 12px 35px #0003;
-  min-width: 0;
-}
-
-.card h2 {
-  font-size: 17px;
-  margin: 0 0 20px;
-}
-
-.field {
-  margin-bottom: 15px;
-}
-
-label {
-  display: block;
-  font-size: 12px;
-  font-weight: 750;
-  color: #b8c5d8;
-  margin-bottom: 7px;
-  letter-spacing: .4px;
-}
-
-input {
-  width: 100%;
-  padding: 12px 13px;
-  background: #0c1525;
-  border: 1px solid #34445d;
-  border-radius: 9px;
-  color: white;
-  outline: none;
-  font: inherit;
-  font-size: 14px;
-  transition: .2s;
-}
-
-input:focus {
-  border-color: #5794ff;
-  box-shadow: 0 0 0 3px #5794ff22;
-}
-
-input:not([type="number"]):not([type="password"]) {
-  text-transform: uppercase;
-}
-
-input::placeholder {
-  color: #64748b;
-}
-
-.porta {
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  border-color: #347b60;
-}
-
-.grid-fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 13px;
-}
-
-.btn {
-  width: 100%;
-  border: 0;
-  border-radius: 9px;
-  padding: 13px;
-  margin-top: 12px;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: .2s;
-}
-
-.btn:hover { filter: brightness(1.12); }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
-
-.save {
-  background: #2563eb;
-  color: white;
-}
-
-.copy {
-  background: #26364d;
-  color: #dce8fb;
-  border: 1px solid #3b506e;
-}
-
-.json-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 15px;
-}
-
-.json-header h2 { margin: 0; }
-
-.live {
-  color: #4ade80;
-  font-size: 11px;
-  font-weight: 850;
-  letter-spacing: 1px;
-}
-
-.json-file {
-  font-size: 12px;
-  color: #9eacc2;
-  margin-bottom: 9px;
-}
-
-pre {
-  margin: 0;
-  padding: 17px;
-  min-height: 320px;
-  max-height: 520px;
-  overflow: auto;
-  white-space: pre;
-  background: #080f1c;
-  border: 1px solid #283b54;
-  border-radius: 10px;
-  color: #b9d6ff;
-  font-family: Consolas, monospace;
-  font-size: 12px;
-  line-height: 1.8;
-  tab-size: 2;
-}
-
-.status {
-  margin-top: 14px;
-  padding: 12px;
-  border-radius: 9px;
-  background: #0c1525;
-  border: 1px solid #26354c;
-  color: #b8c5d8;
-  font-size: 13px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.hint {
-  font-size: 12px;
-  line-height: 1.5;
-  color: #8fa0b9;
-  margin: 10px 0;
-}
-
-footer {
-  text-align: center;
-  color: #61728a;
-  font-size: 11px;
-  margin-top: 25px;
-}
-
-@media(max-width:760px) {
-  body { padding: 18px 12px; }
-  .layout { grid-template-columns: 1fr; }
-  header { margin-bottom: 22px; }
-  .card { padding: 18px; }
-  pre { min-height: 280px; }
-}
+a:hover{filter:brightness(1.15)}
+footer{margin-top:55px;padding-top:20px;border-top:1px solid #ffffff20;
+ color:#718ba7;font-size:12px}
+@media(max-width:750px){.cards{grid-template-columns:1fr}.hero{padding-top:45px}}
 </style>
 </head>
-
 <body>
 <div class="container">
-
 <header>
-  <div>
-    <div class="logo">Cadastro de Informações</div>
-    <div class="subtitle">Sistema de cadastro de enlaces ópticos</div>
-  </div>
-  <div class="online">● SISTEMA ONLINE</div>
+ <div class="logo">MEU FORMULÁRIO</div>
+ <div class="status">● Portal disponível</div>
 </header>
-  
-<form id="form">
 
-<div class="layout">
-
-<section class="card">
-
-<h2>01 — Dados do equipamento</h2>
-
-<div class="field">
-<label for="site">SITE</label>
-<input id="site" maxlength="80" placeholder="EX.: YEX" required>
-</div>
-
-<div class="field">
-<label for="equip">EQUIPAMENTO</label>
-<input id="equip" maxlength="80" placeholder="EX.: HL5" required>
-</div>
-
-<div class="field">
-<label for="porta">PORTA DO EQUIPAMENTO</label>
-<input id="porta" class="porta" maxlength="20"
-placeholder="EX.: 0/6/6" required>
-</div>
-
-<div class="grid-fields">
-
-<div class="field">
-<label for="direcao">DIREÇÃO</label>
-<input id="direcao" maxlength="150"
-placeholder="EX.: ALA" required>
-</div>
-
-<div class="field">
-<label for="dgo">DGO</label>
-<input id="dgo" maxlength="100"
-placeholder="EX.: ABC" required>
-</div>
-
-<div class="field">
-<label for="tx">POSIÇÃO TX</label>
-<input id="tx" type="number" min="0" step="1"
-placeholder="EX.: 1" required>
-</div>
-
-<div class="field">
-<label for="rx">POSIÇÃO RX</label>
-<input id="rx" type="number" min="0" step="1"
-placeholder="EX.: 2" required>
-</div>
-
-</div>
-
-<h2>02 — Autorização</h2>
-
-<div class="field">
-<label for="key">CÓDIGO DE ACESSO</label>
-<input id="key" type="password"
-autocomplete="off"
-placeholder="Código definido no Worker">
-</div>
-
-<p class="hint">
-O código é utilizado somente no envio ao GitHub.
-</p>
-
-<button class="btn save" id="save" type="submit">
-SALVAR NO GITHUB
-</button>
-
+<section class="hero">
+ <small>CENTRAL DE FERRAMENTAS</small>
+ <h1>Portal de <span style="color:#42baff">Operações</span></h1>
+ <p>Acesse as ferramentas de cadastro, consulta e gerenciamento de enlaces em um único lugar.</p>
 </section>
 
-<section class="card">
+<section class="cards">
+ <article class="card">
+  <div class="icon">🔗</div>
+  <h2>Cadastro de Enlace</h2>
+  <p>Cadastro e gerenciamento de informações dos enlaces ópticos.</p>
+  <a href="https://kadanda.github.io/meu-formulario/enlace.html">ACESSAR MÓDULO →</a>
+ </article>
 
-<div class="json-header">
-<h2>03 — Visualização JSON</h2>
-<span class="live">● AO VIVO</span>
-</div>
+ <article class="card">
+  <div class="icon">🔎</div>
+  <h2>Consulta de Dados</h2>
+  <p>Visualização e consulta dos registros disponíveis no sistema.</p>
+  <a href="https://kadanda.github.io/meu-formulario/consulta.html">ACESSAR MÓDULO →</a>
+ </article>
 
-<div class="json-file">ARQUIVO: dados.json</div>
-
-<pre id="jsonview"></pre>
-
-<button class="btn copy" type="button" id="copy">
-COPIAR JSON
-</button>
-
-<div class="status" id="status" role="status" aria-live="polite">
-Aguardando preenchimento dos dados...
-</div>
-
+ <article class="card">
+  <div class="icon">📝</div>
+  <h2>Cadastro</h2>
+  <p>Acesso ao formulário para inclusão de novos registros.</p>
+  <a href="https://kadanda.github.io/meu-formulario/cadastro.html">ACESSAR MÓDULO →</a>
+ </article>
 </section>
-
-</div>
-</form>
 
 <footer>
-OPTICAL MANAGER · CADASTRO DE ENLACES ÓPTICOS
+ © 2026 · Meu Formulário | Portal de Operações
 </footer>
-
 </div>
-
-<script>
-(()=>{
-'use strict';
-
-const API_URL =
-'https://cadastro-json.somosmugiwara.workers.dev';
-
-const id = x => document.getElementById(x);
-const form = id('form');
-const status = id('status');
-
-function coletar(){
-
-const site = id('site').value.trim().toUpperCase();
-const equip = id('equip').value.trim().toUpperCase();
-const porta = id('porta').value.trim();
-
-if(
-!site || !equip ||
-['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(site) ||
-['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(equip)
-){
-throw Error('Informe nomes válidos para site e equipamento.');
-}
-
-if(!/^(?:[0-9]{1,5}|[0-9]{1,5}\/[0-9]{1,5}\/[0-9]{1,5})$/.test(porta)){
-throw Error('Porta inválida. Utilize 4 ou 0/6/6.');
-}
-
-const direcao = id('direcao').value.trim().toUpperCase();
-const dgo = id('dgo').value.trim().toUpperCase();
-
-return {
-site,
-equip,
-portaEquipamento:porta,
-direcao,
-dgo,
-tx:Number(id('tx').value),
-rx:Number(id('rx').value)
-};
-}
-
-function montarJSON(){
-
-const site = id('site').value.trim().toUpperCase();
-const equip = id('equip').value.trim().toUpperCase();
-
-let registro = {
-portaEquipamento:id('porta').value.trim(),
-direcao:id('direcao').value.trim().toUpperCase(),
-dgo:id('dgo').value.trim().toUpperCase(),
-tx:id('tx').value === '' ? '' : Number(id('tx').value),
-rx:id('rx').value === '' ? '' : Number(id('rx').value)
-};
-
-const dados = {};
-
-if(site && equip){
-
-dados[site] = {};
-dados[site][equip] = [registro];
-
-}
-
-id('jsonview').textContent =
-JSON.stringify(dados,null,2);
-
-}
-
-form.addEventListener('input',()=>{
-montarJSON();
-});
-
-id('copy').addEventListener('click',async()=>{
-
-try{
-await navigator.clipboard.writeText(id('jsonview').textContent);
-status.textContent='JSON copiado com sucesso!';
-}catch(e){
-status.textContent='Não foi possível copiar. Selecione e copie o JSON manualmente.';
-}
-
-});
-
-form.addEventListener('submit',async ev=>{
-
-ev.preventDefault();
-
-let registro;
-
-try{
-
-if(!form.reportValidity())return;
-
-registro=coletar();
-
-if(!id('key').value){
-throw Error('Preencha o código de acesso.');
-}
-
-}catch(e){
-status.textContent=e.message;
-return;
-}
-
-const button=id('save');
-button.disabled=true;
-status.textContent='Enviando registro ao GitHub...';
-
-try{
-
-const r=await fetch(API_URL+'/registro',{
-method:'POST',
-headers:{
-'Content-Type':'application/json',
-'X-Cadastro-Key':id('key').value
-},
-body:JSON.stringify(registro)
-});
-
-const data=await r.json();
-
-if(!r.ok){
-throw Error(
-(data.erro || 'Erro no cadastro')+
-(data.detalhe ? ' | DETALHE: '+data.detalhe : '')+
-' | HTTP: '+r.status
-);
-}
-
-status.textContent='✓ Registro salvo com sucesso no GitHub!';
-
-form.reset();
-montarJSON();
-
-}catch(e){
-
-status.textContent='Não foi possível salvar: '+e.message;
-
-}finally{
-
-button.disabled=false;
-
-}
-
-});
-
-montarJSON();
-
-})();
-</script>
-
 </body>
 </html>
