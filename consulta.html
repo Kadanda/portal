@@ -132,19 +132,6 @@ header {
   color:#cbd9ed;
 }
 
-.theme-toggle {
-  width:38px;
-  height:38px;
-  border:1px solid rgba(255,255,255,.2);
-  border-radius:11px;
-  background:rgba(255,255,255,.12);
-  color:white;
-  cursor:pointer;
-  font-size:17px;
-  display:grid;
-  place-items:center;
-}
-
 main {
   max-width:1500px;
   margin:28px auto;
@@ -700,7 +687,6 @@ tr:hover td {
 
     <div class="header-actions">
       <div class="status" id="status">Conectando ao banco de dados...</div>
-      <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema">🌙</button>
     </div>
 
   </div>
@@ -861,31 +847,17 @@ let carregamentoEmAndamento = false;
 let exclusaoEmAndamento = false;
 
 /* =====================================
-   TEMA CLARO / ESCURO
+   SINCRONIZAÇÃO DO TEMA COM O INDEX
+   O tema é controlado exclusivamente pelo index.html.
 ===================================== */
 
 const THEME_KEY = "optical-theme";
 
-function aplicarTema(theme,persistir=false) {
+function aplicarTema(theme) {
   if (!["light","dark"].includes(theme)) return;
 
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
-
-  const btn = document.getElementById("themeToggle");
-
-  if (btn) {
-    btn.textContent = theme === "dark" ? "☀️" : "🌙";
-    btn.title = theme === "dark"
-      ? "Ativar tema claro"
-      : "Ativar tema escuro";
-  }
-
-  if (persistir) {
-    try {
-      localStorage.setItem(THEME_KEY,theme);
-    } catch(e) {}
-  }
 }
 
 function temaInicial() {
@@ -902,11 +874,6 @@ function temaInicial() {
 }
 
 aplicarTema(temaInicial());
-
-document.getElementById("themeToggle").addEventListener("click",() => {
-  const atual = document.documentElement.dataset.theme;
-  aplicarTema(atual === "dark" ? "light" : "dark",true);
-});
 
 window.addEventListener("message",event => {
   if (event.origin !== "https://kadanda.github.io") return;
