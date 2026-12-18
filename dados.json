@@ -3000,9 +3000,9 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "VLN",
-        "dgo": "GABINETE APM30 | FILA ÚNICA | BT 01",
-        "tx": null,
-        "rx": null,
+        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "tx": "",
+        "rx": "",
         "distancia": ""
       },
       {
