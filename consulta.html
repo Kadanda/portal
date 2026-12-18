@@ -324,7 +324,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   align-items:center;
   gap:15px;
   flex-wrap:wrap;
-  margin-bottom:18px;
+  margin-bottom:12px;
 }
 
 .detail-header h2{
@@ -337,6 +337,91 @@ button:disabled{opacity:.6;cursor:not-allowed}
   margin:5px 0 0;
   color:var(--muted);
   font-size:12px;
+}
+
+/* ABAS DE NAVEGAÇÃO DOS SITES */
+
+.site-tabs{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:5px 2px 14px;
+  margin-bottom:13px;
+  scrollbar-width:thin;
+  scrollbar-color:var(--primary) transparent;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+}
+
+.site-tabs::-webkit-scrollbar{
+  height:5px;
+}
+
+.site-tabs::-webkit-scrollbar-track{
+  background:var(--progress-bg);
+  border-radius:10px;
+}
+
+.site-tabs::-webkit-scrollbar-thumb{
+  background:var(--primary);
+  border-radius:10px;
+}
+
+.site-tab{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 15px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--card);
+  color:var(--muted);
+  font-size:12px;
+  font-weight:750;
+  white-space:nowrap;
+  transition:background .2s,border-color .2s,color .2s;
+  box-shadow:var(--shadow);
+}
+
+.site-tab:hover{
+  background:var(--primary-soft);
+  border-color:var(--primary);
+  color:var(--primary);
+  filter:none;
+}
+
+.site-tab.active{
+  background:var(--primary);
+  color:white;
+  border-color:var(--primary);
+  box-shadow:0 4px 12px rgba(94,117,1,.18);
+}
+
+.site-tab.active:hover{
+  background:var(--primary);
+  color:white;
+}
+
+.site-tab-count{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:23px;
+  height:21px;
+  padding:0 6px;
+  border-radius:20px;
+  background:var(--primary-soft);
+  color:var(--primary);
+  font-size:10px;
+  font-weight:850;
+}
+
+.site-tab.active .site-tab-count{
+  background:rgba(255,255,255,.2);
+  color:white;
 }
 
 /* EQUIPAMENTOS */
@@ -598,6 +683,16 @@ tr:hover td{background:var(--table-hover)}
   .site-card{padding:16px}
   .stat{padding:15px}
   .stat-value{font-size:23px}
+
+  .site-tabs{
+    margin-right:-2px;
+    padding-bottom:12px;
+  }
+
+  .site-tab{
+    padding:10px 13px;
+    font-size:11px;
+  }
 }
 
 @media(max-width:420px){
@@ -699,6 +794,9 @@ tr:hover td{background:var(--table-hover)}
       ← Todos os sites
     </button>
   </div>
+
+  <!-- ABAS PARA NAVEGAR ENTRE OS SITES -->
+  <div class="site-tabs" id="siteTabs"></div>
 
   <div class="toolbar">
 
@@ -896,6 +994,13 @@ function contarEquipamentos(site) {
   return Object.keys(dados[site] || {}).length;
 }
 
+function contarPortasSite(site) {
+  return Object.values(dados[site] || {}).reduce(
+    (total,lista) => total + (Array.isArray(lista) ? lista.length : 0),
+    0
+  );
+}
+
 function percentualSite(site) {
   let total = 0;
   let completos = 0;
@@ -1009,6 +1114,7 @@ async function carregarDados() {
     renderizarSites();
 
     if (siteAtual && dados[siteAtual]) {
+      renderizarAbasSites();
       renderizarEquipamentos();
     } else if (siteAtual) {
       voltarSites();
@@ -1111,9 +1217,52 @@ function renderizarSites() {
   }).join("");
 }
 
+/* ABAS DE NAVEGAÇÃO ENTRE SITES */
+
+function renderizarAbasSites() {
+  const container = document.getElementById("siteTabs");
+
+  const sites = Object.keys(dados).sort((a,b) =>
+    a.localeCompare(b,"pt-BR",{
+      numeric:true,
+      sensitivity:"base"
+    })
+  );
+
+  container.innerHTML = sites.map(site => {
+    const ativo = site === siteAtual;
+    const quantidade = contarPortasSite(site);
+
+    return `
+      <button
+        type="button"
+        class="site-tab ${ativo ? "active" : ""}"
+        onclick="abrirSite('${escaparJS(site)}')">
+
+        <span>${escaparHTML(site)}</span>
+
+        <span class="site-tab-count">${quantidade}</span>
+
+      </button>
+    `;
+  }).join("");
+
+  const abaAtiva = container.querySelector(".site-tab.active");
+
+  if (abaAtiva) {
+    abaAtiva.scrollIntoView({
+      behavior:"smooth",
+      block:"nearest",
+      inline:"center"
+    });
+  }
+}
+
 /* DETALHAMENTO */
 
 function abrirSite(site) {
+  if (!dados[site]) return;
+
   siteAtual = site;
 
   document.getElementById("sitesView").style.display = "none";
@@ -1125,6 +1274,7 @@ function abrirSite(site) {
   document.getElementById("somenteIncompletasDetalhe").checked =
     document.getElementById("somenteIncompletas").checked;
 
+  renderizarAbasSites();
   renderizarEquipamentos();
 
   window.scrollTo({top:0,behavior:"smooth"});
