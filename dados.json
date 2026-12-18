@@ -4718,14 +4718,6 @@
   "CBD": {
     "OLT_HUAWEI_PBCBD_G1I01": [
       {
-        "portaEquipamento": "0/9/0",
-        "direcao": "YEX",
-        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA 01 | BT 01",
-        "tx": 11,
-        "rx": 12,
-        "distancia": 23405.97
-      },
-      {
         "portaEquipamento": "0/9/1",
         "direcao": "YEX",
         "dgo": "01 | GABINETE ARMÁRIO GPON | FILA 01 | BT 01",
