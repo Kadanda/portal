@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,33 +8,79 @@
 
 <style>
 :root {
-  --bg:#f3f6fb;
-  --card:#fff;
+  color-scheme:light;
+  --bg:#f2f5fa;
+  --card:#ffffff;
+  --card-soft:#f7f9fc;
   --navy:#101c35;
   --text:#18243a;
   --muted:#718096;
-  --line:#e2e8f0;
+  --line:#e1e7f0;
   --primary:#2563eb;
+  --primary-soft:#eaf2ff;
   --red:#dc2626;
   --yellow:#eab308;
   --green:#16a34a;
   --blue:#2563eb;
+  --input:#ffffff;
+  --input-border:#d5deea;
+  --table-hover:#f6f9ff;
+  --incomplete-bg:#fff7f7;
+  --empty-bg:#fee2e2;
+  --empty-text:#991b1b;
+  --ok-bg:#dcfce7;
+  --ok-text:#166534;
+  --danger-bg:#fee2e2;
+  --danger-text:#b91c1c;
+  --progress-bg:#edf1f6;
+  --modal-bg:#ffffff;
   --shadow:0 8px 28px rgba(15,35,65,.07);
 }
 
-* { box-sizing:border-box; }
+:root[data-theme="dark"] {
+  color-scheme:dark;
+  --bg:#0b1220;
+  --card:#142137;
+  --card-soft:#192941;
+  --navy:#101c35;
+  --text:#edf4ff;
+  --muted:#91a2ba;
+  --line:#2a3c56;
+  --primary:#5794ff;
+  --primary-soft:#18345a;
+  --red:#ef5350;
+  --yellow:#facc15;
+  --green:#4ade80;
+  --blue:#5794ff;
+  --input:#0c1729;
+  --input-border:#354a67;
+  --table-hover:#1b2b43;
+  --incomplete-bg:#301d29;
+  --empty-bg:#49252b;
+  --empty-text:#ffaaaa;
+  --ok-bg:#123c2c;
+  --ok-text:#86efac;
+  --danger-bg:#49252b;
+  --danger-text:#ffaaaa;
+  --progress-bg:#26364d;
+  --modal-bg:#142137;
+  --shadow:0 10px 32px rgba(0,0,0,.2);
+}
+
+* {box-sizing:border-box}
 
 body {
   margin:0;
   background:var(--bg);
   color:var(--text);
   font-family:Inter,"Segoe UI",Arial,sans-serif;
+  transition:background .2s,color .2s;
 }
 
 header {
   background:linear-gradient(120deg,#101c35,#1c3761);
   color:white;
-  padding:24px 5%;
+  padding:22px 5%;
 }
 
 .header-content {
@@ -65,6 +112,7 @@ header {
 .brand h1 {
   font-size:21px;
   margin:0;
+  font-weight:850;
 }
 
 .brand p {
@@ -73,9 +121,28 @@ header {
   font-size:12px;
 }
 
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
 .status {
   font-size:12px;
   color:#cbd9ed;
+}
+
+.theme-toggle {
+  width:38px;
+  height:38px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:11px;
+  background:rgba(255,255,255,.12);
+  color:white;
+  cursor:pointer;
+  font-size:17px;
+  display:grid;
+  place-items:center;
 }
 
 main {
@@ -97,18 +164,20 @@ main {
   border-radius:15px;
   box-shadow:var(--shadow);
   border:1px solid var(--line);
+  min-width:0;
 }
 
 .stat-label {
   color:var(--muted);
   font-size:12px;
-  font-weight:600;
+  font-weight:650;
 }
 
 .stat-value {
   font-size:27px;
-  font-weight:800;
+  font-weight:850;
   margin-top:8px;
+  color:var(--text);
 }
 
 .toolbar {
@@ -116,7 +185,7 @@ main {
   gap:12px;
   flex-wrap:wrap;
   align-items:center;
-  background:white;
+  background:var(--card);
   padding:17px;
   border-radius:15px;
   border:1px solid var(--line);
@@ -133,30 +202,23 @@ input[type="search"],
 input[type="password"] {
   width:100%;
   padding:12px 14px;
-  border:1px solid var(--line);
+  border:1px solid var(--input-border);
   border-radius:9px;
-  font-size:14px;
+  font-size:13px;
   outline:none;
+  background:var(--input);
+  color:var(--text);
+  font-family:inherit;
+}
+
+input::placeholder {
+  color:var(--muted);
+  opacity:.8;
 }
 
 input:focus {
   border-color:var(--primary);
-  box-shadow:0 0 0 3px rgba(37,99,235,.10);
-}
-
-.filter {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-size:13px;
-  font-weight:600;
-  cursor:pointer;
-}
-
-.filter input {
-  width:17px;
-  height:17px;
-  accent-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(37,99,235,.12);
 }
 
 button {
@@ -164,9 +226,14 @@ button {
   cursor:pointer;
   border-radius:9px;
   padding:11px 15px;
-  font-weight:700;
-  font-size:13px;
+  font-weight:750;
+  font-size:12px;
+  font-family:inherit;
+  transition:filter .2s,transform .2s;
 }
+
+button:hover {filter:brightness(1.08)}
+button:active {transform:scale(.98)}
 
 button:disabled {
   opacity:.6;
@@ -180,12 +247,30 @@ button:disabled {
 
 .btn-light {
   color:var(--text);
-  background:#edf2f8;
+  background:var(--card-soft);
+  border:1px solid var(--line);
 }
 
 .btn-danger {
   color:white;
   background:#dc2626;
+}
+
+.filter {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  font-weight:650;
+  cursor:pointer;
+  color:var(--text);
+}
+
+.filter input {
+  width:17px;
+  height:17px;
+  accent-color:var(--primary);
+  cursor:pointer;
 }
 
 .legend {
@@ -196,6 +281,10 @@ button:disabled {
   margin:18px 2px 22px;
   font-size:12px;
   color:var(--muted);
+}
+
+.legend strong {
+  color:var(--text);
 }
 
 .legend-item {
@@ -217,7 +306,7 @@ button:disabled {
 }
 
 .site-card {
-  background:white;
+  background:var(--card);
   border:1px solid var(--line);
   border-radius:16px;
   padding:19px;
@@ -252,24 +341,26 @@ button:disabled {
 
 .site-name {
   font-size:20px;
-  font-weight:800;
+  font-weight:850;
+  overflow-wrap:anywhere;
 }
 
 .site-percent {
   font-size:21px;
-  font-weight:800;
+  font-weight:850;
+  white-space:nowrap;
 }
 
 .site-description {
   color:var(--muted);
   font-size:12px;
   margin:9px 0 15px;
-  line-height:1.6;
+  line-height:1.7;
 }
 
 .progress {
   height:8px;
-  background:#edf1f6;
+  background:var(--progress-bg);
   border-radius:20px;
   overflow:hidden;
 }
@@ -278,11 +369,13 @@ button:disabled {
   height:100%;
   border-radius:20px;
   background:var(--site-color);
+  transition:width .3s;
 }
 
 .site-footer {
   display:flex;
   justify-content:space-between;
+  gap:8px;
   margin-top:14px;
   font-size:11px;
   color:var(--muted);
@@ -295,7 +388,7 @@ button:disabled {
 }
 
 .detail-header {
-  background:white;
+  background:var(--card);
   padding:20px;
   border:1px solid var(--line);
   border-radius:15px;
@@ -311,6 +404,7 @@ button:disabled {
 .detail-header h2 {
   margin:0;
   font-size:21px;
+  overflow-wrap:anywhere;
 }
 
 .detail-header p {
@@ -322,7 +416,7 @@ button:disabled {
 /* EQUIPAMENTOS AGRUPADOS */
 
 .equipment-group {
-  background:white;
+  background:var(--card);
   border:1px solid var(--line);
   border-radius:15px;
   margin-bottom:18px;
@@ -332,7 +426,7 @@ button:disabled {
 
 .equipment-header {
   padding:16px 20px;
-  background:#f7f9fc;
+  background:var(--card-soft);
   border-bottom:1px solid var(--line);
   display:flex;
   justify-content:space-between;
@@ -342,8 +436,8 @@ button:disabled {
 }
 
 .equipment-title {
-  font-size:15px;
-  font-weight:800;
+  font-size:14px;
+  font-weight:850;
   display:flex;
   align-items:center;
   gap:9px;
@@ -356,7 +450,7 @@ button:disabled {
   height:9px;
   flex-shrink:0;
   border-radius:3px;
-  background:#2563eb;
+  background:var(--primary);
 }
 
 .equipment-count {
@@ -375,11 +469,11 @@ table {
 }
 
 th {
-  background:#fff;
-  color:#64748b;
-  font-size:11px;
+  background:var(--card);
+  color:var(--muted);
+  font-size:10px;
   text-transform:uppercase;
-  letter-spacing:.4px;
+  letter-spacing:.5px;
   text-align:left;
   padding:13px;
   white-space:nowrap;
@@ -387,22 +481,27 @@ th {
 
 td {
   padding:13px;
-  border-top:1px solid #edf1f6;
+  border-top:1px solid var(--line);
   font-size:12px;
   vertical-align:middle;
+  color:var(--text);
 }
 
 tr:hover td {
-  background:#fafcff;
+  background:var(--table-hover);
 }
 
 .incomplete-row td {
-  background:#fffafa;
+  background:var(--incomplete-bg);
 }
 
 .value-empty {
-  color:#dc2626;
-  font-weight:700;
+  color:var(--red);
+  font-weight:750;
+}
+
+.value-ok {
+  color:var(--text);
 }
 
 .badge {
@@ -410,60 +509,76 @@ tr:hover td {
   padding:5px 8px;
   border-radius:6px;
   font-size:10px;
-  font-weight:800;
+  font-weight:850;
+  white-space:nowrap;
 }
 
 .badge-ok {
-  background:#dcfce7;
-  color:#166534;
+  background:var(--ok-bg);
+  color:var(--ok-text);
 }
 
 .badge-incomplete {
-  background:#fee2e2;
-  color:#991b1b;
+  background:var(--empty-bg);
+  color:var(--empty-text);
 }
 
 .action-delete {
-  background:#fee2e2;
-  color:#b91c1c;
+  background:var(--danger-bg);
+  color:var(--danger-text);
   padding:7px 10px;
+  border:1px solid transparent;
+}
+
+.action-delete:hover {
+  border-color:var(--danger-text);
 }
 
 .empty {
   padding:35px 20px;
   text-align:center;
   color:var(--muted);
-  font-size:14px;
+  font-size:13px;
+  background:var(--card);
+  border:1px dashed var(--line);
+  border-radius:13px;
 }
+
+/* MODAL */
 
 .modal {
   display:none;
   position:fixed;
   inset:0;
-  background:rgba(8,18,35,.65);
+  background:rgba(8,18,35,.72);
   z-index:100;
   align-items:center;
   justify-content:center;
   padding:20px;
+  backdrop-filter:blur(3px);
 }
 
 .modal-box {
   width:100%;
   max-width:390px;
-  background:white;
+  background:var(--modal-bg);
+  color:var(--text);
+  border:1px solid var(--line);
   border-radius:16px;
   padding:24px;
-  box-shadow:0 20px 60px rgba(0,0,0,.25);
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
 }
 
 .modal-box h3 {
   margin:0 0 8px;
+  font-size:17px;
 }
 
 .modal-box p {
-  font-size:13px;
+  font-size:12px;
   color:var(--muted);
-  line-height:1.5;
+  line-height:1.6;
+  margin-bottom:17px;
 }
 
 .modal-actions {
@@ -475,15 +590,17 @@ tr:hover td {
 
 .loading,
 .error-message {
-  background:white;
+  background:var(--card);
+  border:1px solid var(--line);
   padding:30px;
   border-radius:14px;
   text-align:center;
   color:var(--muted);
+  grid-column:1/-1;
 }
 
 .error-message {
-  color:#b91c1c;
+  color:var(--red);
 }
 
 @media(max-width:1100px) {
@@ -495,10 +612,11 @@ tr:hover td {
 @media(max-width:700px) {
   .stats {
     grid-template-columns:repeat(2,1fr);
+    gap:10px;
   }
 
   header {
-    padding:20px 5%;
+    padding:18px 5%;
   }
 
   main {
@@ -512,6 +630,57 @@ tr:hover td {
   .search {
     min-width:100%;
   }
+
+  .toolbar button {
+    width:100%;
+  }
+
+  .filter {
+    padding:5px 0;
+  }
+
+  .site-card {
+    padding:16px;
+  }
+
+  .stat {
+    padding:15px;
+  }
+
+  .stat-value {
+    font-size:23px;
+  }
+}
+
+@media(max-width:420px) {
+  .header-content {
+    align-items:flex-start;
+  }
+
+  .header-actions {
+    width:100%;
+    justify-content:space-between;
+  }
+
+  .brand h1 {
+    font-size:18px;
+  }
+
+  .legend {
+    gap:10px;
+  }
+
+  .site-footer {
+    flex-direction:column;
+  }
+
+  .modal-actions {
+    flex-direction:column-reverse;
+  }
+
+  .modal-actions button {
+    width:100%;
+  }
 }
 </style>
 </head>
@@ -520,6 +689,7 @@ tr:hover td {
 
 <header>
   <div class="header-content">
+
     <div class="brand">
       <div class="brand-icon">◈</div>
       <div>
@@ -527,13 +697,19 @@ tr:hover td {
         <p>Gerenciamento e consulta de enlaces ópticos</p>
       </div>
     </div>
-    <div class="status" id="status">Conectando ao banco de dados...</div>
+
+    <div class="header-actions">
+      <div class="status" id="status">Conectando ao banco de dados...</div>
+      <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema">🌙</button>
+    </div>
+
   </div>
 </header>
 
 <main>
 
   <section class="stats">
+
     <div class="stat">
       <div class="stat-label">Sites cadastrados</div>
       <div class="stat-value" id="totalSites">0</div>
@@ -558,14 +734,15 @@ tr:hover td {
       <div class="stat-label">Portas incompletas</div>
       <div class="stat-value" id="portasIncompletas">0</div>
     </div>
+
   </section>
 
   <section id="sitesView">
 
     <div class="toolbar">
+
       <div class="search">
-        <input type="search" id="pesquisa"
-          placeholder="Pesquisar site...">
+        <input type="search" id="pesquisa" placeholder="Pesquisar site...">
       </div>
 
       <label class="filter">
@@ -576,14 +753,31 @@ tr:hover td {
       <button class="btn-primary" onclick="carregarDados()">
         ↻ Atualizar
       </button>
+
     </div>
 
     <div class="legend">
       <strong>Preenchimento:</strong>
-      <span class="legend-item"><span class="dot" style="background:#dc2626"></span> 0%–50%</span>
-      <span class="legend-item"><span class="dot" style="background:#eab308"></span> 51%–69%</span>
-      <span class="legend-item"><span class="dot" style="background:#16a34a"></span> 70%–99%</span>
-      <span class="legend-item"><span class="dot" style="background:#2563eb"></span> 100%</span>
+
+      <span class="legend-item">
+        <span class="dot" style="background:#dc2626"></span>
+        0%–50%
+      </span>
+
+      <span class="legend-item">
+        <span class="dot" style="background:#eab308"></span>
+        51%–69%
+      </span>
+
+      <span class="legend-item">
+        <span class="dot" style="background:#16a34a"></span>
+        70%–99%
+      </span>
+
+      <span class="legend-item">
+        <span class="dot" style="background:#2563eb"></span>
+        100%
+      </span>
     </div>
 
     <div class="sites-grid" id="sitesGrid">
@@ -595,6 +789,7 @@ tr:hover td {
   <section id="detailView" class="detail">
 
     <div class="detail-header">
+
       <div>
         <h2 id="detailTitle">Site</h2>
         <p id="detailSubtitle"></p>
@@ -603,9 +798,11 @@ tr:hover td {
       <button class="btn-light" onclick="voltarSites()">
         ← Todos os sites
       </button>
+
     </div>
 
     <div class="toolbar">
+
       <div class="search">
         <input type="search" id="pesquisaPorta"
           placeholder="Pesquisar equipamento, porta, DGO, direção...">
@@ -619,6 +816,7 @@ tr:hover td {
       <button class="btn-primary" onclick="carregarDados()">
         ↻ Atualizar
       </button>
+
     </div>
 
     <div id="equipamentosContainer"></div>
@@ -628,9 +826,14 @@ tr:hover td {
 </main>
 
 <div class="modal" id="modalAutorizacao">
+
   <div class="modal-box">
+
     <h3>Autorização necessária</h3>
-    <p>Informe a chave de autorização para excluir este registro.</p>
+
+    <p>
+      Informe a chave de autorização para excluir este registro.
+    </p>
 
     <input type="password" id="chaveAutorizacao"
       placeholder="Chave de autorização">
@@ -639,7 +842,9 @@ tr:hover td {
       <button class="btn-light" onclick="fecharModal()">Cancelar</button>
       <button class="btn-danger" onclick="confirmarExclusao()">Excluir</button>
     </div>
+
   </div>
+
 </div>
 
 <script>
@@ -652,6 +857,74 @@ const URL_WORKER =
 let dados = {};
 let siteAtual = "";
 let registroExcluir = null;
+let carregamentoEmAndamento = false;
+let exclusaoEmAndamento = false;
+
+/* =====================================
+   TEMA CLARO / ESCURO
+===================================== */
+
+const THEME_KEY = "optical-theme";
+
+function aplicarTema(theme,persistir=false) {
+  if (!["light","dark"].includes(theme)) return;
+
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+
+  const btn = document.getElementById("themeToggle");
+
+  if (btn) {
+    btn.textContent = theme === "dark" ? "☀️" : "🌙";
+    btn.title = theme === "dark"
+      ? "Ativar tema claro"
+      : "Ativar tema escuro";
+  }
+
+  if (persistir) {
+    try {
+      localStorage.setItem(THEME_KEY,theme);
+    } catch(e) {}
+  }
+}
+
+function temaInicial() {
+  let salvo = null;
+
+  try {
+    salvo = localStorage.getItem(THEME_KEY);
+  } catch(e) {}
+
+  return salvo ||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light");
+}
+
+aplicarTema(temaInicial());
+
+document.getElementById("themeToggle").addEventListener("click",() => {
+  const atual = document.documentElement.dataset.theme;
+  aplicarTema(atual === "dark" ? "light" : "dark",true);
+});
+
+window.addEventListener("message",event => {
+  if (event.origin !== "https://kadanda.github.io") return;
+
+  if (event.data?.type === "optical-theme") {
+    aplicarTema(event.data.theme);
+  }
+});
+
+window.addEventListener("storage",event => {
+  if (event.key === THEME_KEY && event.newValue) {
+    aplicarTema(event.newValue);
+  }
+});
+
+/* =====================================
+   FUNÇÕES PRINCIPAIS
+===================================== */
 
 function valorVazio(valor) {
   return valor === null ||
@@ -694,6 +967,7 @@ function percentualSite(site) {
   return total ? Math.round(completos / total * 100) : 0;
 }
 
+/* Escala: vermelho 0-50, amarelo 51-69, verde 70-99, azul 100. */
 function corPorPercentual(percentual) {
   if (percentual <= 50) return "#dc2626";
   if (percentual < 70) return "#eab308";
@@ -715,7 +989,8 @@ function escaparJS(valor) {
   return String(valor)
     .replace(/\\/g,"\\\\")
     .replace(/'/g,"\\'")
-    .replace(/\n/g,"\\n");
+    .replace(/\n/g,"\\n")
+    .replace(/\r/g,"\\r");
 }
 
 /* Estatísticas gerais, incluindo o total de equipamentos. */
@@ -756,7 +1031,17 @@ function obterEstatisticas() {
   document.getElementById("portasIncompletas").textContent = incompletos;
 }
 
+/* =====================================
+   CARREGAMENTO DO GITHUB
+===================================== */
+
 async function carregarDados() {
+
+  // Evita chamadas simultâneas e não interfere na exclusão.
+  if (carregamentoEmAndamento || exclusaoEmAndamento) return;
+
+  carregamentoEmAndamento = true;
+
   const status = document.getElementById("status");
   status.textContent = "Atualizando dados...";
 
@@ -797,11 +1082,19 @@ async function carregarDados() {
         '<div class="error-message">' +
         escaparHTML(erro.message) + '</div>';
     }
+
+  } finally {
+    carregamentoEmAndamento = false;
   }
 }
 
+/* =====================================
+   LISTAGEM DE SITES
+===================================== */
+
 function renderizarSites() {
   const grid = document.getElementById("sitesGrid");
+
   const pesquisa = document.getElementById("pesquisa")
     .value.trim().toLowerCase();
 
@@ -874,10 +1167,15 @@ function renderizarSites() {
           <span>${completos} completas</span>
           <span>${incompletos} incompletas</span>
         </div>
+
       </article>
     `;
   }).join("");
 }
+
+/* =====================================
+   DETALHAMENTO DO SITE
+===================================== */
 
 function abrirSite(site) {
   siteAtual = site;
@@ -892,6 +1190,7 @@ function abrirSite(site) {
     document.getElementById("somenteIncompletas").checked;
 
   renderizarEquipamentos();
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -902,6 +1201,7 @@ function voltarSites() {
   document.getElementById("sitesView").style.display = "block";
 
   renderizarSites();
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -916,7 +1216,7 @@ function campoHTML(valor) {
 /*
   Cada equipamento possui seu próprio bloco.
   Todos os equipamentos do site aparecem juntos na página.
-  A quantidade total cadastrada não muda quando filtros são aplicados.
+  O total cadastrado não muda quando filtros são aplicados.
 */
 
 function renderizarEquipamentos() {
@@ -1070,6 +1370,10 @@ function renderizarEquipamentos() {
     : '<div class="empty">Nenhum registro encontrado.</div>';
 }
 
+/* =====================================
+   EXCLUSÃO DE REGISTROS
+===================================== */
+
 function solicitarExclusao(event,site,equip,indice) {
   event.stopPropagation();
 
@@ -1116,7 +1420,9 @@ async function confirmarExclusao() {
     return;
   }
 
-  if (!registroExcluir) return;
+  if (!registroExcluir || exclusaoEmAndamento) return;
+
+  exclusaoEmAndamento = true;
 
   const botao = document.querySelector(
     "#modalAutorizacao .btn-danger"
@@ -1146,17 +1452,26 @@ async function confirmarExclusao() {
     }
 
     fecharModal();
+
     alert("Registro excluído com sucesso.");
+
+    exclusaoEmAndamento = false;
 
     await carregarDados();
 
   } catch(erro) {
     alert("Erro ao excluir: " + erro.message);
+
   } finally {
+    exclusaoEmAndamento = false;
     botao.disabled = false;
     botao.textContent = "Excluir";
   }
 }
+
+/* =====================================
+   EVENTOS E ATUALIZAÇÃO AUTOMÁTICA
+===================================== */
 
 document.getElementById("pesquisa").addEventListener(
   "input",renderizarSites
@@ -1177,11 +1492,24 @@ document.getElementById("somenteIncompletasDetalhe").addEventListener(
 document.getElementById("chaveAutorizacao").addEventListener(
   "keydown",event => {
     if (event.key === "Enter") confirmarExclusao();
+    if (event.key === "Escape") fecharModal();
+  }
+);
+
+document.getElementById("modalAutorizacao").addEventListener(
+  "click",event => {
+    if (event.target.id === "modalAutorizacao") fecharModal();
   }
 );
 
 carregarDados();
-setInterval(carregarDados,60000);
+
+setInterval(() => {
+  if (!document.hidden && !exclusaoEmAndamento) {
+    carregarDados();
+  }
+},60000);
+
 </script>
 
 </body>
