@@ -5636,11 +5636,11 @@
         "distancia": 20001.48
       },
       {
-        "portaEquipamento": "",
+        "portaEquipamento": "0/3/3",
         "direcao": "ALA",
         "dgo": "01 | GABINETE APM30_2 | FILA ÚNICA | BT 01",
-        "tx": null,
-        "rx": null,
+        "tx": 11,
+        "rx": 12,
         "distancia": 19711
       },
       {
