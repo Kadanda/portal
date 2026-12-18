@@ -172,5 +172,16 @@
         "rx": 2
       }
     ]
+  },
+  "MZZ": {
+    "I-BR-PB-JPA-MZZ-HL5G-01": [
+      {
+        "portaEquipamento": "0/2/0",
+        "direcao": "ALA",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": 7,
+        "rx": 8
+      }
+    ]
   }
 }
