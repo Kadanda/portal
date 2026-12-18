@@ -37,7 +37,7 @@ header{
  align-items:center;
  gap:15px;
  margin-bottom:25px;
- flex-wrap:wrap
+ flex-wrap:wrap;
 }
 
 .brand{display:flex;align-items:center;gap:12px}
@@ -50,7 +50,7 @@ header{
  display:grid;
  place-items:center;
  font-size:22px;
- font-weight:bold
+ font-weight:bold;
 }
 
 h1{font-size:21px;margin:0}
@@ -58,7 +58,7 @@ h1{font-size:21px;margin:0}
 .subtitle{
  font-size:12px;
  color:var(--muted);
- margin-top:5px
+ margin-top:5px;
 }
 
 .status{font-size:12px;color:var(--green)}
@@ -68,7 +68,7 @@ h1{font-size:21px;margin:0}
  border:1px solid var(--line);
  border-radius:15px;
  padding:21px;
- margin-bottom:18px
+ margin-bottom:18px;
 }
 
 .section-title{
@@ -77,33 +77,33 @@ h1{font-size:21px;margin:0}
  gap:10px;
  font-size:15px;
  font-weight:700;
- margin-bottom:19px
+ margin-bottom:19px;
 }
 
 .section-title span{
  background:#203c5c;
  color:#68b4ff;
  padding:7px 10px;
- border-radius:8px
+ border-radius:8px;
 }
 
 .grid{
  display:grid;
  grid-template-columns:repeat(3,minmax(0,1fr));
- gap:15px
+ gap:15px;
 }
 
 .field{
  display:flex;
  flex-direction:column;
  gap:7px;
- min-width:0
+ min-width:0;
 }
 
 label{
  font-size:12px;
  color:var(--muted);
- font-weight:600
+ font-weight:600;
 }
 
 input,select,textarea{
@@ -114,22 +114,22 @@ input,select,textarea{
  border-radius:8px;
  padding:11px 12px;
  font-size:13px;
- outline:none
+ outline:none;
 }
 
 input:focus,select:focus,textarea:focus{
- border-color:var(--blue)
+ border-color:var(--blue);
 }
 
 input[readonly]{
  color:#91b9e7;
- background:#101e31
+ background:#101e31;
 }
 
 textarea{
  resize:vertical;
  min-height:100px;
- line-height:1.5
+ line-height:1.5;
 }
 
 .wide{grid-column:span 2}
@@ -138,26 +138,26 @@ textarea{
 .endpoints{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:18px
+ gap:18px;
 }
 
 .endpoint{
  background:var(--panel2);
  border:1px solid var(--line);
  border-radius:12px;
- padding:17px
+ padding:17px;
 }
 
 .endpoint h3{
  margin:0 0 17px;
- font-size:15px
+ font-size:15px;
 }
 
 .endpoint.a h3{color:#59adff}
 .endpoint.b h3{color:#34d399}
 
 .endpoint .grid{
- grid-template-columns:1fr 1fr
+ grid-template-columns:1fr 1fr;
 }
 
 .position{
@@ -166,14 +166,14 @@ textarea{
  background:#101c2d;
  padding:12px;
  border-radius:8px;
- min-height:42px
+ min-height:42px;
 }
 
 .actions{
  display:flex;
  gap:10px;
  flex-wrap:wrap;
- margin:18px 0
+ margin:18px 0;
 }
 
 button{
@@ -182,7 +182,7 @@ button{
  padding:12px 18px;
  font-weight:700;
  cursor:pointer;
- font-size:13px
+ font-size:13px;
 }
 
 .primary{background:var(--blue);color:white}
@@ -195,13 +195,13 @@ button:hover{filter:brightness(1.12)}
  font-family:Consolas,monospace;
  font-size:12px;
  min-height:390px;
- white-space:pre-wrap
+ white-space:pre-wrap;
 }
 
 .hint{
  font-size:11px;
  color:var(--muted);
- margin-top:6px
+ margin-top:6px;
 }
 
 @media(max-width:850px){
@@ -338,7 +338,7 @@ button:hover{filter:brightness(1.12)}
     </div>
 
     <div class="field full">
-     <label>POSIÇÃO FÍSICA</label>
+     <label>POSIÇÃO FÍSICA (TX|RX)</label>
      <div class="position" id="posA">
       Aguardando seleção...
      </div>
@@ -394,7 +394,7 @@ button:hover{filter:brightness(1.12)}
     </div>
 
     <div class="field full">
-     <label>POSIÇÃO FÍSICA</label>
+     <label>POSIÇÃO FÍSICA (TX|RX)</label>
      <div class="position" id="posB">
       Aguardando seleção...
      </div>
@@ -674,24 +674,16 @@ function atualizarPortas(side) {
 }
 
 /* POSIÇÃO FÍSICA
-   Exibe somente GABINETE, FL e BT.
-   Não utiliza POS, TX ou RX como posição.
+   Exibe TX|RX do registro do inventário.
+   O DGO permanece completo, sem extração ou alteração.
 */
 function formatarPosicao(reg) {
-    if (!reg) return 'Aguardando seleção...';
+ if (!reg) return 'Aguardando seleção...';
 
-    return String(reg.dgo ?? '').trim() || 'Não informado';
-}
+ const tx = reg.tx ?? '';
+ const rx = reg.rx ?? '';
 
- const campos = [];
-
- if (gabinete) campos.push('GABINETE: ' + gabinete);
- if (fl) campos.push('FL: ' + fl);
- if (bt) campos.push('BT: ' + bt);
-
- return campos.length
-  ? campos.join(' | ')
-  : (bruto || 'Não informado');
+ return `${tx}|${rx}`;
 }
 
 function atualizarDetalhes(side) {
@@ -809,27 +801,27 @@ async function copiarMensagem() {
    Exemplo: ROTA: vira *ROTA:*
 */
 function compartilharWhatsApp() {
-    const texto = document.getElementById('mensagem').value;
+ const texto = $('mensagem').value;
 
-    const mensagemFormatada = texto
-        .split('\n')
-        .map(linha => {
-            const resultado = linha.match(/^(\s*)([^:\n]+:)(.*)$/);
+ const mensagemFormatada = texto
+  .split('\n')
+  .map(linha => {
+   const resultado = linha.match(/^(\s*)([^:\n]+:)(.*)$/);
 
-            if (!resultado) return linha;
+   if (!resultado) return linha;
 
-            const espacos = resultado[1];
-            const rotulo = resultado[2].trim();
-            const restante = resultado[3];
+   const espacos = resultado[1];
+   const rotulo = resultado[2].trim();
+   const restante = resultado[3];
 
-            return `${espacos}*${rotulo}*${restante}`;
-        })
-        .join('\n');
+   return `${espacos}*${rotulo}*${restante}`;
+  })
+  .join('\n');
 
-    const url = 'https://wa.me/?text=' +
-        encodeURIComponent(mensagemFormatada);
+ const url = 'https://wa.me/?text=' +
+  encodeURIComponent(mensagemFormatada);
 
-    window.open(url, '_blank');
+ window.open(url, '_blank');
 }
 
 ['A','B'].forEach(side=>{
