@@ -1,42 +1,859 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cadastro de Informações | Optical Manager</title>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cadastro de Informações | Optical Manager</title>
+
 <style>
-:root{font-family:Inter,system-ui,Arial,sans-serif;color:#e5eaf2;background:#0b1120;color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:28px 16px;min-height:100vh;background:radial-gradient(ellipse at top left,#172b48 0,transparent 45%),#0b1120}.container{max-width:1150px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:28px}.logo{font-size:23px;font-weight:850;letter-spacing:1px;color:#fff}.subtitle{color:#91a1b9;font-size:13px;margin-top:4px}.online{color:#4ade80;background:#123525;border:1px solid #236743;border-radius:30px;padding:7px 13px;font-size:11px;font-weight:800}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.card{background:#141e30;border:1px solid #26354c;border-radius:16px;padding:23px;box-shadow:0 12px 35px #0003;min-width:0}.card h2{font-size:17px;margin:0 0 20px}.field{margin-bottom:15px}label{display:block;font-size:12px;font-weight:750;color:#b8c5d8;margin-bottom:7px;letter-spacing:.4px}input,select{width:100%;padding:12px 13px;background:#0c1525;border:1px solid #34445d;border-radius:9px;color:white;outline:none;font:inherit;font-size:14px}input:focus,select:focus,button:focus-visible{border-color:#5794ff;outline:3px solid #5794ff33}input:not([type=number]):not([type=password]){text-transform:uppercase}input::placeholder{color:#64748b}.porta{font-size:19px;font-weight:800;border-color:#347b60}.grid-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.btn{width:100%;border:0;border-radius:9px;padding:13px;margin-top:12px;font-size:14px;font-weight:800;cursor:pointer}.btn:hover{filter:brightness(1.12)}.btn:disabled{opacity:.5;cursor:not-allowed}.save{background:#2563eb;color:white}.copy,.neutral{background:#26364d;color:#dce8fb;border:1px solid #3b506e}.editcolor{background:#078465;color:white}.json-header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:15px}.json-header h2{margin:0}.live{color:#4ade80;font-size:11px;font-weight:850;letter-spacing:1px}.json-file{font-size:12px;color:#9eacc2;margin-bottom:9px}pre{margin:0;padding:17px;min-height:320px;max-height:520px;overflow:auto;white-space:pre;background:#080f1c;border:1px solid #283b54;border-radius:10px;color:#b9d6ff;font-family:Consolas,monospace;font-size:12px;line-height:1.8}.status{margin-top:14px;padding:12px;border-radius:9px;background:#0c1525;border:1px solid #26354c;color:#b8c5d8;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.hint{font-size:12px;line-height:1.5;color:#8fa0b9;margin:10px 0}.mode{display:flex;gap:10px;margin-bottom:20px}.mode label{display:flex;align-items:center;gap:7px;background:#1b2c43;padding:12px;border-radius:8px;flex:1;cursor:pointer}.mode input{width:auto}.selection{background:#0e1a2d;border:1px solid #314a6b;border-radius:11px;padding:14px;margin-bottom:20px}.selection[hidden]{display:none}.badge{font-size:12px;color:#6fe6bd;margin:10px 0}footer{text-align:center;color:#61728a;font-size:11px;margin-top:25px}@media(max-width:760px){body{padding:18px 12px}.layout{grid-template-columns:1fr}header{margin-bottom:22px}.card{padding:18px}pre{min-height:280px}}
-</style></head><body><div class="container"><header><div><div class="logo">Cadastro de Informações</div><div class="subtitle">Sistema de cadastro e edição de enlaces ópticos</div></div><div class="online" id="online">● INICIANDO</div></header>
-<form id="form"><div class="layout"><section class="card"><h2>01 — Modo de operação</h2><div class="mode"><label><input type="radio" name="modo" value="novo" checked> NOVO REGISTRO</label><label><input type="radio" name="modo" value="editar"> EDITAR EXISTENTE</label></div>
-<div class="selection" id="selection" hidden><h2>Localizar registro existente</h2><div class="field"><label for="siteBusca">SITE CADASTRADO</label><select id="siteBusca"><option value="">Carregando...</option></select></div><div class="field"><label for="equipBusca">EQUIPAMENTO CADASTRADO</label><select id="equipBusca" disabled><option value="">Selecione o site</option></select></div><div class="field"><label for="registroBusca">PORTA / DIREÇÃO CADASTRADA</label><select id="registroBusca" disabled><option value="">Selecione o equipamento</option></select></div><div class="badge" id="registroAtual">Selecione um registro para editar.</div><button type="button" class="btn neutral" id="recarregar">ATUALIZAR LISTA DO GITHUB</button></div>
-<h2>02 — Dados do equipamento</h2><div class="field"><label for="site">SITE</label><input id="site" maxlength="80" placeholder="EX.: YEX" required></div><div class="field"><label for="equip">EQUIPAMENTO</label><input id="equip" maxlength="80" placeholder="EX.: I-BR-PB-JPA-YEX-HL4-01" required></div><div class="field"><label for="porta">PORTA DO EQUIPAMENTO</label><input id="porta" class="porta" maxlength="40" placeholder="EX.: 0/2/5" required></div><div class="grid-fields">
-<div class="field"><label for="direcao">DIREÇÃO</label><input id="direcao" maxlength="150" placeholder="EX.: ALA" required></div><div class="field"><label for="dgo">DGO</label><input id="dgo" maxlength="180" placeholder="EX.: 01 | GABINETE..." required></div><div class="field"><label for="tx">POSIÇÃO TX</label><input id="tx" type="number" min="0" step="1" placeholder="EX.: 1" required></div><div class="field"><label for="rx">POSIÇÃO RX</label><input id="rx" type="number" min="0" step="1" placeholder="EX.: 2" required></div><div class="field"><label for="distancia">DISTÂNCIA DO ENLACE (KM)</label><input id="distancia" type="number" min="0" step="any" placeholder="EX.: 12.50"></div></div>
-<h2>03 — Autorização</h2><div class="field"><label for="key">CÓDIGO DE ACESSO</label><input id="key" type="password" autocomplete="off" placeholder="Código definido no Worker"></div><p class="hint">O código é enviado exclusivamente na requisição ao seu Worker. O navegador não o armazena.</p><button class="btn save" id="save" type="submit">SALVAR NOVO REGISTRO NO GITHUB</button><button class="btn neutral" id="limpar" type="button">LIMPAR CAMPOS</button></section>
-<section class="card"><div class="json-header"><h2>04 — Visualização JSON</h2><span class="live">● AO VIVO</span></div><div class="json-file">ARQUIVO: dados.json</div><pre id="jsonview"></pre><button class="btn copy" type="button" id="copy">COPIAR JSON</button><div class="status" id="status" role="status" aria-live="polite">Carregando inventário do GitHub...</div></section></div></form><footer>OPTICAL MANAGER · CADASTRO DE ENLACES ÓPTICOS</footer></div>
+:root {
+  font-family: Inter, system-ui, Arial, sans-serif;
+  color-scheme: dark;
+  --bg:#0b1220;
+  --bg-soft:#111c2e;
+  --card:#142137;
+  --card2:#192941;
+  --text:#edf4ff;
+  --muted:#91a2ba;
+  --line:#2a3c56;
+  --input:#0c1729;
+  --input-border:#354a67;
+  --primary:#3478f6;
+  --primary-hover:#2563eb;
+  --green:#079b72;
+  --green-soft:#103c32;
+  --green-line:#176c55;
+  --blue-soft:#142e52;
+  --shadow:0 14px 38px rgba(0,0,0,.22);
+  --preview:#080f1c;
+  --preview-text:#b9d6ff;
+  --status:#101d30;
+}
+
+:root[data-theme="light"] {
+  color-scheme:light;
+  --bg:#f2f5fa;
+  --bg-soft:#eaf0f8;
+  --card:#ffffff;
+  --card2:#f7f9fc;
+  --text:#17243a;
+  --muted:#718096;
+  --line:#dce4ef;
+  --input:#ffffff;
+  --input-border:#cbd6e5;
+  --primary:#2563eb;
+  --primary-hover:#1d4ed8;
+  --green:#078465;
+  --green-soft:#e8f7f1;
+  --green-line:#b7e5d3;
+  --blue-soft:#eaf2ff;
+  --shadow:0 12px 32px rgba(25,45,75,.08);
+  --preview:#101c30;
+  --preview-text:#c5dcff;
+  --status:#f5f8fc;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  padding:28px 18px;
+  min-height:100vh;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at top left,rgba(48,103,174,.13),transparent 42%),
+    var(--bg);
+  transition:background .2s,color .2s;
+}
+
+.container {
+  max-width:1250px;
+  margin:auto;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+  margin-bottom:25px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.brand-icon {
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:linear-gradient(135deg,#3478f6,#1750bd);
+  color:white;
+  font-size:20px;
+  font-weight:900;
+  box-shadow:0 7px 18px #2563eb35;
+}
+
+.logo {
+  font-size:21px;
+  font-weight:850;
+  letter-spacing:.2px;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:12px;
+  margin-top:4px;
+}
+
+.header-actions {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.online {
+  color:#28c58b;
+  background:var(--green-soft);
+  border:1px solid var(--green-line);
+  border-radius:30px;
+  padding:8px 13px;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.5px;
+}
+
+.theme-toggle {
+  width:38px;
+  height:38px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--card);
+  color:var(--text);
+  cursor:pointer;
+  font-size:17px;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:20px;
+  align-items:start;
+}
+
+.card {
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:23px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+
+.section-title {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 18px;
+  font-size:15px;
+  font-weight:850;
+}
+
+.section-number {
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  border-radius:8px;
+  background:var(--blue-soft);
+  color:var(--primary);
+  font-size:11px;
+  font-weight:900;
+}
+
+.section-divider {
+  height:1px;
+  background:var(--line);
+  margin:23px 0;
+}
+
+.field {margin-bottom:15px}
+
+label {
+  display:block;
+  font-size:11px;
+  font-weight:800;
+  color:var(--muted);
+  margin-bottom:7px;
+  letter-spacing:.45px;
+}
+
+input,select {
+  width:100%;
+  min-height:43px;
+  padding:11px 13px;
+  background:var(--input);
+  border:1px solid var(--input-border);
+  border-radius:9px;
+  color:var(--text);
+  outline:none;
+  font:inherit;
+  font-size:13px;
+  transition:border .2s,box-shadow .2s;
+}
+
+input:focus,select:focus,button:focus-visible {
+  border-color:var(--primary);
+  outline:3px solid rgba(52,120,246,.16);
+}
+
+input:not([type=number]):not([type=password]):not([type=radio]) {
+  text-transform:uppercase;
+}
+
+input::placeholder {color:var(--muted);opacity:.7}
+
+input[type=number] {text-transform:none}
+
+input[type=radio] {
+  width:16px;
+  min-height:16px;
+  accent-color:var(--primary);
+  margin:0;
+}
+
+.porta {
+  font-size:17px;
+  font-weight:850;
+  border-color:var(--green-line);
+}
+
+.grid-fields {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 13px;
+}
+
+.mode {
+  display:flex;
+  gap:10px;
+  margin-bottom:22px;
+}
+
+.mode label {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  background:var(--card2);
+  border:1px solid var(--line);
+  padding:13px;
+  border-radius:10px;
+  flex:1;
+  cursor:pointer;
+  color:var(--text);
+  font-size:10px;
+  letter-spacing:.2px;
+  margin:0;
+}
+
+.selection {
+  background:var(--card2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:15px;
+  margin-bottom:22px;
+}
+
+.selection[hidden] {display:none}
+
+.selection h2 {
+  font-size:13px;
+  margin:0 0 15px;
+}
+
+.badge {
+  font-size:12px;
+  color:#28c58b;
+  margin:10px 0;
+  line-height:1.5;
+}
+
+.btn {
+  width:100%;
+  border:0;
+  border-radius:9px;
+  padding:13px;
+  margin-top:10px;
+  font-size:12px;
+  font-weight:850;
+  letter-spacing:.35px;
+  cursor:pointer;
+  transition:filter .2s,transform .2s;
+}
+
+.btn:hover {filter:brightness(1.1)}
+.btn:active {transform:scale(.99)}
+.btn:disabled {opacity:.45;cursor:not-allowed}
+
+.save {
+  background:var(--primary);
+  color:white;
+}
+
+.editcolor {
+  background:var(--green);
+  color:white;
+}
+
+.copy {
+  background:var(--card2);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+
+.neutral {
+  background:var(--card2);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+
+.hint {
+  font-size:11px;
+  line-height:1.6;
+  color:var(--muted);
+  margin:8px 0 13px;
+}
+
+.json-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.json-header h2 {
+  margin:0;
+  font-size:15px;
+  font-weight:850;
+}
+
+.live {
+  color:#28c58b;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.7px;
+  white-space:nowrap;
+}
+
+.json-file {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.file-icon {
+  color:var(--primary);
+  font-weight:900;
+}
+
+pre {
+  margin:0;
+  padding:17px;
+  min-height:390px;
+  max-height:570px;
+  overflow:auto;
+  white-space:pre;
+  background:var(--preview);
+  border:1px solid var(--line);
+  border-radius:11px;
+  color:var(--preview-text);
+  font-family:Consolas,Monaco,monospace;
+  font-size:12px;
+  line-height:1.8;
+  tab-size:2;
+}
+
+.status {
+  margin-top:14px;
+  padding:13px;
+  border-radius:10px;
+  background:var(--status);
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+  margin-top:25px;
+  opacity:.8;
+}
+
+@media(max-width:850px) {
+  .layout {grid-template-columns:1fr}
+  pre {min-height:300px}
+}
+
+@media(max-width:520px) {
+  body {padding:17px 11px}
+  .card {padding:17px}
+  .logo {font-size:18px}
+  .brand-icon {width:40px;height:40px}
+  .mode {flex-direction:column}
+  .grid-fields {grid-template-columns:1fr 1fr;gap:0 9px}
+  .online {font-size:9px;padding:7px 9px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">
+    <div class="brand-icon">ON</div>
+    <div>
+      <div class="logo">Cadastro de Informações</div>
+      <div class="subtitle">Gerenciamento de enlaces ópticos</div>
+    </div>
+  </div>
+
+  <div class="header-actions">
+    <div class="online" id="online">● INICIANDO</div>
+    <button type="button" class="theme-toggle" id="themeToggle" title="Alternar tema">☀️</button>
+  </div>
+</header>
+
+<form id="form">
+<div class="layout">
+
+<section class="card">
+
+  <h2 class="section-title">
+    <span class="section-number">01</span>
+    Modo de operação
+  </h2>
+
+  <div class="mode">
+    <label>
+      <input type="radio" name="modo" value="novo" checked>
+      NOVO REGISTRO
+    </label>
+    <label>
+      <input type="radio" name="modo" value="editar">
+      EDITAR EXISTENTE
+    </label>
+  </div>
+
+  <div class="selection" id="selection" hidden>
+    <h2>Localizar registro existente</h2>
+
+    <div class="field">
+      <label for="siteBusca">SITE CADASTRADO</label>
+      <select id="siteBusca">
+        <option value="">Carregando...</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="equipBusca">EQUIPAMENTO CADASTRADO</label>
+      <select id="equipBusca" disabled>
+        <option value="">Selecione o site</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="registroBusca">PORTA / DIREÇÃO CADASTRADA</label>
+      <select id="registroBusca" disabled>
+        <option value="">Selecione o equipamento</option>
+      </select>
+    </div>
+
+    <div class="badge" id="registroAtual">
+      Selecione um registro para editar.
+    </div>
+
+    <button type="button" class="btn neutral" id="recarregar">
+      ↻ ATUALIZAR LISTA DO GITHUB
+    </button>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h2 class="section-title">
+    <span class="section-number">02</span>
+    Dados do equipamento
+  </h2>
+
+  <div class="field">
+    <label for="site">SITE</label>
+    <input id="site" maxlength="80" placeholder="EX.: YEX" required>
+  </div>
+
+  <div class="field">
+    <label for="equip">EQUIPAMENTO</label>
+    <input id="equip" maxlength="80" placeholder="EX.: I-BR-PB-JPA-YEX-HL4-01" required>
+  </div>
+
+  <div class="field">
+    <label for="porta">PORTA DO EQUIPAMENTO</label>
+    <input id="porta" class="porta" maxlength="40" placeholder="EX.: 0/2/5" required>
+  </div>
+
+  <div class="grid-fields">
+    <div class="field">
+      <label for="direcao">DIREÇÃO</label>
+      <input id="direcao" maxlength="150" placeholder="EX.: ALA" required>
+    </div>
+
+    <div class="field">
+      <label for="dgo">DGO</label>
+      <input id="dgo" maxlength="180" placeholder="EX.: 01 | GABINETE..." required>
+    </div>
+
+    <div class="field">
+      <label for="tx">POSIÇÃO TX</label>
+      <input id="tx" type="number" min="0" step="1" placeholder="EX.: 1" required>
+    </div>
+
+    <div class="field">
+      <label for="rx">POSIÇÃO RX</label>
+      <input id="rx" type="number" min="0" step="1" placeholder="EX.: 2" required>
+    </div>
+
+    <div class="field">
+      <label for="distancia">DISTÂNCIA DO ENLACE (KM)</label>
+      <input id="distancia" type="number" min="0" step="any" placeholder="EX.: 12.50">
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <h2 class="section-title">
+    <span class="section-number">03</span>
+    Autorização
+  </h2>
+
+  <div class="field">
+    <label for="key">CÓDIGO DE ACESSO</label>
+    <input id="key" type="password" autocomplete="off" placeholder="Código definido no Worker">
+  </div>
+
+  <p class="hint">
+    O código é enviado exclusivamente na requisição ao seu Worker.
+    O navegador não o armazena.
+  </p>
+
+  <button class="btn save" id="save" type="submit">
+    SALVAR NOVO REGISTRO NO GITHUB
+  </button>
+
+  <button class="btn neutral" id="limpar" type="button">
+    LIMPAR CAMPOS
+  </button>
+
+</section>
+
+<section class="card">
+
+  <div class="json-header">
+    <h2 class="section-title" style="margin:0">
+      <span class="section-number">04</span>
+      Visualização JSON
+    </h2>
+    <span class="live">● AO VIVO</span>
+  </div>
+
+  <div class="json-file">
+    <span class="file-icon">▤</span>
+    ARQUIVO: dados.json
+  </div>
+
+  <pre id="jsonview"></pre>
+
+  <button class="btn copy" type="button" id="copy">
+    COPIAR JSON
+  </button>
+
+  <div class="status" id="status" role="status" aria-live="polite">
+    Carregando inventário do GitHub...
+  </div>
+
+</section>
+
+</div>
+</form>
+
+<footer>
+  OPTICAL MANAGER · CADASTRO DE ENLACES ÓPTICOS
+</footer>
+
+</div>
+
 <script>
 (()=>{'use strict';
+
 const API_URL='https://cadastro-json.somosmugiwara.workers.dev';
 const INVENTARIO_URL='https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json';
+
 const getEl = name => document.getElementById(name);
 const form=getEl('form'), status=getEl('status');
+
 let inventario={},original=null,modo='novo',carregando=false;
+
 const campos=['site','equip','porta','direcao','dgo','tx','rx','distancia'];
-function mensagem(t){status.textContent=t;}
-function selectOptions(el,lista,texto){el.replaceChildren(new Option(texto,''));lista.forEach(([nome,valor])=>el.add(new Option(nome,valor)));}
-function normalizar(v){if(v instanceof HTMLInputElement || v instanceof HTMLSelectElement || v instanceof HTMLTextAreaElement){v=v.value;} return String(v??'').trim().toUpperCase();}
-function textoCampo(nome){const el=getEl(nome);return el ? String(el.value ?? '').trim() : '';}
-function preencher(l){for(const c of campos){let v=l[c];getEl(c).value=v===null||v===undefined?'':String(v);}}
-function limparCampos(){campos.forEach(c=>getEl(c).value='');montarJSON();}
-async function carregarInventario(){carregando=true;mensagem('Consultando dados.json no GitHub...');try{let r=await fetch(INVENTARIO_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let d=await r.json();if(!d||typeof d!=='object'||Array.isArray(d))throw Error('O arquivo não possui o formato esperado.');inventario=d;selectOptions(getEl('siteBusca'),Object.keys(d).sort().map(s=>[s,s]),'Selecione o site');getEl('equipBusca').disabled=true;getEl('registroBusca').disabled=true;original=null;getEl('online').textContent='● INVENTÁRIO CARREGADO';mensagem('Inventário carregado: '+Object.keys(d).length+' sites.');}catch(e){getEl('online').textContent='● ERRO AO CARREGAR';mensagem('Não foi possível consultar o GitHub: '+e.message);}finally{carregando=false;atualizarBotao();}}
-function buscarEquip(){const site=getEl('siteBusca').value;let eq=site&&inventario[site]?Object.keys(inventario[site]):[];selectOptions(getEl('equipBusca'),eq.sort().map(s=>[s,s]),'Selecione o equipamento');getEl('equipBusca').disabled=!eq.length;buscarRegistros();}
-function buscarRegistros(){let site=getEl('siteBusca').value,eq=getEl('equipBusca').value,lista=inventario?.[site]?.[eq];selectOptions(getEl('registroBusca'),Array.isArray(lista)?lista.map((r,i)=>[`${r.portaEquipamento??'(sem porta)'} → ${r.direcao??'(sem direção)'} [${i+1}]`,String(i)]):[],'Selecione porta / direção');getEl('registroBusca').disabled=!Array.isArray(lista)||!lista.length;original=null;getEl('registroAtual').textContent='Selecione um registro para editar.';limparCampos();atualizarBotao();}
-function selecionarRegistro(){let site=getEl('siteBusca').value,eq=getEl('equipBusca').value,idx=getEl('registroBusca').value,lista=inventario?.[site]?.[eq];if(idx===''||!Array.isArray(lista)||!lista[Number(idx)]){original=null;limparCampos();atualizarBotao();return;}let reg=lista[Number(idx)];original={site,equip:eq,indice:Number(idx),portaEquipamento:reg.portaEquipamento,direcao:reg.direcao};preencher({site,equip:eq,porta:reg.portaEquipamento??'',direcao:reg.direcao??'',dgo:reg.dgo??'',tx:reg.tx,rx:reg.rx,distancia:reg.distancia});getEl('registroAtual').textContent='✓ Editando registro '+(Number(idx)+1)+' de '+site+' / '+eq;montarJSON();atualizarBotao();}
-function atualizarBotao(){let editando=modo==='editar';getEl('selection').hidden=!editando;getEl('save').textContent=editando?'SALVAR ALTERAÇÕES NO GITHUB':'SALVAR NOVO REGISTRO NO GITHUB';getEl('save').className='btn '+(editando?'editcolor':'save');getEl('save').disabled=carregando||(editando&&!original);}
-function coletar(){const site=normalizar(textoCampo('site')),equip=normalizar(textoCampo('equip')),porta=textoCampo('porta');if(site.includes('[OBJECT HTMLINPUTELEMENT]')||equip.includes('[OBJECT HTMLINPUTELEMENT]'))throw Error('Erro na leitura dos campos SITE ou EQUIPAMENTO.');if(!site||!equip||['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(site)||['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(equip))throw Error('Informe nomes válidos para site e equipamento.');if(!porta)throw Error('Informe a porta do equipamento.');if(getEl('tx').value===''||getEl('rx').value==='')throw Error('Informe TX e RX.');const tx=Number(getEl('tx').value),rx=Number(getEl('rx').value);if(!Number.isSafeInteger(tx)||tx<0||!Number.isSafeInteger(rx)||rx<0)throw Error('TX e RX devem ser inteiros não negativos.');let dist=getEl('distancia').value,distancia=dist===''?'':Number(dist);if(distancia!==''&&(!Number.isFinite(distancia)||distancia<0))throw Error('Distância inválida.');return {site,equip,portaEquipamento:porta,direcao:normalizar(textoCampo('direcao')),dgo:normalizar(textoCampo('dgo')),tx,rx,distancia};}
+
+function mensagem(t){
+  status.textContent=t;
+}
+
+function selectOptions(el,lista,texto){
+  el.replaceChildren(new Option(texto,''));
+  lista.forEach(([nome,valor])=>el.add(new Option(nome,valor)));
+}
+
+function normalizar(v){
+  if(v instanceof HTMLInputElement || v instanceof HTMLSelectElement || v instanceof HTMLTextAreaElement){
+    v=v.value;
+  }
+  return String(v??'').trim().toUpperCase();
+}
+
+function textoCampo(nome){
+  const el=getEl(nome);
+  return el ? String(el.value ?? '').trim() : '';
+}
+
+function preencher(l){
+  for(const c of campos){
+    let v=l[c];
+    getEl(c).value=v===null||v===undefined?'':String(v);
+  }
+}
+
+function limparCampos(){
+  campos.forEach(c=>getEl(c).value='');
+  montarJSON();
+}
+
+async function carregarInventario(){
+  carregando=true;
+  mensagem('Consultando dados.json no GitHub...');
+
+  try{
+    let r=await fetch(INVENTARIO_URL+'?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw Error('HTTP '+r.status);
+
+    let d=await r.json();
+
+    if(!d||typeof d!=='object'||Array.isArray(d)){
+      throw Error('O arquivo não possui o formato esperado.');
+    }
+
+    inventario=d;
+
+    selectOptions(
+      getEl('siteBusca'),
+      Object.keys(d).sort().map(s=>[s,s]),
+      'Selecione o site'
+    );
+
+    getEl('equipBusca').disabled=true;
+    getEl('registroBusca').disabled=true;
+    original=null;
+
+    getEl('online').textContent='● INVENTÁRIO CARREGADO';
+
+    mensagem('Inventário carregado: '+Object.keys(d).length+' sites.');
+
+  }catch(e){
+    getEl('online').textContent='● ERRO AO CARREGAR';
+    mensagem('Não foi possível consultar o GitHub: '+e.message);
+
+  }finally{
+    carregando=false;
+    atualizarBotao();
+  }
+}
+
+function buscarEquip(){
+  const site=getEl('siteBusca').value;
+
+  let eq=site&&inventario[site]
+    ?Object.keys(inventario[site])
+    :[];
+
+  selectOptions(
+    getEl('equipBusca'),
+    eq.sort().map(s=>[s,s]),
+    'Selecione o equipamento'
+  );
+
+  getEl('equipBusca').disabled=!eq.length;
+
+  buscarRegistros();
+}
+
+function buscarRegistros(){
+  let site=getEl('siteBusca').value;
+  let eq=getEl('equipBusca').value;
+  let lista=inventario?.[site]?.[eq];
+
+  selectOptions(
+    getEl('registroBusca'),
+    Array.isArray(lista)
+      ?lista.map((r,i)=>[
+        `${r.portaEquipamento??'(sem porta)'} → ${r.direcao??'(sem direção)'} [${i+1}]`,
+        String(i)
+      ])
+      :[],
+    'Selecione porta / direção'
+  );
+
+  getEl('registroBusca').disabled=!Array.isArray(lista)||!lista.length;
+
+  original=null;
+
+  getEl('registroAtual').textContent='Selecione um registro para editar.';
+
+  limparCampos();
+  atualizarBotao();
+}
+
+function selecionarRegistro(){
+  let site=getEl('siteBusca').value;
+  let eq=getEl('equipBusca').value;
+  let idx=getEl('registroBusca').value;
+  let lista=inventario?.[site]?.[eq];
+
+  if(idx===''||!Array.isArray(lista)||!lista[Number(idx)]){
+    original=null;
+    limparCampos();
+    atualizarBotao();
+    return;
+  }
+
+  let reg=lista[Number(idx)];
+
+  original={
+    site,
+    equip:eq,
+    indice:Number(idx),
+    portaEquipamento:reg.portaEquipamento,
+    direcao:reg.direcao
+  };
+
+  preencher({
+    site,
+    equip:eq,
+    porta:reg.portaEquipamento??'',
+    direcao:reg.direcao??'',
+    dgo:reg.dgo??'',
+    tx:reg.tx,
+    rx:reg.rx,
+    distancia:reg.distancia
+  });
+
+  getEl('registroAtual').textContent=
+    '✓ Editando registro '+(Number(idx)+1)+' de '+site+' / '+eq;
+
+  montarJSON();
+  atualizarBotao();
+}
+
+function atualizarBotao(){
+  let editando=modo==='editar';
+
+  getEl('selection').hidden=!editando;
+
+  getEl('save').textContent=editando
+    ?'SALVAR ALTERAÇÕES NO GITHUB'
+    :'SALVAR NOVO REGISTRO NO GITHUB';
+
+  getEl('save').className='btn '+(editando?'editcolor':'save');
+
+  getEl('save').disabled=carregando||(editando&&!original);
+}
+
+function coletar(){
+  const site=normalizar(textoCampo('site'));
+  const equip=normalizar(textoCampo('equip'));
+  const porta=textoCampo('porta');
+
+  if(site.includes('[OBJECT HTMLINPUTELEMENT]')||equip.includes('[OBJECT HTMLINPUTELEMENT]')){
+    throw Error('Erro na leitura dos campos SITE ou EQUIPAMENTO.');
+  }
+
+  if(!site||!equip||['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(site)||['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(equip)){
+    throw Error('Informe nomes válidos para site e equipamento.');
+  }
+
+  if(!porta)throw Error('Informe a porta do equipamento.');
+
+  if(getEl('tx').value===''||getEl('rx').value===''){
+    throw Error('Informe TX e RX.');
+  }
+
+  const tx=Number(getEl('tx').value);
+  const rx=Number(getEl('rx').value);
+
+  if(!Number.isSafeInteger(tx)||tx<0||!Number.isSafeInteger(rx)||rx<0){
+    throw Error('TX e RX devem ser inteiros não negativos.');
+  }
+
+  let dist=getEl('distancia').value;
+  let distancia=dist===''?'':Number(dist);
+
+  if(distancia!==''&&(!Number.isFinite(distancia)||distancia<0)){
+    throw Error('Distância inválida.');
+  }
+
+  return {
+    site,
+    equip,
+    portaEquipamento:porta,
+    direcao:normalizar(textoCampo('direcao')),
+    dgo:normalizar(textoCampo('dgo')),
+    tx,
+    rx,
+    distancia
+  };
+}
+
 function montarJSON(){
+
   // Preview local: funciona mesmo sem conexao ao Worker ou GitHub.
-  try {
+  try{
     const site=textoCampo('site').toUpperCase();
     const equip=textoCampo('equip').toUpperCase();
     const campo=getEl('jsonview');
-    if (site==='[OBJECT HTMLINPUTELEMENT]' || equip==='[OBJECT HTMLINPUTELEMENT]') { campo.textContent='Preencha SITE e EQUIPAMENTO com nomes reais, não com [object HTMLInputElement].'; return; }
-    if (!site && !equip) { campo.textContent='{}'; return; }
+
+    if(site==='[OBJECT HTMLINPUTELEMENT]' || equip==='[OBJECT HTMLINPUTELEMENT]'){
+      campo.textContent='Preencha SITE e EQUIPAMENTO com nomes reais, não com [object HTMLInputElement].';
+      return;
+    }
+
+    if(!site && !equip){
+      campo.textContent='{}';
+      return;
+    }
+
     const r={
       portaEquipamento:String(getEl('porta').value||'').trim(),
       direcao:String(getEl('direcao').value||'').trim().toUpperCase(),
@@ -45,20 +862,218 @@ function montarJSON(){
       rx:getEl('rx').value===''?'':Number(getEl('rx').value),
       distancia:getEl('distancia').value===''?'':Number(getEl('distancia').value)
     };
+
     // Os nomes provisórios evitam a caixa vazia durante a digitacao.
     const obj=Object.create(null);
     const grupo=Object.create(null);
+
     grupo[equip||'EQUIPAMENTO A INFORMAR']=[r];
     obj[site||'SITE A INFORMAR']=grupo;
+
     campo.textContent=JSON.stringify(obj,null,2);
-  } catch(error) {
+
+  }catch(error){
     getEl('jsonview').textContent='Erro ao gerar prévia: '+error.message;
     console.error('Erro na prévia JSON:',error);
   }
 }
-async function enviarRegistro(ev){ev.preventDefault();if(!form.reportValidity())return;let registro;try{registro=coletar();if(modo==='editar'&&!original)throw Error('Selecione um registro existente.');if(!getEl('key').value)throw Error('Informe o código de acesso.');}catch(e){mensagem(e.message);return;}
-const editar=modo==='editar',botao=getEl('save');botao.disabled=true;mensagem(editar?'Enviando atualização ao Worker...':'Enviando novo registro ao Worker...');
-try{let r=await fetch(API_URL+'/registro',{method:editar?'PUT':'POST',headers:{'Content-Type':'application/json','X-Cadastro-Key':getEl('key').value},body:JSON.stringify(editar?{original,registro}:registro)});let dados;try{dados=await r.json();}catch{dados={};}if(!r.ok)throw Error((dados.erro||dados.message||'O Worker recusou a operação')+(dados.detalhe?' | '+dados.detalhe:'')+' | HTTP '+r.status);mensagem('✓ '+(editar?'Alterações enviadas com sucesso!':'Registro cadastrado com sucesso!')+' Atualizando inventário...');await carregarInventario();mensagem('✓ Operação concluída. Inventário atualizado.');if(editar){limparCampos();getEl('registroAtual').textContent='Selecione novamente o registro atualizado.';}else limparCampos();}catch(e){mensagem('Falha ao salvar: '+e.message);}finally{atualizarBotao();}}
-form.addEventListener('input',e=>{if(e.target.id!=='key')montarJSON();});form.addEventListener('change',e=>{if(e.target.id!=='key')montarJSON();});form.addEventListener('submit',enviarRegistro);document.querySelectorAll('input[name="modo"]').forEach(r=>r.addEventListener('change',()=>{modo=r.value;original=null;getEl('registroBusca').value='';limparCampos();atualizarBotao();}));getEl('siteBusca').addEventListener('change',buscarEquip);getEl('equipBusca').addEventListener('change',buscarRegistros);getEl('registroBusca').addEventListener('change',selecionarRegistro);getEl('recarregar').addEventListener('click',carregarInventario);getEl('limpar').addEventListener('click',()=>{limparCampos();if(modo==='editar'){original=null;getEl('registroBusca').value='';}atualizarBotao();});getEl('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(getEl('jsonview').textContent);mensagem('JSON copiado com sucesso!');}catch{mensagem('Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.');}});montarJSON();carregarInventario();
+
+async function enviarRegistro(ev){
+  ev.preventDefault();
+
+  if(!form.reportValidity())return;
+
+  let registro;
+
+  try{
+    registro=coletar();
+
+    if(modo==='editar'&&!original){
+      throw Error('Selecione um registro existente.');
+    }
+
+    if(!getEl('key').value){
+      throw Error('Informe o código de acesso.');
+    }
+
+  }catch(e){
+    mensagem(e.message);
+    return;
+  }
+
+  const editar=modo==='editar';
+  const botao=getEl('save');
+
+  botao.disabled=true;
+
+  mensagem(
+    editar
+      ?'Enviando atualização ao Worker...'
+      :'Enviando novo registro ao Worker...'
+  );
+
+  try{
+    let r=await fetch(API_URL+'/registro',{
+      method:editar?'PUT':'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'X-Cadastro-Key':getEl('key').value
+      },
+      body:JSON.stringify(editar?{original,registro}:registro)
+    });
+
+    let dados;
+
+    try{
+      dados=await r.json();
+    }catch{
+      dados={};
+    }
+
+    if(!r.ok){
+      throw Error(
+        (dados.erro||dados.message||'O Worker recusou a operação')+
+        (dados.detalhe?' | '+dados.detalhe:'')+
+        ' | HTTP '+r.status
+      );
+    }
+
+    mensagem(
+      '✓ '+(editar
+        ?'Alterações enviadas com sucesso!'
+        :'Registro cadastrado com sucesso!')+
+      ' Atualizando inventário...'
+    );
+
+    await carregarInventario();
+
+    mensagem('✓ Operação concluída. Inventário atualizado.');
+
+    if(editar){
+      limparCampos();
+      getEl('registroAtual').textContent='Selecione novamente o registro atualizado.';
+    }else{
+      limparCampos();
+    }
+
+  }catch(e){
+    mensagem('Falha ao salvar: '+e.message);
+
+  }finally{
+    atualizarBotao();
+  }
+}
+
+form.addEventListener('input',e=>{
+  if(e.target.id!=='key')montarJSON();
+});
+
+form.addEventListener('change',e=>{
+  if(e.target.id!=='key')montarJSON();
+});
+
+form.addEventListener('submit',enviarRegistro);
+
+document.querySelectorAll('input[name="modo"]').forEach(r=>
+  r.addEventListener('change',()=>{
+    modo=r.value;
+    original=null;
+    getEl('registroBusca').value='';
+    limparCampos();
+    atualizarBotao();
+  })
+);
+
+getEl('siteBusca').addEventListener('change',buscarEquip);
+getEl('equipBusca').addEventListener('change',buscarRegistros);
+getEl('registroBusca').addEventListener('change',selecionarRegistro);
+getEl('recarregar').addEventListener('click',carregarInventario);
+
+getEl('limpar').addEventListener('click',()=>{
+  limparCampos();
+
+  if(modo==='editar'){
+    original=null;
+    getEl('registroBusca').value='';
+  }
+
+  atualizarBotao();
+});
+
+getEl('copy').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText(getEl('jsonview').textContent);
+    mensagem('JSON copiado com sucesso!');
+  }catch{
+    mensagem('Não foi possível copiar automaticamente. Selecione o texto e copie manualmente.');
+  }
+});
+
+/* ================================
+   TEMA CLARO / ESCURO
+================================ */
+
+const THEME_KEY='optical-theme';
+
+function aplicarTema(theme,persistir=false){
+  if(!['light','dark'].includes(theme))return;
+
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.style.colorScheme=theme;
+
+  const btn=getEl('themeToggle');
+
+  if(btn){
+    btn.textContent=theme==='dark'?'☀️':'🌙';
+    btn.title=theme==='dark'
+      ?'Ativar tema claro'
+      :'Ativar tema escuro';
+  }
+
+  if(persistir){
+    try{
+      localStorage.setItem(THEME_KEY,theme);
+    }catch(e){}
+  }
+}
+
+function temaInicial(){
+  let salvo=null;
+
+  try{
+    salvo=localStorage.getItem(THEME_KEY);
+  }catch(e){}
+
+  return salvo||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+}
+
+aplicarTema(temaInicial());
+
+getEl('themeToggle').addEventListener('click',()=>{
+  const atual=document.documentElement.dataset.theme;
+  aplicarTema(atual==='dark'?'light':'dark',true);
+});
+
+window.addEventListener('message',event=>{
+  if(event.origin!=='https://kadanda.github.io')return;
+
+  if(event.data?.type==='optical-theme'){
+    aplicarTema(event.data.theme);
+  }
+});
+
+window.addEventListener('storage',event=>{
+  if(event.key===THEME_KEY&&event.newValue){
+    aplicarTema(event.newValue);
+  }
+});
+
+montarJSON();
+carregarInventario();
+
 })();
-</script></body></html>
+</script>
+
+</body>
+</html>
