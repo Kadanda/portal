@@ -234,5 +234,17 @@
         "distancia": 17333
       }
     ]
+  },
+  "JPA": {
+    "I-BR-PB-JPA-JPA-HL4-02": [
+      {
+        "portaEquipamento": "0/6/3",
+        "direcao": "SRB",
+        "dgo": "15 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 11,
+        "rx": 12,
+        "distancia": 17333
+      }
+    ]
   }
 }
