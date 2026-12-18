@@ -3,7 +3,7 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1220">
 <title>Optical Network | Portal</title>
 
@@ -173,31 +173,67 @@ button:focus-visible {
   font-size:19px;
 }
 
+/* STATUS DO SISTEMA */
+
 .sidebar-bottom {
   margin-top:auto;
   padding:18px 9px 0;
   border-top:1px solid var(--line);
 }
 
-.connection {
+.system-status {
   display:flex;
-  align-items:center;
-  gap:8px;
-  color:var(--muted);
-  font-size:11px;
+  flex-direction:column;
+  gap:15px;
 }
 
-.connection-dot {
-  width:8px;
-  height:8px;
+.status-item {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.4;
+}
+
+.status-indicator {
+  width:9px;
+  height:9px;
   flex-shrink:0;
   border-radius:50%;
+  background:#94a3b8;
+}
+
+.status-indicator.online {
   background:#22c55e;
-  box-shadow:0 0 10px #22c55e70;
+  box-shadow:0 0 9px #22c55e70;
+}
+
+.status-indicator.offline {
+  background:#ef4444;
+  box-shadow:0 0 9px #ef444470;
+}
+
+.status-indicator.loading {
+  background:#eab308;
+  box-shadow:0 0 9px #eab30870;
+}
+
+.status-label {
+  display:block;
+  font-weight:750;
+  color:var(--text);
+}
+
+.status-detail {
+  display:block;
+  margin-top:2px;
+  color:var(--muted);
+  font-size:10px;
 }
 
 .version {
-  margin-top:12px;
+  margin-top:17px;
   color:var(--muted);
   font-size:10px;
 }
@@ -840,11 +876,35 @@ button:focus-visible {
     </nav>
 
     <div class="sidebar-bottom">
-      <div class="connection">
-        <span class="connection-dot"></span>
-        Portal disponível
+
+      <div class="system-status">
+
+        <div class="status-item">
+          <span class="status-indicator loading" id="connectionDot"></span>
+          <div>
+            <span class="status-label" id="connectionStatus">
+              Verificando conexão...
+            </span>
+            <span class="status-detail">Conexão com a internet</span>
+          </div>
+        </div>
+
+        <div class="status-item">
+          <span class="status-indicator loading" id="inventoryDot"></span>
+          <div>
+            <span class="status-label" id="inventoryStatus">
+              Verificando inventário...
+            </span>
+            <span class="status-detail" id="inventoryDetail">
+              Aguardando carregamento
+            </span>
+          </div>
+        </div>
+
       </div>
+
       <div class="version">OPTICAL NETWORK · v1.0</div>
+
     </div>
 
   </aside>
@@ -1188,6 +1248,147 @@ window.addEventListener("resize",() => {
     fecharMenu();
   }
 });
+
+/* STATUS DE CONEXÃO E INVENTÁRIO */
+
+const INVENTORY_URL =
+  "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
+
+function atualizarIndicador(dotId,statusId,estado,mensagem) {
+  const dot = document.getElementById(dotId);
+  const status = document.getElementById(statusId);
+
+  if (!dot || !status) return;
+
+  dot.className = "status-indicator " + estado;
+  status.textContent = mensagem;
+}
+
+/* CONEXÃO COM A INTERNET */
+
+function verificarConexao() {
+  const conectado = navigator.onLine;
+
+  atualizarIndicador(
+    "connectionDot",
+    "connectionStatus",
+    conectado ? "online" : "offline",
+    conectado ? "Conectado" : "Sem conexão"
+  );
+
+  if (conectado) {
+    verificarInventario();
+  } else {
+    atualizarIndicador(
+      "inventoryDot",
+      "inventoryStatus",
+      "offline",
+      "Indisponível"
+    );
+
+    document.getElementById("inventoryDetail").textContent =
+      "Aguardando conexão com a internet";
+  }
+}
+
+/* INVENTÁRIO JSON */
+
+let verificandoInventario = false;
+
+async function verificarInventario() {
+  if (verificandoInventario || !navigator.onLine) return;
+
+  verificandoInventario = true;
+
+  const detalhe = document.getElementById("inventoryDetail");
+
+  atualizarIndicador(
+    "inventoryDot",
+    "inventoryStatus",
+    "loading",
+    "Verificando inventário..."
+  );
+
+  detalhe.textContent = "Consultando arquivo no GitHub";
+
+  try {
+    const resposta = await fetch(
+      INVENTORY_URL + "?t=" + Date.now(),
+      {
+        method:"GET",
+        cache:"no-store"
+      }
+    );
+
+    if (!resposta.ok) {
+      throw new Error("HTTP " + resposta.status);
+    }
+
+    const dados = await resposta.json();
+
+    if (
+      !dados ||
+      typeof dados !== "object" ||
+      Array.isArray(dados)
+    ) {
+      throw new Error("Formato de inventário inválido");
+    }
+
+    const sites = Object.keys(dados).length;
+
+    const totalEnlaces = Object.values(dados).reduce(
+      (total,equipamentos) => {
+        if (!equipamentos || typeof equipamentos !== "object") {
+          return total;
+        }
+
+        return total + Object.keys(equipamentos).length;
+      },
+      0
+    );
+
+    atualizarIndicador(
+      "inventoryDot",
+      "inventoryStatus",
+      "online",
+      "Inventário carregado"
+    );
+
+    detalhe.textContent =
+      sites + " sites · " + totalEnlaces + " enlaces";
+
+  } catch (erro) {
+
+    atualizarIndicador(
+      "inventoryDot",
+      "inventoryStatus",
+      "offline",
+      "Falha ao carregar"
+    );
+
+    detalhe.textContent =
+      "Não foi possível acessar o dados.json";
+
+    console.error("Erro ao verificar inventário:",erro);
+
+  } finally {
+    verificandoInventario = false;
+  }
+}
+
+/* EVENTOS DE CONEXÃO */
+
+window.addEventListener("online",verificarConexao);
+
+window.addEventListener("offline",verificarConexao);
+
+/* VERIFICAÇÃO INICIAL */
+
+verificarConexao();
+
+/* ATUALIZAÇÃO AUTOMÁTICA A CADA 60 SEGUNDOS */
+
+setInterval(verificarConexao,60000);
 
 /* INICIALIZAÇÃO */
 
