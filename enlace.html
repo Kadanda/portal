@@ -1,297 +1,514 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10213b">
-<title>Optical Network | Cadastro de Enlace</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optical Network | Cadastro de Ocorrência</title>
 <style>
-:root{--navy:#10213b;--blue:#2864dc;--bg:#f3f6fb;--card:#fff;--text:#18243a;--muted:#718096;--line:#e3eaf3;--green:#12845d;--shadow:0 12px 32px rgba(20,42,78,.08)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
-header{background:var(--navy);color:#fff;padding:20px max(4%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:12px;background:var(--blue);display:grid;place-items:center;font-size:23px}
-h1{font-size:18px;margin:0}.subtitle{font-size:11px;color:#b9c7dc;margin-top:5px;letter-spacing:.5px}
-.status{font-size:12px;color:#cbd5e1}.status:before{content:"";display:inline-block;width:8px;height:8px;background:#29c58b;border-radius:50%;margin-right:7px}
-main{width:min(1120px,94%);margin:28px auto 60px}
-.intro{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
-h2{font-size:24px;margin:0}.intro p{color:var(--muted);font-size:13px;margin:7px 0 0}
-.btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:13px;cursor:pointer;transition:.15s}
-.btn:disabled{opacity:.55;cursor:not-allowed}.btn-primary{background:var(--blue);color:white}.btn-primary:hover{background:#1e54c4}
-.btn-light{background:#edf2fa;color:#34445e}.btn-whats{background:#168b5d;color:white}.btn-whats:hover{background:#0f754e}
-.form-card,.share-card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}
-.card-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.card-head h3{margin:0;font-size:16px}.card-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
-.form-grid{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr);gap:0}
-.endpoint{padding:22px;border-right:1px solid var(--line)}.endpoint:last-child{border-right:0}
-.endpoint-title{display:flex;align-items:center;gap:10px;margin-bottom:18px}.endpoint-badge{background:#edf3ff;color:var(--blue);font-weight:800;font-size:12px;border-radius:8px;padding:8px 11px}.endpoint-title strong{font-size:15px}
-.field{margin-bottom:14px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#46556d}
-input,select,textarea{width:100%;border:1px solid #d8e1ed;border-radius:9px;padding:11px 12px;background:#fff;color:var(--text);font:inherit;font-size:13px;min-height:42px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(40,100,220,.1)}
-input[readonly]{background:#f6f8fc;color:#58677e}
-.hint{font-size:11px;color:var(--muted);margin-top:5px}
-.measurements{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.actions{padding:18px 22px;display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line)}
-.share-body{padding:20px 22px}.share-body label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
-textarea{min-height:190px;resize:vertical;line-height:1.55}
-.share-help{font-size:11px;color:var(--muted);margin:8px 0 14px}
-.share-actions{display:flex;gap:10px;flex-wrap:wrap}
-.notice{display:none;margin:0 22px 18px;padding:11px 13px;border-radius:9px;font-size:12px;background:#fff5e8;color:#975b12}
-.notice.show{display:block}.footer{text-align:center;color:#93a0b2;font-size:11px;margin-top:22px}
-@media(max-width:700px){
- header{padding:16px 4%;align-items:flex-start;flex-direction:column;gap:10px}
- main{width:94%;margin:20px auto 40px}.intro{align-items:flex-start}h2{font-size:21px}
- .form-grid{grid-template-columns:1fr}
- .endpoint{border-right:0;border-bottom:1px solid var(--line);padding:18px}
- .endpoint:last-child{border-bottom:0}
- .card-head{padding:16px 18px}.share-body{padding:17px 18px}
- .actions{padding:16px 18px}
- .actions .btn,.share-actions .btn{flex:1;min-width:140px}
+:root {
+  --bg:#0b1220;--panel:#131e30;--panel2:#19283d;
+  --line:#2b3b52;--text:#edf4ff;--muted:#91a4bd;
+  --blue:#2585ed;--green:#16b981;--red:#ef6262;
 }
-@media(max-width:380px){.measurements{grid-template-columns:1fr}.btn{width:100%}}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Inter,Segoe UI,Arial,sans-serif;padding:24px;
+}
+.container{max-width:1250px;margin:auto}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:15px;margin-bottom:25px;flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:45px;height:45px;border-radius:12px;
+ background:linear-gradient(135deg,#2585ed,#14b8a6);
+ display:grid;place-items:center;font-size:22px;font-weight:bold
+}
+h1{font-size:21px;margin:0}
+.subtitle{font-size:12px;color:var(--muted);margin-top:5px}
+.status{font-size:12px;color:var(--green)}
+.panel{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;padding:21px;margin-bottom:18px
+}
+.section-title{
+ display:flex;align-items:center;gap:10px;
+ font-size:15px;font-weight:700;margin-bottom:19px
+}
+.section-title span{
+ background:#203c5c;color:#68b4ff;padding:7px 10px;border-radius:8px
+}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+label{font-size:12px;color:var(--muted);font-weight:600}
+input,select,textarea{
+ width:100%;background:#0c1728;color:var(--text);
+ border:1px solid var(--line);border-radius:8px;
+ padding:11px 12px;font-size:13px;outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+input[readonly]{color:#91b9e7;background:#101e31}
+textarea{resize:vertical;min-height:100px;line-height:1.5}
+.wide{grid-column:span 2}
+.full{grid-column:1/-1}
+.endpoints{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.endpoint{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:17px}
+.endpoint h3{margin:0 0 17px;font-size:15px}
+.endpoint.a h3{color:#59adff}
+.endpoint.b h3{color:#34d399}
+.endpoint .grid{grid-template-columns:1fr 1fr}
+.position{font-size:12px;color:#a9c9ed;background:#101c2d;padding:12px;border-radius:8px;min-height:42px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{
+ border:0;border-radius:9px;padding:12px 18px;
+ font-weight:700;cursor:pointer;font-size:13px
+}
+.primary{background:var(--blue);color:white}
+.whatsapp{background:#16a36a;color:white}
+.secondary{background:#26374e;color:#e3efff}
+button:hover{filter:brightness(1.12)}
+.preview{font-family:Consolas,monospace;font-size:12px;min-height:390px;white-space:pre-wrap}
+.hint{font-size:11px;color:var(--muted);margin-top:6px}
+@media(max-width:850px){
+ .endpoints{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+ body{padding:12px}
+ .grid,.endpoint .grid{grid-template-columns:1fr}
+ .wide{grid-column:auto}
+ .panel{padding:15px}
+}
 </style>
 </head>
 <body>
+<div class="container">
+
 <header>
-  <div class="brand"><div class="logo">⌁</div><div><h1>OPTICAL NETWORK</h1><div class="subtitle">CADASTRO E COMPARTILHAMENTO DE ENLACES ÓPTICOS</div></div></div>
-  <div class="status" id="status">Carregando inventário do GitHub...</div>
+ <div class="brand">
+  <div class="logo">ON</div>
+  <div>
+   <h1>OPTICAL NETWORK</h1>
+   <div class="subtitle">GERENCIAMENTO DE ENLACES · REGISTRO DE OCORRÊNCIAS</div>
+  </div>
+ </div>
+ <div class="status" id="status">● Inicializando sistema...</div>
 </header>
 
-<main>
-  <section class="intro">
-    <div><h2>Cadastro de enlace óptico</h2><p>Selecione os dados das duas pontas e prepare a mensagem para compartilhar.</p></div>
-    <button class="btn btn-light" type="button" id="reloadBtn">↻ Atualizar inventário</button>
-  </section>
+<section class="panel">
+ <div class="section-title"><span>01</span> Identificação da ocorrência</div>
+ <div class="grid">
+  <div class="field">
+   <label>ROTA AUTOMÁTICA</label>
+   <input id="rota" readonly placeholder="SITE A <> SITE B">
+  </div>
+  <div class="field">
+   <label>TA</label>
+   <input id="ta" placeholder="Informe o TA">
+  </div>
+  <div class="field">
+   <label>REDE</label>
+   <select id="rede">
+    <option>VIVO 1</option><option>VIVO 2</option><option>OUTRO</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>TIPO DE REDE</label>
+   <select id="tipoRede">
+    <option>GPON</option><option>AGREGAÇÃO</option>
+    <option>FUSION</option><option>OUTRO</option>
+   </select>
+  </div>
+  <div class="field">
+   <label>AFETAÇÃO (ISOLADO)</label>
+   <select id="afetacao"><option>SIM</option><option>NÃO</option></select>
+  </div>
+  <div class="field">
+   <label>TIPO DE FALHA</label>
+   <select id="tipoFalha">
+    <option>ANEL COMUTADO</option><option>NE ISOLADO</option>
+    <option>LINK DOWN</option><option>OUTRO</option>
+   </select>
+  </div>
+ </div>
+</section>
 
-  <section class="form-card">
-    <div class="card-head"><div><h3>Dados do enlace</h3><p>As listas são preenchidas automaticamente com o arquivo dados.json.</p></div></div>
-    <div class="form-grid">
-      <section class="endpoint">
-        <div class="endpoint-title"><span class="endpoint-badge">PONTA A</span><strong>Origem do enlace</strong></div>
-        <div class="field"><label for="siteA">Site</label><select id="siteA"><option value="">Carregando sites...</option></select></div>
-        <div class="field"><label for="equipA">Equipamento</label><select id="equipA"><option value="">Selecione um site</option></select></div>
-        <div class="field"><label for="portaA">Porta do equipamento</label><select id="portaA"><option value="">Selecione um equipamento</option></select></div>
-        <div class="field"><label for="direcaoA">Direção / Site conectado</label><input id="direcaoA" readonly placeholder="Preenchido pela porta selecionada"></div>
-        <div class="field"><label for="dgoA">DGO do site</label><input id="dgoA" readonly placeholder="Preenchido pela porta selecionada"></div>
-        <div class="measurements">
-          <div class="field"><label for="txA">Posição TX</label><input id="txA" readonly placeholder="—"></div>
-          <div class="field"><label for="rxA">Posição RX</label><input id="rxA" readonly placeholder="—"></div>
-        </div>
-        <div class="measurements">
-          <div class="field"><label for="valorTxA">Valor TX (dBm)</label><input id="valorTxA" inputmode="decimal" placeholder="-1.20"></div>
-          <div class="field"><label for="valorRxA">Valor RX (dBm)</label><input id="valorRxA" inputmode="decimal" placeholder="-4.50"></div>
-        </div>
-      </section>
+<section class="panel">
+ <div class="section-title"><span>02</span> Identificação das pontas</div>
+ <div class="endpoints">
+  <div class="endpoint a">
+   <h3>● PONTA A</h3>
+   <div class="grid">
+    <div class="field full">
+     <label>SITE</label><select id="siteA"><option value="">Carregando...</option></select>
+    </div>
+    <div class="field full">
+     <label>EQUIPAMENTO</label><select id="equipA" disabled><option value="">Selecione o site</option></select>
+    </div>
+    <div class="field full">
+     <label>PORTA</label><select id="portaA" disabled><option value="">Selecione o equipamento</option></select>
+    </div>
+    <div class="field full">
+     <label>DIREÇÃO / SITE CONECTADO</label><input id="direcaoA" readonly>
+    </div>
+    <div class="field">
+     <label>DGO</label><input id="dgoA" readonly>
+    </div>
+    <div class="field full">
+     <label>POSIÇÃO FÍSICA</label><div class="position" id="posA">Aguardando seleção...</div>
+    </div>
+    <div class="field">
+     <label>POTÊNCIA TX (dBm)</label><input id="valorTxA" type="number" step="0.01" placeholder="+01.54">
+    </div>
+    <div class="field">
+     <label>POTÊNCIA RX (dBm)</label><input id="valorRxA" type="number" step="0.01" placeholder="-55.00">
+    </div>
+   </div>
+  </div>
 
-      <section class="endpoint">
-        <div class="endpoint-title"><span class="endpoint-badge">PONTA B</span><strong>Destino do enlace</strong></div>
-        <div class="field"><label for="siteB">Site</label><select id="siteB"><option value="">Selecione um site</option></select></div>
-        <div class="field"><label for="equipB">Equipamento</label><select id="equipB"><option value="">Selecione um site</option></select></div>
-        <div class="field"><label for="portaB">Porta do equipamento</label><select id="portaB"><option value="">Selecione um equipamento</option></select></div>
-        <div class="field"><label for="direcaoB">Direção / Site conectado</label><input id="direcaoB" readonly placeholder="Preenchido pela porta selecionada"></div>
-        <div class="field"><label for="dgoB">DGO do site</label><input id="dgoB" readonly placeholder="Preenchido pela porta selecionada"></div>
-        <div class="measurements">
-          <div class="field"><label for="txB">Posição TX</label><input id="txB" readonly placeholder="—"></div>
-          <div class="field"><label for="rxB">Posição RX</label><input id="rxB" readonly placeholder="—"></div>
-        </div>
-        <div class="measurements">
-          <div class="field"><label for="valorTxB">Valor TX (dBm)</label><input id="valorTxB" inputmode="decimal" placeholder="-1.20"></div>
-          <div class="field"><label for="valorRxB">Valor RX (dBm)</label><input id="valorRxB" inputmode="decimal" placeholder="-4.50"></div>
-        </div>
-      </section>
+  <div class="endpoint b">
+   <h3>● PONTA B</h3>
+   <div class="grid">
+    <div class="field full">
+     <label>SITE</label><select id="siteB"><option value="">Carregando...</option></select>
     </div>
-    <div class="actions">
-      <button class="btn btn-primary" type="button" id="generateBtn">Gerar mensagem</button>
-      <button class="btn btn-light" type="button" id="clearBtn">Limpar formulário</button>
+    <div class="field full">
+     <label>EQUIPAMENTO</label><select id="equipB" disabled><option value="">Selecione o site</option></select>
     </div>
-    <div class="notice" id="notice" role="status"></div>
-  </section>
+    <div class="field full">
+     <label>PORTA</label><select id="portaB" disabled><option value="">Selecione o equipamento</option></select>
+    </div>
+    <div class="field full">
+     <label>DIREÇÃO / SITE CONECTADO</label><input id="direcaoB" readonly>
+    </div>
+    <div class="field">
+     <label>DGO</label><input id="dgoB" readonly>
+    </div>
+    <div class="field full">
+     <label>POSIÇÃO FÍSICA</label><div class="position" id="posB">Aguardando seleção...</div>
+    </div>
+    <div class="field">
+     <label>POTÊNCIA TX (dBm)</label><input id="valorTxB" type="number" step="0.01" placeholder="+00.86">
+    </div>
+    <div class="field">
+     <label>POTÊNCIA RX (dBm)</label><input id="valorRxB" type="number" step="0.01" placeholder="-55.00">
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 
-  <section class="share-card">
-    <div class="card-head"><div><h3>Mensagem para WhatsApp</h3><p>Edite livremente o texto antes de compartilhar.</p></div></div>
-    <div class="share-body">
-      <label for="shareText">Texto do compartilhamento</label>
-      <textarea id="shareText" placeholder="Clique em “Gerar mensagem” para montar o texto automaticamente. Você pode editar qualquer informação aqui antes de enviar."></textarea>
-      <p class="share-help">O conteúdo abaixo é o texto que será enviado. Suas alterações serão respeitadas ao abrir o WhatsApp.</p>
-      <div class="share-actions">
-        <button class="btn btn-whats" type="button" id="whatsBtn">Compartilhar no WhatsApp ↗</button>
-        <button class="btn btn-light" type="button" id="copyBtn">Copiar mensagem</button>
-      </div>
-    </div>
-  </section>
-  <div class="footer">OPTICAL NETWORK · Inventário integrado ao GitHub</div>
-</main>
+<section class="panel">
+ <div class="section-title"><span>03</span> Detalhes da ocorrência</div>
+ <div class="grid">
+  <div class="field full">
+   <label>OBSERVAÇÃO</label>
+   <textarea id="obs">Rompimento conforme evidências em anexo</textarea>
+  </div>
+  <div class="field">
+   <label>DISTÂNCIA DO ENLACE (m)</label><input id="distEnlace" type="number" step="any" placeholder="Ex.: 14167">
+  </div>
+  <div class="field">
+   <label>DISTÂNCIA DA FALHA (m)</label><input id="distFalha" type="number" step="any" placeholder="Ex.: 4874.05">
+  </div>
+  <div class="field">
+   <label>ACESSO AO SITE</label><input id="acesso" placeholder="Ex.: ATC">
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="section-title"><span>04</span> Técnico responsável</div>
+ <div class="grid">
+  <div class="field">
+   <label>TÉCNICO</label>
+   <select id="tecnico"><option value="">Carregando técnicos...</option></select>
+  </div>
+  <div class="field">
+   <label>CONTATO</label><input id="contato" readonly>
+  </div>
+  <div class="field">
+   <label>DATA</label><input id="data" readonly>
+  </div>
+  <div class="field">
+   <label>HORA</label><input id="hora" readonly>
+  </div>
+  <div class="field">
+   <label>CORDÃO ÓPTICO TESTADO?</label>
+   <select id="cordao"><option>SIM</option><option>NÃO</option></select>
+  </div>
+  <div class="field">
+   <label>FOTOS EM ANEXO?</label>
+   <select id="fotos"><option>SIM</option><option>NÃO</option></select>
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="section-title"><span>05</span> Mensagem da ocorrência</div>
+ <div class="field">
+  <label>PRÉ-VISUALIZAÇÃO EDITÁVEL</label>
+  <textarea id="mensagem" class="preview" spellcheck="false"></textarea>
+  <div class="hint">A mensagem é atualizada automaticamente conforme os campos são preenchidos. Você também pode editá-la manualmente.</div>
+ </div>
+ <div class="actions">
+  <button class="primary" onclick="gerarMensagem()">ATUALIZAR MENSAGEM</button>
+  <button class="secondary" onclick="copiarMensagem()">COPIAR MENSAGEM</button>
+  <button class="whatsapp" onclick="compartilharWhatsApp()">ENVIAR PELO WHATSAPP</button>
+ </div>
+</section>
+
+</div>
 
 <script>
-const JSON_URL = "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
+const URL_INVENTARIO =
+'https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json';
+
+const URL_TECNICOS =
+'https://raw.githubusercontent.com/Kadanda/portal/main/tecnicos.json';
+
 let inventario = {};
+let tecnicos = [];
 
 const $ = id => document.getElementById(id);
-const campos = ["site","equip","porta","direcao","dgo","tx","rx"];
+const valor = id => $(id).value.trim();
 
-function setOptions(select, values, placeholder) {
-  select.innerHTML = "";
-  const first = document.createElement("option");
-  first.value = ""; first.textContent = placeholder; select.appendChild(first);
-  values.forEach(value => {
-    const option = document.createElement("option");
-    option.value = value; option.textContent = value; select.appendChild(option);
-  });
+function setStatus(texto, erro=false) {
+ $('status').textContent = (erro?'● ':'● ') + texto;
+ $('status').style.color = erro?'#ef7777':'#16b981';
+}
+
+function opcoes(select, itens, placeholder) {
+ select.innerHTML = '';
+ const inicial = document.createElement('option');
+ inicial.value = '';
+ inicial.textContent = placeholder;
+ select.appendChild(inicial);
+ [...itens].sort((a,b)=>String(a).localeCompare(String(b),'pt-BR'))
+ .forEach(item=>{
+  const o=document.createElement('option');
+  o.value=item;o.textContent=item;
+  select.appendChild(o);
+ });
 }
 
 async function carregarInventario() {
-  $("status").textContent = "Atualizando inventário...";
-  $("reloadBtn").disabled = true;
-  try {
-    const response = await fetch(JSON_URL + "?t=" + Date.now(), {cache:"no-store"});
-    if (!response.ok) throw new Error("Não foi possível carregar dados.json.");
-    const data = await response.json();
-    if (!data || typeof data !== "object" || Array.isArray(data)) throw new Error("Formato inválido do dados.json.");
-    inventario = data;
-    const sites = Object.keys(inventario).sort((a,b)=>a.localeCompare(b));
-    ["A","B"].forEach(side => {
-      setOptions($("site"+side), sites, "Selecione um site");
-      setOptions($("equip"+side), [], "Selecione um site");
-      setOptions($("porta"+side), [], "Selecione um equipamento");
-      limparDetalhes(side);
-    });
-    $("status").textContent = "Inventário conectado ao GitHub";
-  } catch (error) {
-    $("status").textContent = "Falha ao carregar inventário";
-    mostrarAviso(error.message);
-  } finally {
-    $("reloadBtn").disabled = false;
-  }
+ try {
+  const resposta=await fetch(URL_INVENTARIO+'?t='+Date.now());
+  if(!resposta.ok) throw new Error('HTTP '+resposta.status);
+  inventario=await resposta.json();
+  if(!inventario || Array.isArray(inventario) || typeof inventario!=='object')
+   throw new Error('Formato de inventário inválido');
+
+  const sites=Object.keys(inventario);
+  ['siteA','siteB'].forEach(id=>opcoes($(id),sites,'Selecione o site'));
+  setStatus('Inventário carregado · '+sites.length+' sites');
+ } catch(e) {
+  setStatus('Erro ao carregar inventário: '+e.message,true);
+ }
 }
 
-function limparDetalhes(side) {
-  ["direcao","dgo","tx","rx"].forEach(field => $(""+field+side).value = "");
+async function carregarTecnicos() {
+ try {
+  const resposta=await fetch(URL_TECNICOS+'?t='+Date.now());
+  if(!resposta.ok) throw new Error('HTTP '+resposta.status);
+  const dados=await resposta.json();
+  tecnicos=Array.isArray(dados)?dados:dados.contatos;
+  if(!Array.isArray(tecnicos)) throw new Error('Formato de técnicos inválido');
+
+  const select=$('tecnico');
+  select.innerHTML='<option value="">Selecione o técnico</option>';
+  tecnicos.forEach((t,i)=>{
+   const o=document.createElement('option');
+   o.value=String(i);
+   o.textContent=t.nome;
+   select.appendChild(o);
+  });
+ } catch(e) {
+  $('tecnico').innerHTML='<option value="">Erro ao carregar técnicos</option>';
+  setStatus('Falha ao carregar técnicos: '+e.message,true);
+ }
+}
+
+function registroAtual(side) {
+ const site=valor('site'+side);
+ const equip=valor('equip'+side);
+ const porta=valor('porta'+side);
+ if(!site||!equip||!porta) return null;
+ const lista=inventario?.[site]?.[equip];
+ if(!Array.isArray(lista)) return null;
+ return lista.find(x=>String(x.portaEquipamento)===porta)||null;
+}
+
+function atualizarRota() {
+ const a=valor('siteA'),b=valor('siteB');
+ $('rota').value=a&&b?(a+' <> '+b):'';
 }
 
 function atualizarEquipamentos(side) {
-  const site = $("site"+side).value;
-  const equipamentos = site && inventario[site] ? Object.keys(inventario[site]).sort((a,b)=>a.localeCompare(b)) : [];
-  setOptions($("equip"+side), equipamentos, site ? "Selecione um equipamento" : "Selecione um site");
-  setOptions($("porta"+side), [], "Selecione uma porta");
-  limparDetalhes(side);
+ const site=valor('site'+side);
+ const select=$('equip'+side);
+ opcoes(select,site&&inventario[site]?Object.keys(inventario[site]):[],'Selecione o equipamento');
+ select.disabled=!site;
+ atualizarPortas(side);
+ atualizarRota();
 }
 
 function atualizarPortas(side) {
-  const site = $("site"+side).value;
-  const equip = $("equip"+side).value;
-  const registros = site && equip && inventario[site] && inventario[site][equip];
-  const ports = Array.isArray(registros) ? registros : [];
-  $("porta"+side).innerHTML = "";
-  const first = document.createElement("option");
-  first.value = ""; first.textContent = ports.length ? "Selecione uma porta" : "Nenhuma porta cadastrada";
-  $("porta"+side).appendChild(first);
-  ports.forEach((registro,index) => {
-    const option = document.createElement("option");
-    option.value = String(index);
-    option.textContent = String(registro.portaEquipamento ?? ("Porta "+(index+1)));
-    $("porta"+side).appendChild(option);
-  });
-  limparDetalhes(side);
+ const site=valor('site'+side);
+ const equip=valor('equip'+side);
+ const select=$('porta'+side);
+ const lista=site&&equip?inventario?.[site]?.[equip]:[];
+ const portas=Array.isArray(lista)?lista.map(x=>String(x.portaEquipamento??'' )).filter(Boolean):[];
+ opcoes(select,portas,'Selecione a porta');
+ select.disabled=!equip;
+ atualizarDetalhes(side);
+}
+
+function formatarPosicao(reg) {
+ if(!reg) return 'Aguardando seleção...';
+ const bruto=String(reg.dgo??'').trim();
+ const partes=bruto.split('|').map(x=>x.trim()).filter(Boolean);
+ let gabinete='',fl='',bt='',pos='';
+
+ partes.forEach(p=>{
+  let m;
+  if((m=p.match(/GABINETE\s*:\s*(.*)/i))) gabinete=m[1].trim();
+  else if((m=p.match(/\bFL\s*:\s*(.*)/i))) fl=m[1].trim();
+  else if((m=p.match(/\bBT\s*:\s*(.*)/i))) bt=m[1].trim();
+  else if((m=p.match(/\bPOS\s*:\s*(.*)/i))) pos=m[1].trim();
+ });
+
+ // Alguns inventários armazenam apenas os metadados em dgo.
+ // TX e RX do registro são usados como posição somente quando POS não existe.
+ if(!pos && (reg.tx!==undefined || reg.rx!==undefined)) {
+  pos=[reg.tx,reg.rx].filter(x=>x!==undefined&&x!==null&&String(x)!=='').join('/');
+ }
+ const campos=[];
+ if(gabinete) campos.push('GABINETE: '+gabinete);
+ if(fl) campos.push('FL: '+fl);
+ if(bt) campos.push('BT: '+bt);
+ if(pos) campos.push('POS: '+pos);
+ return campos.length?campos.join(' | '):(bruto||'Não informado');
 }
 
 function atualizarDetalhes(side) {
-  limparDetalhes(side);
-  const site = $("site"+side).value, equip = $("equip"+side).value, index = $("porta"+side).value;
-  if (!site || !equip || index === "") return;
-  const registro = inventario?.[site]?.[equip]?.[Number(index)];
-  if (!registro) return;
-  $("direcao"+side).value = registro.direcao ?? "";
-  $("dgo"+side).value = registro.dgo ?? "";
-  $("tx"+side).value = registro.tx ?? "";
-  $("rx"+side).value = registro.rx ?? "";
+ const reg=registroAtual(side);
+ $('direcao'+side).value=reg?.direcao??'';
+ $('dgo'+side).value=reg?.dgo??'';
+ $('pos'+side).textContent=formatarPosicao(reg);
+ gerarMensagem();
 }
 
-["A","B"].forEach(side => {
-  $("site"+side).addEventListener("change",()=>atualizarEquipamentos(side));
-  $("equip"+side).addEventListener("change",()=>atualizarPortas(side));
-  $("porta"+side).addEventListener("change",()=>atualizarDetalhes(side));
-});
-
-function dadosPonta(side) {
-  const site=$("site"+side).value, equip=$("equip"+side).value, index=$("porta"+side).value;
-  const registro = site && equip && index!=="" ? inventario?.[site]?.[equip]?.[Number(index)] : null;
-  return {
-    site, equipamento:equip, porta:registro?.portaEquipamento ?? "",
-    direcao:registro?.direcao ?? "", dgo:registro?.dgo ?? "",
-    tx:registro?.tx ?? "", rx:registro?.rx ?? "",
-    valorTx:$("valorTx"+side).value.trim(), valorRx:$("valorRx"+side).value.trim()
-  };
+function atualizarDataHora() {
+ const agora=new Date();
+ $('data').value=agora.toLocaleDateString('pt-BR');
+ $('hora').value=agora.toLocaleTimeString('pt-BR',{hour12:false});
 }
 
-function formatarPonta(nome, p) {
-  return [
-    `PONTA ${nome}`,
-    `Site: ${p.site || "Não selecionado"}`,
-    `Equipamento: ${p.equipamento || "Não selecionado"}`,
-    `Porta: ${p.porta || "Não selecionada"}`,
-    `Direção / Site conectado: ${p.direcao || "—"}`,
-    `DGO do site: ${p.dgo || "—"}`,
-    `Posição TX: ${p.tx || "—"} | Valor TX: ${p.valorTx ? p.valorTx+" dBm" : "Não informado"}`,
-    `Posição RX: ${p.rx || "—"} | Valor RX: ${p.valorRx ? p.valorRx+" dBm" : "Não informado"}`
-  ].join("\n");
+function tecnicoSelecionado() {
+ const i=$('tecnico').value;
+ return i!==''?tecnicos[Number(i)]:null;
+}
+
+function potencia(id) {
+ const v=$(id).value.trim();
+ if(v==='') return 'Não informado';
+ const n=Number(v);
+ if(!Number.isFinite(n)) return v+' dBm';
+ return (n>=0?'+':'')+n.toFixed(2)+' dBm';
+}
+
+function textoPonta(side) {
+ const site=valor('site'+side)||'Não informado';
+ const equip=valor('equip'+side)||'Não informado';
+ const porta=valor('porta'+side)||'Não informado';
+ const reg=registroAtual(side);
+ return [
+  '==============================================',
+  '(PONTA '+side+'): '+site,
+  'EQUIPAMENTO: '+equip,
+  'PORTAS: '+porta,
+  'DGO: '+(reg?.dgo??'Não informado'),
+  'POSIÇÃO: '+formatarPosicao(reg),
+  'POTÊNCIA DE TX: '+potencia('valorTx'+side),
+  'POTÊNCIA DE RX: '+potencia('valorRx'+side)
+ ].join('\n');
 }
 
 function gerarMensagem() {
-  const a=dadosPonta("A"), b=dadosPonta("B");
-  if (!a.site || !a.equipamento || !a.porta || !b.site || !b.equipamento || !b.porta) {
-    mostrarAviso("Selecione site, equipamento e porta nas duas pontas antes de gerar a mensagem.");
-    return;
-  }
-  $("shareText").value = [
-    "######CARIMBO REDE EXTERNA######",
-    "",
-    formatarPonta("A",a),
-    "",
-    "────────────────────",
-    "",
-    formatarPonta("B",b),
-    "",
-    "OPTICAL NETWORK"
-  ].join("\n");
-  $("notice").classList.remove("show");
+ const t=tecnicoSelecionado();
+ const texto=[
+  '============ CARIMBO REDE EXTERNA ============',
+  '',
+  'ROTA:    '+(valor('rota')||'Não informada'),
+  'TA:      '+(valor('ta')||''),
+  'REDE:    '+valor('rede'),
+  'TIPO DE REDE: '+valor('tipoRede'),
+  'AFETAÇÃO (ISOLADO): '+valor('afetacao'),
+  'TIPO DE FALHA: '+valor('tipoFalha'),
+  textoPonta('A'),
+  textoPonta('B'),
+  '==============================================',
+  'OBS: '+(valor('obs')||''),
+  'DISTÂNCIA DO ENLACE (m): '+(valor('distEnlace')||''),
+  'DISTÂNCIA DA FALHA (m): '+(valor('distFalha')||''),
+  'ACESSO AO SITE: '+(valor('acesso')||''),
+  '==============================================',
+  'TÉCNICO: '+(t?.nome||''),
+  'CONTATO: '+(t?.telefone||''),
+  'DATA: '+valor('data'),
+  'HORA: '+valor('hora'),
+  'CORDÃO ÓPTICO TESTADO?: '+valor('cordao'),
+  'FOTOS EM ANEXO?: '+valor('fotos')
+ ].join('\n');
+ $('mensagem').value=texto;
 }
 
-function mostrarAviso(texto) {
-  $("notice").textContent=texto;
-  $("notice").classList.add("show");
+async function copiarMensagem() {
+ try {
+  await navigator.clipboard.writeText($('mensagem').value);
+  alert('Mensagem copiada com sucesso!');
+ } catch(e) {
+  $('mensagem').select();
+  document.execCommand('copy');
+  alert('Mensagem copiada!');
+ }
 }
 
-$("generateBtn").addEventListener("click",gerarMensagem);
-$("reloadBtn").addEventListener("click",carregarInventario);
-$("clearBtn").addEventListener("click",()=>{
-  ["A","B"].forEach(side=>{
-    $("site"+side).value="";
-    atualizarEquipamentos(side);
-    $("valorTx"+side).value="";
-    $("valorRx"+side).value="";
-  });
-  $("shareText").value="";
-  $("notice").classList.remove("show");
-});
-$("whatsBtn").addEventListener("click",()=>{
-  const message=$("shareText").value.trim();
-  if (!message) { mostrarAviso("Gere ou escreva a mensagem antes de compartilhar."); return; }
-  const url="https://wa.me/?text="+encodeURIComponent(message);
-  window.open(url,"_blank","noopener,noreferrer");
-});
-$("copyBtn").addEventListener("click",async()=>{
-  const message=$("shareText").value;
-  if (!message.trim()) { mostrarAviso("Não há mensagem para copiar."); return; }
-  try {
-    await navigator.clipboard.writeText(message);
-    mostrarAviso("Mensagem copiada. Você já pode colar no WhatsApp.");
-  } catch {
-    $("shareText").focus(); $("shareText").select();
-    mostrarAviso("Selecione e copie o texto manualmente.");
-  }
+function compartilharWhatsApp() {
+ const texto=$('mensagem').value;
+ window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank');
+}
+
+['A','B'].forEach(side=>{
+ $('site'+side).addEventListener('change',()=>atualizarEquipamentos(side));
+ $('equip'+side).addEventListener('change',()=>atualizarPortas(side));
+ $('porta'+side).addEventListener('change',()=>atualizarDetalhes(side));
 });
 
-carregarInventario();
+$('tecnico').addEventListener('change',()=>{
+ const t=tecnicoSelecionado();
+ $('contato').value=t?.telefone??'';
+ gerarMensagem();
+});
+
+document.querySelectorAll('input,select,textarea').forEach(el=>{
+ if(el.id!=='mensagem') {
+  el.addEventListener('input',gerarMensagem);
+  el.addEventListener('change',gerarMensagem);
+ }
+});
+
+async function iniciar() {
+ atualizarDataHora();
+ await Promise.all([carregarInventario(),carregarTecnicos()]);
+ gerarMensagem();
+}
+iniciar();
 </script>
 </body>
 </html>
