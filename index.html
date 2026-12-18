@@ -1,207 +1,180 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Optical Network | Portal de Operações</title>
-
-<script>
-(function(){
-  const theme = localStorage.getItem('optical-theme') ||
-    (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  document.documentElement.dataset.theme = theme;
-})();
-</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optical Network | Portal</title>
 
 <style>
 :root {
-  --bg:#091321;
-  --sidebar:#0d1a2b;
-  --surface:#111f32;
-  --surface2:#162840;
-  --text:#edf5ff;
-  --muted:#8da3bc;
-  --line:#ffffff12;
-  --blue:#278df5;
-  --cyan:#26c5d9;
-  --green:#27c997;
-  --shadow:0 15px 40px #0003;
+  color-scheme:dark;
+  --bg:#0b1220;
+  --sidebar:#101b2e;
+  --card:#142137;
+  --card-hover:#1a2b45;
+  --text:#edf4ff;
+  --muted:#91a2ba;
+  --line:#293b55;
+  --primary:#3478f6;
+  --primary-soft:#18345a;
+  --shadow:0 12px 35px rgba(0,0,0,.2);
 }
 
-html[data-theme="light"] {
+:root[data-theme="light"] {
   color-scheme:light;
   --bg:#f2f5fa;
   --sidebar:#ffffff;
-  --surface:#ffffff;
-  --surface2:#f5f8fc;
-  --text:#18263b;
-  --muted:#718198;
-  --line:#e1e8f0;
-  --blue:#167be0;
-  --cyan:#16a8c7;
-  --green:#159e78;
-  --shadow:0 12px 35px #243b5b10;
+  --card:#ffffff;
+  --card-hover:#f2f6fc;
+  --text:#17243a;
+  --muted:#718096;
+  --line:#e0e7f0;
+  --primary:#2563eb;
+  --primary-soft:#eaf2ff;
+  --shadow:0 10px 30px rgba(25,45,75,.07);
 }
 
 * {box-sizing:border-box}
 
 body {
   margin:0;
-  height:100vh;
-  overflow:hidden;
-  font-family:Inter,"Segoe UI",Arial,sans-serif;
   background:var(--bg);
   color:var(--text);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  min-height:100vh;
+  transition:background .2s,color .2s;
 }
-
-button {font:inherit}
 
 .app {
-  height:100vh;
   display:flex;
+  min-height:100vh;
 }
 
-/* SIDEBAR */
+/* MENU LATERAL */
 
 .sidebar {
-  width:255px;
+  width:250px;
   flex-shrink:0;
   background:var(--sidebar);
   border-right:1px solid var(--line);
-  padding:25px 17px;
+  padding:23px 16px;
   display:flex;
   flex-direction:column;
-  z-index:10;
+  transition:background .2s;
 }
 
-.logo {
+.brand {
   display:flex;
   align-items:center;
   gap:12px;
-  padding:3px 8px 34px;
+  padding:3px 9px 27px;
+  border-bottom:1px solid var(--line);
 }
 
-.logo-mark {
+.brand-icon {
   width:43px;
   height:43px;
   display:grid;
   place-items:center;
   border-radius:13px;
   color:white;
-  font-size:23px;
-  font-weight:800;
-  background:linear-gradient(135deg,#168cf5,#21c3d5);
-  box-shadow:0 7px 20px #168cf544;
+  font-weight:900;
+  font-size:17px;
+  background:linear-gradient(135deg,#438cff,#174db7);
+  box-shadow:0 7px 18px #2563eb35;
 }
 
-.logo-name {
-  font-size:14px;
-  font-weight:850;
-  letter-spacing:1.1px;
+.brand-name {
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:.2px;
 }
 
-.logo-sub {
+.brand-subtitle {
   font-size:10px;
   color:var(--muted);
   margin-top:4px;
-  letter-spacing:1.4px;
 }
 
-.menu-label {
-  color:var(--muted);
+.nav-label {
   font-size:10px;
-  font-weight:800;
-  letter-spacing:1.7px;
-  padding:0 12px;
-  margin-bottom:12px;
+  font-weight:850;
+  letter-spacing:1.2px;
+  color:var(--muted);
+  padding:25px 10px 10px;
 }
 
-.menu {
+.nav {
   display:flex;
   flex-direction:column;
   gap:7px;
 }
 
-.menu button {
+.nav-item {
   width:100%;
   display:flex;
   align-items:center;
-  gap:13px;
+  gap:12px;
   border:1px solid transparent;
+  border-radius:10px;
+  padding:12px 13px;
   background:transparent;
   color:var(--muted);
-  padding:13px 14px;
-  border-radius:11px;
-  cursor:pointer;
   text-align:left;
+  font-family:inherit;
   font-size:13px;
-  font-weight:650;
+  font-weight:700;
+  cursor:pointer;
   transition:.2s;
 }
 
-.menu button .ico {
-  width:23px;
-  text-align:center;
-  font-size:18px;
-}
-
-.menu button:hover {
-  background:var(--surface2);
+.nav-item:hover {
+  background:var(--card-hover);
   color:var(--text);
 }
 
-.menu button.active {
-  background:linear-gradient(100deg,#168cf526,#168cf50b);
-  border-color:#168cf538;
-  color:var(--blue);
+.nav-item.active {
+  background:var(--primary-soft);
+  color:var(--primary);
+  border-color:rgba(52,120,246,.15);
 }
 
-.menu button.active:before {
-  content:"";
-  position:absolute;
+.nav-icon {
+  width:22px;
+  text-align:center;
+  font-size:17px;
 }
 
 .sidebar-bottom {
   margin-top:auto;
+  padding:18px 9px 0;
+  border-top:1px solid var(--line);
 }
 
 .connection {
-  background:var(--surface2);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:14px;
   display:flex;
   align-items:center;
-  gap:11px;
-}
-
-.connection-dot {
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:#20c991;
-  box-shadow:0 0 12px #20c99188;
-}
-
-.connection strong {
-  display:block;
+  gap:8px;
+  color:var(--muted);
   font-size:11px;
 }
 
-.connection small {
-  color:var(--muted);
-  font-size:10px;
-  display:block;
-  margin-top:4px;
+.connection-dot {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#22c55e;
+  box-shadow:0 0 10px #22c55e70;
 }
 
-.sidebar-footer {
+.version {
+  margin-top:12px;
   color:var(--muted);
   font-size:10px;
-  padding:18px 5px 0;
 }
 
-/* MAIN */
+/* ÁREA PRINCIPAL */
 
 .main {
   flex:1;
@@ -211,142 +184,125 @@ button {font:inherit}
 }
 
 .topbar {
-  height:76px;
-  flex-shrink:0;
-  padding:0 35px;
-  border-bottom:1px solid var(--line);
-  background:var(--sidebar);
+  min-height:75px;
   display:flex;
-  align-items:center;
   justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  padding:14px 30px;
+  background:var(--sidebar);
+  border-bottom:1px solid var(--line);
 }
 
-.breadcrumb {
-  font-size:12px;
+.page-heading {
+  min-width:0;
+}
+
+.page-heading h1 {
+  font-size:18px;
+  margin:0;
+  font-weight:850;
+}
+
+.page-heading p {
+  font-size:11px;
   color:var(--muted);
-}
-
-.breadcrumb strong {
-  color:var(--text);
-  font-weight:700;
+  margin:5px 0 0;
 }
 
 .top-actions {
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
 }
 
-.date-label {
-  font-size:11px;
-  color:var(--muted);
-}
-
-.theme-btn {
-  width:39px;
-  height:39px;
+.theme-button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:40px;
+  height:40px;
   border:1px solid var(--line);
   border-radius:11px;
-  background:var(--surface);
+  background:var(--card);
   color:var(--text);
-  cursor:pointer;
   font-size:17px;
-  transition:.2s;
+  cursor:pointer;
 }
 
-.theme-btn:hover {
-  border-color:var(--blue);
-  transform:translateY(-2px);
+.menu-button {
+  display:none;
+  width:40px;
+  height:40px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--card);
+  color:var(--text);
+  font-size:18px;
+  cursor:pointer;
 }
 
 .content {
   flex:1;
-  min-height:0;
-  overflow:auto;
-}
-
-.home {
-  max-width:1450px;
-  margin:auto;
-  padding:35px;
+  padding:28px 30px;
+  min-width:0;
 }
 
 .welcome {
   position:relative;
   overflow:hidden;
-  min-height:245px;
-  border-radius:21px;
-  padding:37px 40px;
-  background:
-    radial-gradient(circle at 85% 20%,#35c6e644,transparent 30%),
-    radial-gradient(circle at 70% 100%,#167be555,transparent 40%),
-    linear-gradient(115deg,#102c4b,#0d4268 65%,#07506a);
+  padding:28px;
+  border-radius:18px;
   color:white;
-  box-shadow:0 16px 40px #061b3030;
+  background:linear-gradient(115deg,#142d53,#1e4b83 65%,#2563eb);
+  box-shadow:var(--shadow);
+  margin-bottom:24px;
 }
 
-.welcome:after {
-  content:"⌘";
+.welcome::after {
+  content:"◈";
   position:absolute;
-  right:65px;
-  top:5px;
-  font-size:210px;
-  line-height:1;
-  color:#ffffff0c;
-  font-weight:900;
+  right:35px;
+  top:-45px;
+  font-size:190px;
+  opacity:.07;
   pointer-events:none;
 }
 
-.welcome-tag {
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  color:#a9e7ff;
+.welcome-label {
   font-size:10px;
-  font-weight:800;
-  letter-spacing:2px;
+  font-weight:850;
+  letter-spacing:1.5px;
+  color:#b9d6ff;
+  margin-bottom:10px;
 }
 
-.welcome-tag span {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#2bd4b0;
-}
-
-.welcome h1 {
-  font-size:clamp(27px,3.2vw,39px);
-  line-height:1.2;
-  margin:21px 0 12px;
-  max-width:620px;
-}
-
-.welcome h1 span {
-  color:#63d5ed;
+.welcome h2 {
+  margin:0;
+  font-size:25px;
+  font-weight:900;
 }
 
 .welcome p {
+  margin:9px 0 0;
+  color:#d0e0f7;
   font-size:13px;
-  line-height:1.8;
-  color:#c2d8ed;
-  max-width:550px;
-  margin:0;
+  line-height:1.6;
+  max-width:600px;
 }
-
-/* SECTION */
 
 .section-heading {
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin:34px 0 17px;
   gap:12px;
+  margin:25px 0 15px;
 }
 
 .section-heading h2 {
-  font-size:15px;
   margin:0;
-  font-weight:800;
+  font-size:15px;
+  font-weight:850;
 }
 
 .section-heading span {
@@ -354,320 +310,199 @@ button {font:inherit}
   font-size:11px;
 }
 
-/* MODULE CARDS */
-
 .modules {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
+  gap:16px;
 }
 
 .module-card {
   position:relative;
-  overflow:hidden;
-  background:var(--surface);
+  min-height:185px;
+  padding:20px;
   border:1px solid var(--line);
-  border-radius:17px;
-  padding:23px;
-  min-height:235px;
-  display:flex;
-  flex-direction:column;
-  transition:.25s;
+  border-radius:15px;
+  background:var(--card);
   box-shadow:var(--shadow);
+  text-align:left;
+  cursor:pointer;
+  color:var(--text);
+  font-family:inherit;
+  transition:transform .2s,border .2s,background .2s;
 }
 
 .module-card:hover {
-  transform:translateY(-5px);
-  border-color:#278df577;
-}
-
-.module-card:after {
-  content:"";
-  position:absolute;
-  width:130px;
-  height:130px;
-  right:-65px;
-  top:-65px;
-  border-radius:50%;
-  background:var(--accent);
-  opacity:.08;
-}
-
-.module-top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:22px;
+  transform:translateY(-3px);
+  border-color:var(--primary);
+  background:var(--card-hover);
 }
 
 .module-icon {
-  width:49px;
-  height:49px;
+  width:43px;
+  height:43px;
   display:grid;
   place-items:center;
-  border-radius:14px;
-  background:var(--icon-bg);
-  color:var(--accent);
-  font-size:23px;
-}
-
-.module-number {
-  color:var(--muted);
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:1px;
+  border-radius:12px;
+  background:var(--primary-soft);
+  color:var(--primary);
+  font-size:21px;
+  margin-bottom:17px;
 }
 
 .module-card h3 {
-  font-size:16px;
-  margin:0 0 10px;
+  margin:0;
+  font-size:15px;
+  font-weight:850;
 }
 
 .module-card p {
-  font-size:12px;
+  margin:8px 0 0;
   color:var(--muted);
-  line-height:1.8;
-  margin:0 0 22px;
-  flex:1;
-}
-
-.access {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  width:100%;
-  padding:12px 14px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:var(--surface2);
-  color:var(--text);
-  cursor:pointer;
   font-size:11px;
-  font-weight:800;
-  transition:.2s;
+  line-height:1.6;
 }
 
-.access:hover {
-  background:var(--accent);
-  border-color:var(--accent);
-  color:white;
-}
-
-.access span:last-child {
+.module-arrow {
+  position:absolute;
+  right:18px;
+  bottom:18px;
+  color:var(--primary);
   font-size:17px;
+  font-weight:900;
 }
 
-/* LOWER AREA */
-
-.bottom-grid {
+.quick-info {
   display:grid;
-  grid-template-columns:1.3fr 1fr;
-  gap:18px;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
   margin-top:22px;
 }
 
-.info-panel {
-  background:var(--surface);
+.info-card {
+  background:var(--card);
   border:1px solid var(--line);
-  border-radius:16px;
-  padding:20px 22px;
+  border-radius:14px;
+  padding:17px 19px;
 }
 
-.info-panel h3 {
-  margin:0 0 16px;
-  font-size:13px;
+.info-title {
+  font-size:12px;
+  font-weight:850;
+  margin-bottom:7px;
 }
 
-.flow {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.flow-item {
-  display:flex;
-  align-items:center;
-  gap:8px;
+.info-text {
   color:var(--muted);
   font-size:11px;
+  line-height:1.6;
 }
 
-.flow-icon {
-  width:30px;
-  height:30px;
-  border-radius:9px;
-  display:grid;
-  place-items:center;
-  background:var(--surface2);
+/* VISUALIZAÇÃO DOS MÓDULOS */
+
+.module-view {
+  display:none;
+  flex:1;
+  min-height:0;
+  padding:0;
 }
 
-.flow-arrow {
-  color:var(--muted);
-  opacity:.5;
-}
-
-.info-note {
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.7;
-  margin:0;
-}
-
-.footer {
-  padding:22px 0 5px;
-  color:var(--muted);
-  font-size:10px;
+.module-view.active {
   display:flex;
-  justify-content:space-between;
+  flex-direction:column;
 }
-
-/* IFRAME */
 
 .module-frame {
-  display:none;
+  display:block;
   width:100%;
-  height:100%;
+  height:calc(100vh - 76px);
+  min-height:600px;
   border:0;
   background:var(--bg);
 }
 
-.module-frame.active {
+.dashboard-view {
   display:block;
 }
 
-.error-page {
+.dashboard-view.hidden {
   display:none;
-  padding:40px;
 }
 
-.error-page h2 {
-  color:#e66b6b;
+.footer {
+  padding:15px 30px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:10px;
+  text-align:center;
 }
 
-.error-page button {
-  background:var(--blue);
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:12px 20px;
-  cursor:pointer;
-}
-
-/* RESPONSIVE */
+/* RESPONSIVO */
 
 @media(max-width:1050px) {
   .modules {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
-  .home {padding:25px}
 }
 
-@media(max-width:700px) {
-  body {overflow:hidden}
-
-  .app {flex-direction:column}
-
+@media(max-width:760px) {
   .sidebar {
-    width:100%;
-    height:auto;
-    padding:10px 12px;
-    border-right:0;
-    border-bottom:1px solid var(--line);
+    position:fixed;
+    z-index:50;
+    top:0;
+    bottom:0;
+    left:-270px;
+    width:250px;
+    transition:left .25s;
+    box-shadow:var(--shadow);
   }
 
-  .logo {
-    padding:0 4px 10px;
+  .sidebar.open {
+    left:0;
   }
 
-  .logo-mark {
-    width:34px;
-    height:34px;
-    font-size:18px;
+  .menu-button {
+    display:block;
   }
-
-  .logo-name {font-size:12px}
-  .logo-sub {font-size:9px}
-
-  .menu-label,
-  .sidebar-bottom {
-    display:none;
-  }
-
-  .menu {
-    flex-direction:row;
-    gap:5px;
-  }
-
-  .menu button {
-    justify-content:center;
-    padding:10px 5px;
-    font-size:9px;
-    gap:5px;
-    flex:1;
-  }
-
-  .menu button .ico {
-    font-size:14px;
-    width:auto;
-  }
-
-  .main {min-height:0}
 
   .topbar {
-    height:48px;
-    padding:0 15px;
+    padding:12px 16px;
   }
 
-  .date-label {display:none}
-
-  .theme-btn {
-    width:33px;
-    height:33px;
+  .content {
+    padding:19px 16px;
   }
-
-  .home {padding:17px}
 
   .welcome {
-    min-height:215px;
-    padding:25px 22px;
+    padding:23px;
   }
 
-  .welcome:after {
-    right:-15px;
-    font-size:140px;
+  .welcome h2 {
+    font-size:21px;
   }
-
-  .welcome h1 {
-    font-size:27px;
-    max-width:330px;
-  }
-
-  .welcome p {font-size:12px}
 
   .modules {
     grid-template-columns:1fr;
-    gap:12px;
   }
 
-  .module-card {
-    min-height:205px;
-    padding:19px;
-  }
-
-  .bottom-grid {
+  .quick-info {
     grid-template-columns:1fr;
   }
 
-  .section-heading {margin-top:25px}
+  .module-frame {
+    height:calc(100vh - 70px);
+    min-height:550px;
+  }
 
-  .footer {font-size:9px}
+  .footer {
+    padding:13px;
+  }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*:before,*:after {
-    transition:none!important;
-    animation:none!important;
+@media(min-width:761px) {
+  .sidebar {
+    position:sticky;
+    top:0;
+    height:100vh;
   }
 }
 </style>
@@ -677,364 +512,357 @@ button {font:inherit}
 
 <div class="app">
 
-  <aside class="sidebar">
+  <aside class="sidebar" id="sidebar">
 
-    <div class="logo">
-      <div class="logo-mark">⌘</div>
+    <div class="brand">
+      <div class="brand-icon">ON</div>
       <div>
-        <div class="logo-name">OPTICAL NETWORK</div>
-        <div class="logo-sub">PORTAL DE OPERAÇÕES</div>
+        <div class="brand-name">OPTICAL NETWORK</div>
+        <div class="brand-subtitle">PLATAFORMA DE GERENCIAMENTO</div>
       </div>
     </div>
 
-    <div class="menu-label">MENU PRINCIPAL</div>
+    <div class="nav-label">MENU PRINCIPAL</div>
 
-    <nav class="menu">
-
-      <button class="active" data-page="home" onclick="navigate('home')">
-        <span class="ico">⌂</span>
-        <span>Visão geral</span>
+    <nav class="nav">
+      <button class="nav-item active" data-page="inicio" onclick="navigate('inicio')">
+        <span class="nav-icon">⌂</span>
+        Início
       </button>
 
-      <button data-page="enlace" onclick="navigate('enlace')">
-        <span class="ico">🔗</span>
-        <span>Rede externa</span>
+      <button class="nav-item" data-page="enlace" onclick="navigate('enlace')">
+        <span class="nav-icon">⌁</span>
+        Registro de Ocorrência
       </button>
 
-      <button data-page="consulta" onclick="navigate('consulta')">
-        <span class="ico">⌕</span>
-        <span>Consulta</span>
+      <button class="nav-item" data-page="consulta" onclick="navigate('consulta')">
+        <span class="nav-icon">⌕</span>
+        Consulta de Informações
       </button>
 
-      <button data-page="cadastro" onclick="navigate('cadastro')">
-        <span class="ico">＋</span>
-        <span>Cadastro</span>
+      <button class="nav-item" data-page="cadastro" onclick="navigate('cadastro')">
+        <span class="nav-icon">＋</span>
+        Cadastro de Informações
       </button>
-
     </nav>
 
     <div class="sidebar-bottom">
-
       <div class="connection">
-        <div class="connection-dot"></div>
-        <div>
-          <strong>Sistema disponível</strong>
-          <small>Portal de operações</small>
-        </div>
+        <span class="connection-dot"></span>
+        Portal disponível
       </div>
-
-      <div class="sidebar-footer">
-        OPTICAL NETWORK · 2026
-      </div>
-
+      <div class="version">OPTICAL NETWORK · v1.0</div>
     </div>
 
   </aside>
 
   <main class="main">
 
-    <header class="topbar">
+    <div class="topbar">
 
-      <div class="breadcrumb">
-        PORTAL / <strong id="pageName">VISÃO GERAL</strong>
+      <div style="display:flex;align-items:center;gap:12px;min-width:0">
+        <button class="menu-button" id="menuButton" onclick="toggleMenu()">☰</button>
+
+        <div class="page-heading">
+          <h1 id="pageTitle">Visão geral</h1>
+          <p id="pageSubtitle">Central de operações da rede óptica</p>
+        </div>
       </div>
 
       <div class="top-actions">
-        <span class="date-label" id="today"></span>
-        <button class="theme-btn" id="themeToggle"
-          onclick="toggleTheme()" title="Alternar tema">☀</button>
+        <button class="theme-button" id="themeToggle"
+          type="button" title="Alternar tema">☀️</button>
       </div>
 
-    </header>
+    </div>
 
-    <div class="content">
+    <section class="dashboard-view" id="dashboardView">
 
-      <section id="home" class="home">
+      <div class="content">
 
         <section class="welcome">
-          <div class="welcome-tag">
-            <span></span>
-            CENTRAL DE OPERAÇÕES
-          </div>
-
-          <h1>
-            Gerencie sua rede com
-            <span>mais inteligência.</span>
-          </h1>
-
+          <div class="welcome-label">CENTRAL DE OPERAÇÕES</div>
+          <h2>Bem-vindo ao Optical Network</h2>
           <p>
-            Acesse as ferramentas de gerenciamento da rede óptica,
-            consulte informações dos enlaces e registre novos dados
-            em um ambiente centralizado.
+            Acesse os módulos de gerenciamento, consulte os enlaces ópticos
+            e mantenha as informações da rede organizadas em um único ambiente.
           </p>
         </section>
 
         <div class="section-heading">
-          <h2>SEUS MÓDULOS</h2>
-          <span>Selecione uma ferramenta para continuar</span>
+          <h2>Módulos do sistema</h2>
+          <span>Selecione para acessar</span>
         </div>
 
-        <section class="modules">
+        <div class="modules">
 
-          <article class="module-card"
-            style="--accent:#2999ff;--icon-bg:#2999ff1b">
-
-            <div class="module-top">
-              <div class="module-icon">🔗</div>
-              <div class="module-number">01 / 03</div>
-            </div>
-
-            <h3>Rede externa</h3>
-
+          <button class="module-card" onclick="navigate('enlace')">
+            <div class="module-icon">⌁</div>
+            <h3>Cadastro de ocorrência</h3>
             <p>
-              Registro e gerenciamento de ocorrências, identificação
-              dos enlaces, pontas ópticas e informações técnicas.
+              Registre ocorrências, informações das pontas A e B,
+              potência óptica, distância e dados técnicos do enlace.
             </p>
+            <span class="module-arrow">→</span>
+          </button>
 
-            <button class="access" onclick="navigate('enlace')">
-              <span>ABRIR FERRAMENTA</span>
-              <span>↗</span>
-            </button>
-
-          </article>
-
-          <article class="module-card"
-            style="--accent:#24c6c8;--icon-bg:#24c6c81b">
-
-            <div class="module-top">
-              <div class="module-icon">⌕</div>
-              <div class="module-number">02 / 03</div>
-            </div>
-
+          <button class="module-card" onclick="navigate('consulta')">
+            <div class="module-icon">⌕</div>
             <h3>Consulta de enlaces</h3>
-
             <p>
-              Pesquise sites, equipamentos, portas, DGO, direção,
-              distância e acompanhe o preenchimento do inventário.
+              Consulte sites, equipamentos, portas, preenchimento
+              dos registros e situação do inventário óptico.
             </p>
+            <span class="module-arrow">→</span>
+          </button>
 
-            <button class="access" onclick="navigate('consulta')">
-              <span>ABRIR FERRAMENTA</span>
-              <span>↗</span>
-            </button>
-
-          </article>
-
-          <article class="module-card"
-            style="--accent:#a58bff;--icon-bg:#a58bff1b">
-
-            <div class="module-top">
-              <div class="module-icon">＋</div>
-              <div class="module-number">03 / 03</div>
-            </div>
-
-            <h3>Cadastro de enlaces</h3>
-
+          <button class="module-card" onclick="navigate('cadastro')">
+            <div class="module-icon">＋</div>
+            <h3>Cadastro de informações</h3>
             <p>
-              Cadastre novos enlaces, edite informações existentes
-              e mantenha o inventário óptico atualizado.
+              Cadastre novos registros ou edite informações existentes
+              diretamente no inventário.
             </p>
+            <span class="module-arrow">→</span>
+          </button>
 
-            <button class="access" onclick="navigate('cadastro')">
-              <span>ABRIR FERRAMENTA</span>
-              <span>↗</span>
-            </button>
+        </div>
 
-          </article>
+        <div class="section-heading">
+          <h2>Ambiente integrado</h2>
+        </div>
 
-        </section>
+        <div class="quick-info">
 
-        <section class="bottom-grid">
-
-          <div class="info-panel">
-            <h3>FLUXO DE OPERAÇÃO</h3>
-
-            <div class="flow">
-              <div class="flow-item">
-                <span class="flow-icon">📝</span>
-                Cadastro
-              </div>
-
-              <span class="flow-arrow">→</span>
-
-              <div class="flow-item">
-                <span class="flow-icon">🔎</span>
-                Consulta
-              </div>
-
-              <span class="flow-arrow">→</span>
-
-              <div class="flow-item">
-                <span class="flow-icon">🔗</span>
-                Operação
-              </div>
+          <div class="info-card">
+            <div class="info-title">Inventário centralizado</div>
+            <div class="info-text">
+              Os módulos utilizam o inventário JSON hospedado no GitHub
+              e os serviços de atualização disponibilizados pelo Worker.
             </div>
           </div>
 
-          <div class="info-panel">
-            <h3>AMBIENTE INTEGRADO</h3>
-            <p class="info-note">
-              Os módulos utilizam o inventário centralizado de enlaces
-              e compartilham a preferência de aparência do portal.
-            </p>
+          <div class="info-card">
+            <div class="info-title">Acesso unificado</div>
+            <div class="info-text">
+              Navegue entre os módulos sem precisar abrir várias abas.
+              O tema visual é controlado por este portal.
+            </div>
           </div>
 
-        </section>
+        </div>
 
-        <footer class="footer">
-          <span>© 2026 Optical Network</span>
-          <span>Portal de Operações</span>
-        </footer>
+      </div>
 
-      </section>
+      <div class="footer">
+        OPTICAL NETWORK · SISTEMA DE GERENCIAMENTO DE REDE ÓPTICA
+      </div>
 
-      <iframe id="enlace" class="module-frame"
-        title="Rede Externa"
-        data-src="https://kadanda.github.io/portal/enlace.html">
-      </iframe>
+    </section>
 
-      <iframe id="consulta" class="module-frame"
-        title="Consulta de Enlaces"
-        data-src="https://kadanda.github.io/portal/consulta.html">
-      </iframe>
+    <section class="module-view" id="enlaceView">
+      <iframe class="module-frame" id="enlaceFrame"
+        title="Cadastro de ocorrência"
+        data-src="https://kadanda.github.io/portal/enlace.html"></iframe>
+    </section>
 
-      <iframe id="cadastro" class="module-frame"
-        title="Cadastro de Enlaces"
-        data-src="https://kadanda.github.io/portal/cadastro.html">
-      </iframe>
+    <section class="module-view" id="consultaView">
+      <iframe class="module-frame" id="consultaFrame"
+        title="Consulta de enlaces"
+        data-src="https://kadanda.github.io/portal/consulta.html"></iframe>
+    </section>
 
-      <section id="errorPage" class="error-page">
-        <h2>Não foi possível abrir o módulo</h2>
-        <p>
-          Verifique se o arquivo está publicado corretamente
-          no GitHub Pages.
-        </p>
-        <button onclick="navigate('home')">VOLTAR AO INÍCIO</button>
-      </section>
-
-    </div>
+    <section class="module-view" id="cadastroView">
+      <iframe class="module-frame" id="cadastroFrame"
+        title="Cadastro de informações"
+        data-src="https://kadanda.github.io/portal/cadastro.html"></iframe>
+    </section>
 
   </main>
 
 </div>
 
 <script>
-const validPages = ['home','enlace','consulta','cadastro'];
+"use strict";
 
-const pageLabels = {
-  home:'VISÃO GERAL',
-  enlace:'REDE EXTERNA',
-  consulta:'CONSULTA DE ENLACES',
-  cadastro:'CADASTRO DE ENLACES'
+const THEME_KEY = "optical-theme";
+
+const paginas = {
+  inicio: {
+    title:"Visão geral",
+    subtitle:"Central de operações da rede óptica"
+  },
+  enlace: {
+    title:"Cadastro de ocorrência",
+    subtitle:"Registro e acompanhamento de ocorrências ópticas",
+    frame:"enlaceFrame",
+    view:"enlaceView"
+  },
+  consulta: {
+    title:"Consulta de enlaces",
+    subtitle:"Inventário, indicadores e consulta de portas",
+    frame:"consultaFrame",
+    view:"consultaView"
+  },
+  cadastro: {
+    title:"Cadastro de informações",
+    subtitle:"Cadastro e edição do inventário óptico",
+    frame:"cadastroFrame",
+    view:"cadastroView"
+  }
 };
 
-function applyTheme(theme) {
+let paginaAtual = "inicio";
+
+function aplicarTema(theme,persistir=false) {
+  if (!["light","dark"].includes(theme)) return;
+
   document.documentElement.dataset.theme = theme;
-  localStorage.setItem('optical-theme',theme);
+  document.documentElement.style.colorScheme = theme;
 
-  document.getElementById('themeToggle').textContent =
-    theme === 'dark' ? '☀' : '☾';
+  const btn = document.getElementById("themeToggle");
 
-  document.getElementById('themeToggle').title =
-    theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro';
+  if (btn) {
+    btn.textContent = theme === "dark" ? "☀️" : "🌙";
+    btn.title = theme === "dark"
+      ? "Ativar tema claro"
+      : "Ativar tema escuro";
+  }
 
-  document.querySelectorAll('iframe').forEach(frame => {
-    if(frame.dataset.loaded) {
-      try {
-        frame.contentWindow.postMessage({
-          type:'optical-theme',
-          theme
-        },'https://kadanda.github.io');
-      } catch(e) {}
-    }
-  });
-}
-
-function toggleTheme() {
-  const current = document.documentElement.dataset.theme;
-  applyTheme(current === 'dark' ? 'light' : 'dark');
-}
-
-function navigate(page) {
-
-  if(!validPages.includes(page)) page='home';
-
-  document.querySelectorAll('.menu button').forEach(btn => {
-    btn.classList.toggle('active',btn.dataset.page === page);
-  });
-
-  document.querySelectorAll('.home,.module-frame').forEach(el => {
-    el.style.display='none';
-  });
-
-  document.getElementById('errorPage').style.display='none';
-
-  const target=document.getElementById(page);
-
-  if(page === 'home') {
-    target.style.display='block';
-  } else {
-    target.style.display='block';
-
-    if(!target.dataset.loaded) {
-      target.src=target.dataset.src;
-      target.dataset.loaded='true';
-    }
-
+  if (persistir) {
     try {
-      target.contentWindow.postMessage({
-        type:'optical-theme',
-        theme:document.documentElement.dataset.theme
-      },'https://kadanda.github.io');
+      localStorage.setItem(THEME_KEY,theme);
     } catch(e) {}
   }
 
-  document.getElementById('pageName').textContent=pageLabels[page];
+  sincronizarTema();
+}
 
-  const url=new URL(location.href);
+function temaInicial() {
+  try {
+    const salvo = localStorage.getItem(THEME_KEY);
+    if (salvo === "light" || salvo === "dark") return salvo;
+  } catch(e) {}
 
-  if(page==='home') {
-    url.searchParams.delete('pagina');
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+function sincronizarTema() {
+  const theme = document.documentElement.dataset.theme;
+
+  document.querySelectorAll("iframe").forEach(frame => {
+    try {
+      if (frame.contentWindow) {
+        frame.contentWindow.postMessage({
+          type:"optical-theme",
+          theme
+        },"https://kadanda.github.io");
+      }
+    } catch(e) {}
+  });
+}
+
+document.getElementById("themeToggle").addEventListener("click",() => {
+  const atual = document.documentElement.dataset.theme;
+  aplicarTema(atual === "dark" ? "light" : "dark",true);
+});
+
+window.addEventListener("storage",event => {
+  if (event.key === THEME_KEY && event.newValue) {
+    aplicarTema(event.newValue);
+  }
+});
+
+document.querySelectorAll("iframe").forEach(frame => {
+  frame.addEventListener("load",() => {
+    const theme = document.documentElement.dataset.theme;
+
+    frame.contentWindow.postMessage({
+      type:"optical-theme",
+      theme
+    },"https://kadanda.github.io");
+  });
+});
+
+function carregarModulo(pagina) {
+  const config = paginas[pagina];
+  if (!config || !config.frame) return;
+
+  const frame = document.getElementById(config.frame);
+
+  if (!frame.src || frame.src === "about:blank") {
+    frame.src = frame.dataset.src;
   } else {
-    url.searchParams.set('pagina',page);
+    sincronizarTema();
   }
-
-  history.replaceState(null,'',url);
 }
 
-function showDate() {
-  document.getElementById('today').textContent =
-    new Intl.DateTimeFormat('pt-BR',{
-      weekday:'short',
-      day:'2-digit',
-      month:'short',
-      year:'numeric'
-    }).format(new Date()).toUpperCase();
+function navigate(pagina) {
+  if (!paginas[pagina]) pagina = "inicio";
+
+  paginaAtual = pagina;
+
+  document.getElementById("dashboardView").classList.toggle(
+    "hidden",pagina !== "inicio"
+  );
+
+  document.querySelectorAll(".module-view").forEach(view => {
+    view.classList.remove("active");
+  });
+
+  if (pagina !== "inicio") {
+    const config = paginas[pagina];
+    document.getElementById(config.view).classList.add("active");
+    carregarModulo(pagina);
+  }
+
+  document.getElementById("pageTitle").textContent =
+    paginas[pagina].title;
+
+  document.getElementById("pageSubtitle").textContent =
+    paginas[pagina].subtitle;
+
+  document.querySelectorAll(".nav-item").forEach(item => {
+    item.classList.toggle(
+      "active",
+      item.dataset.page === pagina
+    );
+  });
+
+  document.getElementById("sidebar").classList.remove("open");
+
+  const novaURL = pagina === "inicio"
+    ? window.location.pathname
+    : window.location.pathname + "?pagina=" + encodeURIComponent(pagina);
+
+  history.replaceState(null,"",novaURL);
 }
 
-window.addEventListener('DOMContentLoaded',() => {
-  const theme=localStorage.getItem('optical-theme') ||
-    (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+function toggleMenu() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
 
-  applyTheme(theme);
-  showDate();
+document.addEventListener("click",event => {
+  const sidebar = document.getElementById("sidebar");
+  const menuButton = document.getElementById("menuButton");
 
-  const page=new URLSearchParams(location.search).get('pagina');
-  navigate(validPages.includes(page)?page:'home');
-});
-
-window.addEventListener('popstate',() => {
-  const page=new URLSearchParams(location.search).get('pagina');
-  navigate(validPages.includes(page)?page:'home');
-});
-
-window.addEventListener('storage',event => {
-  if(event.key==='optical-theme' && event.newValue) {
-    document.documentElement.dataset.theme=event.newValue;
-    document.getElementById('themeToggle').textContent =
-      event.newValue==='dark'?'☀':'☾';
+  if (
+    window.innerWidth <= 760 &&
+    sidebar.classList.contains("open") &&
+    !sidebar.contains(event.target) &&
+    !menuButton.contains(event.target)
+  ) {
+    sidebar.classList.remove("open");
   }
 });
+
+aplicarTema(temaInicial());
+
+const paginaURL = new URLSearchParams(window.location.search).get("pagina");
+navigate(paginaURL && paginas[paginaURL] ? paginaURL : "inicio");
+
 </script>
 
 </body>
