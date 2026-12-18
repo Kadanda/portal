@@ -831,17 +831,27 @@ async function copiarMensagem() {
    Exemplo: ROTA: vira *ROTA:*
 */
 function compartilharWhatsApp() {
- const texto = $('mensagem').value;
+    const texto = document.getElementById('mensagem').value;
 
- const mensagemFormatada = texto.replace(
-  /^([^:\n]+:)/gm,
-  '*$1*'
- );
+    const mensagemFormatada = texto
+        .split('\n')
+        .map(linha => {
+            const resultado = linha.match(/^(\s*)([^:\n]+:)(.*)$/);
 
- window.open(
-  'https://wa.me/?text='+encodeURIComponent(mensagemFormatada),
-  '_blank'
- );
+            if (!resultado) return linha;
+
+            const espacos = resultado[1];
+            const rotulo = resultado[2].trim();
+            const restante = resultado[3];
+
+            return `${espacos}*${rotulo}*${restante}`;
+        })
+        .join('\n');
+
+    const url = 'https://wa.me/?text=' +
+        encodeURIComponent(mensagemFormatada);
+
+    window.open(url, '_blank');
 }
 
 ['A','B'].forEach(side=>{
