@@ -678,32 +678,10 @@ function atualizarPortas(side) {
    Não utiliza POS, TX ou RX como posição.
 */
 function formatarPosicao(reg) {
- if (!reg) return 'Aguardando seleção...';
+    if (!reg) return 'Aguardando seleção...';
 
- const bruto = String(reg.dgo ?? '').trim();
-
- const partes = bruto
-  .split('|')
-  .map(x => x.trim())
-  .filter(Boolean);
-
- let gabinete = '';
- let fl = '';
- let bt = '';
-
- partes.forEach(p => {
-  let m;
-
-  if ((m = p.match(/GABINETE\s*:\s*(.*)/i))) {
-   gabinete = m[1].trim();
-
-  } else if ((m = p.match(/\bFL\s*:\s*(.*)/i))) {
-   fl = m[1].trim();
-
-  } else if ((m = p.match(/\bBT\s*:\s*(.*)/i))) {
-   bt = m[1].trim();
-  }
- });
+    return String(reg.dgo ?? '').trim() || 'Não informado';
+}
 
  const campos = [];
 
