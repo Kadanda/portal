@@ -8,207 +8,98 @@
 
 <style>
 :root {
-  --bg:#0b1220;
-  --panel:#131e30;
-  --panel2:#19283d;
-  --line:#2b3b52;
-  --text:#edf4ff;
-  --muted:#91a4bd;
-  --blue:#2585ed;
-  --green:#16b981;
-  --red:#ef6262;
+ --bg:#0b1220;
+ --panel:#131e30;
+ --panel2:#19283d;
+ --line:#2b3b52;
+ --text:#edf4ff;
+ --muted:#91a4bd;
+ --blue:#2585ed;
+ --green:#16b981;
 }
-
 *{box-sizing:border-box}
-
 body{
- margin:0;
- background:var(--bg);
+ margin:0;padding:24px;background:var(--bg);
  color:var(--text);
  font-family:Inter,Segoe UI,Arial,sans-serif;
- padding:24px;
 }
-
 .container{max-width:1250px;margin:auto}
-
 header{
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:15px;
- margin-bottom:25px;
- flex-wrap:wrap;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;
+ margin-bottom:25px;flex-wrap:wrap;
 }
-
 .brand{display:flex;align-items:center;gap:12px}
-
 .logo{
- width:45px;
- height:45px;
- border-radius:12px;
+ width:45px;height:45px;border-radius:12px;
  background:linear-gradient(135deg,#2585ed,#14b8a6);
- display:grid;
- place-items:center;
- font-size:22px;
- font-weight:bold;
+ display:grid;place-items:center;font-size:22px;font-weight:bold;
 }
-
 h1{font-size:21px;margin:0}
-
-.subtitle{
- font-size:12px;
- color:var(--muted);
- margin-top:5px;
-}
-
+.subtitle{font-size:12px;color:var(--muted);margin-top:5px}
 .status{font-size:12px;color:var(--green)}
-
 .panel{
- background:var(--panel);
- border:1px solid var(--line);
- border-radius:15px;
- padding:21px;
- margin-bottom:18px;
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;padding:21px;margin-bottom:18px;
 }
-
 .section-title{
- display:flex;
- align-items:center;
- gap:10px;
- font-size:15px;
- font-weight:700;
- margin-bottom:19px;
+ display:flex;align-items:center;gap:10px;
+ font-size:15px;font-weight:700;margin-bottom:19px;
 }
-
 .section-title span{
- background:#203c5c;
- color:#68b4ff;
- padding:7px 10px;
- border-radius:8px;
+ background:#203c5c;color:#68b4ff;
+ padding:7px 10px;border-radius:8px;
 }
-
 .grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
  gap:15px;
 }
-
-.field{
- display:flex;
- flex-direction:column;
- gap:7px;
- min-width:0;
-}
-
-label{
- font-size:12px;
- color:var(--muted);
- font-weight:600;
-}
-
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+label{font-size:12px;color:var(--muted);font-weight:600}
 input,select,textarea{
- width:100%;
- background:#0c1728;
- color:var(--text);
- border:1px solid var(--line);
- border-radius:8px;
- padding:11px 12px;
- font-size:13px;
- outline:none;
+ width:100%;background:#0c1728;color:var(--text);
+ border:1px solid var(--line);border-radius:8px;
+ padding:11px 12px;font-size:13px;outline:none;
 }
-
-input:focus,select:focus,textarea:focus{
- border-color:var(--blue);
-}
-
-input[readonly]{
- color:#91b9e7;
- background:#101e31;
-}
-
-textarea{
- resize:vertical;
- min-height:100px;
- line-height:1.5;
-}
-
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+input[readonly]{color:#91b9e7;background:#101e31}
+textarea{resize:vertical;min-height:100px;line-height:1.5}
 .wide{grid-column:span 2}
 .full{grid-column:1/-1}
-
-.endpoints{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:18px;
-}
-
+.endpoints{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .endpoint{
- background:var(--panel2);
- border:1px solid var(--line);
- border-radius:12px;
- padding:17px;
+ background:var(--panel2);border:1px solid var(--line);
+ border-radius:12px;padding:17px;
 }
-
-.endpoint h3{
- margin:0 0 17px;
- font-size:15px;
-}
-
+.endpoint h3{margin:0 0 17px;font-size:15px}
 .endpoint.a h3{color:#59adff}
 .endpoint.b h3{color:#34d399}
-
-.endpoint .grid{
- grid-template-columns:1fr 1fr;
-}
-
+.endpoint .grid{grid-template-columns:1fr 1fr}
 .position{
- font-size:12px;
- color:#a9c9ed;
- background:#101c2d;
- padding:12px;
- border-radius:8px;
- min-height:42px;
+ font-size:12px;color:#a9c9ed;background:#101c2d;
+ padding:12px;border-radius:8px;min-height:42px;
 }
-
-.actions{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- margin:18px 0;
+.auto-note{
+ color:#55c99b;font-size:11px;margin-top:-8px;margin-bottom:12px;
 }
-
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 button{
- border:0;
- border-radius:9px;
- padding:12px 18px;
- font-weight:700;
- cursor:pointer;
- font-size:13px;
+ border:0;border-radius:9px;padding:12px 18px;
+ font-weight:700;cursor:pointer;font-size:13px;
 }
-
 .primary{background:var(--blue);color:white}
 .whatsapp{background:#16a36a;color:white}
 .secondary{background:#26374e;color:#e3efff}
-
 button:hover{filter:brightness(1.12)}
-
 .preview{
- font-family:Consolas,monospace;
- font-size:12px;
- min-height:390px;
+ font-family:Consolas,monospace;font-size:12px;min-height:390px;
  white-space:pre-wrap;
 }
-
-.hint{
- font-size:11px;
- color:var(--muted);
- margin-top:6px;
-}
-
+.hint{font-size:11px;color:var(--muted);margin-top:6px}
 @media(max-width:850px){
  .endpoints{grid-template-columns:1fr}
  .grid{grid-template-columns:1fr 1fr}
 }
-
 @media(max-width:520px){
  body{padding:12px}
  .grid,.endpoint .grid{grid-template-columns:1fr}
@@ -226,22 +117,14 @@ button:hover{filter:brightness(1.12)}
   <div class="logo">ON</div>
   <div>
    <h1>OPTICAL NETWORK</h1>
-   <div class="subtitle">
-    GERENCIAMENTO DE ENLACES · REGISTRO DE OCORRÊNCIAS
-   </div>
+   <div class="subtitle">GERENCIAMENTO DE ENLACES · REGISTRO DE OCORRÊNCIAS</div>
   </div>
  </div>
-
- <div class="status" id="status">
-  ● Inicializando sistema...
- </div>
+ <div class="status" id="status">● Inicializando sistema...</div>
 </header>
 
 <section class="panel">
- <div class="section-title">
-  <span>01</span> Identificação da ocorrência
- </div>
-
+ <div class="section-title"><span>01</span> Identificação da ocorrência</div>
  <div class="grid">
 
   <div class="field">
@@ -295,36 +178,27 @@ button:hover{filter:brightness(1.12)}
 </section>
 
 <section class="panel">
- <div class="section-title">
-  <span>02</span> Identificação das pontas
- </div>
+ <div class="section-title"><span>02</span> Identificação das pontas</div>
 
  <div class="endpoints">
 
   <div class="endpoint a">
    <h3>● PONTA A</h3>
-
    <div class="grid">
 
     <div class="field full">
      <label>SITE</label>
-     <select id="siteA">
-      <option value="">Carregando...</option>
-     </select>
+     <select id="siteA"><option value="">Carregando...</option></select>
     </div>
 
     <div class="field full">
      <label>EQUIPAMENTO</label>
-     <select id="equipA" disabled>
-      <option value="">Selecione o site</option>
-     </select>
+     <select id="equipA" disabled><option value="">Selecione o site</option></select>
     </div>
 
     <div class="field full">
      <label>PORTA</label>
-     <select id="portaA" disabled>
-      <option value="">Selecione o equipamento</option>
-     </select>
+     <select id="portaA" disabled><option value="">Selecione o equipamento</option></select>
     </div>
 
     <div class="field full">
@@ -339,9 +213,7 @@ button:hover{filter:brightness(1.12)}
 
     <div class="field full">
      <label>POSIÇÃO FÍSICA (TX|RX)</label>
-     <div class="position" id="posA">
-      Aguardando seleção...
-     </div>
+     <div class="position" id="posA">Aguardando seleção...</div>
     </div>
 
     <div class="field">
@@ -359,28 +231,25 @@ button:hover{filter:brightness(1.12)}
 
   <div class="endpoint b">
    <h3>● PONTA B</h3>
+   <div class="auto-note" id="avisoPontaB">
+    A Ponta B será sugerida automaticamente após selecionar a porta A.
+   </div>
 
    <div class="grid">
 
     <div class="field full">
      <label>SITE</label>
-     <select id="siteB">
-      <option value="">Carregando...</option>
-     </select>
+     <select id="siteB"><option value="">Carregando...</option></select>
     </div>
 
     <div class="field full">
      <label>EQUIPAMENTO</label>
-     <select id="equipB" disabled>
-      <option value="">Selecione o site</option>
-     </select>
+     <select id="equipB" disabled><option value="">Selecione o site</option></select>
     </div>
 
     <div class="field full">
      <label>PORTA</label>
-     <select id="portaB" disabled>
-      <option value="">Selecione o equipamento</option>
-     </select>
+     <select id="portaB" disabled><option value="">Selecione o equipamento</option></select>
     </div>
 
     <div class="field full">
@@ -395,9 +264,7 @@ button:hover{filter:brightness(1.12)}
 
     <div class="field full">
      <label>POSIÇÃO FÍSICA (TX|RX)</label>
-     <div class="position" id="posB">
-      Aguardando seleção...
-     </div>
+     <div class="position" id="posB">Aguardando seleção...</div>
     </div>
 
     <div class="field">
@@ -417,10 +284,7 @@ button:hover{filter:brightness(1.12)}
 </section>
 
 <section class="panel">
- <div class="section-title">
-  <span>03</span> Detalhes da ocorrência
- </div>
-
+ <div class="section-title"><span>03</span> Detalhes da ocorrência</div>
  <div class="grid">
 
   <div class="field full">
@@ -447,17 +311,12 @@ button:hover{filter:brightness(1.12)}
 </section>
 
 <section class="panel">
- <div class="section-title">
-  <span>04</span> Técnico responsável
- </div>
-
+ <div class="section-title"><span>04</span> Técnico responsável</div>
  <div class="grid">
 
   <div class="field">
    <label>TÉCNICO</label>
-   <select id="tecnico">
-    <option value="">Carregando técnicos...</option>
-   </select>
+   <select id="tecnico"><option value="">Carregando técnicos...</option></select>
   </div>
 
   <div class="field">
@@ -495,32 +354,18 @@ button:hover{filter:brightness(1.12)}
 </section>
 
 <section class="panel">
- <div class="section-title">
-  <span>05</span> Mensagem da ocorrência
- </div>
+ <div class="section-title"><span>05</span> Mensagem da ocorrência</div>
 
  <div class="field">
   <label>PRÉ-VISUALIZAÇÃO EDITÁVEL</label>
   <textarea id="mensagem" class="preview" spellcheck="false"></textarea>
-
-  <div class="hint">
-   A mensagem é atualizada automaticamente conforme os campos são preenchidos.
-   Você também pode editá-la manualmente.
-  </div>
+  <div class="hint">A mensagem é atualizada automaticamente. Você também pode editá-la manualmente.</div>
  </div>
 
  <div class="actions">
-  <button class="primary" onclick="gerarMensagem()">
-   ATUALIZAR MENSAGEM
-  </button>
-
-  <button class="secondary" onclick="copiarMensagem()">
-   COPIAR MENSAGEM
-  </button>
-
-  <button class="whatsapp" onclick="compartilharWhatsApp()">
-   ENVIAR PELO WHATSAPP
-  </button>
+  <button class="primary" onclick="gerarMensagem()">ATUALIZAR MENSAGEM</button>
+  <button class="secondary" onclick="copiarMensagem()">COPIAR MENSAGEM</button>
+  <button class="whatsapp" onclick="compartilharWhatsApp()">ENVIAR PELO WHATSAPP</button>
  </div>
 </section>
 
@@ -540,20 +385,23 @@ const $ = id => document.getElementById(id);
 const valor = id => $(id).value.trim();
 
 function setStatus(texto, erro=false) {
- $('status').textContent = '● ' + texto;
- $('status').style.color = erro ? '#ef7777' : '#16b981';
+ $('status').textContent='● '+texto;
+ $('status').style.color=erro?'#ef7777':'#16b981';
 }
 
-function opcoes(select, itens, placeholder) {
- select.innerHTML = '';
+function normalizarNome(v) {
+ return String(v ?? '').trim().toUpperCase();
+}
 
- const inicial = document.createElement('option');
- inicial.value = '';
- inicial.textContent = placeholder;
+function opcoes(select,itens,placeholder) {
+ select.innerHTML='';
+
+ const inicial=document.createElement('option');
+ inicial.value='';
+ inicial.textContent=placeholder;
  select.appendChild(inicial);
 
- [...itens]
- .sort((a,b)=>String(a).localeCompare(String(b),'pt-BR'))
+ [...itens].sort((a,b)=>String(a).localeCompare(b,'pt-BR'))
  .forEach(item=>{
   const o=document.createElement('option');
   o.value=item;
@@ -565,9 +413,7 @@ function opcoes(select, itens, placeholder) {
 async function carregarInventario() {
  try {
   const resposta=await fetch(URL_INVENTARIO+'?t='+Date.now());
-
-  if(!resposta.ok)
-   throw new Error('HTTP '+resposta.status);
+  if(!resposta.ok) throw new Error('HTTP '+resposta.status);
 
   inventario=await resposta.json();
 
@@ -590,19 +436,15 @@ async function carregarInventario() {
 async function carregarTecnicos() {
  try {
   const resposta=await fetch(URL_TECNICOS+'?t='+Date.now());
-
-  if(!resposta.ok)
-   throw new Error('HTTP '+resposta.status);
+  if(!resposta.ok) throw new Error('HTTP '+resposta.status);
 
   const dados=await resposta.json();
-
   tecnicos=Array.isArray(dados)?dados:dados.contatos;
 
   if(!Array.isArray(tecnicos))
    throw new Error('Formato de técnicos inválido');
 
   const select=$('tecnico');
-
   select.innerHTML='<option value="">Selecione o técnico</option>';
 
   tecnicos.forEach((t,i)=>{
@@ -626,7 +468,6 @@ function registroAtual(side) {
  if(!site||!equip||!porta) return null;
 
  const lista=inventario?.[site]?.[equip];
-
  if(!Array.isArray(lista)) return null;
 
  return lista.find(x=>String(x.portaEquipamento)===porta)||null;
@@ -635,8 +476,15 @@ function registroAtual(side) {
 function atualizarRota() {
  const a=valor('siteA');
  const b=valor('siteB');
+ $('rota').value=a&&b?a+' <--> '+b:'';
+}
 
- $('rota').value=a&&b?(a+' <--> '+b):'';
+function limparPontaB() {
+ $('siteB').value='';
+ atualizarEquipamentos('B');
+ $('avisoPontaB').textContent=
+  'Aguardando correspondência automática. Você também pode selecionar manualmente.';
+ atualizarRota();
 }
 
 function atualizarEquipamentos(side) {
@@ -650,7 +498,6 @@ function atualizarEquipamentos(side) {
  );
 
  select.disabled=!site;
-
  atualizarPortas(side);
  atualizarRota();
 }
@@ -667,23 +514,15 @@ function atualizarPortas(side) {
   :[];
 
  opcoes(select,portas,'Selecione a porta');
-
  select.disabled=!equip;
 
  atualizarDetalhes(side);
 }
 
-/* POSIÇÃO FÍSICA
-   Exibe TX|RX do registro do inventário.
-   O DGO permanece completo, sem extração ou alteração.
-*/
+/* POSIÇÃO FÍSICA: TX|RX */
 function formatarPosicao(reg) {
- if (!reg) return 'Aguardando seleção...';
-
- const tx = reg.tx ?? '';
- const rx = reg.rx ?? '';
-
- return `${tx}|${rx}`;
+ if(!reg) return 'Aguardando seleção...';
+ return `${reg.tx ?? ''}|${reg.rx ?? ''}`;
 }
 
 function atualizarDetalhes(side) {
@@ -696,32 +535,93 @@ function atualizarDetalhes(side) {
  gerarMensagem();
 }
 
+/*
+ * Procura a Ponta B a partir da direção da Ponta A.
+ * A direção da A deve indicar o site de destino.
+ * No destino, procura registro cuja direção aponte de volta
+ * para o site da Ponta A.
+ */
+function preencherPontaB() {
+ const siteA=valor('siteA');
+ const regA=registroAtual('A');
+
+ if(!siteA || !regA || !regA.direcao) {
+  $('avisoPontaB').textContent=
+   'Não foi possível identificar o destino pela direção da Ponta A.';
+  return;
+ }
+
+ const direcaoA=normalizarNome(regA.direcao);
+
+ const siteDestino=Object.keys(inventario).find(
+  site=>normalizarNome(site)===direcaoA
+ );
+
+ if(!siteDestino) {
+  $('avisoPontaB').textContent=
+   'Site de destino não localizado. Selecione a Ponta B manualmente.';
+  return;
+ }
+
+ const encontrados=[];
+
+ Object.entries(inventario[siteDestino]||{}).forEach(
+  ([equipamento,registros])=>{
+   if(!Array.isArray(registros)) return;
+
+   registros.forEach(reg=>{
+    if(normalizarNome(reg.direcao)===normalizarNome(siteA)) {
+     encontrados.push({
+      equipamento,
+      porta:String(reg.portaEquipamento ?? '')
+     });
+    }
+   });
+  }
+ );
+
+ if(encontrados.length!==1) {
+  $('avisoPontaB').textContent=
+   encontrados.length===0
+    ?'Não foi encontrada porta correspondente. Selecione a Ponta B manualmente.'
+    :'Foram encontradas várias portas correspondentes. Escolha a Ponta B manualmente.';
+  return;
+ }
+
+ const destino=encontrados[0];
+
+ $('siteB').value=siteDestino;
+ atualizarEquipamentos('B');
+
+ $('equipB').value=destino.equipamento;
+ atualizarPortas('B');
+
+ $('portaB').value=destino.porta;
+ atualizarDetalhes('B');
+
+ $('avisoPontaB').textContent=
+  '✓ Ponta B preenchida automaticamente. Você pode alterar qualquer campo.';
+ atualizarRota();
+}
+
 function atualizarDataHora() {
  const agora=new Date();
 
  $('data').value=agora.toLocaleDateString('pt-BR');
-
- $('hora').value=agora.toLocaleTimeString(
-  'pt-BR',
-  {hour12:false}
- );
+ $('hora').value=agora.toLocaleTimeString('pt-BR',{hour12:false});
 }
 
 function tecnicoSelecionado() {
  const i=$('tecnico').value;
-
  return i!==''?tecnicos[Number(i)]:null;
 }
 
 function potencia(id) {
  const v=$(id).value.trim();
-
  if(v==='') return 'Não informado';
 
  const n=Number(v);
-
- if(!Number.isFinite(n))
-  return v+' dBm';
+ if(!Number.isFinite(n)) return v+' dBm';
 
  return (n>=0?'+':'')+n.toFixed(2)+' dBm';
 }
@@ -730,7 +630,6 @@ function textoPonta(side) {
  const site=valor('site'+side)||'Não informado';
  const equip=valor('equip'+side)||'Não informado';
  const porta=valor('porta'+side)||'Não informado';
-
  const reg=registroAtual(side);
 
  return [
@@ -750,33 +649,27 @@ function gerarMensagem() {
 
  const texto=[
   '============ CARIMBO REDE EXTERNA ============',
-
+  '',
   'ROTA: '+(valor('rota')||'Não informada'),
-  'TA: '+(valor('ta')||''),
+  'TA: '+valor('ta'),
   'REDE: '+valor('rede'),
   'TIPO DE REDE: '+valor('tipoRede'),
   'AFETAÇÃO (ISOLADO): '+valor('afetacao'),
   'TIPO DE FALHA: '+valor('tipoFalha'),
-
   textoPonta('A'),
   textoPonta('B'),
-
   '==============================================',
-
-  'OBS: '+(valor('obs')||''),
-  'DISTÂNCIA DO ENLACE (m): '+(valor('distEnlace')||''),
-  'DISTÂNCIA DA FALHA (m): '+(valor('distFalha')||''),
-  'ACESSO AO SITE: '+(valor('acesso')||''),
-
+  'OBS: '+valor('obs'),
+  'DISTÂNCIA DO ENLACE (m): '+valor('distEnlace'),
+  'DISTÂNCIA DA FALHA (m): '+valor('distFalha'),
+  'ACESSO AO SITE: '+valor('acesso'),
   '==============================================',
-
   'TÉCNICO: '+(t?.nome||''),
   'CONTATO: '+(t?.telefone||''),
   'DATA: '+valor('data'),
   'HORA: '+valor('hora'),
   'CORDÃO ÓPTICO TESTADO?: '+valor('cordao'),
   'FOTOS EM ANEXO?: '+valor('fotos')
-
  ].join('\n');
 
  $('mensagem').value=texto;
@@ -785,67 +678,63 @@ function gerarMensagem() {
 async function copiarMensagem() {
  try {
   await navigator.clipboard.writeText($('mensagem').value);
-
   alert('Mensagem copiada com sucesso!');
-
  } catch(e) {
   $('mensagem').select();
   document.execCommand('copy');
-
   alert('Mensagem copiada!');
  }
 }
 
-/* COMPARTILHAMENTO WHATSAPP
-   Coloca em negrito todos os rótulos terminados em dois-pontos.
-   Exemplo: ROTA: vira *ROTA:*
-*/
 function compartilharWhatsApp() {
- const texto = $('mensagem').value;
+ const texto=$('mensagem').value;
 
- const mensagemFormatada = texto
-  .split('\n')
-  .map(linha => {
-   const resultado = linha.match(/^(\s*)([^:\n]+:)(.*)$/);
+ const mensagemFormatada=texto.split('\n').map(linha=>{
+  const resultado=linha.match(/^(\s*)([^:\n]+:)(.*)$/);
+  if(!resultado) return linha;
 
-   if (!resultado) return linha;
+  return `${resultado[1]}*${resultado[2].trim()}*${resultado[3]}`;
+ }).join('\n');
 
-   const espacos = resultado[1];
-   const rotulo = resultado[2].trim();
-   const restante = resultado[3];
-
-   return `${espacos}*${rotulo}*${restante}`;
-  })
-  .join('\n');
-
- const url = 'https://wa.me/?text=' +
-  encodeURIComponent(mensagemFormatada);
-
- window.open(url, '_blank');
+ const url='https://wa.me/?text='+encodeURIComponent(mensagemFormatada);
+ window.open(url,'_blank');
 }
 
-['A','B'].forEach(side=>{
- $('site'+side).addEventListener(
-  'change',
-  ()=>atualizarEquipamentos(side)
- );
+/* EVENTOS DAS PONTAS */
+$('siteA').addEventListener('change',()=>{
+ atualizarEquipamentos('A');
+ limparPontaB();
+});
 
- $('equip'+side).addEventListener(
-  'change',
-  ()=>atualizarPortas(side)
- );
+$('equipA').addEventListener('change',()=>{
+ atualizarPortas('A');
+ limparPontaB();
+});
 
- $('porta'+side).addEventListener(
-  'change',
-  ()=>atualizarDetalhes(side)
- );
+$('portaA').addEventListener('change',()=>{
+ atualizarDetalhes('A');
+ preencherPontaB();
+});
+
+$('siteB').addEventListener('change',()=>{
+ atualizarEquipamentos('B');
+ atualizarRota();
+ $('avisoPontaB').textContent='Ponta B selecionada manualmente.';
+});
+
+$('equipB').addEventListener('change',()=>{
+ atualizarPortas('B');
+ $('avisoPontaB').textContent='Ponta B selecionada manualmente.';
+});
+
+$('portaB').addEventListener('change',()=>{
+ atualizarDetalhes('B');
+ $('avisoPontaB').textContent='Ponta B selecionada manualmente.';
 });
 
 $('tecnico').addEventListener('change',()=>{
  const t=tecnicoSelecionado();
-
  $('contato').value=t?.telefone??'';
-
  gerarMensagem();
 });
 
@@ -858,17 +747,11 @@ document.querySelectorAll('input,select,textarea').forEach(el=>{
 
 async function iniciar() {
  atualizarDataHora();
-
- await Promise.all([
-  carregarInventario(),
-  carregarTecnicos()
- ]);
-
+ await Promise.all([carregarInventario(),carregarTecnicos()]);
  gerarMensagem();
 }
 
 iniciar();
 </script>
-
 </body>
 </html>
