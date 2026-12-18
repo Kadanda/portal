@@ -994,14 +994,6 @@
     ],
     "I-BR-PB-JPA-AEB-HL5G-01": [
       {
-        "portaEquipamento": "",
-        "direcao": "ONA",
-        "dgo": "GABINETE APM30",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
         "portaEquipamento": "0/2/0",
         "direcao": "DMA",
         "dgo": "",
