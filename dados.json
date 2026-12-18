@@ -28,7 +28,7 @@
     "I-BR-PB-JPA-ALA-HL4-01": [
       {
         "portaEquipamento": "0/1/0",
-        "direcao": "ALA",
+        "direcao": "YEX",
         "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 13,
         "rx": 14
