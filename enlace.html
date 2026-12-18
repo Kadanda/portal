@@ -1,96 +1,698 @@
+
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Optical Network | Cadastro de Ocorrência</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#19283d;--line:#2b3b52;--text:#edf4ff;--muted:#91a4bd;--blue:#2585ed;--green:#16b981}
-*{box-sizing:border-box}body{margin:0;padding:24px;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}.container{max-width:1250px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.logo{width:45px;height:45px;border-radius:12px;background:linear-gradient(135deg,#2585ed,#14b8a6);display:grid;place-items:center;font-size:22px;font-weight:bold}h1{font-size:21px;margin:0}.subtitle{font-size:12px;color:var(--muted);margin-top:5px}.status{font-size:12px;color:var(--green)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:21px;margin-bottom:18px}.section-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:19px}.section-title span{background:#203c5c;color:#68b4ff;padding:7px 10px;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}label{font-size:12px;color:var(--muted);font-weight:600}input,select,textarea{width:100%;background:#0c1728;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px 12px;font-size:13px;outline:none}input:focus,select:focus,textarea:focus,button:focus-visible{border-color:var(--blue);outline:2px solid #2585ed55}input[readonly]{color:#91b9e7;background:#101e31}textarea{resize:vertical;min-height:100px;line-height:1.5}.wide{grid-column:span 2}.full{grid-column:1/-1}.endpoints{display:grid;grid-template-columns:1fr 1fr;gap:18px}.endpoint{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:17px}.endpoint h3{margin:0 0 17px;font-size:15px}.endpoint.a h3{color:#59adff}.endpoint.b h3{color:#34d399}.endpoint .grid{grid-template-columns:1fr 1fr}.position{font-size:12px;color:#a9c9ed;background:#101c2d;padding:12px;border-radius:8px;min-height:42px}.auto-note{color:#b6c0d1;font-size:11px;margin-top:-8px;margin-bottom:12px;line-height:1.5;min-height:18px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}button{border:0;border-radius:9px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:13px}.primary{background:var(--blue);color:white}.whatsapp{background:#16a36a;color:white}.secondary{background:#26374e;color:#e3efff}button:hover{filter:brightness(1.12)}.preview{font-family:Consolas,monospace;font-size:12px;min-height:390px;white-space:pre-wrap}.hint{font-size:11px;color:var(--muted);margin-top:6px}@media(max-width:850px){.endpoints{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){body{padding:12px}.grid,.endpoint .grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:15px}}
+:root{
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  color-scheme:dark;
+  --bg:#0b1220;
+  --panel:#131e30;
+  --panel2:#19283d;
+  --input:#0c1728;
+  --line:#2b3b52;
+  --text:#edf4ff;
+  --muted:#91a4bd;
+  --blue:#2585ed;
+  --blue-soft:#17375a;
+  --green:#16b981;
+  --green-soft:#123d35;
+  --shadow:0 12px 35px rgba(0,0,0,.18);
+  --header-bg:linear-gradient(135deg,#142b49,#102139);
+  --position:#101c2d;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f2f5fa;
+  --panel:#ffffff;
+  --panel2:#f6f8fc;
+  --input:#f8fafd;
+  --line:#dce4ef;
+  --text:#17243a;
+  --muted:#718096;
+  --blue:#1769c2;
+  --blue-soft:#e7f1ff;
+  --green:#07865f;
+  --green-soft:#e4f7ef;
+  --shadow:0 8px 26px rgba(31,55,90,.07);
+  --header-bg:linear-gradient(135deg,#ffffff,#f3f7fd);
+  --position:#edf3fa;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:28px 22px;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--text);
+  font-family:inherit;
+  transition:background .2s,color .2s;
+}
+.container{max-width:1280px;margin:auto}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
+  flex-wrap:wrap;
+  margin-bottom:26px;
+  padding:20px 23px;
+  background:var(--header-bg);
+  border:1px solid var(--line);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{
+  width:48px;height:48px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#2585ed,#14b8a6);
+  display:grid;place-items:center;
+  font-size:20px;font-weight:900;color:white;
+  box-shadow:0 6px 18px #2585ed35;
+}
+h1{font-size:19px;margin:0;font-weight:850;letter-spacing:.5px}
+.subtitle{font-size:11px;color:var(--muted);margin-top:5px;letter-spacing:.7px}
+.header-actions{display:flex;align-items:center;gap:12px}
+.status{
+  font-size:11px;
+  font-weight:750;
+  color:var(--green);
+  padding:9px 13px;
+  background:var(--green-soft);
+  border:1px solid var(--line);
+  border-radius:30px;
+}
+.theme-btn{
+  width:40px;height:40px;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--panel);
+  color:var(--text);
+  font-size:18px;
+  display:grid;place-items:center;
+}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:23px;
+  margin-bottom:18px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:15px;
+  font-weight:800;
+  margin-bottom:21px;
+}
+.section-title span{
+  width:34px;height:34px;
+  display:grid;place-items:center;
+  background:var(--blue-soft);
+  color:var(--blue);
+  border-radius:10px;
+  font-size:12px;
+  font-weight:900;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px;
+}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-width:0;
+}
+label{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:800;
+  letter-spacing:.45px;
+}
+input,select,textarea{
+  width:100%;
+  background:var(--input);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:12px 13px;
+  font:inherit;
+  font-size:13px;
+  outline:none;
+  transition:border-color .15s,box-shadow .15s,background .2s;
+}
+input:focus,select:focus,textarea:focus,button:focus-visible{
+  border-color:var(--blue);
+  outline:3px solid color-mix(in srgb,var(--blue) 20%,transparent);
+}
+input[readonly]{
+  color:var(--blue);
+  background:var(--panel2);
+  font-weight:650;
+}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7}
+textarea{resize:vertical;min-height:100px;line-height:1.6}
+.wide{grid-column:span 2}
+.full{grid-column:1/-1}
+.endpoints{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+.endpoint{
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:19px;
+  min-width:0;
+}
+.endpoint.a{border-top:3px solid var(--blue)}
+.endpoint.b{border-top:3px solid var(--green)}
+.endpoint h3{
+  margin:0 0 13px;
+  font-size:14px;
+  font-weight:850;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.endpoint.a h3{color:var(--blue)}
+.endpoint.b h3{color:var(--green)}
+.endpoint .grid{grid-template-columns:1fr 1fr}
+.auto-note{
+  color:var(--muted);
+  font-size:11px;
+  margin:0 0 17px;
+  line-height:1.6;
+  min-height:18px;
+}
+.position{
+  font-size:13px;
+  font-weight:750;
+  color:var(--text);
+  background:var(--position);
+  border:1px solid var(--line);
+  padding:12px;
+  border-radius:9px;
+  min-height:43px;
+}
+.endpoint.a .position{border-left:3px solid var(--blue)}
+.endpoint.b .position{border-left:3px solid var(--green)}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:18px 0 0;
+}
+button{
+  border:0;
+  border-radius:10px;
+  padding:12px 18px;
+  font-weight:800;
+  cursor:pointer;
+  font-size:12px;
+  transition:filter .15s,transform .15s;
+}
+button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.primary{background:var(--blue);color:white}
+.whatsapp{background:#16a36a;color:white}
+.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.preview{
+  font-family:Consolas,monospace;
+  font-size:12px;
+  min-height:390px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.hint{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.5}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+  padding:12px 0 4px;
+}
+@media(max-width:850px){
+  body{padding:18px 14px}
+  .endpoints{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  body{padding:12px 9px}
+  header{padding:16px}
+  .logo{width:42px;height:42px}
+  h1{font-size:16px}
+  .subtitle{font-size:9px}
+  .grid,.endpoint .grid{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+  .panel{padding:16px}
+  .endpoint{padding:14px}
+  .header-actions{width:100%;justify-content:space-between}
+  .actions button{flex:1}
+  .preview{min-height:340px}
+}
 </style>
-</head><body><div class="container">
-<header><div class="brand"><div class="logo">ON</div><div><h1>OPTICAL NETWORK</h1><div class="subtitle">GERENCIAMENTO DE ENLACES · REGISTRO DE OCORRÊNCIAS</div></div></div><div class="status" id="status" role="status">● Inicializando sistema...</div></header>
-<section class="panel"><div class="section-title"><span>01</span> Identificação da ocorrência</div><div class="grid">
-<div class="field"><label for="rota">ROTA AUTOMÁTICA</label><input id="rota" readonly placeholder="SITE A <> SITE B"></div>
-<div class="field"><label for="ta">TA</label><input id="ta" placeholder="Informe o TA"></div>
-<div class="field"><label for="rede">REDE</label><select id="rede"><option>VIVO 1</option><option>VIVO 2</option><option>OUTRO</option></select></div>
-<div class="field"><label for="tipoRede">TIPO DE REDE</label><select id="tipoRede"><option>GPON</option><option>AGREGAÇÃO</option><option>FUSION</option><option>OUTRO</option></select></div>
-<div class="field"><label for="afetacao">AFETAÇÃO (ISOLADO)</label><select id="afetacao"><option>SIM</option><option>NÃO</option></select></div>
-<div class="field"><label for="tipoFalha">TIPO DE FALHA</label><select id="tipoFalha"><option>ANEL COMUTADO</option><option>NE ISOLADO</option><option>LINK DOWN</option><option>OUTRO</option></select></div>
-</div></section>
-<section class="panel"><div class="section-title"><span>02</span> Identificação das pontas</div><div class="endpoints">
-<div class="endpoint a"><h3>● PONTA A</h3><div class="auto-note">Ao escolher site, equipamento e porta, a Ponta B será localizada automaticamente quando houver correspondência.</div><div class="grid">
-<div class="field full"><label for="siteA">SITE</label><select id="siteA"><option value="">Carregando...</option></select></div>
-<div class="field full"><label for="equipA">EQUIPAMENTO</label><select id="equipA" disabled><option>Selecione o site</option></select></div>
-<div class="field full"><label for="portaA">PORTA</label><select id="portaA" disabled><option>Selecione o equipamento</option></select></div>
-<div class="field full"><label for="direcaoA">DIREÇÃO / SITE CONECTADO</label><input id="direcaoA" readonly></div>
-<div class="field full"><label for="dgoA">DGO</label><input id="dgoA" readonly></div>
-<div class="field full"><label>POSIÇÃO FÍSICA (TX|RX)</label><div class="position" id="posA">Aguardando seleção...</div></div>
-<div class="field"><label for="valorTxA">POTÊNCIA TX (dBm)</label><input id="valorTxA" type="number" step="0.01" placeholder="+01.54"></div>
-<div class="field"><label for="valorRxA">POTÊNCIA RX (dBm)</label><input id="valorRxA" type="number" step="0.01" placeholder="-55.00"></div>
-</div></div>
-<div class="endpoint b"><h3>● PONTA B</h3><div class="auto-note" id="avisoPontaB">Selecione a porta da Ponta A para localizar a conexão correspondente.</div><div class="grid">
-<div class="field full"><label for="siteB">SITE</label><select id="siteB"><option value="">Carregando...</option></select></div>
-<div class="field full"><label for="equipB">EQUIPAMENTO</label><select id="equipB" disabled><option>Selecione o site</option></select></div>
-<div class="field full"><label for="portaB">PORTA</label><select id="portaB" disabled><option>Selecione o equipamento</option></select></div>
-<div class="field full"><label for="direcaoB">DIREÇÃO / SITE CONECTADO</label><input id="direcaoB" readonly></div>
-<div class="field full"><label for="dgoB">DGO</label><input id="dgoB" readonly></div>
-<div class="field full"><label>POSIÇÃO FÍSICA (TX|RX)</label><div class="position" id="posB">Aguardando seleção...</div></div>
-<div class="field"><label for="valorTxB">POTÊNCIA TX (dBm)</label><input id="valorTxB" type="number" step="0.01" placeholder="+00.86"></div>
-<div class="field"><label for="valorRxB">POTÊNCIA RX (dBm)</label><input id="valorRxB" type="number" step="0.01" placeholder="-55.00"></div>
-</div></div></div></section>
-<section class="panel"><div class="section-title"><span>03</span> Detalhes da ocorrência</div><div class="grid">
-<div class="field full"><label for="obs">OBSERVAÇÃO</label><textarea id="obs">Rompimento conforme evidências em anexo</textarea></div>
-<div class="field"><label for="distEnlace">DISTÂNCIA DO ENLACE (m) · AUTOMÁTICA / EDITÁVEL</label><input id="distEnlace" type="number" step="any" min="0" placeholder="Valor do inventário"></div>
-<div class="field"><label for="distFalha">DISTÂNCIA DA FALHA (m)</label><input id="distFalha" type="number" step="any" min="0" placeholder="Ex.: 4874.05"></div>
-<div class="field"><label for="acesso">ACESSO AO SITE</label><input id="acesso" placeholder="Ex.: ATC"></div>
-</div><div class="hint" id="avisoDistancia">A distância será consultada no registro da porta selecionada.</div></section>
-<section class="panel"><div class="section-title"><span>04</span> Técnico responsável</div><div class="grid">
-<div class="field"><label for="tecnico">TÉCNICO</label><select id="tecnico"><option value="">Carregando técnicos...</option></select></div>
-<div class="field"><label for="contato">CONTATO</label><input id="contato" readonly></div>
-<div class="field"><label for="data">DATA</label><input id="data" readonly></div>
-<div class="field"><label for="hora">HORA</label><input id="hora" readonly></div>
-<div class="field"><label for="cordao">CORDÃO ÓPTICO TESTADO?</label><select id="cordao"><option>SIM</option><option>NÃO</option></select></div>
-<div class="field"><label for="fotos">FOTOS EM ANEXO?</label><select id="fotos"><option>SIM</option><option>NÃO</option></select></div>
-</div></section>
-<section class="panel"><div class="section-title"><span>05</span> Mensagem da ocorrência</div><div class="field"><label for="mensagem">PRÉ-VISUALIZAÇÃO EDITÁVEL</label><textarea id="mensagem" class="preview" spellcheck="false"></textarea><div class="hint">Atualizada automaticamente. Também pode ser editada manualmente.</div></div><div class="actions"><button class="primary" id="gerar" type="button">ATUALIZAR MENSAGEM</button><button class="secondary" id="copiar" type="button">COPIAR MENSAGEM</button><button class="whatsapp" id="whatsapp" type="button">ENVIAR PELO WHATSAPP</button></div></section>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="brand">
+    <div class="logo">ON</div>
+    <div>
+      <h1>OPTICAL NETWORK</h1>
+      <div class="subtitle">GERENCIAMENTO DE ENLACES · REGISTRO DE OCORRÊNCIAS</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="status" id="status" role="status">● Inicializando sistema...</div>
+    <button type="button" class="theme-btn" id="themeToggle" title="Alternar tema" aria-label="Alternar tema">☀️</button>
+  </div>
+</header>
+
+<section class="panel">
+  <div class="section-title"><span>01</span> Identificação da ocorrência</div>
+  <div class="grid">
+    <div class="field">
+      <label for="rota">ROTA AUTOMÁTICA</label>
+      <input id="rota" readonly placeholder="SITE A <> SITE B">
+    </div>
+    <div class="field">
+      <label for="ta">TA</label>
+      <input id="ta" placeholder="Informe o TA">
+    </div>
+    <div class="field">
+      <label for="rede">REDE</label>
+      <select id="rede"><option>VIVO 1</option><option>VIVO 2</option><option>OUTRO</option></select>
+    </div>
+    <div class="field">
+      <label for="tipoRede">TIPO DE REDE</label>
+      <select id="tipoRede"><option>GPON</option><option>AGREGAÇÃO</option><option>FUSION</option><option>OUTRO</option></select>
+    </div>
+    <div class="field">
+      <label for="afetacao">AFETAÇÃO (ISOLADO)</label>
+      <select id="afetacao"><option>SIM</option><option>NÃO</option></select>
+    </div>
+    <div class="field">
+      <label for="tipoFalha">TIPO DE FALHA</label>
+      <select id="tipoFalha"><option>ANEL COMUTADO</option><option>NE ISOLADO</option><option>LINK DOWN</option><option>OUTRO</option></select>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-title"><span>02</span> Identificação das pontas</div>
+  <div class="endpoints">
+    <div class="endpoint a">
+      <h3>● PONTA A</h3>
+      <div class="auto-note">Ao escolher site, equipamento e porta, a Ponta B será localizada automaticamente quando houver correspondência.</div>
+      <div class="grid">
+        <div class="field full"><label for="siteA">SITE</label><select id="siteA"><option value="">Carregando...</option></select></div>
+        <div class="field full"><label for="equipA">EQUIPAMENTO</label><select id="equipA" disabled><option>Selecione o site</option></select></div>
+        <div class="field full"><label for="portaA">PORTA</label><select id="portaA" disabled><option>Selecione o equipamento</option></select></div>
+        <div class="field full"><label for="direcaoA">DIREÇÃO / SITE CONECTADO</label><input id="direcaoA" readonly></div>
+        <div class="field full"><label for="dgoA">DGO</label><input id="dgoA" readonly></div>
+        <div class="field full"><label>POSIÇÃO FÍSICA (TX|RX)</label><div class="position" id="posA">Aguardando seleção...</div></div>
+        <div class="field"><label for="valorTxA">POTÊNCIA TX (dBm)</label><input id="valorTxA" type="number" step="0.01" placeholder="+01.54"></div>
+        <div class="field"><label for="valorRxA">POTÊNCIA RX (dBm)</label><input id="valorRxA" type="number" step="0.01" placeholder="-55.00"></div>
+      </div>
+    </div>
+
+    <div class="endpoint b">
+      <h3>● PONTA B</h3>
+      <div class="auto-note" id="avisoPontaB">Selecione a porta da Ponta A para localizar a conexão correspondente.</div>
+      <div class="grid">
+        <div class="field full"><label for="siteB">SITE</label><select id="siteB"><option value="">Carregando...</option></select></div>
+        <div class="field full"><label for="equipB">EQUIPAMENTO</label><select id="equipB" disabled><option>Selecione o site</option></select></div>
+        <div class="field full"><label for="portaB">PORTA</label><select id="portaB" disabled><option>Selecione o equipamento</option></select></div>
+        <div class="field full"><label for="direcaoB">DIREÇÃO / SITE CONECTADO</label><input id="direcaoB" readonly></div>
+        <div class="field full"><label for="dgoB">DGO</label><input id="dgoB" readonly></div>
+        <div class="field full"><label>POSIÇÃO FÍSICA (TX|RX)</label><div class="position" id="posB">Aguardando seleção...</div></div>
+        <div class="field"><label for="valorTxB">POTÊNCIA TX (dBm)</label><input id="valorTxB" type="number" step="0.01" placeholder="+00.86"></div>
+        <div class="field"><label for="valorRxB">POTÊNCIA RX (dBm)</label><input id="valorRxB" type="number" step="0.01" placeholder="-55.00"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-title"><span>03</span> Detalhes da ocorrência</div>
+  <div class="grid">
+    <div class="field full"><label for="obs">OBSERVAÇÃO</label><textarea id="obs">Rompimento conforme evidências em anexo</textarea></div>
+    <div class="field"><label for="distEnlace">DISTÂNCIA DO ENLACE (m) · AUTOMÁTICA / EDITÁVEL</label><input id="distEnlace" type="number" step="any" min="0" placeholder="Valor do inventário"></div>
+    <div class="field"><label for="distFalha">DISTÂNCIA DA FALHA (m)</label><input id="distFalha" type="number" step="any" min="0" placeholder="Ex.: 4874.05"></div>
+    <div class="field"><label for="acesso">ACESSO AO SITE</label><input id="acesso" placeholder="Ex.: ATC"></div>
+  </div>
+  <div class="hint" id="avisoDistancia">A distância será consultada no registro da porta selecionada.</div>
+</section>
+
+<section class="panel">
+  <div class="section-title"><span>04</span> Técnico responsável</div>
+  <div class="grid">
+    <div class="field"><label for="tecnico">TÉCNICO</label><select id="tecnico"><option value="">Carregando técnicos...</option></select></div>
+    <div class="field"><label for="contato">CONTATO</label><input id="contato" readonly></div>
+    <div class="field"><label for="data">DATA</label><input id="data" readonly></div>
+    <div class="field"><label for="hora">HORA</label><input id="hora" readonly></div>
+    <div class="field"><label for="cordao">CORDÃO ÓPTICO TESTADO?</label><select id="cordao"><option>SIM</option><option>NÃO</option></select></div>
+    <div class="field"><label for="fotos">FOTOS EM ANEXO?</label><select id="fotos"><option>SIM</option><option>NÃO</option></select></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="section-title"><span>05</span> Mensagem da ocorrência</div>
+  <div class="field">
+    <label for="mensagem">PRÉ-VISUALIZAÇÃO EDITÁVEL</label>
+    <textarea id="mensagem" class="preview" spellcheck="false"></textarea>
+    <div class="hint">Atualizada automaticamente. Também pode ser editada manualmente.</div>
+  </div>
+  <div class="actions">
+    <button class="primary" id="gerar" type="button">ATUALIZAR MENSAGEM</button>
+    <button class="secondary" id="copiar" type="button">COPIAR MENSAGEM</button>
+    <button class="whatsapp" id="whatsapp" type="button">ENVIAR PELO WHATSAPP</button>
+  </div>
+</section>
+
+<footer>OPTICAL NETWORK · GERENCIAMENTO DE ENLACES</footer>
 </div>
+
 <script>
 'use strict';
+
+/* TEMA COMPARTILHADO COM O PORTAL */
+const THEME_KEY='optical-theme';
+function aplicarTema(theme,persistir=false){
+  if(!['light','dark'].includes(theme))return;
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.style.colorScheme=theme;
+  const btn=document.getElementById('themeToggle');
+  if(btn){
+    btn.textContent=theme==='dark'?'☀️':'🌙';
+    btn.title=theme==='dark'?'Ativar tema claro':'Ativar tema escuro';
+  }
+  if(persistir){
+    try{localStorage.setItem(THEME_KEY,theme);}catch(e){}
+  }
+}
+function temaInicial(){
+  let salvo=null;
+  try{salvo=localStorage.getItem(THEME_KEY);}catch(e){}
+  return salvo||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+}
+aplicarTema(temaInicial());
+document.getElementById('themeToggle').addEventListener('click',()=>{
+  const atual=document.documentElement.dataset.theme;
+  aplicarTema(atual==='dark'?'light':'dark',true);
+});
+window.addEventListener('message',event=>{
+  if(event.origin!=='https://kadanda.github.io')return;
+  if(event.data?.type==='optical-theme'){
+    aplicarTema(event.data.theme);
+  }
+});
+window.addEventListener('storage',event=>{
+  if(event.key===THEME_KEY&&event.newValue){
+    aplicarTema(event.newValue);
+  }
+});
+
+/* DADOS E INTEGRAÇÕES ORIGINAIS */
 const URL_INVENTARIO='https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json';
 const URL_TECNICOS='https://raw.githubusercontent.com/Kadanda/portal/main/tecnicos.json';
 let inventario={},tecnicos=[];
-const $=id=>document.getElementById(id),valor=id=>String($(id).value||'').trim();
-function setStatus(msg,erro=false){$('status').textContent='● '+msg;$('status').style.color=erro?'#ef7777':'#16b981';}
-function normalizar(v){return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();}
-function opcoes(el,itens,placeholder){el.replaceChildren(new Option(placeholder,''));[...new Set(itens)].sort((a,b)=>String(a).localeCompare(String(b),'pt-BR')).forEach(i=>el.add(new Option(String(i),String(i))));}
-async function carregarInventario(){try{let res=await fetch(URL_INVENTARIO+'?t='+Date.now());if(!res.ok)throw Error('HTTP '+res.status);let dados=await res.json();if(!dados||typeof dados!=='object'||Array.isArray(dados))throw Error('Formato inválido');inventario=dados;['A','B'].forEach(s=>opcoes($('site'+s),Object.keys(dados),'Selecione o site'));setStatus('Inventário carregado · '+Object.keys(dados).length+' sites');}catch(e){setStatus('Erro ao carregar inventário: '+e.message,true);['A','B'].forEach(s=>opcoes($('site'+s),[],'Falha ao carregar sites'));}}
-async function carregarTecnicos(){try{let res=await fetch(URL_TECNICOS+'?t='+Date.now());if(!res.ok)throw Error('HTTP '+res.status);let d=await res.json();tecnicos=Array.isArray(d)?d:d.contatos;if(!Array.isArray(tecnicos))throw Error('Formato inválido');opcoes($('tecnico'),[],'Selecione o técnico');tecnicos.forEach((t,i)=>$('tecnico').add(new Option(String(t.nome||'Sem nome'),String(i))));}catch(e){opcoes($('tecnico'),[],'Técnicos indisponíveis');console.warn(e);}}
-function registroAtual(s){let site=valor('site'+s),eq=valor('equip'+s),index=valor('porta'+s);let lista=inventario?.[site]?.[eq];if(!site||!eq||index===''||!Array.isArray(lista))return null;let n=Number(index);return Number.isInteger(n)&&n>=0&&n<lista.length?lista[n]:null;}
-function atualizarRota(){let a=valor('siteA'),b=valor('siteB');$('rota').value=a&&b?a+' <--> '+b:'';}
-function atualizarEquipamentos(s){let site=valor('site'+s),eq=site&&inventario[site]?Object.keys(inventario[site]):[];opcoes($('equip'+s),eq,'Selecione o equipamento');$('equip'+s).disabled=!eq.length;atualizarPortas(s);atualizarRota();}
-function atualizarPortas(s){let lista=inventario?.[valor('site'+s)]?.[valor('equip'+s)];let select=$('porta'+s);select.replaceChildren(new Option('Selecione a porta',''));if(Array.isArray(lista))lista.forEach((r,i)=>select.add(new Option(String(r.portaEquipamento||'(sem porta)')+' · '+String(r.direcao||'?'),String(i))));select.disabled=!Array.isArray(lista)||!lista.length;atualizarDetalhes(s);}
-function formatarPosicao(r){return r?`${r.tx??'?'}|${r.rx??'?'}`:'Aguardando seleção...';}
-function distanciaValida(v){if(v===null||v===undefined||v==='')return null;let texto=String(v).trim().replace(',','.');if(!texto)return null;let n=Number(texto);return Number.isFinite(n)&&n>=0?n:null;}
-function atualizarDistancia(){let regA=registroAtual('A'),regB=registroAtual('B');let a=distanciaValida(regA?.distancia),b=distanciaValida(regB?.distancia);let dist=a??b;$('distEnlace').value=dist===null?'':String(dist);$('avisoDistancia').textContent=dist===null?'Distância não cadastrada para a rota escolhida. Você pode informar manualmente.':'Distância preenchida automaticamente pela '+(a!==null?'Ponta A':'Ponta B')+'. É possível editar o valor.';}
-function atualizarDetalhes(s){let r=registroAtual(s);$('direcao'+s).value=r?.direcao??'';$('dgo'+s).value=r?.dgo??'';$('pos'+s).textContent=formatarPosicao(r);atualizarDistancia();gerarMensagem();}
-function limparPontaB(){ $('siteB').value='';atualizarEquipamentos('B');$('avisoPontaB').textContent='Aguardando seleção da porta na Ponta A.';atualizarDistancia();atualizarRota();gerarMensagem();}
-function preencherPontaB(){let aviso=$('avisoPontaB'),a=valor('siteA'),regA=registroAtual('A');if(!a||!regA){aviso.textContent='Selecione site, equipamento e porta da Ponta A.';atualizarDistancia();gerarMensagem();return;}let destino=Object.keys(inventario).find(k=>normalizar(k)===normalizar(regA.direcao));if(!destino){aviso.textContent='O site de destino não existe no inventário.';atualizarDistancia();gerarMensagem();return;}
-let matches=[];Object.entries(inventario[destino]||{}).forEach(([equip,lista])=>{if(Array.isArray(lista))lista.forEach((r,index)=>{if(normalizar(r.direcao)===normalizar(a))matches.push({equip,index,reg:r});});});
-$('siteB').value=destino;atualizarEquipamentos('B');if(matches.length===1){let m=matches[0];$('equipB').value=m.equip;atualizarPortas('B');$('portaB').value=String(m.index);atualizarDetalhes('B');aviso.textContent='✓ PONTA B PREENCHIDA: '+destino+' / '+m.equip+' / '+(m.reg.portaEquipamento||'sem porta');}
-else if(matches.length>1){aviso.textContent='Foram encontradas '+matches.length+' portas que retornam para '+a+'. Escolha equipamento e porta manualmente.';}
-else aviso.textContent='Site '+destino+' localizado, mas nenhuma porta aponta de volta para '+a+'.';
-atualizarRota();atualizarDistancia();gerarMensagem();}
-function atualizarDataHora(){let d=new Date();$('data').value=d.toLocaleDateString('pt-BR');$('hora').value=d.toLocaleTimeString('pt-BR',{hour12:false});}
-function tecnicoSelecionado(){let i=valor('tecnico');return i===''?null:tecnicos[Number(i)]||null;}
-function potencia(id){let v=valor(id);if(!v)return 'Não informado';let n=Number(v);return Number.isFinite(n)?(n>=0?'+':'')+n.toFixed(2)+' dBm':'Não informado';}
-function textoPonta(s){let r=registroAtual(s);return ['==============================================','(PONTA '+s+'): '+(valor('site'+s)||'Não informado'),'EQUIPAMENTO: '+(valor('equip'+s)||'Não informado'),'PORTA: '+(r?.portaEquipamento||'Não informado'),'DGO: '+(r?.dgo||'Não informado'),'POSIÇÃO: '+formatarPosicao(r),'POTÊNCIA DE TX: '+potencia('valorTx'+s),'POTÊNCIA DE RX: '+potencia('valorRx'+s)].join('\n');}
-function gerarMensagem(){let t=tecnicoSelecionado();$('mensagem').value=['============ CARIMBO REDE EXTERNA ============','','ROTA: '+(valor('rota')||'Não informada'),'TA: '+valor('ta'),'REDE: '+valor('rede'),'TIPO DE REDE: '+valor('tipoRede'),'AFETAÇÃO (ISOLADO): '+valor('afetacao'),'TIPO DE FALHA: '+valor('tipoFalha'),textoPonta('A'),textoPonta('B'),'==============================================','OBS: '+valor('obs'),'DISTÂNCIA DO ENLACE (m): '+valor('distEnlace'),'DISTÂNCIA DA FALHA (m): '+valor('distFalha'),'ACESSO AO SITE: '+valor('acesso'),'==============================================','TÉCNICO: '+(t?.nome||''),'CONTATO: '+(t?.telefone||''),'DATA: '+valor('data'),'HORA: '+valor('hora'),'CORDÃO ÓPTICO TESTADO?: '+valor('cordao'),'FOTOS EM ANEXO?: '+valor('fotos')].join('\n');}
-async function copiarMensagem(){try{await navigator.clipboard.writeText($('mensagem').value);alert('Mensagem copiada com sucesso!');}catch(e){$('mensagem').focus();$('mensagem').select();try{document.execCommand('copy');alert('Mensagem copiada!');}catch(_){alert('Selecione e copie a mensagem manualmente.');}}}
-function compartilharWhatsApp(){let texto=$('mensagem').value.split('\n').map(l=>{let m=l.match(/^(\s*)([^:\n]+:)(.*)$/);return m?`${m[1]}*${m[2].trim()}*${m[3]}`:l;}).join('\n');window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank','noopener,noreferrer');}
-$('siteA').addEventListener('change',()=>{atualizarEquipamentos('A');limparPontaB();});$('equipA').addEventListener('change',()=>{atualizarPortas('A');limparPontaB();});$('portaA').addEventListener('change',()=>{atualizarDetalhes('A');limparPontaB();preencherPontaB();});
-$('siteB').addEventListener('change',()=>{atualizarEquipamentos('B');$('avisoPontaB').textContent='Ponta B alterada manualmente.';atualizarRota();atualizarDistancia();gerarMensagem();});$('equipB').addEventListener('change',()=>{atualizarPortas('B');$('avisoPontaB').textContent='Ponta B alterada manualmente.';});$('portaB').addEventListener('change',()=>{atualizarDetalhes('B');$('avisoPontaB').textContent='Ponta B alterada manualmente.';});
-$('tecnico').addEventListener('change',()=>{let t=tecnicoSelecionado();$('contato').value=t?.telefone??'';gerarMensagem();});
-document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id!=='mensagem'){el.addEventListener('input',gerarMensagem);el.addEventListener('change',gerarMensagem);}});
-$('gerar').addEventListener('click',gerarMensagem);$('copiar').addEventListener('click',copiarMensagem);$('whatsapp').addEventListener('click',compartilharWhatsApp);
-async function iniciar(){atualizarDataHora();await Promise.all([carregarInventario(),carregarTecnicos()]);gerarMensagem();}iniciar();
-</script></body></html>
+const $=id=>document.getElementById(id);
+const valor=id=>String($(id).value||'').trim();
+
+function setStatus(msg,erro=false){
+  $('status').textContent='● '+msg;
+  $('status').style.color=erro?'#ef7777':'var(--green)';
+}
+function normalizar(v){
+  return String(v??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toUpperCase();
+}
+function opcoes(el,itens,placeholder){
+  el.replaceChildren(new Option(placeholder,''));
+  [...new Set(itens)].sort((a,b)=>String(a).localeCompare(String(b),'pt-BR')).forEach(i=>el.add(new Option(String(i),String(i))));
+}
+
+async function carregarInventario(){
+  try{
+    let res=await fetch(URL_INVENTARIO+'?t='+Date.now());
+    if(!res.ok)throw Error('HTTP '+res.status);
+    let dados=await res.json();
+    if(!dados||typeof dados!=='object'||Array.isArray(dados))throw Error('Formato inválido');
+    inventario=dados;
+    ['A','B'].forEach(s=>opcoes($('site'+s),Object.keys(dados),'Selecione o site'));
+    setStatus('Inventário carregado · '+Object.keys(dados).length+' sites');
+  }catch(e){
+    setStatus('Erro ao carregar inventário: '+e.message,true);
+    ['A','B'].forEach(s=>opcoes($('site'+s),[],'Falha ao carregar sites'));
+  }
+}
+async function carregarTecnicos(){
+  try{
+    let res=await fetch(URL_TECNICOS+'?t='+Date.now());
+    if(!res.ok)throw Error('HTTP '+res.status);
+    let d=await res.json();
+    tecnicos=Array.isArray(d)?d:d.contatos;
+    if(!Array.isArray(tecnicos))throw Error('Formato inválido');
+    opcoes($('tecnico'),[],'Selecione o técnico');
+    tecnicos.forEach((t,i)=>$('tecnico').add(new Option(String(t.nome||'Sem nome'),String(i))));
+  }catch(e){
+    opcoes($('tecnico'),[],'Técnicos indisponíveis');
+    console.warn(e);
+  }
+}
+function registroAtual(s){
+  let site=valor('site'+s),eq=valor('equip'+s),index=valor('porta'+s);
+  let lista=inventario?.[site]?.[eq];
+  if(!site||!eq||index===''||!Array.isArray(lista))return null;
+  let n=Number(index);
+  return Number.isInteger(n)&&n>=0&&n<lista.length?lista[n]:null;
+}
+function atualizarRota(){
+  let a=valor('siteA'),b=valor('siteB');
+  $('rota').value=a&&b?a+' <--> '+b:'';
+}
+function atualizarEquipamentos(s){
+  let site=valor('site'+s),eq=site&&inventario[site]?Object.keys(inventario[site]):[];
+  opcoes($('equip'+s),eq,'Selecione o equipamento');
+  $('equip'+s).disabled=!eq.length;
+  atualizarPortas(s);
+  atualizarRota();
+}
+function atualizarPortas(s){
+  let lista=inventario?.[valor('site'+s)]?.[valor('equip'+s)];
+  let select=$('porta'+s);
+  select.replaceChildren(new Option('Selecione a porta',''));
+  if(Array.isArray(lista))lista.forEach((r,i)=>select.add(new Option(String(r.portaEquipamento||'(sem porta)')+' · '+String(r.direcao||'?'),String(i))));
+  select.disabled=!Array.isArray(lista)||!lista.length;
+  atualizarDetalhes(s);
+}
+function formatarPosicao(r){
+  return r?`${r.tx??'?'}|${r.rx??'?'}`:'Aguardando seleção...';
+}
+function distanciaValida(v){
+  if(v===null||v===undefined||v==='')return null;
+  let texto=String(v).trim().replace(',','.');
+  if(!texto)return null;
+  let n=Number(texto);
+  return Number.isFinite(n)&&n>=0?n:null;
+}
+function atualizarDistancia(){
+  let regA=registroAtual('A'),regB=registroAtual('B');
+  let a=distanciaValida(regA?.distancia),b=distanciaValida(regB?.distancia);
+  let dist=a??b;
+  $('distEnlace').value=dist===null?'':String(dist);
+  $('avisoDistancia').textContent=dist===null
+    ?'Distância não cadastrada para a rota escolhida. Você pode informar manualmente.'
+    :'Distância preenchida automaticamente pela '+(a!==null?'Ponta A':'Ponta B')+'. É possível editar o valor.';
+}
+function atualizarDetalhes(s){
+  let r=registroAtual(s);
+  $('direcao'+s).value=r?.direcao??'';
+  $('dgo'+s).value=r?.dgo??'';
+  $('pos'+s).textContent=formatarPosicao(r);
+  atualizarDistancia();
+  gerarMensagem();
+}
+function limparPontaB(){
+  $('siteB').value='';
+  atualizarEquipamentos('B');
+  $('avisoPontaB').textContent='Aguardando seleção da porta na Ponta A.';
+  atualizarDistancia();
+  atualizarRota();
+  gerarMensagem();
+}
+function preencherPontaB(){
+  let aviso=$('avisoPontaB'),a=valor('siteA'),regA=registroAtual('A');
+  if(!a||!regA){
+    aviso.textContent='Selecione site, equipamento e porta da Ponta A.';
+    atualizarDistancia();gerarMensagem();return;
+  }
+  let destino=Object.keys(inventario).find(k=>normalizar(k)===normalizar(regA.direcao));
+  if(!destino){
+    aviso.textContent='O site de destino não existe no inventário.';
+    atualizarDistancia();gerarMensagem();return;
+  }
+  let matches=[];
+  Object.entries(inventario[destino]||{}).forEach(([equip,lista])=>{
+    if(Array.isArray(lista))lista.forEach((r,index)=>{
+      if(normalizar(r.direcao)===normalizar(a))matches.push({equip,index,reg:r});
+    });
+  });
+  $('siteB').value=destino;
+  atualizarEquipamentos('B');
+  if(matches.length===1){
+    let m=matches[0];
+    $('equipB').value=m.equip;
+    atualizarPortas('B');
+    $('portaB').value=String(m.index);
+    atualizarDetalhes('B');
+    aviso.textContent='✓ PONTA B PREENCHIDA: '+destino+' / '+m.equip+' / '+(m.reg.portaEquipamento||'sem porta');
+  }else if(matches.length>1){
+    aviso.textContent='Foram encontradas '+matches.length+' portas que retornam para '+a+'. Escolha equipamento e porta manualmente.';
+  }else{
+    aviso.textContent='Site '+destino+' localizado, mas nenhuma porta aponta de volta para '+a+'.';
+  }
+  atualizarRota();atualizarDistancia();gerarMensagem();
+}
+function atualizarDataHora(){
+  let d=new Date();
+  $('data').value=d.toLocaleDateString('pt-BR');
+  $('hora').value=d.toLocaleTimeString('pt-BR',{hour12:false});
+}
+function tecnicoSelecionado(){
+  let i=valor('tecnico');
+  return i===''?null:tecnicos[Number(i)]||null;
+}
+function potencia(id){
+  let v=valor(id);
+  if(!v)return 'Não informado';
+  let n=Number(v);
+  return Number.isFinite(n)?(n>=0?'+':'')+n.toFixed(2)+' dBm':'Não informado';
+}
+function textoPonta(s){
+  let r=registroAtual(s);
+  return [
+    '==============================================',
+    '(PONTA '+s+'): '+(valor('site'+s)||'Não informado'),
+    'EQUIPAMENTO: '+(valor('equip'+s)||'Não informado'),
+    'PORTA: '+(r?.portaEquipamento||'Não informado'),
+    'DGO: '+(r?.dgo||'Não informado'),
+    'POSIÇÃO: '+formatarPosicao(r),
+    'POTÊNCIA DE TX: '+potencia('valorTx'+s),
+    'POTÊNCIA DE RX: '+potencia('valorRx'+s)
+  ].join('\n');
+}
+function gerarMensagem(){
+  let t=tecnicoSelecionado();
+  $('mensagem').value=[
+    '============ CARIMBO REDE EXTERNA ============',
+    '',
+    'ROTA: '+(valor('rota')||'Não informada'),
+    'TA: '+valor('ta'),
+    'REDE: '+valor('rede'),
+    'TIPO DE REDE: '+valor('tipoRede'),
+    'AFETAÇÃO (ISOLADO): '+valor('afetacao'),
+    'TIPO DE FALHA: '+valor('tipoFalha'),
+    textoPonta('A'),
+    textoPonta('B'),
+    '==============================================',
+    'OBS: '+valor('obs'),
+    'DISTÂNCIA DO ENLACE (m): '+valor('distEnlace'),
+    'DISTÂNCIA DA FALHA (m): '+valor('distFalha'),
+    'ACESSO AO SITE: '+valor('acesso'),
+    '==============================================',
+    'TÉCNICO: '+(t?.nome||''),
+    'CONTATO: '+(t?.telefone||''),
+    'DATA: '+valor('data'),
+    'HORA: '+valor('hora'),
+    'CORDÃO ÓPTICO TESTADO?: '+valor('cordao'),
+    'FOTOS EM ANEXO?: '+valor('fotos')
+  ].join('\n');
+}
+async function copiarMensagem(){
+  try{
+    await navigator.clipboard.writeText($('mensagem').value);
+    alert('Mensagem copiada com sucesso!');
+  }catch(e){
+    $('mensagem').focus();
+    $('mensagem').select();
+    try{
+      document.execCommand('copy');
+      alert('Mensagem copiada!');
+    }catch(_){
+      alert('Selecione e copie a mensagem manualmente.');
+    }
+  }
+}
+function compartilharWhatsApp(){
+  let texto=$('mensagem').value.split('\n').map(l=>{
+    let m=l.match(/^(\s*)([^:\n]+:)(.*)$/);
+    return m?`${m[1]}*${m[2].trim()}*${m[3]}`:l;
+  }).join('\n');
+  window.open('https://wa.me/?text='+encodeURIComponent(texto),'_blank','noopener,noreferrer');
+}
+
+/* EVENTOS */
+$('siteA').addEventListener('change',()=>{
+  atualizarEquipamentos('A');
+  limparPontaB();
+});
+$('equipA').addEventListener('change',()=>{
+  atualizarPortas('A');
+  limparPontaB();
+});
+$('portaA').addEventListener('change',()=>{
+  atualizarDetalhes('A');
+  limparPontaB();
+  preencherPontaB();
+});
+$('siteB').addEventListener('change',()=>{
+  atualizarEquipamentos('B');
+  $('avisoPontaB').textContent='Ponta B alterada manualmente.';
+  atualizarRota();atualizarDistancia();gerarMensagem();
+});
+$('equipB').addEventListener('change',()=>{
+  atualizarPortas('B');
+  $('avisoPontaB').textContent='Ponta B alterada manualmente.';
+});
+$('portaB').addEventListener('change',()=>{
+  atualizarDetalhes('B');
+  $('avisoPontaB').textContent='Ponta B alterada manualmente.';
+});
+$('tecnico').addEventListener('change',()=>{
+  let t=tecnicoSelecionado();
+  $('contato').value=t?.telefone??'';
+  gerarMensagem();
+});
+document.querySelectorAll('input,select,textarea').forEach(el=>{
+  if(el.id!=='mensagem'){
+    el.addEventListener('input',gerarMensagem);
+    el.addEventListener('change',gerarMensagem);
+  }
+});
+$('gerar').addEventListener('click',gerarMensagem);
+$('copiar').addEventListener('click',copiarMensagem);
+$('whatsapp').addEventListener('click',compartilharWhatsApp);
+
+async function iniciar(){
+  atualizarDataHora();
+  await Promise.all([carregarInventario(),carregarTecnicos()]);
+  gerarMensagem();
+}
+iniciar();
+</script>
+</body>
+</html>
