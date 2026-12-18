@@ -81,6 +81,7 @@ textarea{resize:vertical;min-height:100px;line-height:1.5}
 }
 .auto-note{
  color:#55c99b;font-size:11px;margin-top:-8px;margin-bottom:12px;
+ line-height:1.5;
 }
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 button{
@@ -232,7 +233,7 @@ button:hover{filter:brightness(1.12)}
   <div class="endpoint b">
    <h3>● PONTA B</h3>
    <div class="auto-note" id="avisoPontaB">
-    A Ponta B será sugerida automaticamente após selecionar a porta A.
+    Selecione a porta da Ponta A para localizar automaticamente a conexão correspondente.
    </div>
 
    <div class="grid">
@@ -390,7 +391,11 @@ function setStatus(texto, erro=false) {
 }
 
 function normalizarNome(v) {
- return String(v ?? '').trim().toUpperCase();
+ return String(v ?? '')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'')
+  .trim()
+  .toUpperCase();
 }
 
 function opcoes(select,itens,placeholder) {
@@ -401,8 +406,9 @@ function opcoes(select,itens,placeholder) {
  inicial.textContent=placeholder;
  select.appendChild(inicial);
 
- [...itens].sort((a,b)=>String(a).localeCompare(b,'pt-BR'))
- .forEach(item=>{
+ [...new Set(itens)].sort((a,b)=>
+  String(a).localeCompare(String(b),'pt-BR')
+ ).forEach(item=>{
   const o=document.createElement('option');
   o.value=item;
   o.textContent=item;
@@ -413,6 +419,7 @@ function opcoes(select,itens,placeholder) {
 async function carregarInventario() {
  try {
   const resposta=await fetch(URL_INVENTARIO+'?t='+Date.now());
+
   if(!resposta.ok) throw new Error('HTTP '+resposta.status);
 
   inventario=await resposta.json();
@@ -422,9 +429,9 @@ async function carregarInventario() {
 
   const sites=Object.keys(inventario);
 
-  ['siteA','siteB'].forEach(id=>
-   opcoes($(id),sites,'Selecione o site')
-  );
+  ['siteA','siteB'].forEach(id=>{
+   opcoes($(id),sites,'Selecione o site');
+  });
 
   setStatus('Inventário carregado · '+sites.length+' sites');
 
@@ -436,6 +443,7 @@ async function carregarInventario() {
 async function carregarTecnicos() {
  try {
   const resposta=await fetch(URL_TECNICOS+'?t='+Date.now());
+
   if(!resposta.ok) throw new Error('HTTP '+resposta.status);
 
   const dados=await resposta.json();
@@ -460,6 +468,7 @@ async function carregarTecnicos() {
  }
 }
 
+/* RETORNA O REGISTRO DA PORTA SELECIONADA */
 function registroAtual(side) {
  const site=valor('site'+side);
  const equip=valor('equip'+side);
@@ -468,52 +477,56 @@ function registroAtual(side) {
  if(!site||!equip||!porta) return null;
 
  const lista=inventario?.[site]?.[equip];
+
  if(!Array.isArray(lista)) return null;
 
- return lista.find(x=>String(x.portaEquipamento)===porta)||null;
+ return lista.find(reg=>
+  String(reg.portaEquipamento ?? '').trim()===porta
+ ) || null;
 }
 
 function atualizarRota() {
  const a=valor('siteA');
  const b=valor('siteB');
+
  $('rota').value=a&&b?a+' <--> '+b:'';
 }
 
-function limparPontaB() {
- $('siteB').value='';
- atualizarEquipamentos('B');
- $('avisoPontaB').textContent=
-  'Aguardando correspondência automática. Você também pode selecionar manualmente.';
- atualizarRota();
-}
-
+/* ATUALIZA LISTA DE EQUIPAMENTOS */
 function atualizarEquipamentos(side) {
  const site=valor('site'+side);
  const select=$('equip'+side);
 
- opcoes(
-  select,
-  site&&inventario[site]?Object.keys(inventario[site]):[],
-  'Selecione o equipamento'
- );
+ const equipamentos=
+  site&&inventario[site]
+   ?Object.keys(inventario[site])
+   :[];
+
+ opcoes(select,equipamentos,'Selecione o equipamento');
 
  select.disabled=!site;
+
  atualizarPortas(side);
  atualizarRota();
 }
 
+/* ATUALIZA LISTA DE PORTAS */
 function atualizarPortas(side) {
  const site=valor('site'+side);
  const equip=valor('equip'+side);
  const select=$('porta'+side);
 
- const lista=site&&equip?inventario?.[site]?.[equip]:[];
+ const lista=
+  site&&equip
+   ?inventario?.[site]?.[equip]
+   :[];
 
  const portas=Array.isArray(lista)
-  ?lista.map(x=>String(x.portaEquipamento??'')).filter(Boolean)
+  ?lista.map(reg=>String(reg.portaEquipamento ?? '').trim()).filter(Boolean)
   :[];
 
  opcoes(select,portas,'Selecione a porta');
+
  select.disabled=!equip;
 
  atualizarDetalhes(side);
@@ -522,9 +535,11 @@ function atualizarPortas(side) {
 /* POSIÇÃO FÍSICA: TX|RX */
 function formatarPosicao(reg) {
  if(!reg) return 'Aguardando seleção...';
+
  return `${reg.tx ?? ''}|${reg.rx ?? ''}`;
 }
 
+/* ATUALIZA DGO, DIREÇÃO E POSIÇÃO */
 function atualizarDetalhes(side) {
  const reg=registroAtual(side);
 
@@ -536,100 +551,161 @@ function atualizarDetalhes(side) {
 }
 
 /*
- * Procura a Ponta B a partir da direção da Ponta A.
- * A direção da A deve indicar o site de destino.
- * No destino, procura registro cuja direção aponte de volta
- * para o site da Ponta A.
+ * NOVA LÓGICA DE PREENCHIMENTO AUTOMÁTICO
+ *
+ * 1. Lê a direção da porta A.
+ * 2. Usa essa direção para localizar o site B.
+ * 3. Dentro do site B, procura a porta cuja direção
+ *    seja o site A.
+ * 4. Preenche site, equipamento e porta.
+ *
+ * Exemplo real do inventário:
+ * ALA / HL4-01 / 0/1/0 / direção YEX
+ * YEX / HL3-01 / esat 1/1/2 / direção ALA
  */
 function preencherPontaB() {
+
  const siteA=valor('siteA');
+ const equipamentoA=valor('equipA');
+ const portaA=valor('portaA');
+
  const regA=registroAtual('A');
 
- if(!siteA || !regA || !regA.direcao) {
+ if(!siteA || !equipamentoA || !portaA || !regA) {
   $('avisoPontaB').textContent=
-   'Não foi possível identificar o destino pela direção da Ponta A.';
+   'Selecione site, equipamento e porta da Ponta A.';
   return;
  }
 
- const direcaoA=normalizarNome(regA.direcao);
+ const destino=normalizarNome(regA.direcao);
 
- const siteDestino=Object.keys(inventario).find(
-  site=>normalizarNome(site)===direcaoA
+ if(!destino) {
+  $('avisoPontaB').textContent=
+   'A porta selecionada não possui direção cadastrada.';
+  return;
+ }
+
+ // Localiza o nome real do site de destino no JSON.
+ const siteB=Object.keys(inventario).find(site=>
+  normalizarNome(site)===destino
  );
 
- if(!siteDestino) {
+ if(!siteB) {
   $('avisoPontaB').textContent=
-   'Site de destino não localizado. Selecione a Ponta B manualmente.';
+   'O site de destino "'+regA.direcao+'" não foi encontrado no inventário.';
   return;
  }
 
- const encontrados=[];
+ // Procura a porta do destino que aponta de volta para o site A.
+ const correspondencias=[];
 
- Object.entries(inventario[siteDestino]||{}).forEach(
+ Object.entries(inventario[siteB] || {}).forEach(
   ([equipamento,registros])=>{
+
    if(!Array.isArray(registros)) return;
 
    registros.forEach(reg=>{
-    if(normalizarNome(reg.direcao)===normalizarNome(siteA)) {
-     encontrados.push({
-      equipamento,
-      porta:String(reg.portaEquipamento ?? '')
+
+    const direcaoRemota=normalizarNome(reg.direcao);
+
+    if(direcaoRemota===normalizarNome(siteA)) {
+     correspondencias.push({
+      site:siteB,
+      equipamento:equipamento,
+      porta:String(reg.portaEquipamento ?? '').trim()
      });
     }
+
    });
   }
  );
 
- if(encontrados.length!==1) {
+ if(correspondencias.length===0) {
   $('avisoPontaB').textContent=
-   encontrados.length===0
-    ?'Não foi encontrada porta correspondente. Selecione a Ponta B manualmente.'
-    :'Foram encontradas várias portas correspondentes. Escolha a Ponta B manualmente.';
+   'O site '+siteB+' foi localizado, mas não existe porta apontando para '+siteA+'.';
   return;
  }
 
- const destino=encontrados[0];
+ if(correspondencias.length>1) {
+  $('avisoPontaB').textContent=
+   'Foram encontradas '+correspondencias.length+
+   ' portas correspondentes em '+siteB+
+   '. Escolha manualmente a porta correta.';
+  return;
+ }
 
- $('siteB').value=siteDestino;
+ const encontrada=correspondencias[0];
+
+ // Preenche os três campos da Ponta B.
+ $('siteB').value=encontrada.site;
+
  atualizarEquipamentos('B');
 
- $('equipB').value=destino.equipamento;
+ $('equipB').value=encontrada.equipamento;
+
  atualizarPortas('B');
 
- $('portaB').value=destino.porta;
+ $('portaB').value=encontrada.porta;
+
  atualizarDetalhes('B');
+ atualizarRota();
 
  $('avisoPontaB').textContent=
-  '✓ Ponta B preenchida automaticamente. Você pode alterar qualquer campo.';
+  '✓ PREENCHIDA AUTOMATICAMENTE: '+
+  encontrada.site+' / '+
+  encontrada.equipamento+' / '+
+  encontrada.porta+
+  ' — Você pode alterar qualquer campo.';
+}
+
+/* LIMPA PONTA B QUANDO A PONTA A É ALTERADA */
+function limparPontaB() {
+ $('siteB').value='';
+
+ atualizarEquipamentos('B');
+
+ $('avisoPontaB').textContent=
+  'Aguardando seleção da porta na Ponta A.';
+
  atualizarRota();
 }
 
+/* DATA E HORA */
 function atualizarDataHora() {
  const agora=new Date();
 
  $('data').value=agora.toLocaleDateString('pt-BR');
- $('hora').value=agora.toLocaleTimeString('pt-BR',{hour12:false});
+
+ $('hora').value=agora.toLocaleTimeString(
+  'pt-BR',
+  {hour12:false}
+ );
 }
 
 function tecnicoSelecionado() {
  const i=$('tecnico').value;
+
  return i!==''?tecnicos[Number(i)]:null;
 }
 
 function potencia(id) {
  const v=$(id).value.trim();
+
  if(v==='') return 'Não informado';
 
  const n=Number(v);
+
  if(!Number.isFinite(n)) return v+' dBm';
 
  return (n>=0?'+':'')+n.toFixed(2)+' dBm';
 }
 
+/* MONTA OS DADOS DE CADA PONTA */
 function textoPonta(side) {
  const site=valor('site'+side)||'Não informado';
  const equip=valor('equip'+side)||'Não informado';
  const porta=valor('porta'+side)||'Não informado';
+
  const reg=registroAtual(side);
 
  return [
@@ -644,6 +720,7 @@ function textoPonta(side) {
  ].join('\n');
 }
 
+/* GERA A MENSAGEM */
 function gerarMensagem() {
  const t=tecnicoSelecionado();
 
@@ -675,6 +752,7 @@ function gerarMensagem() {
  $('mensagem').value=texto;
 }
 
+/* COPIAR */
 async function copiarMensagem() {
  try {
   await navigator.clipboard.writeText($('mensagem').value);
@@ -686,21 +764,24 @@ async function copiarMensagem() {
  }
 }
 
+/* WHATSAPP COM RÓTULOS EM NEGRITO */
 function compartilharWhatsApp() {
  const texto=$('mensagem').value;
 
  const mensagemFormatada=texto.split('\n').map(linha=>{
   const resultado=linha.match(/^(\s*)([^:\n]+:)(.*)$/);
+
   if(!resultado) return linha;
 
   return `${resultado[1]}*${resultado[2].trim()}*${resultado[3]}`;
  }).join('\n');
 
  const url='https://wa.me/?text='+encodeURIComponent(mensagemFormatada);
+
  window.open(url,'_blank');
 }
 
-/* EVENTOS DAS PONTAS */
+/* EVENTOS DA PONTA A */
 $('siteA').addEventListener('change',()=>{
  atualizarEquipamentos('A');
  limparPontaB();
@@ -716,28 +797,42 @@ $('portaA').addEventListener('change',()=>{
  preencherPontaB();
 });
 
+/* EVENTOS DA PONTA B
+   Permitem alteração manual depois do preenchimento automático.
+*/
 $('siteB').addEventListener('change',()=>{
  atualizarEquipamentos('B');
+
+ $('avisoPontaB').textContent=
+  'Ponta B alterada manualmente.';
+
  atualizarRota();
- $('avisoPontaB').textContent='Ponta B selecionada manualmente.';
 });
 
 $('equipB').addEventListener('change',()=>{
  atualizarPortas('B');
- $('avisoPontaB').textContent='Ponta B selecionada manualmente.';
+
+ $('avisoPontaB').textContent=
+  'Ponta B alterada manualmente.';
 });
 
 $('portaB').addEventListener('change',()=>{
  atualizarDetalhes('B');
- $('avisoPontaB').textContent='Ponta B selecionada manualmente.';
+
+ $('avisoPontaB').textContent=
+  'Ponta B alterada manualmente.';
 });
 
+/* TÉCNICO */
 $('tecnico').addEventListener('change',()=>{
  const t=tecnicoSelecionado();
+
  $('contato').value=t?.telefone??'';
+
  gerarMensagem();
 });
 
+/* ATUALIZA A MENSAGEM QUANDO OS CAMPOS MUDAM */
 document.querySelectorAll('input,select,textarea').forEach(el=>{
  if(el.id!=='mensagem') {
   el.addEventListener('input',gerarMensagem);
@@ -745,9 +840,15 @@ document.querySelectorAll('input,select,textarea').forEach(el=>{
  }
 });
 
+/* INICIALIZAÇÃO */
 async function iniciar() {
  atualizarDataHora();
- await Promise.all([carregarInventario(),carregarTecnicos()]);
+
+ await Promise.all([
+  carregarInventario(),
+  carregarTecnicos()
+ ]);
+
  gerarMensagem();
 }
 
