@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,381 +8,364 @@
 
 <style>
 :root {
-  --bg: #f3f6fb;
-  --card: #ffffff;
-  --navy: #101c35;
-  --text: #18243a;
-  --muted: #718096;
-  --line: #e7edf5;
-  --blue: #2864dc;
-  --blue-light: #edf3ff;
-  --green: #15966a;
-  --shadow: 0 8px 30px rgba(24, 42, 75, .06);
+  --bg:#f3f6fb;
+  --card:#fff;
+  --navy:#101c35;
+  --text:#18243a;
+  --muted:#718096;
+  --line:#e7edf5;
+  --blue:#2864dc;
+  --blue-light:#edf3ff;
+  --green:#15966a;
+  --red:#dc2626;
+  --shadow:0 8px 30px rgba(24,42,75,.06);
 }
 
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
 }
 
-header {
-  background: var(--navy);
-  color: white;
-  padding: 24px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+header{
+  background:var(--navy);
+  color:white;
+  padding:24px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
 }
 
-.brand { display: flex; align-items: center; gap: 13px; }
+.brand{display:flex;align-items:center;gap:13px}
 
-.brand-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  background: #2864dc;
-  display: grid;
-  place-items: center;
-  font-size: 23px;
+.brand-icon{
+  width:44px;height:44px;border-radius:13px;
+  background:#2864dc;display:grid;place-items:center;
+  font-size:23px;
 }
 
-.brand h1 { font-size: 19px; margin: 0; letter-spacing: .4px; }
-.brand p { color: #aab8d0; font-size: 12px; margin: 5px 0 0; }
+.brand h1{font-size:19px;margin:0;letter-spacing:.4px}
+.brand p{color:#aab8d0;font-size:12px;margin:5px 0 0}
 
-.header-right { display: flex; align-items: center; gap: 14px; }
-.connection { font-size: 12px; color: #b8c8df; }
+.header-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.connection{font-size:12px;color:#b8c8df}
 
-.dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #24c78a;
-  margin-right: 6px;
+.dot{
+  display:inline-block;width:8px;height:8px;
+  border-radius:50%;background:#24c78a;margin-right:6px;
 }
 
-button {
-  border: 0;
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 13px;
-  border-radius: 9px;
-  padding: 11px 16px;
-  transition: .2s;
+button{
+  border:0;cursor:pointer;font-weight:600;
+  font-size:13px;border-radius:9px;padding:11px 16px;
+  transition:.2s;
 }
 
-.refresh { background: #2864dc; color: white; }
-.refresh:hover { background: #3978f4; }
-button:disabled { opacity: .6; cursor: wait; }
+button:disabled{opacity:.6;cursor:wait}
 
-main { width: min(1450px, 92%); margin: 30px auto 60px; }
+.refresh{background:#2864dc;color:white}
+.refresh:hover{background:#3978f4}
 
-.page-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 15px;
-  margin-bottom: 24px;
-  flex-wrap: wrap;
+main{width:min(1450px,92%);margin:30px auto 60px}
+
+.page-heading{
+  display:flex;justify-content:space-between;
+  align-items:end;gap:15px;margin-bottom:24px;flex-wrap:wrap;
 }
 
-.page-heading h2 { font-size: 25px; margin: 0; letter-spacing: -.6px; }
-.page-heading p { color: var(--muted); font-size: 13px; margin: 7px 0 0; }
-.updated { font-size: 12px; color: var(--muted); }
+.page-heading h2{font-size:25px;margin:0;letter-spacing:-.6px}
+.page-heading p{color:var(--muted);font-size:13px;margin:7px 0 0}
+.updated{font-size:12px;color:var(--muted)}
 
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 22px;
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:16px;margin-bottom:22px;
 }
 
-.stat {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 20px;
-  box-shadow: var(--shadow);
+.stat{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:20px;box-shadow:var(--shadow);
 }
 
-.stat-top { display: flex; align-items: center; justify-content: space-between; }
-.stat-label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .5px;
+.stat-top{display:flex;align-items:center;justify-content:space-between}
+
+.stat-label{
+  color:var(--muted);font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.5px;
 }
 
-.stat-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--blue-light);
-  color: var(--blue);
-  font-size: 17px;
+.stat-icon{
+  width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;background:var(--blue-light);
+  color:var(--blue);font-size:17px;
 }
 
-.stat-value { font-size: 29px; font-weight: 750; margin-top: 12px; letter-spacing: -1px; }
-.stat-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.stat-value{font-size:29px;font-weight:750;margin-top:12px;letter-spacing:-1px}
+.stat-sub{font-size:11px;color:var(--muted);margin-top:4px}
 
-.panel {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
+.panel{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:15px;box-shadow:var(--shadow);overflow:hidden;
 }
 
-.panel-header {
-  padding: 20px 22px;
-  border-bottom: 1px solid var(--line);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
+.panel-header{
+  padding:20px 22px;border-bottom:1px solid var(--line);
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;flex-wrap:wrap;
 }
 
-.panel-title { font-size: 16px; font-weight: 700; }
-.panel-description { color: var(--muted); font-size: 12px; margin-top: 5px; }
-.filters { display: flex; gap: 10px; flex-wrap: wrap; }
+.panel-title{font-size:16px;font-weight:700}
+.panel-description{color:var(--muted);font-size:12px;margin-top:5px}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
 
-input, select {
-  height: 40px;
-  border: 1px solid #dce4ef;
-  border-radius: 9px;
-  padding: 0 12px;
-  color: var(--text);
-  background: #fff;
-  outline: none;
-  font-size: 12px;
+input,select{
+  height:40px;border:1px solid #dce4ef;border-radius:9px;
+  padding:0 12px;color:var(--text);background:#fff;
+  outline:none;font-size:12px;
 }
 
-input { width: 260px; }
-select { min-width: 150px; }
+input{width:260px}
+select{min-width:150px}
 
-input:focus, select:focus {
-  border-color: var(--blue);
-  box-shadow: 0 0 0 3px rgba(40,100,220,.1);
+input:focus,select:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(40,100,220,.1);
 }
 
-.table-wrap { width: 100%; overflow-x: auto; }
+.table-wrap{width:100%;overflow-x:auto}
 
-table { width: 100%; border-collapse: collapse; min-width: 1050px; }
-thead { background: #f8fafd; }
+table{width:100%;border-collapse:collapse;min-width:1050px}
+thead{background:#f8fafd}
 
-th {
-  color: #75839a;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .7px;
-  text-align: left;
-  padding: 15px 17px;
-  font-weight: 700;
-  white-space: nowrap;
+th{
+  color:#75839a;font-size:10px;text-transform:uppercase;
+  letter-spacing:.7px;text-align:left;padding:15px 17px;
+  font-weight:700;white-space:nowrap;
 }
 
-td {
-  padding: 16px 17px;
-  border-top: 1px solid #edf1f6;
-  font-size: 12px;
-  vertical-align: middle;
+td{
+  padding:16px 17px;border-top:1px solid #edf1f6;
+  font-size:12px;vertical-align:middle;
 }
 
-tbody tr:hover { background: #f8faff; }
+tbody tr:hover{background:#f8faff}
 
-.site-tag {
-  display: inline-block;
-  background: #edf3ff;
-  color: #2864dc;
-  border-radius: 6px;
-  padding: 5px 8px;
-  font-weight: 800;
-  font-size: 11px;
+.site-tag{
+  display:inline-block;background:#edf3ff;color:#2864dc;
+  border-radius:6px;padding:5px 8px;font-weight:800;font-size:11px;
 }
 
-.equipment {
-  font-weight: 650;
-  color: #243653;
-  max-width: 220px;
-  overflow-wrap: anywhere;
+.equipment{
+  font-weight:650;color:#243653;max-width:220px;overflow-wrap:anywhere;
 }
 
-.port {
-  font-family: Consolas, monospace;
-  font-weight: 700;
-  color: #34445e;
-  white-space: nowrap;
+.port{
+  font-family:Consolas,monospace;font-weight:700;
+  color:#34445e;white-space:nowrap;
 }
 
-.direction {
-  display: inline-block;
-  background: #ebe0e0;
-  color: #861616;
-  border-radius: 20px;
-  padding: 5px 9px;
-  font-weight: 700;
-  font-size: 10px;
+.direction{
+  display:inline-block;background:#ebe0e0;color:#861616;
+  border-radius:20px;padding:5px 9px;font-weight:700;font-size:10px;
 }
 
-.dgo { max-width: 250px; color: #64748b; line-height: 1.5; }
-.signal { font-family: Consolas, monospace; font-weight: 700; color: #34445e; white-space: nowrap; }
+.dgo{max-width:250px;color:#64748b;line-height:1.5}
+.signal{font-family:Consolas,monospace;font-weight:700;color:#34445e;white-space:nowrap}
 
-.distance {
-  display: inline-block;
-  background: #eaf8f1;
-  color: #13845c;
-  border: 1px solid #cceede;
-  padding: 5px 9px;
-  border-radius: 7px;
-  font-weight: 750;
-  font-family: Consolas, monospace;
-  white-space: nowrap;
+.distance{
+  display:inline-block;background:#eaf8f1;color:#13845c;
+  border:1px solid #cceede;padding:5px 9px;border-radius:7px;
+  font-weight:750;font-family:Consolas,monospace;white-space:nowrap;
 }
 
-.distance-empty { color: #a0aaba; font-weight: 500; }
+.distance-empty{color:#a0aaba;font-weight:500}
 
-.empty, .loading, .error {
-  text-align: center;
-  padding: 55px 20px;
-  color: var(--muted);
-  font-size: 13px;
+.empty,.loading,.error{
+  text-align:center;padding:55px 20px;color:var(--muted);font-size:13px;
 }
 
-.error { color: #c24141; }
-.footer { text-align: center; color: #94a0b2; font-size: 11px; margin-top: 20px; }
+.error{color:#c24141}
+.footer{text-align:center;color:#94a0b2;font-size:11px;margin-top:20px}
 
-.breadcrumbs {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 0 0 16px;
-  color: var(--muted);
-  font-size: 12px;
+.breadcrumbs{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  margin:0 0 16px;color:var(--muted);font-size:12px;
 }
 
-.breadcrumbs button { background: transparent; color: var(--blue); padding: 4px 2px; font-size: 12px; }
-.breadcrumbs button.current { color: var(--text); cursor: default; }
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(230px,1fr));
-  gap: 14px;
-  padding: 20px;
+.breadcrumbs button{
+  background:transparent;color:var(--blue);
+  padding:4px 2px;font-size:12px;
 }
 
-.nav-card {
-  width: 100%;
-  text-align: left;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 18px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  color: var(--text);
-  box-shadow: 0 3px 12px rgba(24,42,75,.035);
-  transition: .18s;
+.breadcrumbs button.current{color:var(--text);cursor:default}
+
+.cards-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:14px;padding:20px;
 }
 
-.nav-card:hover {
-  border-color: #b8cdf7;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
+.nav-card{
+  width:100%;text-align:left;background:#fff;
+  border:1px solid var(--line);border-radius:13px;
+  padding:18px;display:flex;align-items:center;gap:14px;
+  color:var(--text);box-shadow:0 3px 12px rgba(24,42,75,.035);
+  transition:.18s;
 }
 
-.nav-icon {
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
-  border-radius: 11px;
-  background: var(--blue-light);
-  color: var(--blue);
-  display: grid;
-  place-items: center;
-  font-size: 20px;
+.nav-card:hover{
+  border-color:#b8cdf7;transform:translateY(-2px);box-shadow:var(--shadow);
 }
 
-.nav-card strong { display: block; font-size: 13px; overflow-wrap: anywhere; }
-.nav-card small { display: block; color: var(--muted); font-size: 11px; margin-top: 5px; }
-.nav-arrow { margin-left: auto; color: #94a3b8; font-size: 20px; }
-
-.detail-summary { display: flex; gap: 10px; flex-wrap: wrap; padding: 16px 20px 0; }
-.detail-summary[hidden] { display: none !important; }
-
-.summary-chip {
-  background: #f4f7fc;
-  border: 1px solid var(--line);
-  padding: 8px 11px;
-  border-radius: 8px;
-  font-size: 11px;
-  color: #52627a;
+.nav-icon{
+  width:42px;height:42px;flex:0 0 42px;
+  border-radius:11px;background:var(--blue-light);
+  color:var(--blue);display:grid;place-items:center;font-size:20px;
 }
 
-.summary-chip b { color: var(--text); }
+.nav-card strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.nav-card small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.nav-arrow{margin-left:auto;color:#94a3b8;font-size:20px}
 
-.equipment-group {
-  margin: 18px 20px 22px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fff;
+.detail-summary{
+  display:flex;gap:10px;flex-wrap:wrap;padding:16px 20px 0;
 }
 
-.equipment-group-heading {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px 18px;
-  background: #f8fafd;
-  border-bottom: 1px solid var(--line);
+.detail-summary[hidden]{display:none!important}
+
+.summary-chip{
+  background:#f4f7fc;border:1px solid var(--line);
+  padding:8px 11px;border-radius:8px;font-size:11px;color:#52627a;
 }
 
-.equipment-group-icon {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 9px;
-  background: var(--blue-light);
-  color: var(--blue);
-  font-size: 18px;
+.summary-chip b{color:var(--text)}
+
+.equipment-group{
+  margin:18px 20px 22px;border:1px solid var(--line);
+  border-radius:12px;overflow:hidden;background:#fff;
 }
 
-.equipment-group-heading h3 { margin: 0; color: #243653; font-size: 14px; }
-.equipment-group-heading p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
-.ports-table { min-width: 850px; }
-.equipment-group .table-wrap { overflow-x: auto; }
-.equipment-group td { padding-top: 13px; padding-bottom: 13px; }
-.equipment-group tbody tr:last-child td { border-bottom: 0; }
-
-@media(max-width:850px) {
-  .cards-grid { grid-template-columns: repeat(auto-fill,minmax(190px,1fr)); padding: 14px; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .panel-header { align-items: stretch; }
-  .filters { width: 100%; }
-  input { flex: 1; min-width: 180px; }
+.equipment-group-heading{
+  display:flex;align-items:center;gap:12px;
+  padding:15px 18px;background:#f8fafd;
+  border-bottom:1px solid var(--line);
 }
 
-@media(max-width:480px) {
-  header { padding: 18px 4%; }
-  main { width: 94%; margin-top: 22px; }
-  .stats { gap: 10px; }
-  .stat { padding: 14px; }
-  .stat-value { font-size: 24px; }
-  .page-heading h2 { font-size: 21px; }
-  .header-right { width: 100%; justify-content: space-between; }
+.equipment-group-icon{
+  width:36px;height:36px;display:grid;place-items:center;
+  border-radius:9px;background:var(--blue-light);
+  color:var(--blue);font-size:18px;
+}
+
+.equipment-group-heading h3{margin:0;color:#243653;font-size:14px}
+.equipment-group-heading p{margin:4px 0 0;color:var(--muted);font-size:11px}
+
+.ports-table{min-width:1050px}
+.equipment-group .table-wrap{overflow-x:auto}
+.equipment-group td{padding-top:13px;padding-bottom:13px}
+.equipment-group tbody tr:last-child td{border-bottom:0}
+
+/* BOTÃO DE EXCLUSÃO */
+
+.delete-btn{
+  background:#fff0f0;
+  color:#dc2626;
+  border:1px solid #fecaca;
+  padding:8px 11px;
+  border-radius:7px;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.delete-btn:hover{background:#dc2626;color:white}
+.delete-btn:disabled{opacity:.5;cursor:wait}
+
+/* MODAL DE CONFIRMAÇÃO */
+
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(10,20,40,.65);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;z-index:9999;
+}
+
+.modal-overlay.active{display:flex}
+
+.modal{
+  background:white;width:100%;max-width:420px;
+  border-radius:16px;padding:25px;
+  box-shadow:0 20px 70px #0004;
+  animation:entrada .2s ease;
+}
+
+@keyframes entrada{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.modal-icon{
+  width:48px;height:48px;border-radius:13px;
+  display:grid;place-items:center;background:#fff0f0;
+  color:#dc2626;font-size:24px;margin-bottom:16px;
+}
+
+.modal h3{margin:0 0 9px;font-size:18px;color:#17243a}
+.modal p{font-size:13px;color:#718096;line-height:1.6}
+
+.modal-info{
+  background:#f6f8fc;border:1px solid #e7edf5;
+  border-radius:10px;padding:13px;margin:15px 0;
+  font-size:12px;line-height:1.9;overflow-wrap:anywhere;
+}
+
+.modal-info strong{color:#243653}
+
+.modal-buttons{display:flex;gap:10px;margin-top:20px}
+.modal-buttons button{flex:1}
+
+.cancel-btn{background:#edf1f7;color:#34445e}
+.confirm-delete{background:#dc2626;color:white}
+.confirm-delete:hover{background:#b91c1c}
+
+#deleteKey{
+  width:100%;margin-top:10px;height:43px;
+  border:1px solid #dce4ef;border-radius:9px;padding:0 12px;
+}
+
+.toast{
+  position:fixed;bottom:25px;right:25px;z-index:10000;
+  background:#17243a;color:white;padding:15px 20px;
+  border-radius:10px;box-shadow:0 8px 30px #0003;
+  font-size:13px;max-width:calc(100% - 40px);
+  display:none;
+}
+
+.toast.active{display:block}
+.toast.success{background:#087b55}
+.toast.error{background:#b91c1c}
+
+@media(max-width:850px){
+  .cards-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));padding:14px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .panel-header{align-items:stretch}
+  .filters{width:100%}
+  input{flex:1;min-width:180px}
+}
+
+@media(max-width:480px){
+  header{padding:18px 4%}
+  main{width:94%;margin-top:22px}
+  .stats{gap:10px}
+  .stat{padding:14px}
+  .stat-value{font-size:24px}
+  .page-heading h2{font-size:21px}
+  .header-right{width:100%;justify-content:space-between}
+  .modal{padding:20px}
+  .toast{right:15px;bottom:15px}
 }
 </style>
 </head>
@@ -412,12 +396,13 @@ tbody tr:hover { background: #f8faff; }
   <div class="page-heading">
     <div>
       <h2>Painel de enlaces</h2>
-      <p>Visualização e consulta dos registros de conectividade óptica.</p>
+      <p>Visualização, consulta e gerenciamento dos registros de conectividade óptica.</p>
     </div>
     <div class="updated" id="updated">Aguardando dados...</div>
   </div>
 
   <section class="stats">
+
     <div class="stat">
       <div class="stat-top">
         <span class="stat-label">Total de enlaces</span>
@@ -453,6 +438,7 @@ tbody tr:hover { background: #f8faff; }
       <div class="stat-value" id="totalDirecoes">—</div>
       <div class="stat-sub">Destinos distintos</div>
     </div>
+
   </section>
 
   <div class="breadcrumbs" id="breadcrumbs" aria-label="Navegação">
@@ -460,13 +446,17 @@ tbody tr:hover { background: #f8faff; }
   </div>
 
   <section class="panel">
+
     <div class="panel-header">
       <div>
         <div class="panel-title" id="panelTitle">Sites cadastrados</div>
-        <div class="panel-description" id="panelDescription">Selecione um site para consultar seus equipamentos e portas.</div>
+        <div class="panel-description" id="panelDescription">
+          Selecione um site para consultar seus equipamentos e portas.
+        </div>
       </div>
+
       <div class="filters">
-        <input type="search" id="search" placeholder="⌕  Pesquisar..." oninput="renderizarTabela()">
+        <input type="search" id="search" placeholder="⌕ Pesquisar...">
       </div>
     </div>
 
@@ -475,34 +465,113 @@ tbody tr:hover { background: #f8faff; }
     <div id="tableBody">
       <div class="loading">Carregando registros...</div>
     </div>
+
   </section>
 
   <div class="footer">
-    OPTICAL NETWORK · Consulta de dados integrada ao GitHub
+    OPTICAL NETWORK · Consulta e gerenciamento integrados ao GitHub
   </div>
 
 </main>
 
+<!-- MODAL DE EXCLUSÃO -->
+
+<div class="modal-overlay" id="deleteModal">
+  <div class="modal">
+
+    <div class="modal-icon">⚠</div>
+
+    <h3>Excluir enlace?</h3>
+
+    <p>
+      Você está prestes a remover permanentemente este registro do inventário.
+      Esta ação não poderá ser desfeita.
+    </p>
+
+    <div class="modal-info" id="deleteInfo"></div>
+
+    <label for="deleteKey" style="font-size:12px;font-weight:700;color:#34445e">
+      CÓDIGO DE AUTORIZAÇÃO
+    </label>
+
+    <input
+      type="password"
+      id="deleteKey"
+      placeholder="Informe o código de acesso"
+      autocomplete="off"
+    >
+
+    <div class="modal-buttons">
+      <button class="cancel-btn" id="cancelDelete" type="button">
+        CANCELAR
+      </button>
+
+      <button class="confirm-delete" id="confirmDelete" type="button">
+        EXCLUIR AGORA
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
 <script>
-const JSON_URL = "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
+"use strict";
+
+const JSON_URL =
+"https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
+
+const API_URL =
+"https://cadastro-json.somosmugiwara.workers.dev";
 
 let todosRegistros = [];
 let siteSelecionado = null;
 let equipamentoSelecionado = null;
+let registroParaExcluir = null;
+let excluindo = false;
+
+/* UTILITÁRIOS */
+
+function escapar(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[caractere]);
+}
+
+function mostrarToast(mensagem,tipo="success") {
+  const toast = document.getElementById("toast");
+
+  toast.textContent = mensagem;
+  toast.className = "toast active " + tipo;
+
+  clearTimeout(window.toastTimer);
+
+  window.toastTimer = setTimeout(() => {
+    toast.className = "toast";
+  },4500);
+}
+
+/* CARREGAMENTO */
 
 async function carregarDados() {
+
   const btn = document.getElementById("refreshBtn");
   const body = document.getElementById("tableBody");
   const connection = document.getElementById("connection");
 
   btn.disabled = true;
   btn.textContent = "Carregando...";
-  body.innerHTML = '<div class="loading">Buscando dados no GitHub...</div>';
 
   try {
+
     const resposta = await fetch(
       JSON_URL + "?t=" + Date.now(),
-      { cache: "no-store" }
+      {cache:"no-store"}
     );
 
     if (!resposta.ok) {
@@ -517,27 +586,38 @@ async function carregarDados() {
 
     todosRegistros = [];
 
-    Object.entries(dados).forEach(([site, equipamentos]) => {
-      if (!equipamentos || typeof equipamentos !== "object" || Array.isArray(equipamentos)) return;
+    Object.entries(dados).forEach(([site,equipamentos]) => {
 
-      Object.entries(equipamentos).forEach(([equipamento, registros]) => {
+      if (
+        !equipamentos ||
+        typeof equipamentos !== "object" ||
+        Array.isArray(equipamentos)
+      ) return;
+
+      Object.entries(equipamentos).forEach(([equipamento,registros]) => {
+
         if (!Array.isArray(registros)) return;
 
-        registros.forEach(registro => {
+        registros.forEach((registro,indice) => {
+
           if (!registro || typeof registro !== "object") return;
 
           todosRegistros.push({
             site,
             equipamento,
-            porta: registro.portaEquipamento ?? "",
-            direcao: registro.direcao ?? "",
-            dgo: registro.dgo ?? "",
-            tx: registro.tx ?? "",
-            rx: registro.rx ?? "",
-            distancia: registro.distancia ?? ""
+            indice,
+            porta:registro.portaEquipamento ?? "",
+            direcao:registro.direcao ?? "",
+            dgo:registro.dgo ?? "",
+            tx:registro.tx ?? "",
+            rx:registro.rx ?? "",
+            distancia:registro.distancia ?? ""
           });
+
         });
+
       });
+
     });
 
     const sites = [...new Set(todosRegistros.map(x => x.site))];
@@ -561,36 +641,63 @@ async function carregarDados() {
     atualizarIndicadores();
     renderizarTabela();
 
-    connection.innerHTML = '<span class="dot"></span> Conectado ao GitHub';
+    connection.innerHTML =
+      '<span class="dot"></span> Conectado ao GitHub';
 
     document.getElementById("updated").textContent =
       "Última atualização: " + new Date().toLocaleString("pt-BR");
 
   } catch (erro) {
-    body.innerHTML = `<div class="error">${escapar(erro.message)}</div>`;
+
+    body.innerHTML =
+      `<div class="error">${escapar(erro.message)}</div>`;
+
     connection.textContent = "● Erro de conexão";
-    document.getElementById("updated").textContent = "Falha ao atualizar os dados.";
+
+    document.getElementById("updated").textContent =
+      "Falha ao atualizar os dados.";
 
   } finally {
+
     btn.disabled = false;
     btn.textContent = "↻ Atualizar dados";
+
   }
 }
 
+/* INDICADORES */
+
 function atualizarIndicadores() {
+
   const sites = new Set(todosRegistros.map(x => x.site));
-  const equipamentos = new Set(todosRegistros.map(x => x.site + "|" + x.equipamento));
-  const direcoes = new Set(
-    todosRegistros.map(x => String(x.direcao).trim()).filter(Boolean)
+
+  const equipamentos = new Set(
+    todosRegistros.map(x => x.site + "|" + x.equipamento)
   );
 
-  document.getElementById("totalEnlaces").textContent = todosRegistros.length;
-  document.getElementById("totalSites").textContent = sites.size;
-  document.getElementById("totalEquip").textContent = equipamentos.size;
-  document.getElementById("totalDirecoes").textContent = direcoes.size;
+  const direcoes = new Set(
+    todosRegistros
+      .map(x => String(x.direcao).trim())
+      .filter(Boolean)
+  );
+
+  document.getElementById("totalEnlaces").textContent =
+    todosRegistros.length;
+
+  document.getElementById("totalSites").textContent =
+    sites.size;
+
+  document.getElementById("totalEquip").textContent =
+    equipamentos.size;
+
+  document.getElementById("totalDirecoes").textContent =
+    direcoes.size;
 }
 
+/* DISTÂNCIA */
+
 function formatarDistancia(valor) {
+
   if (valor === "" || valor === null || valor === undefined) {
     return '<span class="distance-empty">—</span>';
   }
@@ -601,15 +708,21 @@ function formatarDistancia(valor) {
     return '<span class="distance-empty">—</span>';
   }
 
-  return `<span class="distance">${numero.toLocaleString("pt-BR", {
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 3
+  return `<span class="distance">${numero.toLocaleString("pt-BR",{
+    minimumFractionDigits:0,
+    maximumFractionDigits:3
   })} km</span>`;
 }
 
+/* RENDERIZAÇÃO */
+
 function renderizarTabela() {
+
   const body = document.getElementById("tableBody");
-  const busca = document.getElementById("search").value.trim().toLocaleLowerCase("pt-BR");
+
+  const busca = document.getElementById("search")
+    .value.trim().toLocaleLowerCase("pt-BR");
+
   const resumo = document.getElementById("detailSummary");
   const titulo = document.getElementById("panelTitle");
   const descricao = document.getElementById("panelDescription");
@@ -617,48 +730,74 @@ function renderizarTabela() {
 
   resumo.hidden = true;
 
+  /* TELA DE SITES */
+
   if (!siteSelecionado) {
+
     titulo.textContent = "Sites cadastrados";
-    descricao.textContent = "Clique em um site para visualizar todos os equipamentos e suas portas na mesma tela.";
+
+    descricao.textContent =
+      "Clique em um site para visualizar todos os equipamentos e suas portas.";
 
     breadcrumbs.innerHTML =
       '<button class="current" type="button" data-level="sites">Todos os sites</button>';
 
     const sites = [...new Set(todosRegistros.map(x => x.site))]
-      .sort((a,b) => String(a).localeCompare(String(b), "pt-BR"));
+      .sort((a,b) => String(a).localeCompare(String(b),"pt-BR"));
 
     const filtrados = sites.filter(site =>
       String(site).toLocaleLowerCase("pt-BR").includes(busca)
     );
 
     if (!filtrados.length) {
-      body.innerHTML = '<div class="empty">Nenhum site encontrado.</div>';
+      body.innerHTML =
+        '<div class="empty">Nenhum site encontrado.</div>';
       return;
     }
 
-    body.innerHTML = '<div class="cards-grid">' + filtrados.map(site => {
-      const regs = todosRegistros.filter(x => x.site === site);
-      const equips = new Set(regs.map(x => x.equipamento)).size;
+    body.innerHTML =
+      '<div class="cards-grid">' +
+      filtrados.map(site => {
 
-      return `
-        <button class="nav-card" type="button" data-site="${escapar(site)}">
-          <span class="nav-icon">⌖</span>
-          <span>
-            <strong>${escapar(site)}</strong>
-            <small>${equips} equipamento(s) · ${regs.length} porta(s)</small>
-          </span>
-          <span class="nav-arrow">›</span>
-        </button>
-      `;
-    }).join("") + '</div>';
+        const regs = todosRegistros.filter(x => x.site === site);
+
+        const equips = new Set(
+          regs.map(x => x.equipamento)
+        ).size;
+
+        return `
+          <button class="nav-card" type="button"
+            data-site="${escapar(site)}">
+
+            <span class="nav-icon">⌖</span>
+
+            <span>
+              <strong>${escapar(site)}</strong>
+              <small>${equips} equipamento(s) · ${regs.length} porta(s)</small>
+            </span>
+
+            <span class="nav-arrow">›</span>
+
+          </button>
+        `;
+
+      }).join("") +
+      '</div>';
 
     return;
   }
 
-  const registrosSite = todosRegistros.filter(x => x.site === siteSelecionado);
+  /* TELA DO SITE */
 
-  titulo.textContent = "Equipamentos e portas — " + siteSelecionado;
-  descricao.textContent = "Todos os equipamentos e portas cadastrados neste site.";
+  const registrosSite = todosRegistros.filter(
+    x => x.site === siteSelecionado
+  );
+
+  titulo.textContent =
+    "Equipamentos e portas — " + siteSelecionado;
+
+  descricao.textContent =
+    "Consulte, pesquise e exclua individualmente os enlaces deste site.";
 
   breadcrumbs.innerHTML = `
     <button type="button" data-level="sites">Todos os sites</button>
@@ -668,14 +807,21 @@ function renderizarTabela() {
     </button>
   `;
 
-  const equipamentos = [...new Set(registrosSite.map(x => x.equipamento))]
-    .sort((a,b) => String(a).localeCompare(String(b), "pt-BR"));
+  const equipamentos = [...new Set(
+    registrosSite.map(x => x.equipamento)
+  )].sort((a,b) =>
+    String(a).localeCompare(String(b),"pt-BR")
+  );
 
   const equipamentosComPortas = equipamentos.map(equipamento => {
-    const portas = registrosSite.filter(x => x.equipamento === equipamento);
 
-    const filtradas = portas.filter(item =>
-      [
+    const portas = registrosSite.filter(
+      x => x.equipamento === equipamento
+    );
+
+    const filtradas = portas.filter(item => {
+
+      const texto = [
         equipamento,
         item.porta,
         item.direcao,
@@ -683,14 +829,18 @@ function renderizarTabela() {
         item.tx,
         item.rx,
         item.distancia
-      ].join(" ").toLocaleLowerCase("pt-BR").includes(busca)
-    );
+      ].join(" ").toLocaleLowerCase("pt-BR");
+
+      return texto.includes(busca);
+
+    });
 
     return {
       equipamento,
-      portas: filtradas,
-      total: portas.length
+      portas:filtradas,
+      total:portas.length
     };
+
   }).filter(grupo => grupo.portas.length);
 
   const totalPortas = registrosSite.length;
@@ -699,29 +849,48 @@ function renderizarTabela() {
   resumo.hidden = false;
 
   resumo.innerHTML = `
-    <span class="summary-chip">SITE: <b>${escapar(siteSelecionado)}</b></span>
-    <span class="summary-chip">EQUIPAMENTOS: <b>${totalEquipamentos}</b></span>
-    <span class="summary-chip">PORTAS: <b>${totalPortas}</b></span>
+    <span class="summary-chip">
+      SITE: <b>${escapar(siteSelecionado)}</b>
+    </span>
+
+    <span class="summary-chip">
+      EQUIPAMENTOS: <b>${totalEquipamentos}</b>
+    </span>
+
+    <span class="summary-chip">
+      PORTAS: <b>${totalPortas}</b>
+    </span>
   `;
 
   if (!equipamentosComPortas.length) {
-    body.innerHTML = '<div class="empty">Nenhum equipamento ou porta corresponde à pesquisa.</div>';
+
+    body.innerHTML =
+      '<div class="empty">Nenhum equipamento ou porta corresponde à pesquisa.</div>';
+
     return;
   }
 
   body.innerHTML = equipamentosComPortas.map(grupo => `
+
     <section class="equipment-group">
 
       <div class="equipment-group-heading">
+
         <div class="equipment-group-icon">▣</div>
+
         <div>
           <h3>${escapar(grupo.equipamento)}</h3>
-          <p>${grupo.portas.length} de ${grupo.total} porta(s) cadastrada(s)</p>
+          <p>
+            ${grupo.portas.length} de ${grupo.total} porta(s) cadastrada(s)
+          </p>
         </div>
+
       </div>
 
       <div class="table-wrap">
+
         <table class="ports-table">
+
           <thead>
             <tr>
               <th>Porta</th>
@@ -730,67 +899,283 @@ function renderizarTabela() {
               <th>TX</th>
               <th>RX</th>
               <th>Distância (km)</th>
+              <th>Ação</th>
             </tr>
           </thead>
 
           <tbody>
+
             ${grupo.portas.map(item => `
+
               <tr>
-                <td><span class="port">${escapar(item.porta)}</span></td>
-                <td><span class="direction">${escapar(item.direcao)}</span></td>
-                <td><div class="dgo">${escapar(item.dgo)}</div></td>
-                <td><span class="signal">${escapar(item.tx)}</span></td>
-                <td><span class="signal">${escapar(item.rx)}</span></td>
-                <td>${formatarDistancia(item.distancia)}</td>
+
+                <td>
+                  <span class="port">${escapar(item.porta)}</span>
+                </td>
+
+                <td>
+                  <span class="direction">${escapar(item.direcao)}</span>
+                </td>
+
+                <td>
+                  <div class="dgo">${escapar(item.dgo)}</div>
+                </td>
+
+                <td>
+                  <span class="signal">${escapar(item.tx)}</span>
+                </td>
+
+                <td>
+                  <span class="signal">${escapar(item.rx)}</span>
+                </td>
+
+                <td>
+                  ${formatarDistancia(item.distancia)}
+                </td>
+
+                <td>
+                  <button
+                    class="delete-btn"
+                    type="button"
+                    data-delete="${escapar(item.site)}"
+                    data-equip="${escapar(item.equipamento)}"
+                    data-index="${item.indice}"
+                    data-port="${escapar(item.porta)}"
+                    data-direction="${escapar(item.direcao)}">
+                    ✕ EXCLUIR
+                  </button>
+                </td>
+
               </tr>
+
             `).join("")}
+
           </tbody>
+
         </table>
+
       </div>
 
     </section>
+
   `).join("");
+
 }
 
-// Clique no site abre todos os equipamentos e portas.
+/* ABRIR SITE */
 
-document.getElementById("tableBody").addEventListener("click", event => {
+document.getElementById("tableBody").addEventListener("click",event => {
+
   const siteCard = event.target.closest("[data-site]");
 
   if (siteCard) {
+
     siteSelecionado = siteCard.dataset.site;
+
     document.getElementById("search").value = "";
+
     renderizarTabela();
+
   }
+
 });
 
-document.getElementById("breadcrumbs").addEventListener("click", event => {
+/* NAVEGAÇÃO */
+
+document.getElementById("breadcrumbs").addEventListener("click",event => {
+
   const btn = event.target.closest("[data-level]");
 
   if (!btn) return;
 
   if (btn.dataset.level === "sites") {
+
     siteSelecionado = null;
     equipamentoSelecionado = null;
+
   }
 
   document.getElementById("search").value = "";
+
   renderizarTabela();
+
 });
 
-function escapar(valor) {
-  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[caractere]);
+/* PESQUISA */
+
+document.getElementById("search").addEventListener(
+  "input",
+  renderizarTabela
+);
+
+/* ABRIR MODAL DE EXCLUSÃO */
+
+document.getElementById("tableBody").addEventListener("click",event => {
+
+  const botao = event.target.closest("[data-delete]");
+
+  if (!botao) return;
+
+  registroParaExcluir = {
+    site:botao.dataset.delete,
+    equipamento:botao.dataset.equip,
+    indice:Number(botao.dataset.index),
+    porta:botao.dataset.port,
+    direcao:botao.dataset.direction
+  };
+
+  document.getElementById("deleteInfo").innerHTML = `
+    <div><strong>SITE:</strong> ${escapar(registroParaExcluir.site)}</div>
+    <div><strong>EQUIPAMENTO:</strong> ${escapar(registroParaExcluir.equipamento)}</div>
+    <div><strong>PORTA:</strong> ${escapar(registroParaExcluir.porta)}</div>
+    <div><strong>DIREÇÃO:</strong> ${escapar(registroParaExcluir.direcao)}</div>
+  `;
+
+  document.getElementById("deleteKey").value = "";
+
+  document.getElementById("deleteModal").classList.add("active");
+
+  document.getElementById("deleteKey").focus();
+
+});
+
+/* FECHAR MODAL */
+
+function fecharModal() {
+
+  if (excluindo) return;
+
+  document.getElementById("deleteModal").classList.remove("active");
+
+  document.getElementById("deleteKey").value = "";
+
+  registroParaExcluir = null;
+
 }
 
+document.getElementById("cancelDelete").addEventListener(
+  "click",
+  fecharModal
+);
+
+document.getElementById("deleteModal").addEventListener("click",event => {
+
+  if (event.target.id === "deleteModal") {
+    fecharModal();
+  }
+
+});
+
+document.addEventListener("keydown",event => {
+
+  if (event.key === "Escape" && !excluindo) {
+    fecharModal();
+  }
+
+});
+
+/* EXECUTAR EXCLUSÃO */
+
+async function excluirRegistro() {
+
+  if (excluindo || !registroParaExcluir) return;
+
+  const chave = document.getElementById("deleteKey").value.trim();
+
+  if (!chave) {
+
+    mostrarToast("Informe o código de autorização.","error");
+
+    document.getElementById("deleteKey").focus();
+
+    return;
+  }
+
+  const btn = document.getElementById("confirmDelete");
+
+  excluindo = true;
+
+  btn.disabled = true;
+  btn.textContent = "EXCLUINDO...";
+
+  try {
+
+    const resposta = await fetch(
+      API_URL + "/registro",
+      {
+        method:"DELETE",
+
+        headers:{
+          "Content-Type":"application/json",
+          "X-Cadastro-Key":chave
+        },
+
+        body:JSON.stringify({
+          site:registroParaExcluir.site,
+          equip:registroParaExcluir.equipamento,
+          indice:registroParaExcluir.indice,
+          portaEquipamento:registroParaExcluir.porta,
+          direcao:registroParaExcluir.direcao
+        })
+      }
+    );
+
+    const resultado = await resposta.json().catch(() => ({}));
+
+    if (!resposta.ok) {
+
+      throw new Error(
+        (resultado.erro || resultado.message || "Falha na exclusão") +
+        (resultado.detalhe ? " | " + resultado.detalhe : "") +
+        " | HTTP " + resposta.status
+      );
+
+    }
+
+    document.getElementById("deleteModal").classList.remove("active");
+
+    document.getElementById("deleteKey").value = "";
+
+    registroParaExcluir = null;
+
+    mostrarToast("✓ Enlace excluído com sucesso!");
+
+    await carregarDados();
+
+  } catch(erro) {
+
+    mostrarToast("Falha ao excluir: " + erro.message,"error");
+
+  } finally {
+
+    excluindo = false;
+
+    btn.disabled = false;
+    btn.textContent = "EXCLUIR AGORA";
+
+  }
+
+}
+
+document.getElementById("confirmDelete").addEventListener(
+  "click",
+  excluirRegistro
+);
+
+/* INICIALIZAÇÃO */
+
 carregarDados();
-setInterval(carregarDados, 60000);
+
+setInterval(() => {
+
+  if (!excluindo) {
+    carregarDados();
+  }
+
+},60000);
+
 </script>
 
 </body>
 </html>
+```
