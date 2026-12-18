@@ -2394,14 +2394,6 @@
     ],
     "I-BR-PB-JPA-BSM-HL5G-01": [
       {
-        "portaEquipamento": "",
-        "direcao": "JPG",
-        "dgo": "GABINETE APM30",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
         "portaEquipamento": "0/2/0",
         "direcao": "CLU",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
