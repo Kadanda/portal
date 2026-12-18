@@ -6748,10 +6748,10 @@
       {
         "portaEquipamento": "0/3/9",
         "direcao": "ONA",
-        "dgo": "GABINETE APM30",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": 17,
+        "rx": 18,
+        "distancia": 1350
       },
       {
         "portaEquipamento": "0/4/2",
