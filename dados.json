@@ -1042,9 +1042,9 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "DMA",
-        "dgo": "",
-        "tx": null,
-        "rx": null,
+        "dgo": "01 | GABINETE BTS | FILA UNICA | BT UNICO",
+        "tx": 11,
+        "rx": 12,
         "distancia": ""
       },
       {
