@@ -6,7 +6,8 @@
         "direcao": "ONR",
         "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 1,
-        "rx": 2
+        "rx": 2,
+        "distancia": ""
       }
     ],
     "I-BR-PB-JPA-ALA-HL5D-02": [
@@ -15,14 +16,16 @@
         "direcao": "MZZ",
         "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 17,
-        "rx": 18
+        "rx": 18,
+        "distancia": ""
       },
       {
         "portaEquipamento": "0/6/3",
         "direcao": "MLT",
         "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 9,
-        "rx": 10
+        "rx": 10,
+        "distancia": ""
       }
     ],
     "I-BR-PB-JPA-ALA-HL4-01": [
@@ -31,7 +34,8 @@
         "direcao": "YEX",
         "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 13,
-        "rx": 14
+        "rx": 14,
+        "distancia": ""
       }
     ]
   },
@@ -42,7 +46,8 @@
         "direcao": "CBD",
         "dgo": "06 METROPOLITANO LADO A | GABINETE SWITCH | FILA F | BT 01",
         "tx": 43,
-        "rx": 44
+        "rx": 44,
+        "distancia": ""
       }
     ],
     "I-BR-PB-JPA-YEX-HL4-01": [
@@ -51,7 +56,8 @@
         "direcao": "JPG",
         "dgo": "06 | GABINETE SWITCH | FILA F | BT 01",
         "tx": 33,
-        "rx": 34
+        "rx": 34,
+        "distancia": ""
       }
     ],
     "I-BR-PB-JPA-YEX-HL3-01": [
@@ -60,7 +66,8 @@
         "direcao": "ALA",
         "dgo": "08 | GABINETE SWITCH | FILA F | BT 01",
         "tx": 33,
-        "rx": 34
+        "rx": 34,
+        "distancia": ""
       }
     ]
   },
@@ -71,7 +78,8 @@
         "direcao": "YEX",
         "dgo": "01 | GABINETE ARMARIO GPON | FILA F | BT 01",
         "tx": 11,
-        "rx": 12
+        "rx": 12,
+        "distancia": ""
       }
     ]
   },
@@ -82,7 +90,8 @@
         "direcao": "BOA",
         "dgo": "01 | GABINETE DELTA | FILA A | BT 02",
         "tx": 25,
-        "rx": 26
+        "rx": 26,
+        "distancia": ""
       }
     ]
   },
@@ -93,14 +102,16 @@
         "direcao": "MOR",
         "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
-        "rx": 10
+        "rx": 10,
+        "distancia": ""
       },
       {
         "portaEquipamento": "0/3/1",
         "direcao": "BMM",
         "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
-        "rx": 8
+        "rx": 8,
+        "distancia": ""
       }
     ]
   },
@@ -111,7 +122,8 @@
         "direcao": "ALA",
         "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
-        "rx": 2
+        "rx": 2,
+        "distancia": ""
       }
     ]
   },
@@ -122,21 +134,24 @@
         "direcao": "NGP",
         "dgo": "02 | GABINETE SALA TX | FILA 01 | BT 01",
         "tx": 11,
-        "rx": 12
+        "rx": 12,
+        "distancia": ""
       },
       {
         "portaEquipamento": "0/3/4",
         "direcao": "NGG",
         "dgo": "02 | GABINETE SALA TX | FILA 01 | BT 01",
         "tx": 1,
-        "rx": 2
+        "rx": 2,
+        "distancia": ""
       },
       {
         "portaEquipamento": "0/3/2",
         "direcao": "YEX",
         "dgo": "01 | GABINETE SALA TX | FILA 01 | BT 01",
         "tx": 15,
-        "rx": 16
+        "rx": 16,
+        "distancia": ""
       }
     ]
   },
@@ -147,7 +162,8 @@
         "direcao": "NGP",
         "dgo": "02 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
-        "rx": 4
+        "rx": 4,
+        "distancia": ""
       }
     ]
   },
@@ -158,7 +174,8 @@
         "direcao": "JPG",
         "dgo": "02 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
-        "rx": 12
+        "rx": 12,
+        "distancia": ""
       }
     ]
   },
@@ -169,7 +186,8 @@
         "direcao": "BOA",
         "dgo": "01 | GABINETE DELTA | FILA UNICA | BT UNICO",
         "tx": 1,
-        "rx": 2
+        "rx": 2,
+        "distancia": ""
       }
     ]
   },
@@ -180,7 +198,8 @@
         "direcao": "ALA",
         "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
-        "rx": 8
+        "rx": 8,
+        "distancia": ""
       }
     ]
   }
