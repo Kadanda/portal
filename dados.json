@@ -1033,14 +1033,6 @@
     "I-BR-PB-JPA-HBH-HL5G-01": [
       {
         "portaEquipamento": "0/0/0/18",
-        "direcao": "ONA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
-        "tx": 5,
-        "rx": 6,
-        "distancia": 1756
-      },
-      {
-        "portaEquipamento": "0/0/0/18",
         "direcao": "DMA",
         "dgo": "01 | GABINETE BTS | FILA UNICA | BT UNICO",
         "tx": 11,
