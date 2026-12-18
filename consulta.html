@@ -8,486 +8,464 @@
 
 <style>
 :root {
-  --bg:#f3f6fb;
-  --card:#fff;
-  --navy:#101c35;
-  --text:#18243a;
-  --muted:#718096;
-  --line:#e7edf5;
-  --blue:#2864dc;
-  --blue-light:#edf3ff;
-  --green:#15966a;
-  --red:#dc2626;
-  --orange:#f59e0b;
-  --shadow:0 8px 30px rgba(24,42,75,.06);
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --navy: #101c35;
+  --text: #18243a;
+  --muted: #718096;
+  --line: #e2e8f0;
+  --primary: #2563eb;
+  --red: #dc2626;
+  --yellow: #eab308;
+  --green: #16a34a;
+  --blue: #2563eb;
+  --shadow: 0 8px 28px rgba(15, 35, 65, .07);
 }
 
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,"Segoe UI",Arial,sans-serif;
+* {
+  box-sizing: border-box;
 }
 
-header{
-  background:var(--navy);
-  color:white;
-  padding:24px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
-.brand{display:flex;align-items:center;gap:13px}
-
-.brand-icon{
-  width:44px;height:44px;border-radius:13px;
-  background:#2864dc;display:grid;place-items:center;
-  font-size:23px;
+header {
+  background: linear-gradient(120deg, #101c35, #1c3761);
+  color: white;
+  padding: 25px 5%;
 }
 
-.brand h1{font-size:19px;margin:0;letter-spacing:.4px}
-.brand p{color:#aab8d0;font-size:12px;margin:5px 0 0}
-
-.header-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.connection{font-size:12px;color:#b8c8df}
-
-.dot{
-  display:inline-block;width:8px;height:8px;
-  border-radius:50%;background:#24c78a;margin-right:6px;
+.header-content {
+  max-width: 1500px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
 
-button{
-  border:0;cursor:pointer;font-weight:600;
-  font-size:13px;border-radius:9px;padding:11px 16px;
-  transition:.2s;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
 }
 
-button:disabled{opacity:.6;cursor:wait}
-
-.refresh{background:#2864dc;color:white}
-.refresh:hover{background:#3978f4}
-
-main{width:min(1450px,92%);margin:30px auto 60px}
-
-.page-heading{
-  display:flex;justify-content:space-between;
-  align-items:end;gap:15px;margin-bottom:24px;flex-wrap:wrap;
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.13);
+  font-size: 23px;
 }
 
-.page-heading h2{font-size:25px;margin:0;letter-spacing:-.6px}
-.page-heading p{color:var(--muted);font-size:13px;margin:7px 0 0}
-.updated{font-size:12px;color:var(--muted)}
-
-.stats{
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:16px;margin-bottom:22px;
+.brand h1 {
+  font-size: 21px;
+  margin: 0;
 }
 
-.stat{
-  background:var(--card);border:1px solid var(--line);
-  border-radius:14px;padding:20px;box-shadow:var(--shadow);
+.brand p {
+  margin: 4px 0 0;
+  color: #b9c9e4;
+  font-size: 12px;
 }
 
-.stat-top{display:flex;align-items:center;justify-content:space-between}
-
-.stat-label{
-  color:var(--muted);font-size:12px;font-weight:600;
-  text-transform:uppercase;letter-spacing:.5px;
+.status {
+  font-size: 12px;
+  color: #cbd9ed;
 }
 
-.stat-icon{
-  width:34px;height:34px;border-radius:10px;
-  display:grid;place-items:center;background:var(--blue-light);
-  color:var(--blue);font-size:17px;
+main {
+  max-width: 1500px;
+  margin: 28px auto;
+  padding: 0 5%;
 }
 
-.stat-value{font-size:29px;font-weight:750;margin-top:12px;letter-spacing:-1px}
-.stat-sub{font-size:11px;color:var(--muted);margin-top:4px}
-
-.panel{
-  background:var(--card);border:1px solid var(--line);
-  border-radius:15px;box-shadow:var(--shadow);overflow:hidden;
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 23px;
 }
 
-.panel-header{
-  padding:20px 22px;border-bottom:1px solid var(--line);
-  display:flex;justify-content:space-between;
-  align-items:center;gap:15px;flex-wrap:wrap;
+.stat {
+  background: var(--card);
+  padding: 19px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
 }
 
-.panel-title{font-size:16px;font-weight:700}
-.panel-description{color:var(--muted);font-size:12px;margin-top:5px}
-.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-
-input,select{
-  height:40px;border:1px solid #dce4ef;border-radius:9px;
-  padding:0 12px;color:var(--text);background:#fff;
-  outline:none;font-size:12px;
+.stat-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
 }
 
-input{width:260px}
-select{min-width:150px}
-
-input:focus,select:focus{
-  border-color:var(--blue);
-  box-shadow:0 0 0 3px rgba(40,100,220,.1);
+.stat-value {
+  font-size: 27px;
+  font-weight: 800;
+  margin-top: 8px;
 }
 
-/* FILTRO DE INCOMPLETAS */
-
-.incomplete-filter{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  min-height:40px;
-  padding:0 12px;
-  border:1px solid #dce4ef;
-  border-radius:9px;
-  background:#fff;
-  color:#34445e;
-  font-size:12px;
-  font-weight:650;
-  white-space:nowrap;
-  cursor:pointer;
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: white;
+  padding: 17px;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  margin-bottom: 20px;
 }
 
-.incomplete-filter input{
-  width:16px;
-  height:16px;
-  margin:0;
-  padding:0;
-  accent-color:var(--blue);
-  cursor:pointer;
-  flex:0 0 auto;
+.search {
+  flex: 1;
+  min-width: 220px;
 }
 
-.table-wrap{width:100%;overflow-x:auto}
-
-table{width:100%;border-collapse:collapse;min-width:1050px}
-thead{background:#f8fafd}
-
-th{
-  color:#75839a;font-size:10px;text-transform:uppercase;
-  letter-spacing:.7px;text-align:left;padding:15px 17px;
-  font-weight:700;white-space:nowrap;
+input[type="search"],
+input[type="password"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
 }
 
-td{
-  padding:16px 17px;border-top:1px solid #edf1f6;
-  font-size:12px;vertical-align:middle;
+input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,.10);
 }
 
-tbody tr:hover{background:#f8faff}
-
-.site-tag{
-  display:inline-block;background:#edf3ff;color:#2864dc;
-  border-radius:6px;padding:5px 8px;font-weight:800;font-size:11px;
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.equipment{
-  font-weight:650;color:#243653;max-width:220px;overflow-wrap:anywhere;
+.filter input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--primary);
 }
 
-.port{
-  font-family:Consolas,monospace;font-weight:700;
-  color:#34445e;white-space:nowrap;
+button {
+  border: 0;
+  cursor: pointer;
+  border-radius: 9px;
+  padding: 11px 15px;
+  font-weight: 700;
+  font-size: 13px;
 }
 
-.direction{
-  display:inline-block;background:#ebe0e0;color:#861616;
-  border-radius:20px;padding:5px 9px;font-weight:700;font-size:10px;
+.btn-primary {
+  color: white;
+  background: var(--primary);
 }
 
-.dgo{max-width:250px;color:#64748b;line-height:1.5}
-.signal{font-family:Consolas,monospace;font-weight:700;color:#34445e;white-space:nowrap}
-
-.distance{
-  display:inline-block;background:#eaf8f1;color:#13845c;
-  border:1px solid #cceede;padding:5px 9px;border-radius:7px;
-  font-weight:750;font-family:Consolas,monospace;white-space:nowrap;
+.btn-light {
+  color: var(--text);
+  background: #edf2f8;
 }
 
-.distance-empty{color:#a0aaba;font-weight:500}
-
-.empty,.loading,.error{
-  text-align:center;padding:55px 20px;color:var(--muted);font-size:13px;
+.btn-danger {
+  color: white;
+  background: #dc2626;
 }
 
-.error{color:#c24141}
-.footer{text-align:center;color:#94a0b2;font-size:11px;margin-top:20px}
-
-.breadcrumbs{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  margin:0 0 16px;color:var(--muted);font-size:12px;
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: center;
+  margin: 18px 2px 22px;
+  font-size: 12px;
+  color: var(--muted);
 }
 
-.breadcrumbs button{
-  background:transparent;color:var(--blue);
-  padding:4px 2px;font-size:12px;
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.breadcrumbs button.current{color:var(--text);cursor:default}
-
-/* CARDS DOS SITES */
-
-.cards-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
-  gap:14px;
-  padding:20px;
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
 }
 
-.nav-card{
-  --site-color:#2864dc;
-  width:100%;
-  text-align:left;
-  background:#fff;
-  border:1px solid var(--line);
-  border-left:4px solid var(--site-color);
-  border-radius:13px;
-  padding:18px;
-  display:flex;
-  align-items:center;
-  gap:14px;
-  color:var(--text);
-  box-shadow:0 3px 12px rgba(24,42,75,.035);
-  transition:.18s;
+.sites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
 }
 
-.nav-card:hover{
-  border-color:var(--site-color);
-  transform:translateY(-2px);
-  box-shadow:var(--shadow);
+.site-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 19px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: .2s;
+  position: relative;
+  overflow: hidden;
 }
 
-.nav-icon{
-  width:42px;height:42px;flex:0 0 42px;
-  border-radius:11px;
-  background:var(--site-bg);
-  color:var(--site-color);
-  display:grid;place-items:center;font-size:20px;
+.site-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(15,35,65,.12);
 }
 
-.nav-card strong{display:block;font-size:13px;overflow-wrap:anywhere}
-.nav-card small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-
-.nav-arrow{margin-left:auto;color:#94a3b8;font-size:20px}
-
-.site-progress{
-  height:6px;
-  width:100%;
-  background:#edf1f6;
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:12px;
+.site-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--site-color);
 }
 
-.site-progress-fill{
-  height:100%;
-  border-radius:20px;
-  transition:width .3s ease;
+.site-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.site-percent{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  margin-top:8px;
-  font-size:11px;
+.site-name {
+  font-size: 20px;
+  font-weight: 800;
 }
 
-.site-percent strong{
-  font-size:12px;
+.site-percent {
+  font-size: 21px;
+  font-weight: 800;
 }
 
-.site-percent span{
-  color:var(--muted);
+.site-description {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 9px 0 15px;
 }
 
-/* LEGENDA DE CORES */
-
-.site-legend{
-  padding:16px 20px 0;
-  display:flex;
-  align-items:center;
-  gap:16px;
-  flex-wrap:wrap;
+.progress {
+  height: 8px;
+  background: #edf1f6;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
-.legend-title{
-  font-size:11px;
-  font-weight:750;
-  color:#52627a;
+.progress-bar {
+  height: 100%;
+  border-radius: 20px;
+  background: var(--site-color);
+  transition: width .3s;
 }
 
-.legend-item{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  font-size:11px;
-  color:#64748b;
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 14px;
+  font-size: 11px;
+  color: var(--muted);
 }
 
-.legend-dot{
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  display:inline-block;
+.detail {
+  display: none;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
-.legend-gradient{
-  width:110px;
-  height:8px;
-  border-radius:20px;
-  background:linear-gradient(
-    to right,
-    #dc2626 0%,
-    #f59e0b 50%,
-    #16a34a 100%
-  );
+.detail-header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
 }
 
-/* RESUMO */
-
-.detail-summary{
-  display:flex;gap:10px;flex-wrap:wrap;padding:16px 20px 0;
+.detail-header h2 {
+  margin: 0;
+  font-size: 20px;
 }
 
-.detail-summary[hidden]{display:none!important}
-
-.summary-chip{
-  background:#f4f7fc;border:1px solid var(--line);
-  padding:8px 11px;border-radius:8px;font-size:11px;color:#52627a;
+.detail-header p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.summary-chip b{color:var(--text)}
-
-.equipment-group{
-  margin:18px 20px 22px;border:1px solid var(--line);
-  border-radius:12px;overflow:hidden;background:#fff;
+.table-wrap {
+  overflow-x: auto;
 }
 
-.equipment-group-heading{
-  display:flex;align-items:center;gap:12px;
-  padding:15px 18px;background:#f8fafd;
-  border-bottom:1px solid var(--line);
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 850px;
 }
 
-.equipment-group-icon{
-  width:36px;height:36px;display:grid;place-items:center;
-  border-radius:9px;background:var(--blue-light);
-  color:var(--blue);font-size:18px;
+th {
+  background: #f7f9fc;
+  color: #64748b;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  text-align: left;
+  padding: 14px 13px;
+  white-space: nowrap;
 }
 
-.equipment-group-heading h3{margin:0;color:#243653;font-size:14px}
-.equipment-group-heading p{margin:4px 0 0;color:var(--muted);font-size:11px}
-
-.ports-table{min-width:1050px}
-.equipment-group .table-wrap{overflow-x:auto}
-.equipment-group td{padding-top:13px;padding-bottom:13px}
-.equipment-group tbody tr:last-child td{border-bottom:0}
-
-.delete-btn{
-  background:#fff0f0;
-  color:#dc2626;
-  border:1px solid #fecaca;
-  padding:8px 11px;
-  border-radius:7px;
-  font-size:11px;
-  font-weight:800;
-  white-space:nowrap;
+td {
+  padding: 13px;
+  border-top: 1px solid #edf1f6;
+  font-size: 12px;
+  vertical-align: middle;
 }
 
-.delete-btn:hover{background:#dc2626;color:white}
-.delete-btn:disabled{opacity:.5;cursor:wait}
-
-.modal-overlay{
-  position:fixed;inset:0;background:rgba(10,20,40,.65);
-  display:none;align-items:center;justify-content:center;
-  padding:20px;z-index:9999;
+tr:hover td {
+  background: #fafcff;
 }
 
-.modal-overlay.active{display:flex}
-
-.modal{
-  background:white;width:100%;max-width:420px;
-  border-radius:16px;padding:25px;
-  box-shadow:0 20px 70px #0004;
-  animation:entrada .2s ease;
+.incomplete-row td {
+  background: #fffafa;
 }
 
-@keyframes entrada{
-  from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:translateY(0)}
+.value-empty {
+  color: #dc2626;
+  font-weight: 700;
 }
 
-.modal-icon{
-  width:48px;height:48px;border-radius:13px;
-  display:grid;place-items:center;background:#fff0f0;
-  color:#dc2626;font-size:24px;margin-bottom:16px;
+.value-ok {
+  color: #15803d;
 }
 
-.modal h3{margin:0 0 9px;font-size:18px;color:#17243a}
-.modal p{font-size:13px;color:#718096;line-height:1.6}
-
-.modal-info{
-  background:#f6f8fc;border:1px solid #e7edf5;
-  border-radius:10px;padding:13px;margin:15px 0;
-  font-size:12px;line-height:1.9;overflow-wrap:anywhere;
+.badge {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
 }
 
-.modal-info strong{color:#243653}
-
-.modal-buttons{display:flex;gap:10px;margin-top:20px}
-.modal-buttons button{flex:1}
-
-.cancel-btn{background:#edf1f7;color:#34445e}
-.confirm-delete{background:#dc2626;color:white}
-.confirm-delete:hover{background:#b91c1c}
-
-#deleteKey{
-  width:100%;margin-top:10px;height:43px;
-  border:1px solid #dce4ef;border-radius:9px;padding:0 12px;
+.badge-ok {
+  background: #dcfce7;
+  color: #166534;
 }
 
-.toast{
-  position:fixed;bottom:25px;right:25px;z-index:10000;
-  background:#17243a;color:white;padding:15px 20px;
-  border-radius:10px;box-shadow:0 8px 30px #0003;
-  font-size:13px;max-width:calc(100% - 40px);
-  display:none;
+.badge-incomplete {
+  background: #fee2e2;
+  color: #991b1b;
 }
 
-.toast.active{display:block}
-.toast.success{background:#087b55}
-.toast.error{background:#b91c1c}
-
-@media(max-width:850px){
-  .cards-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));padding:14px}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .panel-header{align-items:stretch}
-  .filters{width:100%}
-  input[type="search"]{flex:1;min-width:180px}
+.action-delete {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 7px 10px;
 }
 
-@media(max-width:480px){
-  header{padding:18px 4%}
-  main{width:94%;margin-top:22px}
-  .stats{gap:10px}
-  .stat{padding:14px}
-  .stat-value{font-size:24px}
-  .page-heading h2{font-size:21px}
-  .header-right{width:100%;justify-content:space-between}
-  .modal{padding:20px}
-  .toast{right:15px;bottom:15px}
-  .incomplete-filter{width:100%}
-  .site-legend{gap:10px}
+.empty {
+  padding: 45px 20px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.back-button {
+  margin-bottom: 15px;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(8,18,35,.65);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 390px;
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.modal-box h3 {
+  margin: 0 0 8px;
+}
+
+.modal-box p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.loading,
+.error-message {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.error-message {
+  color: #b91c1c;
+}
+
+@media(max-width: 700px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  header {
+    padding: 20px 5%;
+  }
+
+  main {
+    margin-top: 18px;
+  }
+
+  .toolbar {
+    align-items: stretch;
+  }
+
+  .search {
+    min-width: 100%;
+  }
 }
 </style>
 </head>
@@ -495,224 +473,150 @@ tbody tr:hover{background:#f8faff}
 <body>
 
 <header>
-  <div class="brand">
-    <div class="brand-icon">⌁</div>
-    <div>
-      <h1>OPTICAL NETWORK</h1>
-      <p>GERENCIAMENTO DE ENLACES ÓPTICOS</p>
+  <div class="header-content">
+    <div class="brand">
+      <div class="brand-icon">◈</div>
+      <div>
+        <h1>Optical Network</h1>
+        <p>Gerenciamento e consulta de enlaces ópticos</p>
+      </div>
     </div>
-  </div>
-
-  <div class="header-right">
-    <span class="connection" id="connection">
-      <span class="dot"></span> Conectando ao GitHub
-    </span>
-    <button class="refresh" id="refreshBtn" onclick="carregarDados()">
-      ↻ Atualizar dados
-    </button>
+    <div class="status" id="status">Conectando ao banco de dados...</div>
   </div>
 </header>
 
 <main>
 
-  <div class="page-heading">
-    <div>
-      <h2>Painel de enlaces</h2>
-      <p>Visualização, consulta e gerenciamento dos registros de conectividade óptica.</p>
-    </div>
-    <div class="updated" id="updated">Aguardando dados...</div>
-  </div>
-
   <section class="stats">
-
     <div class="stat">
-      <div class="stat-top">
-        <span class="stat-label">Total de enlaces</span>
-        <span class="stat-icon">⌁</span>
-      </div>
-      <div class="stat-value" id="totalEnlaces">—</div>
-      <div class="stat-sub">Registros cadastrados</div>
+      <div class="stat-label">Sites cadastrados</div>
+      <div class="stat-value" id="totalSites">0</div>
     </div>
-
     <div class="stat">
-      <div class="stat-top">
-        <span class="stat-label">Sites</span>
-        <span class="stat-icon">⌖</span>
-      </div>
-      <div class="stat-value" id="totalSites">—</div>
-      <div class="stat-sub">Localidades cadastradas</div>
+      <div class="stat-label">Total de portas</div>
+      <div class="stat-value" id="totalPortas">0</div>
     </div>
-
     <div class="stat">
-      <div class="stat-top">
-        <span class="stat-label">Equipamentos</span>
-        <span class="stat-icon">▣</span>
-      </div>
-      <div class="stat-value" id="totalEquip">—</div>
-      <div class="stat-sub">Equipamentos identificados</div>
+      <div class="stat-label">Portas completas</div>
+      <div class="stat-value" id="portasCompletas">0</div>
     </div>
-
     <div class="stat">
-      <div class="stat-top">
-        <span class="stat-label">Direções</span>
-        <span class="stat-icon">⇄</span>
-      </div>
-      <div class="stat-value" id="totalDirecoes">—</div>
-      <div class="stat-sub">Destinos distintos</div>
+      <div class="stat-label">Portas incompletas</div>
+      <div class="stat-value" id="portasIncompletas">0</div>
     </div>
-
   </section>
 
-  <div class="breadcrumbs" id="breadcrumbs" aria-label="Navegação">
-    <button class="current" type="button" data-level="sites">Todos os sites</button>
+  <section class="toolbar" id="toolbar">
+    <div class="search">
+      <input
+        type="search"
+        id="pesquisa"
+        placeholder="Pesquisar site, equipamento, porta, DGO..."
+      >
+    </div>
+
+    <label class="filter">
+      <input type="checkbox" id="somenteIncompletas">
+      Somente portas incompletas
+    </label>
+
+    <button class="btn-primary" onclick="carregarDados()">
+      ↻ Atualizar
+    </button>
+  </section>
+
+  <div class="legend">
+    <strong>Preenchimento:</strong>
+    <span class="legend-item"><span class="dot" style="background:#dc2626"></span> 0%–50%</span>
+    <span class="legend-item"><span class="dot" style="background:#eab308"></span> 51%–69%</span>
+    <span class="legend-item"><span class="dot" style="background:#16a34a"></span> 70%–99%</span>
+    <span class="legend-item"><span class="dot" style="background:#2563eb"></span> 100%</span>
   </div>
 
-  <section class="panel">
+  <section id="sitesView">
+    <div class="sites-grid" id="sitesGrid">
+      <div class="loading">Carregando sites...</div>
+    </div>
+  </section>
 
-    <div class="panel-header">
+  <section id="detailView" class="detail">
+    <div class="detail-header">
       <div>
-        <div class="panel-title" id="panelTitle">Sites cadastrados</div>
-        <div class="panel-description" id="panelDescription">
-          Selecione um site para consultar seus equipamentos e portas.
-        </div>
+        <h2 id="detailTitle">Site</h2>
+        <p id="detailSubtitle"></p>
       </div>
-
-      <div class="filters">
-        <input type="search" id="search" placeholder="⌕ Pesquisar...">
-
-        <label class="incomplete-filter" for="onlyIncomplete">
-          <input type="checkbox" id="onlyIncomplete">
-          Somente portas incompletas
-        </label>
-      </div>
+      <button class="btn-light" onclick="voltarSites()">← Voltar aos sites</button>
     </div>
 
-    <div id="detailSummary" class="detail-summary" hidden></div>
-
-    <div id="tableBody">
-      <div class="loading">Carregando registros...</div>
+    <div class="toolbar" style="margin:0;border:0;box-shadow:none;border-radius:0">
+      <div class="search">
+        <input
+          type="search"
+          id="pesquisaPorta"
+          placeholder="Pesquisar nesta lista..."
+        >
+      </div>
+      <label class="filter">
+        <input type="checkbox" id="somenteIncompletasDetalhe">
+        Somente incompletas
+      </label>
     </div>
 
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Equipamento</th>
+            <th>Porta</th>
+            <th>Direção</th>
+            <th>DGO</th>
+            <th>TX</th>
+            <th>RX</th>
+            <th>Distância</th>
+            <th>Status</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="tabelaPortas"></tbody>
+      </table>
+    </div>
   </section>
-
-  <div class="footer">
-    OPTICAL NETWORK · Consulta e gerenciamento integrados ao GitHub
-  </div>
 
 </main>
 
-<!-- MODAL DE EXCLUSÃO -->
-
-<div class="modal-overlay" id="deleteModal">
-  <div class="modal">
-
-    <div class="modal-icon">⚠</div>
-
-    <h3>Excluir enlace?</h3>
-
-    <p>
-      Você está prestes a remover permanentemente este registro do inventário.
-      Esta ação não poderá ser desfeita.
-    </p>
-
-    <div class="modal-info" id="deleteInfo"></div>
-
-    <label for="deleteKey" style="font-size:12px;font-weight:700;color:#34445e">
-      CÓDIGO DE AUTORIZAÇÃO
-    </label>
-
-    <input
-      type="password"
-      id="deleteKey"
-      placeholder="Informe o código de acesso"
-      autocomplete="off"
-    >
-
-    <div class="modal-buttons">
-      <button class="cancel-btn" id="cancelDelete" type="button">
-        CANCELAR
-      </button>
-
-      <button class="confirm-delete" id="confirmDelete" type="button">
-        EXCLUIR AGORA
-      </button>
+<div class="modal" id="modalAutorizacao">
+  <div class="modal-box">
+    <h3>Autorização necessária</h3>
+    <p>Informe a chave de autorização para excluir este registro.</p>
+    <input type="password" id="chaveAutorizacao" placeholder="Chave de autorização">
+    <div class="modal-actions">
+      <button class="btn-light" onclick="fecharModal()">Cancelar</button>
+      <button class="btn-danger" onclick="confirmarExclusao()">Excluir</button>
     </div>
-
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
-
 <script>
-"use strict";
+const URL_DADOS =
+  "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
 
-const JSON_URL =
-"https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
+const URL_WORKER =
+  "https://cadastro-json.somosmugiwara.workers.dev/registro";
 
-const API_URL =
-"https://cadastro-json.somosmugiwara.workers.dev";
+let dados = {};
+let siteAtual = "";
+let registroExcluir = null;
+let chaveAtual = "";
 
-let todosRegistros = [];
-let siteSelecionado = null;
-let equipamentoSelecionado = null;
-let registroParaExcluir = null;
-let excluindo = false;
-
-/* ORDENAÇÃO ALFANUMÉRICA */
-
-const comparadorAlfanumerico = new Intl.Collator("pt-BR", {
-  numeric:true,
-  sensitivity:"base"
-});
-
-function ordenarAlfanumerico(a,b) {
-  return comparadorAlfanumerico.compare(
-    String(a ?? ""),
-    String(b ?? "")
-  );
+function valorVazio(valor) {
+  return valor === null ||
+         valor === undefined ||
+         String(valor).trim() === "";
 }
-
-/* UTILITÁRIOS */
-
-function escapar(valor) {
-  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[caractere]);
-}
-
-function mostrarToast(mensagem,tipo="success") {
-  const toast = document.getElementById("toast");
-
-  toast.textContent = mensagem;
-  toast.className = "toast active " + tipo;
-
-  clearTimeout(window.toastTimer);
-
-  window.toastTimer = setTimeout(() => {
-    toast.className = "toast";
-  },4500);
-}
-
-/* VERIFICA SE UM CAMPO ESTÁ VAZIO */
-
-function campoVazio(valor) {
-  return (
-    valor === null ||
-    valor === undefined ||
-    String(valor).trim() === ""
-  );
-}
-
-/* VERIFICA SE A PORTA ESTÁ INCOMPLETA */
 
 function registroIncompleto(item) {
-
-  const camposObrigatorios = [
-    item.porta,
+  const campos = [
+    item.portaEquipamento,
     item.direcao,
     item.dgo,
     item.tx,
@@ -720,850 +624,464 @@ function registroIncompleto(item) {
     item.distancia
   ];
 
-  return camposObrigatorios.some(campoVazio);
+  return campos.some(valorVazio);
 }
 
-/* CALCULA O PERCENTUAL DE PREENCHIMENTO DO SITE */
+function percentualSite(site) {
+  const equipamentos = dados[site] || {};
+  let total = 0;
+  let completos = 0;
 
-function calcularPercentualSite(site) {
+  Object.values(equipamentos).forEach(lista => {
+    if (!Array.isArray(lista)) return;
 
-  const registros = todosRegistros.filter(
-    item => item.site === site
-  );
+    lista.forEach(item => {
+      total++;
+      if (!registroIncompleto(item)) completos++;
+    });
+  });
 
-  if (!registros.length) return 0;
+  if (total === 0) return 0;
 
-  const completos = registros.filter(
-    item => !registroIncompleto(item)
-  ).length;
-
-  return Math.round((completos / registros.length) * 100);
+  return Math.round((completos / total) * 100);
 }
-
-/* GERA COR GRADUAL: VERMELHO -> LARANJA -> VERDE */
 
 function corPorPercentual(percentual) {
-
-  const vermelho = [220, 38, 38];   // 0%
-  const laranja = [245, 158, 11];   // 50%
-  const verde = [22, 163, 74];      // 100%
-
-  let inicio, fim, proporcao;
-
-  if (percentual <= 50) {
-    inicio = vermelho;
-    fim = laranja;
-    proporcao = percentual / 50;
-  } else {
-    inicio = laranja;
-    fim = verde;
-    proporcao = (percentual - 50) / 50;
-  }
-
-  const rgb = inicio.map((valor,index) =>
-    Math.round(valor + (fim[index] - valor) * proporcao)
-  );
-
-  return "#" + rgb.map(valor =>
-    valor.toString(16).padStart(2,"0")
-  ).join("");
+  if (percentual <= 50) return "#dc2626";
+  if (percentual < 70) return "#eab308";
+  if (percentual < 100) return "#16a34a";
+  return "#2563eb";
 }
 
-/* CARREGAMENTO */
+function corFundo(percentual) {
+  if (percentual <= 50) return "#fff0f0";
+  if (percentual < 70) return "#fffbea";
+  if (percentual < 100) return "#e9f8ef";
+  return "#edf3ff";
+}
+
+function obterEstatisticas() {
+  let sites = Object.keys(dados).length;
+  let total = 0;
+  let completos = 0;
+  let incompletos = 0;
+
+  Object.values(dados).forEach(equipamentos => {
+    Object.values(equipamentos || {}).forEach(lista => {
+      if (!Array.isArray(lista)) return;
+
+      lista.forEach(item => {
+        total++;
+
+        if (registroIncompleto(item)) {
+          incompletos++;
+        } else {
+          completos++;
+        }
+      });
+    });
+  });
+
+  document.getElementById("totalSites").textContent = sites;
+  document.getElementById("totalPortas").textContent = total;
+  document.getElementById("portasCompletas").textContent = completos;
+  document.getElementById("portasIncompletas").textContent = incompletos;
+}
 
 async function carregarDados() {
+  const status = document.getElementById("status");
+  const grid = document.getElementById("sitesGrid");
 
-  const btn = document.getElementById("refreshBtn");
-  const body = document.getElementById("tableBody");
-  const connection = document.getElementById("connection");
-
-  btn.disabled = true;
-  btn.textContent = "Carregando...";
+  status.textContent = "Atualizando dados...";
 
   try {
-
-    const resposta = await fetch(
-      JSON_URL + "?t=" + Date.now(),
-      {cache:"no-store"}
-    );
+    const resposta = await fetch(URL_DADOS + "?t=" + Date.now(), {
+      cache: "no-store"
+    });
 
     if (!resposta.ok) {
-      throw new Error("Não foi possível acessar o arquivo dados.json.");
+      throw new Error("Não foi possível consultar o arquivo dados.json.");
     }
 
-    const dados = await resposta.json();
+    dados = await resposta.json();
 
     if (!dados || typeof dados !== "object" || Array.isArray(dados)) {
       throw new Error("Formato do arquivo JSON inválido.");
     }
 
-    todosRegistros = [];
+    obterEstatisticas();
+    renderizarSites();
 
-    Object.entries(dados).forEach(([site,equipamentos]) => {
-
-      if (
-        !equipamentos ||
-        typeof equipamentos !== "object" ||
-        Array.isArray(equipamentos)
-      ) return;
-
-      Object.entries(equipamentos).forEach(([equipamento,registros]) => {
-
-        if (!Array.isArray(registros)) return;
-
-        registros.forEach((registro,indice) => {
-
-          if (!registro || typeof registro !== "object") return;
-
-          todosRegistros.push({
-            site,
-            equipamento,
-            indice,
-            porta:registro.portaEquipamento ?? "",
-            direcao:registro.direcao ?? "",
-            dgo:registro.dgo ?? "",
-            tx:registro.tx ?? "",
-            rx:registro.rx ?? "",
-            distancia:registro.distancia ?? ""
-          });
-
-        });
-
-      });
-
-    });
-
-    const sites = [...new Set(todosRegistros.map(x => x.site))];
-
-    if (siteSelecionado && !sites.includes(siteSelecionado)) {
-      siteSelecionado = null;
-      equipamentoSelecionado = null;
+    if (siteAtual && dados[siteAtual]) {
+      renderizarTabela();
     }
 
-    if (
-      siteSelecionado &&
-      equipamentoSelecionado &&
-      !todosRegistros.some(x =>
-        x.site === siteSelecionado &&
-        x.equipamento === equipamentoSelecionado
-      )
-    ) {
-      equipamentoSelecionado = null;
-    }
-
-    atualizarIndicadores();
-    renderizarTabela();
-
-    connection.innerHTML =
-      '<span class="dot"></span> Conectado ao GitHub';
-
-    document.getElementById("updated").textContent =
-      "Última atualização: " + new Date().toLocaleString("pt-BR");
+    status.textContent = "● Dados atualizados";
 
   } catch (erro) {
-
-    body.innerHTML =
-      `<div class="error">${escapar(erro.message)}</div>`;
-
-    connection.textContent = "● Erro de conexão";
-
-    document.getElementById("updated").textContent =
-      "Falha ao atualizar os dados.";
-
-  } finally {
-
-    btn.disabled = false;
-    btn.textContent = "↻ Atualizar dados";
-
+    console.error(erro);
+    status.textContent = "Falha na atualização";
+    grid.innerHTML =
+      '<div class="error-message">' + escaparHTML(erro.message) + '</div>';
   }
 }
 
-/* INDICADORES */
+function escaparHTML(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[caractere]);
+}
 
-function atualizarIndicadores() {
+function renderizarSites() {
+  const grid = document.getElementById("sitesGrid");
+  const pesquisa = document.getElementById("pesquisa").value
+    .trim().toLowerCase();
 
-  const sites = new Set(todosRegistros.map(x => x.site));
+  const filtrarIncompletas =
+    document.getElementById("somenteIncompletas").checked;
 
-  const equipamentos = new Set(
-    todosRegistros.map(x => x.site + "|" + x.equipamento)
+  const sites = Object.keys(dados).sort((a, b) =>
+    a.localeCompare(b, "pt-BR", { numeric: true, sensitivity: "base" })
   );
 
-  const direcoes = new Set(
-    todosRegistros
-      .map(x => String(x.direcao).trim())
-      .filter(Boolean)
-  );
+  const filtrados = sites.filter(site => {
+    const percentual = percentualSite(site);
 
-  document.getElementById("totalEnlaces").textContent =
-    todosRegistros.length;
-
-  document.getElementById("totalSites").textContent =
-    sites.size;
-
-  document.getElementById("totalEquip").textContent =
-    equipamentos.size;
-
-  document.getElementById("totalDirecoes").textContent =
-    direcoes.size;
-}
-
-/* DISTÂNCIA */
-
-function formatarDistancia(valor) {
-
-  if (campoVazio(valor)) {
-    return '<span class="distance-empty">—</span>';
-  }
-
-  const numero = Number(valor);
-
-  if (!Number.isFinite(numero)) {
-    return '<span class="distance-empty">—</span>';
-  }
-
-  return `<span class="distance">${numero.toLocaleString("pt-BR",{
-    minimumFractionDigits:0,
-    maximumFractionDigits:3
-  })} km</span>`;
-}
-
-/* RENDERIZAÇÃO */
-
-function renderizarTabela() {
-
-  const body = document.getElementById("tableBody");
-
-  const busca = document.getElementById("search")
-    .value.trim().toLocaleLowerCase("pt-BR");
-
-  const somenteIncompletas =
-    document.getElementById("onlyIncomplete").checked;
-
-  const resumo = document.getElementById("detailSummary");
-  const titulo = document.getElementById("panelTitle");
-  const descricao = document.getElementById("panelDescription");
-  const breadcrumbs = document.getElementById("breadcrumbs");
-
-  resumo.hidden = true;
-
-  /* TELA DE SITES */
-
-  if (!siteSelecionado) {
-
-    titulo.textContent = "Sites cadastrados";
-
-    descricao.textContent = somenteIncompletas
-      ? "Exibindo somente sites que possuem portas com dados incompletos."
-      : "Selecione um site para consultar seus equipamentos e portas.";
-
-    breadcrumbs.innerHTML =
-      '<button class="current" type="button" data-level="sites">Todos os sites</button>';
-
-    const sites = [...new Set(todosRegistros.map(x => x.site))]
-      .sort(ordenarAlfanumerico);
-
-    /* FILTRA OS SITES COM PORTAS INCOMPLETAS */
-
-    const filtrados = sites.filter(site => {
-
-      const registrosSite = todosRegistros.filter(
-        item => item.site === site
-      );
-
-      /* Se o filtro estiver ativo, exige ao menos uma porta incompleta */
-      if (
-        somenteIncompletas &&
-        !registrosSite.some(registroIncompleto)
-      ) {
-        return false;
-      }
-
-      return String(site)
-        .toLocaleLowerCase("pt-BR")
-        .includes(busca);
-
-    });
-
-    if (!filtrados.length) {
-
-      body.innerHTML = somenteIncompletas
-        ? '<div class="empty">Nenhum site possui portas com dados incompletos.</div>'
-        : '<div class="empty">Nenhum site encontrado.</div>';
-
-      return;
+    if (filtrarIncompletas && percentual === 100) {
+      return false;
     }
 
-    /* LEGENDA E CARDS DOS SITES */
+    if (pesquisa && !site.toLowerCase().includes(pesquisa)) {
+      return false;
+    }
 
-    body.innerHTML = `
+    return true;
+  });
 
-      <div class="site-legend">
-
-        <span class="legend-title">PREENCHIMENTO DOS SITES:</span>
-
-        <span class="legend-item">
-          <span class="legend-dot" style="background:#dc2626"></span>
-          0%
-        </span>
-
-        <span class="legend-item">
-          <span class="legend-dot" style="background:#f59e0b"></span>
-          50%
-        </span>
-
-        <span class="legend-gradient"></span>
-
-        <span class="legend-item">
-          <span class="legend-dot" style="background:#16a34a"></span>
-          100%
-        </span>
-
-      </div>
-
-      <div class="cards-grid">
-
-        ${filtrados.map(site => {
-
-          const regs = todosRegistros.filter(x => x.site === site);
-
-          const equips = new Set(
-            regs.map(x => x.equipamento)
-          ).size;
-
-          const incompletas = regs.filter(
-            registroIncompleto
-          ).length;
-
-          const completas = regs.length - incompletas;
-
-          const percentual = calcularPercentualSite(site);
-          const cor = corPorPercentual(percentual);
-
-          const corFundo = percentual === 100
-            ? "#e9f8ef"
-            : percentual === 0
-              ? "#fff0f0"
-              : "#fff7e8";
-
-          return `
-
-            <button
-              class="nav-card"
-              type="button"
-              data-site="${escapar(site)}"
-              style="
-                --site-color:${cor};
-                --site-bg:${corFundo};
-              "
-            >
-
-              <span class="nav-icon">⌖</span>
-
-              <span style="flex:1;min-width:0">
-
-                <strong>${escapar(site)}</strong>
-
-                <small>
-                  ${equips} equipamento(s) · ${regs.length} porta(s)
-                </small>
-
-                <span class="site-progress">
-                  <span
-                    class="site-progress-fill"
-                    style="
-                      display:block;
-                      width:${percentual}%;
-                      background:${cor};
-                    "
-                  ></span>
-                </span>
-
-                <span class="site-percent">
-
-                  <strong style="color:${cor}">
-                    ${percentual}% preenchido
-                  </strong>
-
-                  <span>
-                    ${completas}/${regs.length} completas
-                  </span>
-
-                </span>
-
-                <small>
-                  ${incompletas} porta(s) incompleta(s)
-                </small>
-
-              </span>
-
-              <span class="nav-arrow">›</span>
-
-            </button>
-
-          `;
-
-        }).join("")}
-
-      </div>
-
-    `;
-
+  if (!filtrados.length) {
+    grid.innerHTML = '<div class="empty">Nenhum site encontrado.</div>';
     return;
   }
 
-  /* TELA DO SITE */
+  grid.innerHTML = filtrados.map(site => {
+    const percentual = percentualSite(site);
+    const cor = corPorPercentual(percentual);
+    const equipamentos = dados[site] || {};
 
-  const registrosSite = todosRegistros.filter(
-    x => x.site === siteSelecionado
-  );
+    let total = 0;
+    let completos = 0;
+    let incompletos = 0;
 
-  titulo.textContent =
-    "Equipamentos e portas — " + siteSelecionado;
+    Object.values(equipamentos).forEach(lista => {
+      if (!Array.isArray(lista)) return;
 
-  descricao.textContent =
-    somenteIncompletas
-      ? "Exibindo somente portas com dados incompletos deste site."
-      : "Consulte, pesquise e exclua individualmente os enlaces deste site.";
+      lista.forEach(item => {
+        total++;
 
-  breadcrumbs.innerHTML = `
-    <button type="button" data-level="sites">Todos os sites</button>
-    <span>›</span>
-    <button class="current" type="button" data-level="selected-site">
-      ${escapar(siteSelecionado)}
-    </button>
-  `;
-
-  /* EQUIPAMENTOS EM ORDEM ALFANUMÉRICA */
-
-  const equipamentos = [...new Set(
-    registrosSite.map(x => x.equipamento)
-  )].sort(ordenarAlfanumerico);
-
-  /* PORTAS FILTRADAS E ORDENADAS */
-
-  const equipamentosComPortas = equipamentos.map(equipamento => {
-
-    const portas = registrosSite.filter(
-      x => x.equipamento === equipamento
-    );
-
-    const filtradas = portas
-      .filter(item => {
-
-        /* FILTRO DE INCOMPLETAS */
-
-        if (
-          somenteIncompletas &&
-          !registroIncompleto(item)
-        ) {
-          return false;
+        if (registroIncompleto(item)) {
+          incompletos++;
+        } else {
+          completos++;
         }
+      });
+    });
 
-        /* PESQUISA */
+    return `
+      <article class="site-card"
+        style="--site-color:${cor}"
+        onclick="abrirSite('${escaparJS(site)}')">
 
-        const texto = [
-          equipamento,
-          item.porta,
-          item.direcao,
-          item.dgo,
-          item.tx,
-          item.rx,
-          item.distancia
-        ].join(" ").toLocaleLowerCase("pt-BR");
-
-        return texto.includes(busca);
-
-      })
-      .sort((a,b) =>
-        ordenarAlfanumerico(a.porta,b.porta)
-      );
-
-    return {
-      equipamento,
-      portas:filtradas,
-      total:portas.length
-    };
-
-  }).filter(grupo => grupo.portas.length);
-
-  const totalPortas = registrosSite.length;
-  const totalEquipamentos = equipamentos.length;
-
-  const totalIncompletas = registrosSite.filter(
-    registroIncompleto
-  ).length;
-
-  const totalCompletas = totalPortas - totalIncompletas;
-
-  const percentualSite = calcularPercentualSite(siteSelecionado);
-  const corSite = corPorPercentual(percentualSite);
-
-  const totalExibidas = equipamentosComPortas.reduce(
-    (soma,grupo) => soma + grupo.portas.length,
-    0
-  );
-
-  /* RESUMO DO SITE */
-
-  resumo.hidden = false;
-
-  resumo.innerHTML = `
-
-    <span class="summary-chip">
-      SITE: <b>${escapar(siteSelecionado)}</b>
-    </span>
-
-    <span class="summary-chip">
-      PREENCHIMENTO:
-      <b style="color:${corSite}">${percentualSite}%</b>
-    </span>
-
-    <span class="summary-chip">
-      EQUIPAMENTOS: <b>${totalEquipamentos}</b>
-    </span>
-
-    <span class="summary-chip">
-      PORTAS: <b>${totalPortas}</b>
-    </span>
-
-    <span class="summary-chip">
-      COMPLETAS:
-      <b style="color:#15966a">${totalCompletas}</b>
-    </span>
-
-    <span class="summary-chip">
-      INCOMPLETAS:
-      <b style="color:#dc2626">${totalIncompletas}</b>
-    </span>
-
-    ${(somenteIncompletas || busca) ? `
-      <span class="summary-chip">
-        EXIBIDAS: <b>${totalExibidas}</b>
-      </span>
-    ` : ""}
-
-  `;
-
-  if (!equipamentosComPortas.length) {
-
-    body.innerHTML = somenteIncompletas
-      ? '<div class="empty">Nenhuma porta com dados incompletos encontrada neste site.</div>'
-      : '<div class="empty">Nenhum equipamento ou porta corresponde à pesquisa.</div>';
-
-    return;
-  }
-
-  /* TABELAS */
-
-  body.innerHTML = equipamentosComPortas.map(grupo => `
-
-    <section class="equipment-group">
-
-      <div class="equipment-group-heading">
-
-        <div class="equipment-group-icon">▣</div>
-
-        <div>
-          <h3>${escapar(grupo.equipamento)}</h3>
-          <p>
-            ${grupo.portas.length} de ${grupo.total} porta(s) cadastrada(s)
-          </p>
+        <div class="site-top">
+          <div class="site-name">${escaparHTML(site)}</div>
+          <div class="site-percent" style="color:${cor}">
+            ${percentual}%
+          </div>
         </div>
 
-      </div>
+        <div class="site-description">
+          ${total} porta(s) cadastrada(s)
+        </div>
 
-      <div class="table-wrap">
+        <div class="progress">
+          <div class="progress-bar" style="width:${percentual}%"></div>
+        </div>
 
-        <table class="ports-table">
-
-          <thead>
-            <tr>
-              <th>Porta</th>
-              <th>Direção</th>
-              <th>DGO / Localização</th>
-              <th>TX</th>
-              <th>RX</th>
-              <th>Distância (km)</th>
-              <th>Ação</th>
-            </tr>
-          </thead>
-
-          <tbody>
-
-            ${grupo.portas.map(item => `
-
-              <tr>
-
-                <td>
-                  <span class="port">${escapar(item.porta)}</span>
-                </td>
-
-                <td>
-                  <span class="direction">${escapar(item.direcao)}</span>
-                </td>
-
-                <td>
-                  <div class="dgo">${escapar(item.dgo)}</div>
-                </td>
-
-                <td>
-                  <span class="signal">${escapar(item.tx)}</span>
-                </td>
-
-                <td>
-                  <span class="signal">${escapar(item.rx)}</span>
-                </td>
-
-                <td>
-                  ${formatarDistancia(item.distancia)}
-                </td>
-
-                <td>
-                  <button
-                    class="delete-btn"
-                    type="button"
-                    data-delete="${escapar(item.site)}"
-                    data-equip="${escapar(item.equipamento)}"
-                    data-index="${item.indice}"
-                    data-port="${escapar(item.porta)}"
-                    data-direction="${escapar(item.direcao)}">
-                    ✕ EXCLUIR
-                  </button>
-                </td>
-
-              </tr>
-
-            `).join("")}
-
-          </tbody>
-
-        </table>
-
-      </div>
-
-    </section>
-
-  `).join("");
-
+        <div class="site-footer">
+          <span>${completos} completas</span>
+          <span>${incompletos} incompletas</span>
+        </div>
+      </article>
+    `;
+  }).join("");
 }
 
-/* ABRIR SITE */
+function escaparJS(valor) {
+  return String(valor)
+    .replace(/\\/g, "\\\\")
+    .replace(/'/g, "\\'")
+    .replace(/"/g, '\\"')
+    .replace(/\n/g, "\\n");
+}
 
-document.getElementById("tableBody").addEventListener("click",event => {
+function abrirSite(site) {
+  siteAtual = site;
 
-  const siteCard = event.target.closest("[data-site]");
+  document.getElementById("sitesView").style.display = "none";
+  document.getElementById("toolbar").style.display = "none";
+  document.getElementById("detailView").style.display = "block";
 
-  if (siteCard) {
+  document.getElementById("detailTitle").textContent = site;
 
-    siteSelecionado = siteCard.dataset.site;
-
-    document.getElementById("search").value = "";
-
-    renderizarTabela();
-
-  }
-
-});
-
-/* NAVEGAÇÃO */
-
-document.getElementById("breadcrumbs").addEventListener("click",event => {
-
-  const btn = event.target.closest("[data-level]");
-
-  if (!btn) return;
-
-  if (btn.dataset.level === "sites") {
-
-    siteSelecionado = null;
-    equipamentoSelecionado = null;
-
-  }
-
-  document.getElementById("search").value = "";
+  document.getElementById("pesquisaPorta").value = "";
+  document.getElementById("somenteIncompletasDetalhe").checked =
+    document.getElementById("somenteIncompletas").checked;
 
   renderizarTabela();
-
-});
-
-/* PESQUISA E FILTRO */
-
-document.getElementById("search").addEventListener(
-  "input",
-  renderizarTabela
-);
-
-document.getElementById("onlyIncomplete").addEventListener(
-  "change",
-  renderizarTabela
-);
-
-/* ABRIR MODAL DE EXCLUSÃO */
-
-document.getElementById("tableBody").addEventListener("click",event => {
-
-  const botao = event.target.closest("[data-delete]");
-
-  if (!botao) return;
-
-  registroParaExcluir = {
-    site:botao.dataset.delete,
-    equipamento:botao.dataset.equip,
-    indice:Number(botao.dataset.index),
-    porta:botao.dataset.port,
-    direcao:botao.dataset.direction
-  };
-
-  document.getElementById("deleteInfo").innerHTML = `
-    <div><strong>SITE:</strong> ${escapar(registroParaExcluir.site)}</div>
-    <div><strong>EQUIPAMENTO:</strong> ${escapar(registroParaExcluir.equipamento)}</div>
-    <div><strong>PORTA:</strong> ${escapar(registroParaExcluir.porta)}</div>
-    <div><strong>DIREÇÃO:</strong> ${escapar(registroParaExcluir.direcao)}</div>
-  `;
-
-  document.getElementById("deleteKey").value = "";
-
-  document.getElementById("deleteModal").classList.add("active");
-
-  document.getElementById("deleteKey").focus();
-
-});
-
-/* FECHAR MODAL */
-
-function fecharModal() {
-
-  if (excluindo) return;
-
-  document.getElementById("deleteModal").classList.remove("active");
-
-  document.getElementById("deleteKey").value = "";
-
-  registroParaExcluir = null;
-
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-document.getElementById("cancelDelete").addEventListener(
-  "click",
-  fecharModal
-);
+function voltarSites() {
+  siteAtual = "";
 
-document.getElementById("deleteModal").addEventListener("click",event => {
+  document.getElementById("detailView").style.display = "none";
+  document.getElementById("sitesView").style.display = "block";
+  document.getElementById("toolbar").style.display = "flex";
 
-  if (event.target.id === "deleteModal") {
-    fecharModal();
+  renderizarSites();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function campoHTML(valor) {
+  if (valorVazio(valor)) {
+    return '<span class="value-empty">Não preenchido</span>';
   }
 
-});
+  return '<span class="value-ok">' + escaparHTML(valor) + '</span>';
+}
 
-document.addEventListener("keydown",event => {
+function renderizarTabela() {
+  if (!siteAtual || !dados[siteAtual]) return;
 
-  if (event.key === "Escape" && !excluindo) {
-    fecharModal();
-  }
+  const tbody = document.getElementById("tabelaPortas");
+  const equipamentos = dados[siteAtual] || {};
 
-});
+  const pesquisa = document.getElementById("pesquisaPorta")
+    .value.trim().toLowerCase();
 
-/* EXECUTAR EXCLUSÃO */
+  const somenteIncompletas =
+    document.getElementById("somenteIncompletasDetalhe").checked;
 
-async function excluirRegistro() {
+  let registros = [];
 
-  if (excluindo || !registroParaExcluir) return;
+  Object.keys(equipamentos).forEach(equip => {
+    const lista = equipamentos[equip];
 
-  const chave = document.getElementById("deleteKey").value.trim();
+    if (!Array.isArray(lista)) return;
 
-  if (!chave) {
+    lista.forEach((item, indice) => {
+      registros.push({
+        equip,
+        indice,
+        item
+      });
+    });
+  });
 
-    mostrarToast("Informe o código de autorização.","error");
+  registros.sort((a, b) => {
+    const portaA = String(a.item.portaEquipamento || "");
+    const portaB = String(b.item.portaEquipamento || "");
 
-    document.getElementById("deleteKey").focus();
+    return portaA.localeCompare(portaB, "pt-BR", {
+      numeric: true,
+      sensitivity: "base"
+    });
+  });
 
+  registros = registros.filter(registro => {
+    const item = registro.item;
+
+    if (somenteIncompletas && !registroIncompleto(item)) {
+      return false;
+    }
+
+    if (pesquisa) {
+      const texto = [
+        registro.equip,
+        item.portaEquipamento,
+        item.direcao,
+        item.dgo,
+        item.tx,
+        item.rx,
+        item.distancia
+      ].join(" ").toLowerCase();
+
+      if (!texto.includes(pesquisa)) return false;
+    }
+
+    return true;
+  });
+
+  const total = registros.length;
+  const incompletos = registros.filter(r =>
+    registroIncompleto(r.item)
+  ).length;
+
+  document.getElementById("detailSubtitle").textContent =
+    `${total} registro(s) exibido(s) • ${incompletos} incompleto(s)`;
+
+  if (!registros.length) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="9">
+          <div class="empty">Nenhum registro encontrado.</div>
+        </td>
+      </tr>
+    `;
     return;
   }
 
-  const btn = document.getElementById("confirmDelete");
+  tbody.innerHTML = registros.map(registro => {
+    const item = registro.item;
+    const incompleto = registroIncompleto(item);
 
-  excluindo = true;
+    return `
+      <tr class="${incompleto ? "incomplete-row" : ""}">
+        <td>${escaparHTML(registro.equip)}</td>
+        <td>${campoHTML(item.portaEquipamento)}</td>
+        <td>${campoHTML(item.direcao)}</td>
+        <td>${campoHTML(item.dgo)}</td>
+        <td>${campoHTML(item.tx)}</td>
+        <td>${campoHTML(item.rx)}</td>
+        <td>${campoHTML(item.distancia)}</td>
+        <td>
+          <span class="badge ${incompleto ? "badge-incomplete" : "badge-ok"}">
+            ${incompleto ? "INCOMPLETA" : "COMPLETA"}
+          </span>
+        </td>
+        <td>
+          <button class="action-delete"
+            onclick="solicitarExclusao(event, '${escaparJS(siteAtual)}', '${escaparJS(registro.equip)}', ${registro.indice})">
+            Excluir
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+}
 
-  btn.disabled = true;
-  btn.textContent = "EXCLUINDO...";
+function solicitarExclusao(event, site, equip, indice) {
+  event.stopPropagation();
+
+  const item = dados[site]?.[equip]?.[indice];
+
+  if (!item) {
+    alert("Registro não encontrado.");
+    return;
+  }
+
+  if (!confirm(
+    "Deseja realmente excluir este registro?\n\n" +
+    "Site: " + site + "\n" +
+    "Equipamento: " + equip + "\n" +
+    "Porta: " + (item.portaEquipamento || "Não informada")
+  )) {
+    return;
+  }
+
+  registroExcluir = {
+    site,
+    equip,
+    indice,
+    portaEquipamento: item.portaEquipamento,
+    direcao: item.direcao
+  };
+
+  document.getElementById("chaveAutorizacao").value = "";
+  document.getElementById("modalAutorizacao").style.display = "flex";
+  document.getElementById("chaveAutorizacao").focus();
+}
+
+function fecharModal() {
+  document.getElementById("modalAutorizacao").style.display = "none";
+  registroExcluir = null;
+}
+
+async function confirmarExclusao() {
+  const chave = document.getElementById("chaveAutorizacao").value.trim();
+
+  if (!chave) {
+    alert("Informe a chave de autorização.");
+    return;
+  }
+
+  if (!registroExcluir) return;
+
+  const botao = document.querySelector("#modalAutorizacao .btn-danger");
+  botao.disabled = true;
+  botao.textContent = "Excluindo...";
 
   try {
-
-    const resposta = await fetch(
-      API_URL + "/registro",
-      {
-        method:"DELETE",
-
-        headers:{
-          "Content-Type":"application/json",
-          "X-Cadastro-Key":chave
-        },
-
-        body:JSON.stringify({
-          site:registroParaExcluir.site,
-          equip:registroParaExcluir.equipamento,
-          indice:registroParaExcluir.indice,
-          portaEquipamento:registroParaExcluir.porta,
-          direcao:registroParaExcluir.direcao
-        })
-      }
-    );
+    const resposta = await fetch(URL_WORKER, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Cadastro-Key": chave
+      },
+      body: JSON.stringify(registroExcluir)
+    });
 
     const resultado = await resposta.json().catch(() => ({}));
 
     if (!resposta.ok) {
-
       throw new Error(
-        (resultado.erro || resultado.message || "Falha na exclusão") +
-        (resultado.detalhe ? " | " + resultado.detalhe : "") +
-        " | HTTP " + resposta.status
+        resultado.error ||
+        resultado.message ||
+        "Não foi possível excluir o registro."
       );
-
     }
 
-    document.getElementById("deleteModal").classList.remove("active");
-
-    document.getElementById("deleteKey").value = "";
-
-    registroParaExcluir = null;
-
-    mostrarToast("✓ Enlace excluído com sucesso!");
+    fecharModal();
+    alert("Registro excluído com sucesso.");
 
     await carregarDados();
 
-  } catch(erro) {
-
-    mostrarToast("Falha ao excluir: " + erro.message,"error");
-
+  } catch (erro) {
+    alert("Erro ao excluir: " + erro.message);
   } finally {
-
-    excluindo = false;
-
-    btn.disabled = false;
-    btn.textContent = "EXCLUIR AGORA";
-
+    botao.disabled = false;
+    botao.textContent = "Excluir";
   }
-
 }
 
-document.getElementById("confirmDelete").addEventListener(
-  "click",
-  excluirRegistro
-);
+document.getElementById("pesquisa").addEventListener("input", () => {
+  renderizarSites();
+});
 
-/* INICIALIZAÇÃO */
+document.getElementById("somenteIncompletas").addEventListener("change", () => {
+  renderizarSites();
+});
+
+document.getElementById("pesquisaPorta").addEventListener("input", () => {
+  renderizarTabela();
+});
+
+document.getElementById("somenteIncompletasDetalhe")
+  .addEventListener("change", () => {
+    renderizarTabela();
+  });
+
+document.getElementById("chaveAutorizacao")
+  .addEventListener("keydown", event => {
+    if (event.key === "Enter") confirmarExclusao();
+  });
 
 carregarDados();
 
-setInterval(() => {
-
-  if (!excluindo) {
-    carregarDados();
-  }
-
-},60000);
-
+setInterval(carregarDados, 60000);
 </script>
 
 </body>
