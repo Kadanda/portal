@@ -5424,10 +5424,10 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "DMA",
-        "dgo": "",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": 9,
+        "rx": 10,
+        "distancia": 1350
       }
     ]
   },
