@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -25,10 +25,7 @@ body {
     #0b1120;
 }
 
-.container {
-  max-width: 1150px;
-  margin: auto;
-}
+.container { max-width: 1150px; margin: auto; }
 
 header {
   display: flex;
@@ -61,20 +58,6 @@ header {
   font-weight: 800;
 }
 
-.heading {
-  margin-bottom: 18px;
-}
-
-.heading h1 {
-  margin: 0;
-  font-size: 25px;
-}
-
-.heading p {
-  color: #91a1b9;
-  font-size: 14px;
-}
-
 .layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -96,9 +79,7 @@ header {
   margin: 0 0 20px;
 }
 
-.field {
-  margin-bottom: 15px;
-}
+.field { margin-bottom: 15px; }
 
 label {
   display: block;
@@ -131,9 +112,7 @@ input:not([type="number"]):not([type="password"]) {
   text-transform: uppercase;
 }
 
-input::placeholder {
-  color: #64748b;
-}
+input::placeholder { color: #64748b; }
 
 .porta {
   font-size: 19px;
@@ -163,10 +142,7 @@ input::placeholder {
 .btn:hover { filter: brightness(1.12); }
 .btn:disabled { opacity: .5; cursor: not-allowed; }
 
-.save {
-  background: #2563eb;
-  color: white;
-}
+.save { background: #2563eb; color: white; }
 
 .copy {
   background: #26364d;
@@ -242,284 +218,4 @@ footer {
 
 @media(max-width:760px) {
   body { padding: 18px 12px; }
-  .layout { grid-template-columns: 1fr; }
-  header { margin-bottom: 22px; }
-  .card { padding: 18px; }
-  pre { min-height: 280px; }
-}
-</style>
-</head>
-
-<body>
-<div class="container">
-
-<header>
-  <div>
-    <div class="logo">Cadastro de Informações</div>
-    <div class="subtitle">Sistema de cadastro de enlaces ópticos</div>
-  </div>
-  <div class="online">● SISTEMA ONLINE</div>
-</header>
-  
-<form id="form">
-
-<div class="layout">
-
-<section class="card">
-
-<h2>01 — Dados do equipamento</h2>
-
-<div class="field">
-<label for="site">SITE</label>
-<input id="site" maxlength="80" placeholder="EX.: YEX" required>
-</div>
-
-<div class="field">
-<label for="equip">EQUIPAMENTO</label>
-<input id="equip" maxlength="80" placeholder="EX.: HL5" required>
-</div>
-
-<div class="field">
-<label for="porta">PORTA DO EQUIPAMENTO</label>
-<input
-  id="porta"
-  class="porta"
-  type="text"
-  maxlength="12"
-  placeholder="EX.: A1/B2"
-  autocomplete="off"
-  required>
-</div>
-
-<div class="grid-fields">
-
-<div class="field">
-<label for="direcao">DIREÇÃO</label>
-<input id="direcao" maxlength="150"
-placeholder="EX.: ALA" required>
-</div>
-
-<div class="field">
-<label for="dgo">DGO</label>
-<input id="dgo" maxlength="100"
-placeholder="EX.: ABC" required>
-</div>
-
-<div class="field">
-<label for="tx">POSIÇÃO TX</label>
-<input id="tx" type="number" min="0" step="1"
-placeholder="EX.: 1" required>
-</div>
-
-<div class="field">
-<label for="rx">POSIÇÃO RX</label>
-<input id="rx" type="number" min="0" step="1"
-placeholder="EX.: 2" required>
-</div>
-
-</div>
-
-<h2>02 — Autorização</h2>
-
-<div class="field">
-<label for="key">CÓDIGO DE ACESSO</label>
-<input id="key" type="password"
-autocomplete="off"
-placeholder="Código definido no Worker">
-</div>
-
-<p class="hint">
-O código é utilizado somente no envio ao GitHub.
-</p>
-
-<button class="btn save" id="save" type="submit">
-SALVAR NO GITHUB
-</button>
-
-</section>
-
-<section class="card">
-
-<div class="json-header">
-<h2>03 — Visualização JSON</h2>
-<span class="live">● AO VIVO</span>
-</div>
-
-<div class="json-file">ARQUIVO: dados.json</div>
-
-<pre id="jsonview"></pre>
-
-<button class="btn copy" type="button" id="copy">
-COPIAR JSON
-</button>
-
-<div class="status" id="status" role="status" aria-live="polite">
-Aguardando preenchimento dos dados...
-</div>
-
-</section>
-
-</div>
-</form>
-
-<footer>
-OPTICAL MANAGER · CADASTRO DE ENLACES ÓPTICOS
-</footer>
-
-</div>
-
-<script>
-(()=>{
-'use strict';
-
-const API_URL =
-'https://cadastro-json.somosmugiwara.workers.dev';
-
-const id = x => document.getElementById(x);
-const form = id('form');
-const status = id('status');
-
-function coletar(){
-
-const site = id('site').value.trim().toUpperCase();
-const equip = id('equip').value.trim().toUpperCase();
-const porta = id('porta').value.trim();
-
-if(
-!site || !equip ||
-['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(site) ||
-['__PROTO__','CONSTRUCTOR','PROTOTYPE'].includes(equip)
-){
-throw Error('Informe nomes válidos para site e equipamento.');
-}
-
-if(!porta || porta.length > 12){
-  throw Error('A porta deve conter de 1 a 12 caracteres.');
-}
-
-const direcao = id('direcao').value.trim().toUpperCase();
-const dgo = id('dgo').value.trim().toUpperCase();
-
-return {
-site,
-equip,
-portaEquipamento:porta,
-direcao,
-dgo,
-tx:Number(id('tx').value),
-rx:Number(id('rx').value)
-};
-}
-
-function montarJSON(){
-
-const site = id('site').value.trim().toUpperCase();
-const equip = id('equip').value.trim().toUpperCase();
-
-let registro = {
-portaEquipamento:id('porta').value.trim(),
-direcao:id('direcao').value.trim().toUpperCase(),
-dgo:id('dgo').value.trim().toUpperCase(),
-tx:id('tx').value === '' ? '' : Number(id('tx').value),
-rx:id('rx').value === '' ? '' : Number(id('rx').value)
-};
-
-const dados = {};
-
-if(site && equip){
-
-dados[site] = {};
-dados[site][equip] = [registro];
-
-}
-
-id('jsonview').textContent =
-JSON.stringify(dados,null,2);
-
-}
-
-form.addEventListener('input',()=>{
-montarJSON();
-});
-
-id('copy').addEventListener('click',async()=>{
-
-try{
-await navigator.clipboard.writeText(id('jsonview').textContent);
-status.textContent='JSON copiado com sucesso!';
-}catch(e){
-status.textContent='Não foi possível copiar. Selecione e copie o JSON manualmente.';
-}
-
-});
-
-form.addEventListener('submit',async ev=>{
-
-ev.preventDefault();
-
-let registro;
-
-try{
-
-if(!form.reportValidity())return;
-
-registro=coletar();
-
-if(!id('key').value){
-throw Error('Preencha o código de acesso.');
-}
-
-}catch(e){
-status.textContent=e.message;
-return;
-}
-
-const button=id('save');
-button.disabled=true;
-status.textContent='Enviando registro ao GitHub...';
-
-try{
-
-const r=await fetch(API_URL+'/registro',{
-method:'POST',
-headers:{
-'Content-Type':'application/json',
-'X-Cadastro-Key':id('key').value
-},
-body:JSON.stringify(registro)
-});
-
-const data=await r.json();
-
-if(!r.ok){
-throw Error(
-(data.erro || 'Erro no cadastro')+
-(data.detalhe ? ' | DETALHE: '+data.detalhe : '')+
-' | HTTP: '+r.status
-);
-}
-
-status.textContent='✓ Registro salvo com sucesso no GitHub!';
-
-form.reset();
-montarJSON();
-
-}catch(e){
-
-status.textContent='Não foi possível salvar: '+e.message;
-
-}finally{
-
-button.disabled=false;
-
-}
-
-});
-
-montarJSON();
-
-})();
-</script>
-
-</body>
-</html>
+  .layout { grid-template-columns: 1
