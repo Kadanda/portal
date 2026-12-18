@@ -44,6 +44,15 @@
         "tx": 33,
         "rx": 34
       }
+    ],
+    "I-BR-PB-JPA-YEX-HL3-01": [
+      {
+        "portaEquipamento": "esat 1/1/2",
+        "direcao": "ALA",
+        "dgo": "08 | GABINETE SWITCH | FILA F | BT 01",
+        "tx": 33,
+        "rx": 34
+      }
     ]
   },
   "CBD": {
