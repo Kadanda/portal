@@ -345,7 +345,7 @@ function registroAtual(side) {
 
 function atualizarRota() {
  const a=valor('siteA'),b=valor('siteB');
- $('rota').value=a&&b?(a+' <> '+b):'';
+ $('rota').value=a&&b?(a+' <--> '+b):'';
 }
 
 function atualizarEquipamentos(side) {
@@ -443,10 +443,9 @@ function gerarMensagem() {
  const t=tecnicoSelecionado();
  const texto=[
   '============ CARIMBO REDE EXTERNA ============',
-  '',
-  'ROTA:    '+(valor('rota')||'Não informada'),
-  'TA:      '+(valor('ta')||''),
-  'REDE:    '+valor('rede'),
+  'ROTA: '+(valor('rota')||'Não informada'),
+  'TA: '+(valor('ta')||''),
+  'REDE: '+valor('rede'),
   'TIPO DE REDE: '+valor('tipoRede'),
   'AFETAÇÃO (ISOLADO): '+valor('afetacao'),
   'TIPO DE FALHA: '+valor('tipoFalha'),
