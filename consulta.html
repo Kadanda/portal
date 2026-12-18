@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -8,463 +7,510 @@
 
 <style>
 :root {
-  --bg: #f3f6fb;
-  --card: #ffffff;
-  --navy: #101c35;
-  --text: #18243a;
-  --muted: #718096;
-  --line: #e2e8f0;
-  --primary: #2563eb;
-  --red: #dc2626;
-  --yellow: #eab308;
-  --green: #16a34a;
-  --blue: #2563eb;
-  --shadow: 0 8px 28px rgba(15, 35, 65, .07);
+  --bg:#f3f6fb;
+  --card:#fff;
+  --navy:#101c35;
+  --text:#18243a;
+  --muted:#718096;
+  --line:#e2e8f0;
+  --primary:#2563eb;
+  --red:#dc2626;
+  --yellow:#eab308;
+  --green:#16a34a;
+  --blue:#2563eb;
+  --shadow:0 8px 28px rgba(15,35,65,.07);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
 }
 
 header {
-  background: linear-gradient(120deg, #101c35, #1c3761);
-  color: white;
-  padding: 25px 5%;
+  background:linear-gradient(120deg,#101c35,#1c3761);
+  color:white;
+  padding:24px 5%;
 }
 
 .header-content {
-  max-width: 1500px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
+  max-width:1500px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 13px;
+  display:flex;
+  align-items:center;
+  gap:13px;
 }
 
 .brand-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 13px;
-  display: grid;
-  place-items: center;
-  background: rgba(255,255,255,.13);
-  font-size: 23px;
+  width:44px;
+  height:44px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.13);
+  font-size:23px;
 }
 
 .brand h1 {
-  font-size: 21px;
-  margin: 0;
+  font-size:21px;
+  margin:0;
 }
 
 .brand p {
-  margin: 4px 0 0;
-  color: #b9c9e4;
-  font-size: 12px;
+  margin:4px 0 0;
+  color:#b9c9e4;
+  font-size:12px;
 }
 
 .status {
-  font-size: 12px;
-  color: #cbd9ed;
+  font-size:12px;
+  color:#cbd9ed;
 }
 
 main {
-  max-width: 1500px;
-  margin: 28px auto;
-  padding: 0 5%;
+  max-width:1500px;
+  margin:28px auto;
+  padding:0 5%;
 }
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-bottom: 23px;
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:15px;
+  margin-bottom:23px;
 }
 
 .stat {
-  background: var(--card);
-  padding: 19px;
-  border-radius: 15px;
-  box-shadow: var(--shadow);
-  border: 1px solid var(--line);
+  background:var(--card);
+  padding:19px;
+  border-radius:15px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--line);
 }
 
 .stat-label {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
 }
 
 .stat-value {
-  font-size: 27px;
-  font-weight: 800;
-  margin-top: 8px;
+  font-size:27px;
+  font-weight:800;
+  margin-top:8px;
 }
 
 .toolbar {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  align-items: center;
-  background: white;
-  padding: 17px;
-  border-radius: 15px;
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  margin-bottom: 20px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+  background:white;
+  padding:17px;
+  border-radius:15px;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  margin-bottom:20px;
 }
 
 .search {
-  flex: 1;
-  min-width: 220px;
+  flex:1;
+  min-width:220px;
 }
 
 input[type="search"],
 input[type="password"] {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  font-size: 14px;
-  outline: none;
+  width:100%;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  font-size:14px;
+  outline:none;
 }
 
 input:focus {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(37,99,235,.10);
+  border-color:var(--primary);
+  box-shadow:0 0 0 3px rgba(37,99,235,.10);
 }
 
 .filter {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
 }
 
 .filter input {
-  width: 17px;
-  height: 17px;
-  accent-color: var(--primary);
+  width:17px;
+  height:17px;
+  accent-color:var(--primary);
 }
 
 button {
-  border: 0;
-  cursor: pointer;
-  border-radius: 9px;
-  padding: 11px 15px;
-  font-weight: 700;
-  font-size: 13px;
+  border:0;
+  cursor:pointer;
+  border-radius:9px;
+  padding:11px 15px;
+  font-weight:700;
+  font-size:13px;
+}
+
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
 }
 
 .btn-primary {
-  color: white;
-  background: var(--primary);
+  color:white;
+  background:var(--primary);
 }
 
 .btn-light {
-  color: var(--text);
-  background: #edf2f8;
+  color:var(--text);
+  background:#edf2f8;
 }
 
 .btn-danger {
-  color: white;
-  background: #dc2626;
+  color:white;
+  background:#dc2626;
 }
 
 .legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  align-items: center;
-  margin: 18px 2px 22px;
-  font-size: 12px;
-  color: var(--muted);
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  align-items:center;
+  margin:18px 2px 22px;
+  font-size:12px;
+  color:var(--muted);
 }
 
 .legend-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  display:flex;
+  align-items:center;
+  gap:6px;
 }
 
 .dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  width:10px;
+  height:10px;
+  border-radius:50%;
 }
 
 .sites-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 16px;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:16px;
 }
 
 .site-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 19px;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: .2s;
-  position: relative;
-  overflow: hidden;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:19px;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+  transition:.2s;
+  position:relative;
+  overflow:hidden;
 }
 
 .site-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(15,35,65,.12);
+  transform:translateY(-3px);
+  box-shadow:0 12px 30px rgba(15,35,65,.12);
 }
 
 .site-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: var(--site-color);
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:4px;
+  background:var(--site-color);
 }
 
 .site-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
 }
 
 .site-name {
-  font-size: 20px;
-  font-weight: 800;
+  font-size:20px;
+  font-weight:800;
 }
 
 .site-percent {
-  font-size: 21px;
-  font-weight: 800;
+  font-size:21px;
+  font-weight:800;
 }
 
 .site-description {
-  color: var(--muted);
-  font-size: 12px;
-  margin: 9px 0 15px;
+  color:var(--muted);
+  font-size:12px;
+  margin:9px 0 15px;
+  line-height:1.6;
 }
 
 .progress {
-  height: 8px;
-  background: #edf1f6;
-  border-radius: 20px;
-  overflow: hidden;
+  height:8px;
+  background:#edf1f6;
+  border-radius:20px;
+  overflow:hidden;
 }
 
 .progress-bar {
-  height: 100%;
-  border-radius: 20px;
-  background: var(--site-color);
-  transition: width .3s;
+  height:100%;
+  border-radius:20px;
+  background:var(--site-color);
 }
 
 .site-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 14px;
-  font-size: 11px;
-  color: var(--muted);
+  display:flex;
+  justify-content:space-between;
+  margin-top:14px;
+  font-size:11px;
+  color:var(--muted);
 }
 
+/* ÁREA DO SITE SELECIONADO */
+
 .detail {
-  display: none;
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  overflow: hidden;
+  display:none;
 }
 
 .detail-header {
-  padding: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--line);
+  background:white;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:var(--shadow);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:18px;
 }
 
 .detail-header h2 {
-  margin: 0;
-  font-size: 20px;
+  margin:0;
+  font-size:21px;
 }
 
 .detail-header p {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 12px;
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* EQUIPAMENTOS AGRUPADOS */
+
+.equipment-group {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  margin-bottom:18px;
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+
+.equipment-header {
+  padding:16px 20px;
+  background:#f7f9fc;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.equipment-title {
+  font-size:15px;
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  overflow-wrap:anywhere;
+}
+
+.equipment-title::before {
+  content:"";
+  width:9px;
+  height:9px;
+  flex-shrink:0;
+  border-radius:3px;
+  background:#2563eb;
+}
+
+.equipment-count {
+  color:var(--muted);
+  font-size:11px;
 }
 
 .table-wrap {
-  overflow-x: auto;
+  overflow-x:auto;
 }
 
 table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 850px;
+  width:100%;
+  border-collapse:collapse;
+  min-width:900px;
 }
 
 th {
-  background: #f7f9fc;
-  color: #64748b;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: .4px;
-  text-align: left;
-  padding: 14px 13px;
-  white-space: nowrap;
+  background:#fff;
+  color:#64748b;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  text-align:left;
+  padding:13px;
+  white-space:nowrap;
 }
 
 td {
-  padding: 13px;
-  border-top: 1px solid #edf1f6;
-  font-size: 12px;
-  vertical-align: middle;
+  padding:13px;
+  border-top:1px solid #edf1f6;
+  font-size:12px;
+  vertical-align:middle;
 }
 
 tr:hover td {
-  background: #fafcff;
+  background:#fafcff;
 }
 
 .incomplete-row td {
-  background: #fffafa;
+  background:#fffafa;
 }
 
 .value-empty {
-  color: #dc2626;
-  font-weight: 700;
-}
-
-.value-ok {
-  color: #15803d;
+  color:#dc2626;
+  font-weight:700;
 }
 
 .badge {
-  display: inline-block;
-  padding: 5px 8px;
-  border-radius: 6px;
-  font-size: 10px;
-  font-weight: 800;
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:6px;
+  font-size:10px;
+  font-weight:800;
 }
 
 .badge-ok {
-  background: #dcfce7;
-  color: #166534;
+  background:#dcfce7;
+  color:#166534;
 }
 
 .badge-incomplete {
-  background: #fee2e2;
-  color: #991b1b;
+  background:#fee2e2;
+  color:#991b1b;
 }
 
 .action-delete {
-  background: #fee2e2;
-  color: #b91c1c;
-  padding: 7px 10px;
+  background:#fee2e2;
+  color:#b91c1c;
+  padding:7px 10px;
 }
 
 .empty {
-  padding: 45px 20px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.back-button {
-  margin-bottom: 15px;
+  padding:35px 20px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
 }
 
 .modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(8,18,35,.65);
-  z-index: 100;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(8,18,35,.65);
+  z-index:100;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
 }
 
 .modal-box {
-  width: 100%;
-  max-width: 390px;
-  background: white;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+  width:100%;
+  max-width:390px;
+  background:white;
+  border-radius:16px;
+  padding:24px;
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
 }
 
 .modal-box h3 {
-  margin: 0 0 8px;
+  margin:0 0 8px;
 }
 
 .modal-box p {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.5;
 }
 
 .modal-actions {
-  display: flex;
-  gap: 10px;
-  justify-content: flex-end;
-  margin-top: 18px;
+  display:flex;
+  gap:10px;
+  justify-content:flex-end;
+  margin-top:18px;
 }
 
 .loading,
 .error-message {
-  background: white;
-  padding: 30px;
-  border-radius: 14px;
-  text-align: center;
-  color: var(--muted);
+  background:white;
+  padding:30px;
+  border-radius:14px;
+  text-align:center;
+  color:var(--muted);
 }
 
 .error-message {
-  color: #b91c1c;
+  color:#b91c1c;
 }
 
-@media(max-width: 700px) {
+@media(max-width:1100px) {
   .stats {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+@media(max-width:700px) {
+  .stats {
+    grid-template-columns:repeat(2,1fr);
   }
 
   header {
-    padding: 20px 5%;
+    padding:20px 5%;
   }
 
   main {
-    margin-top: 18px;
+    margin-top:18px;
   }
 
   .toolbar {
-    align-items: stretch;
+    align-items:stretch;
   }
 
   .search {
-    min-width: 100%;
+    min-width:100%;
   }
 }
 </style>
@@ -492,94 +538,91 @@ tr:hover td {
       <div class="stat-label">Sites cadastrados</div>
       <div class="stat-value" id="totalSites">0</div>
     </div>
+
+    <div class="stat">
+      <div class="stat-label">Equipamentos cadastrados</div>
+      <div class="stat-value" id="totalEquipamentos">0</div>
+    </div>
+
     <div class="stat">
       <div class="stat-label">Total de portas</div>
       <div class="stat-value" id="totalPortas">0</div>
     </div>
+
     <div class="stat">
       <div class="stat-label">Portas completas</div>
       <div class="stat-value" id="portasCompletas">0</div>
     </div>
+
     <div class="stat">
       <div class="stat-label">Portas incompletas</div>
       <div class="stat-value" id="portasIncompletas">0</div>
     </div>
   </section>
 
-  <section class="toolbar" id="toolbar">
-    <div class="search">
-      <input
-        type="search"
-        id="pesquisa"
-        placeholder="Pesquisar site, equipamento, porta, DGO..."
-      >
+  <section id="sitesView">
+
+    <div class="toolbar">
+      <div class="search">
+        <input type="search" id="pesquisa"
+          placeholder="Pesquisar site...">
+      </div>
+
+      <label class="filter">
+        <input type="checkbox" id="somenteIncompletas">
+        Somente sites com portas incompletas
+      </label>
+
+      <button class="btn-primary" onclick="carregarDados()">
+        ↻ Atualizar
+      </button>
     </div>
 
-    <label class="filter">
-      <input type="checkbox" id="somenteIncompletas">
-      Somente portas incompletas
-    </label>
+    <div class="legend">
+      <strong>Preenchimento:</strong>
+      <span class="legend-item"><span class="dot" style="background:#dc2626"></span> 0%–50%</span>
+      <span class="legend-item"><span class="dot" style="background:#eab308"></span> 51%–69%</span>
+      <span class="legend-item"><span class="dot" style="background:#16a34a"></span> 70%–99%</span>
+      <span class="legend-item"><span class="dot" style="background:#2563eb"></span> 100%</span>
+    </div>
 
-    <button class="btn-primary" onclick="carregarDados()">
-      ↻ Atualizar
-    </button>
-  </section>
-
-  <div class="legend">
-    <strong>Preenchimento:</strong>
-    <span class="legend-item"><span class="dot" style="background:#dc2626"></span> 0%–50%</span>
-    <span class="legend-item"><span class="dot" style="background:#eab308"></span> 51%–69%</span>
-    <span class="legend-item"><span class="dot" style="background:#16a34a"></span> 70%–99%</span>
-    <span class="legend-item"><span class="dot" style="background:#2563eb"></span> 100%</span>
-  </div>
-
-  <section id="sitesView">
     <div class="sites-grid" id="sitesGrid">
       <div class="loading">Carregando sites...</div>
     </div>
+
   </section>
 
   <section id="detailView" class="detail">
+
     <div class="detail-header">
       <div>
         <h2 id="detailTitle">Site</h2>
         <p id="detailSubtitle"></p>
       </div>
-      <button class="btn-light" onclick="voltarSites()">← Voltar aos sites</button>
+
+      <button class="btn-light" onclick="voltarSites()">
+        ← Todos os sites
+      </button>
     </div>
 
-    <div class="toolbar" style="margin:0;border:0;box-shadow:none;border-radius:0">
+    <div class="toolbar">
       <div class="search">
-        <input
-          type="search"
-          id="pesquisaPorta"
-          placeholder="Pesquisar nesta lista..."
-        >
+        <input type="search" id="pesquisaPorta"
+          placeholder="Pesquisar equipamento, porta, DGO, direção...">
       </div>
+
       <label class="filter">
         <input type="checkbox" id="somenteIncompletasDetalhe">
-        Somente incompletas
+        Somente portas incompletas
       </label>
+
+      <button class="btn-primary" onclick="carregarDados()">
+        ↻ Atualizar
+      </button>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Equipamento</th>
-            <th>Porta</th>
-            <th>Direção</th>
-            <th>DGO</th>
-            <th>TX</th>
-            <th>RX</th>
-            <th>Distância</th>
-            <th>Status</th>
-            <th>Ação</th>
-          </tr>
-        </thead>
-        <tbody id="tabelaPortas"></tbody>
-      </table>
-    </div>
+    <div id="equipamentosContainer"></div>
+
   </section>
 
 </main>
@@ -588,7 +631,10 @@ tr:hover td {
   <div class="modal-box">
     <h3>Autorização necessária</h3>
     <p>Informe a chave de autorização para excluir este registro.</p>
-    <input type="password" id="chaveAutorizacao" placeholder="Chave de autorização">
+
+    <input type="password" id="chaveAutorizacao"
+      placeholder="Chave de autorização">
+
     <div class="modal-actions">
       <button class="btn-light" onclick="fecharModal()">Cancelar</button>
       <button class="btn-danger" onclick="confirmarExclusao()">Excluir</button>
@@ -606,7 +652,6 @@ const URL_WORKER =
 let dados = {};
 let siteAtual = "";
 let registroExcluir = null;
-let chaveAtual = "";
 
 function valorVazio(valor) {
   return valor === null ||
@@ -627,12 +672,17 @@ function registroIncompleto(item) {
   return campos.some(valorVazio);
 }
 
+/* Conta os equipamentos cadastrados em determinado site. */
+function contarEquipamentos(site) {
+  return Object.keys(dados[site] || {}).length;
+}
+
+/* Calcula o percentual de preenchimento de um site. */
 function percentualSite(site) {
-  const equipamentos = dados[site] || {};
   let total = 0;
   let completos = 0;
 
-  Object.values(equipamentos).forEach(lista => {
+  Object.values(dados[site] || {}).forEach(lista => {
     if (!Array.isArray(lista)) return;
 
     lista.forEach(item => {
@@ -641,9 +691,7 @@ function percentualSite(site) {
     });
   });
 
-  if (total === 0) return 0;
-
-  return Math.round((completos / total) * 100);
+  return total ? Math.round(completos / total * 100) : 0;
 }
 
 function corPorPercentual(percentual) {
@@ -653,21 +701,36 @@ function corPorPercentual(percentual) {
   return "#2563eb";
 }
 
-function corFundo(percentual) {
-  if (percentual <= 50) return "#fff0f0";
-  if (percentual < 70) return "#fffbea";
-  if (percentual < 100) return "#e9f8ef";
-  return "#edf3ff";
+function escaparHTML(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[caractere]);
 }
 
+function escaparJS(valor) {
+  return String(valor)
+    .replace(/\\/g,"\\\\")
+    .replace(/'/g,"\\'")
+    .replace(/\n/g,"\\n");
+}
+
+/* Estatísticas gerais, incluindo o total de equipamentos. */
 function obterEstatisticas() {
-  let sites = Object.keys(dados).length;
   let total = 0;
   let completos = 0;
   let incompletos = 0;
+  let totalEquipamentos = 0;
 
   Object.values(dados).forEach(equipamentos => {
-    Object.values(equipamentos || {}).forEach(lista => {
+    const mapaEquipamentos = equipamentos || {};
+
+    totalEquipamentos += Object.keys(mapaEquipamentos).length;
+
+    Object.values(mapaEquipamentos).forEach(lista => {
       if (!Array.isArray(lista)) return;
 
       lista.forEach(item => {
@@ -682,7 +745,12 @@ function obterEstatisticas() {
     });
   });
 
-  document.getElementById("totalSites").textContent = sites;
+  document.getElementById("totalSites").textContent =
+    Object.keys(dados).length;
+
+  document.getElementById("totalEquipamentos").textContent =
+    totalEquipamentos;
+
   document.getElementById("totalPortas").textContent = total;
   document.getElementById("portasCompletas").textContent = completos;
   document.getElementById("portasIncompletas").textContent = incompletos;
@@ -690,30 +758,32 @@ function obterEstatisticas() {
 
 async function carregarDados() {
   const status = document.getElementById("status");
-  const grid = document.getElementById("sitesGrid");
-
   status.textContent = "Atualizando dados...";
 
   try {
     const resposta = await fetch(URL_DADOS + "?t=" + Date.now(), {
-      cache: "no-store"
+      cache:"no-store"
     });
 
     if (!resposta.ok) {
-      throw new Error("Não foi possível consultar o arquivo dados.json.");
+      throw new Error("Não foi possível consultar dados.json.");
     }
 
-    dados = await resposta.json();
+    const json = await resposta.json();
 
-    if (!dados || typeof dados !== "object" || Array.isArray(dados)) {
-      throw new Error("Formato do arquivo JSON inválido.");
+    if (!json || typeof json !== "object" || Array.isArray(json)) {
+      throw new Error("Formato do JSON inválido.");
     }
+
+    dados = json;
 
     obterEstatisticas();
     renderizarSites();
 
     if (siteAtual && dados[siteAtual]) {
-      renderizarTabela();
+      renderizarEquipamentos();
+    } else if (siteAtual) {
+      voltarSites();
     }
 
     status.textContent = "● Dados atualizados";
@@ -721,43 +791,35 @@ async function carregarDados() {
   } catch (erro) {
     console.error(erro);
     status.textContent = "Falha na atualização";
-    grid.innerHTML =
-      '<div class="error-message">' + escaparHTML(erro.message) + '</div>';
-  }
-}
 
-function escaparHTML(valor) {
-  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[caractere]);
+    if (!Object.keys(dados).length) {
+      document.getElementById("sitesGrid").innerHTML =
+        '<div class="error-message">' +
+        escaparHTML(erro.message) + '</div>';
+    }
+  }
 }
 
 function renderizarSites() {
   const grid = document.getElementById("sitesGrid");
-  const pesquisa = document.getElementById("pesquisa").value
-    .trim().toLowerCase();
+  const pesquisa = document.getElementById("pesquisa")
+    .value.trim().toLowerCase();
 
-  const filtrarIncompletas =
+  const somenteIncompletas =
     document.getElementById("somenteIncompletas").checked;
 
-  const sites = Object.keys(dados).sort((a, b) =>
-    a.localeCompare(b, "pt-BR", { numeric: true, sensitivity: "base" })
+  const sites = Object.keys(dados).sort((a,b) =>
+    a.localeCompare(b,"pt-BR",{
+      numeric:true,
+      sensitivity:"base"
+    })
   );
 
   const filtrados = sites.filter(site => {
     const percentual = percentualSite(site);
 
-    if (filtrarIncompletas && percentual === 100) {
-      return false;
-    }
-
-    if (pesquisa && !site.toLowerCase().includes(pesquisa)) {
-      return false;
-    }
+    if (somenteIncompletas && percentual === 100) return false;
+    if (pesquisa && !site.toLowerCase().includes(pesquisa)) return false;
 
     return true;
   });
@@ -770,23 +832,19 @@ function renderizarSites() {
   grid.innerHTML = filtrados.map(site => {
     const percentual = percentualSite(site);
     const cor = corPorPercentual(percentual);
-    const equipamentos = dados[site] || {};
+    const quantidadeEquipamentos = contarEquipamentos(site);
 
     let total = 0;
     let completos = 0;
     let incompletos = 0;
 
-    Object.values(equipamentos).forEach(lista => {
+    Object.values(dados[site] || {}).forEach(lista => {
       if (!Array.isArray(lista)) return;
 
       lista.forEach(item => {
         total++;
-
-        if (registroIncompleto(item)) {
-          incompletos++;
-        } else {
-          completos++;
-        }
+        if (registroIncompleto(item)) incompletos++;
+        else completos++;
       });
     });
 
@@ -803,6 +861,8 @@ function renderizarSites() {
         </div>
 
         <div class="site-description">
+          <strong>${quantidadeEquipamentos}</strong> equipamento(s) cadastrado(s)
+          <br>
           ${total} porta(s) cadastrada(s)
         </div>
 
@@ -819,29 +879,20 @@ function renderizarSites() {
   }).join("");
 }
 
-function escaparJS(valor) {
-  return String(valor)
-    .replace(/\\/g, "\\\\")
-    .replace(/'/g, "\\'")
-    .replace(/"/g, '\\"')
-    .replace(/\n/g, "\\n");
-}
-
 function abrirSite(site) {
   siteAtual = site;
 
   document.getElementById("sitesView").style.display = "none";
-  document.getElementById("toolbar").style.display = "none";
   document.getElementById("detailView").style.display = "block";
 
   document.getElementById("detailTitle").textContent = site;
-
   document.getElementById("pesquisaPorta").value = "";
+
   document.getElementById("somenteIncompletasDetalhe").checked =
     document.getElementById("somenteIncompletas").checked;
 
-  renderizarTabela();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  renderizarEquipamentos();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function voltarSites() {
@@ -849,10 +900,9 @@ function voltarSites() {
 
   document.getElementById("detailView").style.display = "none";
   document.getElementById("sitesView").style.display = "block";
-  document.getElementById("toolbar").style.display = "flex";
 
   renderizarSites();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function campoHTML(valor) {
@@ -863,11 +913,19 @@ function campoHTML(valor) {
   return '<span class="value-ok">' + escaparHTML(valor) + '</span>';
 }
 
-function renderizarTabela() {
+/*
+  Cada equipamento possui seu próprio bloco.
+  Todos os equipamentos do site aparecem juntos na página.
+  A quantidade total cadastrada não muda quando filtros são aplicados.
+*/
+
+function renderizarEquipamentos() {
   if (!siteAtual || !dados[siteAtual]) return;
 
-  const tbody = document.getElementById("tabelaPortas");
-  const equipamentos = dados[siteAtual] || {};
+  const container =
+    document.getElementById("equipamentosContainer");
+
+  const equipamentos = dados[siteAtual];
 
   const pesquisa = document.getElementById("pesquisaPorta")
     .value.trim().toLowerCase();
@@ -875,105 +933,144 @@ function renderizarTabela() {
   const somenteIncompletas =
     document.getElementById("somenteIncompletasDetalhe").checked;
 
-  let registros = [];
+  const nomesEquipamentos = Object.keys(equipamentos).sort((a,b) =>
+    a.localeCompare(b,"pt-BR",{
+      numeric:true,
+      sensitivity:"base"
+    })
+  );
 
-  Object.keys(equipamentos).forEach(equip => {
+  let totalGeral = 0;
+  let incompletosGeral = 0;
+  let blocos = [];
+
+  nomesEquipamentos.forEach(equip => {
     const lista = equipamentos[equip];
 
     if (!Array.isArray(lista)) return;
 
-    lista.forEach((item, indice) => {
-      registros.push({
-        equip,
-        indice,
-        item
+    const registros = lista
+      .map((item, indice) => ({item, indice}))
+      .sort((a,b) =>
+        String(a.item.portaEquipamento || "").localeCompare(
+          String(b.item.portaEquipamento || ""),
+          "pt-BR",
+          {numeric:true,sensitivity:"base"}
+        )
+      )
+      .filter(({item}) => {
+        const incompleto = registroIncompleto(item);
+
+        if (somenteIncompletas && !incompleto) return false;
+
+        if (pesquisa) {
+          const texto = [
+            equip,
+            item.portaEquipamento,
+            item.direcao,
+            item.dgo,
+            item.tx,
+            item.rx,
+            item.distancia
+          ].join(" ").toLowerCase();
+
+          if (!texto.includes(pesquisa)) return false;
+        }
+
+        return true;
       });
-    });
+
+    totalGeral += registros.length;
+
+    incompletosGeral += registros.filter(
+      r => registroIncompleto(r.item)
+    ).length;
+
+    if (!registros.length) return;
+
+    const linhas = registros.map(({item,indice}) => {
+      const incompleto = registroIncompleto(item);
+
+      return `
+        <tr class="${incompleto ? "incomplete-row" : ""}">
+          <td>${campoHTML(item.portaEquipamento)}</td>
+          <td>${campoHTML(item.direcao)}</td>
+          <td>${campoHTML(item.dgo)}</td>
+          <td>${campoHTML(item.tx)}</td>
+          <td>${campoHTML(item.rx)}</td>
+          <td>${campoHTML(item.distancia)}</td>
+          <td>
+            <span class="badge ${
+              incompleto ? "badge-incomplete" : "badge-ok"
+            }">
+              ${incompleto ? "INCOMPLETA" : "COMPLETA"}
+            </span>
+          </td>
+          <td>
+            <button class="action-delete"
+              onclick="solicitarExclusao(
+                event,
+                '${escaparJS(siteAtual)}',
+                '${escaparJS(equip)}',
+                ${indice}
+              )">
+              Excluir
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join("");
+
+    blocos.push(`
+      <section class="equipment-group">
+
+        <div class="equipment-header">
+          <div class="equipment-title">
+            ${escaparHTML(equip)}
+          </div>
+
+          <div class="equipment-count">
+            ${registros.length} porta(s) exibida(s)
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Porta</th>
+                <th>Direção</th>
+                <th>DGO / Localização</th>
+                <th>TX</th>
+                <th>RX</th>
+                <th>Distância</th>
+                <th>Status</th>
+                <th>Ação</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              ${linhas}
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+    `);
   });
 
-  registros.sort((a, b) => {
-    const portaA = String(a.item.portaEquipamento || "");
-    const portaB = String(b.item.portaEquipamento || "");
-
-    return portaA.localeCompare(portaB, "pt-BR", {
-      numeric: true,
-      sensitivity: "base"
-    });
-  });
-
-  registros = registros.filter(registro => {
-    const item = registro.item;
-
-    if (somenteIncompletas && !registroIncompleto(item)) {
-      return false;
-    }
-
-    if (pesquisa) {
-      const texto = [
-        registro.equip,
-        item.portaEquipamento,
-        item.direcao,
-        item.dgo,
-        item.tx,
-        item.rx,
-        item.distancia
-      ].join(" ").toLowerCase();
-
-      if (!texto.includes(pesquisa)) return false;
-    }
-
-    return true;
-  });
-
-  const total = registros.length;
-  const incompletos = registros.filter(r =>
-    registroIncompleto(r.item)
-  ).length;
+  const totalEquipamentosCadastrados =
+    contarEquipamentos(siteAtual);
 
   document.getElementById("detailSubtitle").textContent =
-    `${total} registro(s) exibido(s) • ${incompletos} incompleto(s)`;
+    `${totalEquipamentosCadastrados} equipamento(s) cadastrado(s) • ${totalGeral} porta(s) exibida(s) • ${incompletosGeral} incompleta(s)`;
 
-  if (!registros.length) {
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="9">
-          <div class="empty">Nenhum registro encontrado.</div>
-        </td>
-      </tr>
-    `;
-    return;
-  }
-
-  tbody.innerHTML = registros.map(registro => {
-    const item = registro.item;
-    const incompleto = registroIncompleto(item);
-
-    return `
-      <tr class="${incompleto ? "incomplete-row" : ""}">
-        <td>${escaparHTML(registro.equip)}</td>
-        <td>${campoHTML(item.portaEquipamento)}</td>
-        <td>${campoHTML(item.direcao)}</td>
-        <td>${campoHTML(item.dgo)}</td>
-        <td>${campoHTML(item.tx)}</td>
-        <td>${campoHTML(item.rx)}</td>
-        <td>${campoHTML(item.distancia)}</td>
-        <td>
-          <span class="badge ${incompleto ? "badge-incomplete" : "badge-ok"}">
-            ${incompleto ? "INCOMPLETA" : "COMPLETA"}
-          </span>
-        </td>
-        <td>
-          <button class="action-delete"
-            onclick="solicitarExclusao(event, '${escaparJS(siteAtual)}', '${escaparJS(registro.equip)}', ${registro.indice})">
-            Excluir
-          </button>
-        </td>
-      </tr>
-    `;
-  }).join("");
+  container.innerHTML = blocos.length
+    ? blocos.join("")
+    : '<div class="empty">Nenhum registro encontrado.</div>';
 }
 
-function solicitarExclusao(event, site, equip, indice) {
+function solicitarExclusao(event,site,equip,indice) {
   event.stopPropagation();
 
   const item = dados[site]?.[equip]?.[indice];
@@ -983,21 +1080,21 @@ function solicitarExclusao(event, site, equip, indice) {
     return;
   }
 
-  if (!confirm(
+  const confirmacao = confirm(
     "Deseja realmente excluir este registro?\n\n" +
     "Site: " + site + "\n" +
     "Equipamento: " + equip + "\n" +
     "Porta: " + (item.portaEquipamento || "Não informada")
-  )) {
-    return;
-  }
+  );
+
+  if (!confirmacao) return;
 
   registroExcluir = {
     site,
     equip,
     indice,
-    portaEquipamento: item.portaEquipamento,
-    direcao: item.direcao
+    portaEquipamento:item.portaEquipamento,
+    direcao:item.direcao
   };
 
   document.getElementById("chaveAutorizacao").value = "";
@@ -1011,7 +1108,8 @@ function fecharModal() {
 }
 
 async function confirmarExclusao() {
-  const chave = document.getElementById("chaveAutorizacao").value.trim();
+  const chave = document.getElementById("chaveAutorizacao")
+    .value.trim();
 
   if (!chave) {
     alert("Informe a chave de autorização.");
@@ -1020,18 +1118,21 @@ async function confirmarExclusao() {
 
   if (!registroExcluir) return;
 
-  const botao = document.querySelector("#modalAutorizacao .btn-danger");
+  const botao = document.querySelector(
+    "#modalAutorizacao .btn-danger"
+  );
+
   botao.disabled = true;
   botao.textContent = "Excluindo...";
 
   try {
-    const resposta = await fetch(URL_WORKER, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Cadastro-Key": chave
+    const resposta = await fetch(URL_WORKER,{
+      method:"DELETE",
+      headers:{
+        "Content-Type":"application/json",
+        "X-Cadastro-Key":chave
       },
-      body: JSON.stringify(registroExcluir)
+      body:JSON.stringify(registroExcluir)
     });
 
     const resultado = await resposta.json().catch(() => ({}));
@@ -1049,7 +1150,7 @@ async function confirmarExclusao() {
 
     await carregarDados();
 
-  } catch (erro) {
+  } catch(erro) {
     alert("Erro ao excluir: " + erro.message);
   } finally {
     botao.disabled = false;
@@ -1057,31 +1158,30 @@ async function confirmarExclusao() {
   }
 }
 
-document.getElementById("pesquisa").addEventListener("input", () => {
-  renderizarSites();
-});
+document.getElementById("pesquisa").addEventListener(
+  "input",renderizarSites
+);
 
-document.getElementById("somenteIncompletas").addEventListener("change", () => {
-  renderizarSites();
-});
+document.getElementById("somenteIncompletas").addEventListener(
+  "change",renderizarSites
+);
 
-document.getElementById("pesquisaPorta").addEventListener("input", () => {
-  renderizarTabela();
-});
+document.getElementById("pesquisaPorta").addEventListener(
+  "input",renderizarEquipamentos
+);
 
-document.getElementById("somenteIncompletasDetalhe")
-  .addEventListener("change", () => {
-    renderizarTabela();
-  });
+document.getElementById("somenteIncompletasDetalhe").addEventListener(
+  "change",renderizarEquipamentos
+);
 
-document.getElementById("chaveAutorizacao")
-  .addEventListener("keydown", event => {
+document.getElementById("chaveAutorizacao").addEventListener(
+  "keydown",event => {
     if (event.key === "Enter") confirmarExclusao();
-  });
+  }
+);
 
 carregarDados();
-
-setInterval(carregarDados, 60000);
+setInterval(carregarDados,60000);
 </script>
 
 </body>
