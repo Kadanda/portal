@@ -980,7 +980,7 @@ function textoPonta(s){
   let r=registroAtual(s);
 
   return [
-    '====================================',
+    '===================================',
     '(PONTA '+s+'): '+(valor('site'+s)||'Não informado'),
     'EQUIPAMENTO: '+(valor('equip'+s)||'Não informado'),
     'PORTA: '+(r?.portaEquipamento||'Não informado'),
@@ -1005,12 +1005,12 @@ function gerarMensagem(){
     'TIPO DE FALHA: '+valor('tipoFalha'),
     textoPonta('A'),
     textoPonta('B'),
-    '====================================',
+    '===================================',
     'OBS: '+valor('obs'),
     'DISTÂNCIA DO ENLACE (m): '+valor('distEnlace'),
     'DISTÂNCIA DA FALHA (m): '+valor('distFalha'),
     'ACESSO AO SITE: '+valor('acesso'),
-    '====================================',
+    '===================================',
     'TÉCNICO: '+(t?.nome||''),
     'CONTATO: '+(t?.telefone||''),
     'DATA: '+valor('data'),
