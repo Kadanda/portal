@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -455,7 +454,7 @@ footer{
   <div class="grid">
     <div class="field full">
       <label for="obs">OBSERVAÇÃO</label>
-      <textarea id="obs">Rompimento conforme evidências em anexo</textarea>
+      <textarea id="obs">Aguardando medições das duas pontas.</textarea>
     </div>
 
     <div class="field">
@@ -551,7 +550,6 @@ const THEME_KEY='optical-theme';
 
 function aplicarTema(theme){
   if(!['light','dark'].includes(theme))return;
-
   document.documentElement.dataset.theme=theme;
   document.documentElement.style.colorScheme=theme;
 }
@@ -592,9 +590,12 @@ const URL_INVENTARIO='https://raw.githubusercontent.com/Kadanda/meu-formulario/m
 const URL_TECNICOS='https://raw.githubusercontent.com/Kadanda/portal/main/tecnicos.json';
 
 let inventario={},tecnicos=[];
+let obsEditadaManualmente=false;
 
 const $=id=>document.getElementById(id);
 const valor=id=>String($(id).value||'').trim();
+
+const FRASE_FINAL_OBS='Realizada medições em ambos os lados, evidências em anexo.';
 
 function setStatus(msg,erro=false){
   console[erro?'warn':'log'](msg);
@@ -891,6 +892,83 @@ function potencia(id){
     :'Não informado';
 }
 
+/* CLASSIFICAÇÃO AUTOMÁTICA DA ROTA */
+
+function formatarRX(id){
+  let v=valor(id);
+
+  if(v==='')return 'Não informado';
+
+  let n=Number(v);
+
+  return Number.isFinite(n)
+    ?(n>=0?'+':'')+n.toFixed(2)+' dBm'
+    :'Não informado';
+}
+
+function classificarOcorrencia(){
+  let rxA=valor('valorRxA');
+  let rxB=valor('valorRxB');
+
+  if(rxA===''||rxB===''){
+    return 'Aguardando medições das duas pontas. Informe as potências RX dos sites A e B para classificar a rota.';
+  }
+
+  let a=Number(rxA);
+  let b=Number(rxB);
+
+  if(!Number.isFinite(a)||!Number.isFinite(b)){
+    return 'Aguardando medições válidas das duas pontas.';
+  }
+
+  let siteA=valor('siteA')||'Site A';
+  let siteB=valor('siteB')||'Site B';
+
+  let pa=formatarRX('valorRxA');
+  let pb=formatarRX('valorRxB');
+
+  let lossA=a<=-55;
+  let lossB=b<=-55;
+
+  let atenuaA=a<=-11;
+  let atenuaB=b<=-11;
+
+  if(lossA&&lossB){
+    return `Loss nas duas pontas. ${siteA} com RX de ${pa} e ${siteB} com RX de ${pb}, caracterizando rompimento total da rota.`;
+  }
+
+  if(lossA){
+    return `Loss na recepção do ${siteA}. Potência RX registrada de ${pa} na Ponta A, caracterizando perda de sinal nessa ponta. Na Ponta B (${siteB}), potência RX de ${pb}. Rompimento parcial na rota. Necessária verificação do trecho e do sentido de transmissão/recepção associado à Ponta A.`;
+  }
+
+  if(lossB){
+    return `Loss na recepção do ${siteB}. Potência RX registrada de ${pb} na Ponta B, caracterizando perda de sinal nessa ponta. Na Ponta A (${siteA}), potência RX de ${pa}. Rompimento parcial na rota. Necessária verificação do trecho e do sentido de transmissão/recepção associado à Ponta B.`;
+  }
+
+  if(atenuaA&&atenuaB){
+    return `Rota atenuada na recepção de ambas as pontas. ${siteA} com RX de ${pa} e ${siteB} com RX de ${pb}. Ambas as medições estão abaixo do limite de -11 dBm, indicando degradação óptica nos dois sentidos de recepção.`;
+  }
+
+  if(atenuaA){
+    return `Rota atenuada na recepção do ${siteA}. Potência RX registrada de ${pa} na Ponta A, abaixo do limite de -11 dBm. Na Ponta B (${siteB}), potência RX de ${pb}, dentro da faixa normal. Indício de degradação óptica no sentido de recepção do ${siteA}.`;
+  }
+
+  if(atenuaB){
+    return `Rota atenuada na recepção do ${siteB}. Potência RX registrada de ${pb} na Ponta B, abaixo do limite de -11 dBm. Na Ponta A (${siteA}), potência RX de ${pa}, dentro da faixa normal. Indício de degradação óptica no sentido de recepção do ${siteB}.`;
+  }
+
+  return `Rota normal. Recepção óptica dentro dos limites estabelecidos em ambas as pontas. ${siteA} com RX de ${pa} e ${siteB} com RX de ${pb}. Sem indícios de atenuação ou loss pelos limites configurados.`;
+}
+
+function atualizarObservacaoAutomatica(){
+  if(obsEditadaManualmente)return;
+
+  $('obs').value=
+    classificarOcorrencia()+
+    ' '+
+    FRASE_FINAL_OBS;
+}
+
 function textoPonta(s){
   let r=registroAtual(s);
 
@@ -907,6 +985,8 @@ function textoPonta(s){
 }
 
 function gerarMensagem(){
+  atualizarObservacaoAutomatica();
+
   let t=tecnicoSelecionado();
 
   $('mensagem').value=[
@@ -1018,8 +1098,15 @@ $('tecnico').addEventListener('change',()=>{
   gerarMensagem();
 });
 
+/* EDIÇÃO MANUAL DA OBSERVAÇÃO */
+$('obs').addEventListener('input',()=>{
+  obsEditadaManualmente=true;
+  gerarMensagem();
+});
+
+/* ATUALIZAÇÃO DOS DEMAIS CAMPOS */
 document.querySelectorAll('input,select,textarea').forEach(el=>{
-  if(el.id!=='mensagem'){
+  if(el.id!=='mensagem'&&el.id!=='obs'){
     el.addEventListener('input',gerarMensagem);
     el.addEventListener('change',gerarMensagem);
   }
