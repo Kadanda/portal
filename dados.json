@@ -200,6 +200,14 @@
         "tx": 7,
         "rx": 8,
         "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/2/1",
+        "direcao": "BJM",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": 3,
+        "rx": 4,
+        "distancia": 1234
       }
     ]
   },
