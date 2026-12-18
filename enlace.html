@@ -22,7 +22,6 @@
   --green:#16b981;
   --green-soft:#123d35;
   --shadow:0 12px 35px rgba(0,0,0,.18);
-  --header-bg:linear-gradient(135deg,#142b49,#102139);
   --position:#101c2d;
 }
 
@@ -40,7 +39,6 @@
   --green:#07865f;
   --green-soft:#e4f7ef;
   --shadow:0 8px 26px rgba(31,55,90,.07);
-  --header-bg:linear-gradient(135deg,#ffffff,#f3f7fd);
   --position:#edf3fa;
 }
 
@@ -59,69 +57,6 @@ body{
 .container{
   max-width:1280px;
   margin:auto;
-}
-
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:18px;
-  flex-wrap:wrap;
-  margin-bottom:26px;
-  padding:20px 23px;
-  background:var(--header-bg);
-  border:1px solid var(--line);
-  border-radius:18px;
-  box-shadow:var(--shadow);
-}
-
-.brand{
-  display:flex;
-  align-items:center;
-  gap:14px;
-}
-
-.logo{
-  width:48px;
-  height:48px;
-  border-radius:14px;
-  background:linear-gradient(135deg,#2585ed,#14b8a6);
-  display:grid;
-  place-items:center;
-  font-size:20px;
-  font-weight:900;
-  color:white;
-  box-shadow:0 6px 18px #2585ed35;
-}
-
-h1{
-  font-size:19px;
-  margin:0;
-  font-weight:850;
-  letter-spacing:.5px;
-}
-
-.subtitle{
-  font-size:11px;
-  color:var(--muted);
-  margin-top:5px;
-  letter-spacing:.7px;
-}
-
-.header-actions{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.status{
-  font-size:11px;
-  font-weight:750;
-  color:var(--green);
-  padding:9px 13px;
-  background:var(--green-soft);
-  border:1px solid var(--line);
-  border-radius:30px;
 }
 
 .panel{
@@ -340,15 +275,10 @@ footer{
 
 @media(max-width:520px){
   body{padding:12px 9px}
-  header{padding:16px}
-  .logo{width:42px;height:42px}
-  h1{font-size:16px}
-  .subtitle{font-size:9px}
   .grid,.endpoint .grid{grid-template-columns:1fr}
   .wide{grid-column:auto}
   .panel{padding:16px}
   .endpoint{padding:14px}
-  .header-actions{width:100%;justify-content:flex-start}
   .actions button{flex:1}
   .preview{min-height:340px}
 }
@@ -357,20 +287,6 @@ footer{
 
 <body>
 <div class="container">
-
-<header>
-  <div class="brand">
-    <div class="logo">ON</div>
-    <div>
-      <h1>OPTICAL NETWORK</h1>
-      <div class="subtitle">GERENCIAMENTO DE ENLACES · REGISTRO DE OCORRÊNCIAS</div>
-    </div>
-  </div>
-
-  <div class="header-actions">
-    <div class="status" id="status" role="status">● Inicializando sistema...</div>
-  </div>
-</header>
 
 <section class="panel">
   <div class="section-title"><span>01</span> Identificação da ocorrência</div>
@@ -681,8 +597,7 @@ const $=id=>document.getElementById(id);
 const valor=id=>String($(id).value||'').trim();
 
 function setStatus(msg,erro=false){
-  $('status').textContent='● '+msg;
-  $('status').style.color=erro?'#ef7777':'var(--green)';
+  console[erro?'warn':'log'](msg);
 }
 
 function normalizar(v){
