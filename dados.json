@@ -6708,9 +6708,9 @@
       {
         "portaEquipamento": "0/3/1",
         "direcao": "HBH",
-        "dgo": "GABINETE APM30",
-        "tx": null,
-        "rx": null,
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": 27,
+        "rx": 28,
         "distancia": ""
       },
       {
