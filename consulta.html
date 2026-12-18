@@ -83,9 +83,11 @@ main{
   padding:0 5%;
 }
 
+/* INDICADORES */
+
 .stats{
   display:grid;
-  grid-template-columns:repeat(5,1fr);
+  grid-template-columns:repeat(4,1fr);
   gap:15px;
   margin-bottom:23px;
 }
@@ -103,6 +105,7 @@ main{
   color:var(--muted);
   font-size:12px;
   font-weight:650;
+  line-height:1.5;
 }
 
 .stat-value{
@@ -110,7 +113,16 @@ main{
   font-weight:850;
   margin-top:8px;
   color:var(--text);
+  overflow-wrap:anywhere;
 }
+
+.stat-description{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+/* BARRA DE PESQUISA */
 
 .toolbar{
   display:flex;
@@ -175,6 +187,18 @@ button:disabled{opacity:.6;cursor:not-allowed}
   background:var(--green);
 }
 
+/* BOTÃO ATUALIZAR AZUL */
+
+.btn-update{
+  color:white;
+  background:#2563eb;
+}
+
+.btn-update:hover{
+  background:#1d4ed8;
+  filter:none;
+}
+
 .btn-light{
   color:var(--text);
   background:var(--card-soft);
@@ -226,6 +250,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
   height:10px;
   border-radius:50%;
 }
+
+/* CARTÕES DE SITES */
 
 .sites-grid{
   display:grid;
@@ -339,7 +365,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   font-size:12px;
 }
 
-/* ABAS DE NAVEGAÇÃO DOS SITES */
+/* ABAS AZUIS */
 
 .site-tabs{
   display:flex;
@@ -350,14 +376,12 @@ button:disabled{opacity:.6;cursor:not-allowed}
   padding:5px 2px 14px;
   margin-bottom:13px;
   scrollbar-width:thin;
-  scrollbar-color:var(--primary) transparent;
+  scrollbar-color:#2563eb transparent;
   scroll-behavior:smooth;
   -webkit-overflow-scrolling:touch;
 }
 
-.site-tabs::-webkit-scrollbar{
-  height:5px;
-}
+.site-tabs::-webkit-scrollbar{height:5px}
 
 .site-tabs::-webkit-scrollbar-track{
   background:var(--progress-bg);
@@ -365,7 +389,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 }
 
 .site-tabs::-webkit-scrollbar-thumb{
-  background:var(--primary);
+  background:#2563eb;
   border-radius:10px;
 }
 
@@ -387,21 +411,21 @@ button:disabled{opacity:.6;cursor:not-allowed}
 }
 
 .site-tab:hover{
-  background:var(--primary-soft);
-  border-color:var(--primary);
-  color:var(--primary);
+  background:#eff6ff;
+  border-color:#2563eb;
+  color:#2563eb;
   filter:none;
 }
 
 .site-tab.active{
-  background:var(--primary);
+  background:#2563eb;
   color:white;
-  border-color:var(--primary);
-  box-shadow:0 4px 12px rgba(94,117,1,.18);
+  border-color:#2563eb;
+  box-shadow:0 4px 12px rgba(37,99,235,.2);
 }
 
 .site-tab.active:hover{
-  background:var(--primary);
+  background:#2563eb;
   color:white;
 }
 
@@ -413,8 +437,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
   height:21px;
   padding:0 6px;
   border-radius:20px;
-  background:var(--primary-soft);
-  color:var(--primary);
+  background:#eff6ff;
+  color:#2563eb;
   font-size:10px;
   font-weight:850;
 }
@@ -710,7 +734,10 @@ tr:hover td{background:var(--table-hover)}
 
 <main>
 
+<!-- INDICADORES GERAIS -->
+
 <section class="stats">
+
   <div class="stat">
     <div class="stat-label">Sites cadastrados</div>
     <div class="stat-value" id="totalSites">0</div>
@@ -735,6 +762,23 @@ tr:hover td{background:var(--table-hover)}
     <div class="stat-label">Portas incompletas</div>
     <div class="stat-value" id="portasIncompletas">0</div>
   </div>
+
+  <div class="stat">
+    <div class="stat-label">Conclusão do cadastro</div>
+    <div class="stat-value" id="percentualConclusao">0%</div>
+    <div class="stat-description">Portas completas sobre o total</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-label">Sites completos</div>
+    <div class="stat-value" id="sitesCompletos">0</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-label">Sites com pendências</div>
+    <div class="stat-value" id="sitesPendentes">0</div>
+  </div>
+
 </section>
 
 <section id="sitesView">
@@ -749,7 +793,7 @@ tr:hover td{background:var(--table-hover)}
       Somente sites com portas incompletas
     </label>
 
-    <button class="btn-primary" onclick="carregarDados()">↻ Atualizar</button>
+    <button class="btn-update" onclick="carregarDados()">↻ Atualizar</button>
   </div>
 
   <div class="legend">
@@ -795,7 +839,6 @@ tr:hover td{background:var(--table-hover)}
     </button>
   </div>
 
-  <!-- ABAS PARA NAVEGAR ENTRE OS SITES -->
   <div class="site-tabs" id="siteTabs"></div>
 
   <div class="toolbar">
@@ -810,7 +853,7 @@ tr:hover td{background:var(--table-hover)}
       Somente portas incompletas
     </label>
 
-    <button class="btn-primary" onclick="carregarDados()">↻ Atualizar</button>
+    <button class="btn-update" onclick="carregarDados()">↻ Atualizar</button>
 
   </div>
 
@@ -990,6 +1033,25 @@ function registroIncompleto(item) {
   ].some(valorVazio);
 }
 
+function numeroValido(valor) {
+  if (valorVazio(valor)) return null;
+
+  const numero = Number(
+    String(valor).trim().replace(",",".")
+  );
+
+  return Number.isFinite(numero) ? numero : null;
+}
+
+function formatarNumero(valor) {
+  if (!Number.isFinite(valor)) return "—";
+
+  return valor.toLocaleString("pt-BR",{
+    minimumFractionDigits:2,
+    maximumFractionDigits:2
+  });
+}
+
 function contarEquipamentos(site) {
   return Object.keys(dados[site] || {}).length;
 }
@@ -1042,7 +1104,8 @@ function escaparJS(valor) {
     .replace(/\r/g,"\\r");
 }
 
-/* ESTATÍSTICAS */
+/* ESTATÍSTICAS GERAIS
+   Mantidas somente as oito métricas solicitadas. */
 
 function obterEstatisticas() {
   let total = 0;
@@ -1050,10 +1113,22 @@ function obterEstatisticas() {
   let incompletos = 0;
   let totalEquipamentos = 0;
 
-  Object.values(dados).forEach(equipamentos => {
-    const mapa = equipamentos || {};
+  let sitesCompletos = 0;
+  let sitesPendentes = 0;
+
+  const sites = Object.keys(dados);
+
+  sites.forEach(site => {
+    const mapa = dados[site] || {};
+    const quantidadePortas = contarPortasSite(site);
 
     totalEquipamentos += Object.keys(mapa).length;
+
+    if (quantidadePortas > 0 && percentualSite(site) === 100) {
+      sitesCompletos++;
+    } else if (quantidadePortas > 0) {
+      sitesPendentes++;
+    }
 
     Object.values(mapa).forEach(lista => {
       if (!Array.isArray(lista)) return;
@@ -1070,15 +1145,33 @@ function obterEstatisticas() {
     });
   });
 
+  const conclusao = total
+    ? completos / total * 100
+    : 0;
+
   document.getElementById("totalSites").textContent =
-    Object.keys(dados).length;
+    sites.length;
 
   document.getElementById("totalEquipamentos").textContent =
     totalEquipamentos;
 
-  document.getElementById("totalPortas").textContent = total;
-  document.getElementById("portasCompletas").textContent = completos;
-  document.getElementById("portasIncompletas").textContent = incompletos;
+  document.getElementById("totalPortas").textContent =
+    total;
+
+  document.getElementById("portasCompletas").textContent =
+    completos;
+
+  document.getElementById("portasIncompletas").textContent =
+    incompletos;
+
+  document.getElementById("percentualConclusao").textContent =
+    formatarNumero(conclusao) + "%";
+
+  document.getElementById("sitesCompletos").textContent =
+    sitesCompletos;
+
+  document.getElementById("sitesPendentes").textContent =
+    sitesPendentes;
 }
 
 /* CARREGAMENTO */
@@ -1154,8 +1247,11 @@ function renderizarSites() {
 
   const filtrados = sites.filter(site => {
     const percentual = percentualSite(site);
+    const portas = contarPortasSite(site);
 
-    if (somenteIncompletas && percentual === 100) return false;
+    if (somenteIncompletas &&
+        (percentual === 100 || portas === 0)) return false;
+
     if (pesquisa && !site.toLowerCase().includes(pesquisa)) return false;
 
     return true;
@@ -1240,7 +1336,6 @@ function renderizarAbasSites() {
         onclick="abrirSite('${escaparJS(site)}')">
 
         <span>${escaparHTML(site)}</span>
-
         <span class="site-tab-count">${quantidade}</span>
 
       </button>
