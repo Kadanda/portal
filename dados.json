@@ -222,5 +222,17 @@
         "distancia": 1234
       }
     ]
+  },
+  "SRB": {
+    "I-BR-PB-SRI-SRB-HL5D-01": [
+      {
+        "portaEquipamento": "0/3/0",
+        "direcao": "JPA",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT 01",
+        "tx": 9,
+        "rx": 10,
+        "distancia": 17333
+      }
+    ]
   }
 }
