@@ -202,5 +202,17 @@
         "distancia": ""
       }
     ]
+  },
+  "BJM": {
+    "I-BR-PB-JPA-BJM-HL5D-01": [
+      {
+        "portaEquipamento": "0/3/7",
+        "direcao": "MZZ",
+        "dgo": "01 | GABINETE ELTEK | FILA B | BT 1",
+        "tx": 7,
+        "rx": 8,
+        "distancia": 1234
+      }
+    ]
   }
 }
