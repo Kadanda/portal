@@ -4655,6 +4655,16 @@
         "rx": 10,
         "distancia": 18955.21
       }
+    ],
+    "PBJPA_G1A44": [
+      {
+        "portaEquipamento": "nt-a:xfp:3",
+        "direcao": "LTI",
+        "dgo": "01 | GABINETE GPON | FILA 01 | BT 01",
+        "tx": 5,
+        "rx": 6,
+        "distancia": 1300
+      }
     ]
   },
   "JPA (CCC)": {
@@ -5326,18 +5336,6 @@
         "tx": null,
         "rx": null,
         "distancia": ""
-      }
-    ]
-  },
-  "A44": {
-    "PBJPA_G1A44": [
-      {
-        "portaEquipamento": "nt-a:xfp:3",
-        "direcao": "LTI",
-        "dgo": "01 | GABINETE GPON | FILA 01 | BT 01",
-        "tx": 5,
-        "rx": 6,
-        "distancia": 1300
       }
     ]
   },
