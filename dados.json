@@ -1547,11 +1547,11 @@
       },
       {
         "portaEquipamento": "0/4/0",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
-        "distancia": ""
+        "distancia": 30185
       },
       {
         "portaEquipamento": "0/3/2",
