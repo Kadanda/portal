@@ -19,15 +19,24 @@
 .road-edge.incoming{stroke:#034936;stroke-width:20;opacity:1}.road-surface.incoming{stroke:#2ff4a0;stroke-width:12;opacity:1;filter:drop-shadow(0 0 4px #1ee5a4)}.road-stripe.incoming{stroke:#ffffff;stroke-width:2;opacity:1}
 .road-edge.inactive,.road-surface.inactive,.road-stripe.inactive{opacity:.09}
 .incoming-list{border-color:#269a77;background:#10362d}.incoming-list p{padding:7px 0;border-bottom:1px solid #31755c;overflow-wrap:anywhere}
+
+body{background:#081321;font-family:Inter,Segoe UI,Arial,sans-serif}.topbar{min-height:88px;padding:15px 22px;background:linear-gradient(120deg,#101e2f,#101725);border-bottom:1px solid #4b6174}.brand{display:flex;align-items:center;gap:15px}.brandicon{font-size:34px;color:#e7f6ff;text-shadow:0 0 14px #28a9ee}.brand h1{font-size:28px;font-weight:760;letter-spacing:-.6px}.brand .sub{font-size:14px;color:#bbc9d7}.tools #search{width:min(390px,45vw);background:#152331;border-color:#536a7e;border-radius:11px}.tools button{border:1px solid #657e91;background:#182736;font-weight:600}.source{padding:8px 25px;background:#0d1b29}.source input{font-size:12px}.source button,.source .file-label{font-size:12px;padding:9px}.source label{color:#94aec3}.workspace{grid-template-columns:minmax(0,1fr) 365px;gap:12px;padding:12px 15px 8px}.viewport{height:calc(100vh - 245px);min-height:510px;border:1px solid #435d78;border-radius:15px;background-color:#0c1c2a;background-image:linear-gradient(30deg,#34628112 1px,transparent 1px),linear-gradient(150deg,#34628112 1px,transparent 1px);background-size:75px 75px;box-shadow:inset 0 0 100px #030a14}.legend{position:sticky;left:12px;top:12px;width:245px;margin:12px;z-index:5;pointer-events:none;background:#101c2bcf;border:1px solid #455d74;border-radius:12px;padding:14px 15px;box-shadow:0 9px 25px #0008}.legend h2{font-size:16px;margin-bottom:12px}.legend p{display:flex;gap:10px;align-items:center;font-size:12px;margin:11px 0}.swatch{display:inline-block;width:25px;height:5px;border-radius:4px;flex-shrink:0}.swatch.green{background:#3ffe9e;box-shadow:0 0 8px #3afca3}.swatch.gray{border-top:3px dashed #9baab9;height:0}.swatch.blue{background:#33baff}.swatch.gold{background:#ffda6a}.swatch.white{background:#acbac5}.zoomcontrols{position:sticky;left:12px;bottom:20px;display:flex;flex-direction:column;gap:6px;width:44px;margin:0 0 16px 16px;z-index:6}.zoomcontrols button{width:42px;height:42px;font-size:23px;background:#17293c;border:1px solid #698098;box-shadow:0 4px 12px #0008}.workspace aside{min-height:510px;max-height:calc(100vh - 245px);background:linear-gradient(145deg,#1a2939,#101c2b);border-color:#6a879c;border-radius:16px;padding:18px;box-shadow:0 8px 30px #0006}.workspace aside>h2{font-size:21px;border-bottom:1px solid #496477;padding-bottom:14px}.workspace aside .linkrow{background:#172a3b;border-color:#566e83;margin:11px 0;padding:15px}.workspace aside .badge{background:#205c49;color:#6effb3;font-weight:700}.workspace aside .incoming-list{background:#12342f;border-color:#36b58d}.bottom-bar{margin:2px 15px 12px;min-height:66px;border:1px solid #455e77;border-radius:12px;display:flex;align-items:center;justify-content:space-around;background:#121f2dcf;gap:10px}.bottom-bar span{font-size:14px;color:#c3d4e2;display:flex;align-items:center;gap:10px}.bottom-bar strong{color:white;font-size:22px}footer{padding:0 18px 12px}.tower-site{width:170px;min-height:180px}.tower-site .tower-art,.tower-site .tower-art svg{width:96px;height:120px}.tower-site strong{font-size:16px;box-shadow:0 3px 12px #0009}.tower-site:not(.selected):not(.linked):not(.subdued):not(.external) .tower-art{filter:drop-shadow(0 0 5px #39baf8)}.tower-site.selected .tower-art{filter:drop-shadow(0 0 12px #43ff98)}.tower-site.selected strong{background:#105438;border:2px solid #62f7a2}.tower-site.linked strong{background:#0b5c4b;border:2px solid #26e7ad}.road-edge{stroke-width:12}.road-surface{stroke-width:5;stroke:#8196a8}.road-stripe{stroke-width:1;stroke:#c9d6e3;stroke-dasharray:5 9}.road-edge.incoming{stroke-width:15}.road-surface.incoming{stroke-width:7;stroke:#4afc95}.road-stripe.incoming{stroke-width:2}.message{margin:7px 15px}.site{transition:opacity .15s}.source input[type=url]{min-width:150px}@media(max-width:950px){.workspace{grid-template-columns:1fr}.workspace aside{max-height:none}.viewport{height:520px}.legend{width:205px}.topbar{gap:15px}.tools #search{width:100%}}@media(max-width:570px){.brand h1{font-size:22px}.topbar{padding:12px}.legend{width:190px;padding:10px}.bottom-bar span{font-size:11px;flex-direction:column;gap:3px}.bottom-bar strong{font-size:18px}}
+
+/* Mapa prioritário, sem cabeçalho ocupando altura. */
+.topbar{display:none}.settings{position:relative;margin:4px 12px;color:#bed1e0;font:12px Segoe UI,sans-serif}.settings>summary{width:max-content;max-width:100%;cursor:pointer;background:#142638;border:1px solid #4b6980;border-radius:8px;padding:7px 12px;list-style:none}.settings>summary::-webkit-details-marker{display:none}.settings[open] .source{margin-top:7px;border:1px solid #354e61;border-radius:8px}.settings:not([open]){height:31px}.workspace{grid-template-columns:minmax(0,1fr) 345px;align-items:start;padding:5px 12px 6px}.workspace .viewport{height:calc(100vh - 140px);min-height:620px;max-height:none}.workspace aside{position:sticky;top:10px;align-self:start;height:calc(100vh - 24px);max-height:calc(100vh - 24px);min-height:420px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#56859e #0e1c2a}.bottom-bar{min-height:45px;margin:3px 12px 6px}.bottom-bar strong{font-size:17px}footer{padding:0 12px 6px}.legend{width:205px;padding:10px}.legend p{margin:6px 0;font-size:11px}.tower-site{width:122px;min-height:116px;padding:0;gap:0}.tower-site .tower-art,.tower-site .tower-art svg{height:70px;width:58px}.tower-site strong{font-size:12px;padding:4px 7px;max-width:145px;min-width:70px}.tower-site small{font-size:9px}.road-edge{stroke-width:7;opacity:.7}.road-surface{stroke-width:3;stroke:#8196a8;stroke-dasharray:7 12;opacity:.9}.road-stripe{display:none}.road-edge.incoming{stroke-width:9}.road-surface.incoming{stroke:#4afc95;stroke-width:4.5;stroke-dasharray:10 9;opacity:1}.road-stripe.incoming{display:none}.zoomcontrols{bottom:10px}.zoomcontrols button{height:32px;width:32px;font-size:18px}.message{margin:4px 12px;padding:6px 9px}.viewport{scrollbar-width:thin}@media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr)}.workspace .viewport{height:70vh;min-height:410px}.workspace aside{position:sticky;top:8px;height:auto;min-height:190px;max-height:55vh;z-index:5}.legend{width:155px}.legend p{font-size:10px}}
+.settings .topbar{display:flex;min-height:auto;padding:9px 12px;border-radius:8px;margin:7px 0}.settings .brand{display:none}.settings .tools{width:100%}.settings .tools #search{width:min(390px,100%)}
+
+.map-shell{position:relative;min-width:0;isolation:isolate}.map-shell .viewport{height:calc(100vh - 140px);min-height:620px;width:100%}.map-shell .legend{position:absolute;left:12px;top:10px;margin:0;z-index:8;pointer-events:none}.map-shell .zoomcontrols{position:absolute;left:12px;bottom:13px;margin:0;z-index:20;display:flex;flex-direction:column;width:42px;gap:6px}.map-shell .zoomcontrols button{width:40px;height:40px;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;background:#20384c;border:1px solid #8caabe;color:#fff;box-shadow:0 3px 12px #000b;opacity:1;pointer-events:auto}.map-shell .zoomcontrols button:hover{background:#146657}.map-shell .zoomcontrols button:focus-visible{outline:3px solid #4fffb1}.map-shell .zoomcontrols output{display:block;font-size:11px;text-align:center;padding:3px;background:#132e3ddc;border-radius:6px;color:#e7f6ff}@media(max-width:900px){.map-shell .viewport{height:70vh;min-height:410px}}
 </style></head><body>
-<header><div><h1>◈ Mapa de Enlaces</h1><div class="sub">Selecione uma torre: apenas sites com direção para ela ficam verdes. Arraste para navegar.</div></div><div class="tools"><input id="search" placeholder="Buscar site ou equipamento" aria-label="Buscar"><button id="reset" type="button">Limpar seleção</button></div></header>
-<div class="source"><label for="url">Fonte JSON</label><input id="url" type="url" value="https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json"><button class="primary" type="button" id="load">Atualizar dados</button><label class="file-label">Abrir JSON local<input type="file" id="upload" accept=".json,application/json"></label></div>
-<div class="stats"><div class="stat"><strong id="siteCount">0</strong>sites</div><div class="stat"><strong id="linkCount">0</strong>ligações</div><div class="stat"><strong id="equipmentCount">0</strong>equipamentos cadastrados</div></div>
-<div id="message" class="message" role="status" aria-live="polite"></div><main class="workspace"><section class="viewport" aria-label="Diagrama da rede"><div class="map" id="map"><svg class="wires" id="wires" aria-hidden="true"></svg><div class="empty" id="empty">Carregando inventário…</div></div></section><aside id="details" aria-live="polite"><h2>Detalhes do site</h2><p class="placeholder">Selecione um quadrado no mapa para ver os equipamentos, portas e enlaces associados.</p></aside></main><footer>Verde: sites que apontam para a torre selecionada. Amarelo: torre selecionada. Trajetos ilustrativos, não geográficos. A posição dos sites é ilustrativa, não geográfica.</footer>
+
+<details class="settings"><summary title="Abrir ferramentas">☰ Ferramentas e dados</summary><div class="topbar" id="toolbar"><div class="brand"><span class="brandicon">♜</span><div><h1>Mapa de Enlaces</h1><div class="sub">Inventário de Sites e Conexões</div></div></div><div class="tools"><input id="search" placeholder="⌕  Buscar site ou equipamento..." aria-label="Buscar site ou equipamento"><button type="button" id="reset">◇ Mapa</button><button type="button" id="refreshTop">⟳ Atualizar</button></div></div><div class="source"><label for="url">Fonte JSON</label><input id="url" type="url" value="https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json"><button class="primary" type="button" id="load">Atualizar dados</button><label class="file-label">Abrir JSON local<input type="file" id="upload" accept=".json,application/json"></label></div></details>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+<main class="workspace"><div class="map-shell"><section class="viewport" aria-label="Mapa interativo de torres"><div class="map" id="map"><svg class="wires" id="wires" aria-hidden="true"></svg><div class="empty" id="empty">Carregando inventário…</div></div></section><div class="legend"><h2>Legenda</h2><p><span class="swatch green"></span> Enlace de entrada</p><p><span class="swatch gray"></span> Outras ligações</p><p><span class="swatch blue"></span> Site não selecionado</p><p><span class="swatch gold"></span> Site selecionado</p><p><span class="swatch white"></span> Site citado, não cadastrado</p></div><div class="zoomcontrols"><button type="button" id="zoomIn" aria-label="Aumentar zoom">+</button><button type="button" id="zoomOut" aria-label="Diminuir zoom">−</button><button type="button" id="fitMap" aria-label="Ajustar mapa">⌖</button><output id="zoomLevel" aria-live="polite">100%</output></div></div><aside id="details" aria-live="polite"><h2>📡 Selecione uma torre</h2><p class="placeholder">Clique em um site para conhecer seus equipamentos, portas e enlaces.</p></aside></main>
+<div class="bottom-bar"><span>♜ Sites <strong id="siteCount">0</strong></span><span>🔗 Enlaces <strong id="linkCount">0</strong></span><span>▤ Equipamentos <strong id="equipmentCount">0</strong></span></div><footer>Use a roda do mouse para aproximar e afastar. Verde: sites que têm <code>direcao</code> apontando para a torre selecionada. Trajetos ilustrativos, não geográficos.</footer>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),norm=v=>String(v??'').trim(),canon=v=>norm(v).toLocaleUpperCase('pt-BR');
-let sites=[],links=[],selected='',query='';
+let sites=[],links=[],selected='',query='',layout=null;
 function notice(t,error=false){$('message').className='message '+(error?'error':'ok');$('message').textContent=t}
 function parse(data){if(!data||typeof data!=='object'||Array.isArray(data))throw Error('O JSON deve conter sites como chaves de um objeto.');
 const byName=new Map(),all=[];for(const [name,inventory] of Object.entries(data)){
@@ -38,10 +47,39 @@ const byName=new Map(),all=[];for(const [name,inventory] of Object.entries(data)
  }}
 // Sites mentioned only as destinations appear as gray squares, without invented equipment data.
 for(const edge of all){const dest=canon(edge.destination);if(dest&&!byName.has(dest))byName.set(dest,{name:edge.destination,id:dest,equipment:[],links:[],external:true})}
-sites=[...byName.values()].sort((a,b)=>Number(a.external)-Number(b.external)||a.name.localeCompare(b.name,'pt-BR'));links=all;selected='';$('siteCount').textContent=sites.length;$('linkCount').textContent=links.length;$('equipmentCount').textContent=sites.reduce((n,s)=>n+s.equipment.length,0);draw();detail();notice(`${sites.filter(s=>!s.external).length} sites cadastrados, ${sites.filter(s=>s.external).length} destinos apenas referenciados, ${links.length} registros de ligação.`)}
+layout=null;sites=[...byName.values()].sort((a,b)=>Number(a.external)-Number(b.external)||a.name.localeCompare(b.name,'pt-BR'));links=all;selected='';$('siteCount').textContent=sites.length;$('linkCount').textContent=links.length;$('equipmentCount').textContent=sites.reduce((n,s)=>n+s.equipment.length,0);draw();detail();setTimeout(()=>{$('fitMap').click()},0);notice(`${sites.filter(s=>!s.external).length} sites cadastrados, ${sites.filter(s=>s.external).length} destinos apenas referenciados, ${links.length} registros de ligação.`)}
+// Diagrama esquemático: distâncias conhecidas guiam a separação, sem assumir coordenadas reais.
+function getLayout(){
+ if(layout)return layout;
+ const n=sites.length,pts=sites.map((s,i)=>{const radius=150+Math.sqrt(n)*65,ang=i*2.399963229728653;return {id:s.id,x:Math.cos(ang)*radius,y:Math.sin(ang)*radius}});
+ const index=new Map(pts.map((p,i)=>[p.id,i]));
+ const pairs=new Map();
+ for(const l of links){let a=index.get(canon(l.site)),b=index.get(canon(l.destination));if(a===undefined||b===undefined||a===b)continue;const k=[Math.min(a,b),Math.max(a,b)].join(':');if(!pairs.has(k))pairs.set(k,{a,b,distances:[]});const d=Number(l.distance);if(l.distance!==''&&l.distance!==null&&l.distance!==undefined&&Number.isFinite(d)&&d>0)pairs.get(k).distances.push(d)}
+ const vals=[...pairs.values()].flatMap(p=>p.distances).sort((a,b)=>a-b),median=vals.length?vals[Math.floor(vals.length/2)]:null;
+ const springs=[...pairs.values()].map(p=>{const arr=p.distances.sort((a,b)=>a-b),v=arr.length?arr[Math.floor(arr.length/2)]:null;return {...p,target:v&&median?Math.max(215,Math.min(690,310*Math.sqrt(v/median))):325,metric:!!v}});
+ const minGap=205;
+ for(let step=0;step<150;step++){
+  const force=pts.map(()=>({x:0,y:0}));
+  // Colisão: garante espaço para as torres e os rótulos.
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
+   const dx=pts[j].x-pts[i].x,dy=pts[j].y-pts[i].y,d=Math.hypot(dx,dy)||.01;
+   const push=d<minGap?(minGap-d)*.095:Math.min(2.0,45000/(d*d))*.12;
+   const ux=dx/d,uy=dy/d;force[i].x-=ux*push;force[i].y-=uy*push;force[j].x+=ux*push;force[j].y+=uy*push;
+  }
+  for(const e of springs){const a=pts[e.a],b=pts[e.b],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;
+   const f=Math.max(-9,Math.min(9,(d-e.target)*(e.metric?.023:.012)));const x=f*dx/d,y=f*dy/d;
+   force[e.a].x+=x;force[e.a].y+=y;force[e.b].x-=x;force[e.b].y-=y;
+  }
+  for(let i=0;i<n;i++){pts[i].x+=force[i].x;pts[i].y+=force[i].y}
+ }
+ const minX=Math.min(...pts.map(p=>p.x)),minY=Math.min(...pts.map(p=>p.y));
+ const pos=new Map(pts.map(p=>[p.id,{x:p.x-minX+170,y:p.y-minY+165}]));
+ const W=Math.max(760,Math.ceil(Math.max(...[...pos.values()].map(p=>p.x))+170)),H=Math.max(600,Math.ceil(Math.max(...[...pos.values()].map(p=>p.y))+170));
+ layout={pos,W,H};return layout;
+}
 function draw(){const map=$('map'),wires=$('wires');map.querySelectorAll('.site').forEach(x=>x.remove());wires.replaceChildren();$('empty').style.display=sites.length?'none':'block';$('empty').textContent='Nenhum site carregado';if(!sites.length)return;
-const n=sites.length,cols=Math.max(2,Math.ceil(Math.sqrt(n*1.15))),rows=Math.ceil(n/cols),dx=340,dy=295,pX=165,pY=160,W=Math.max(690,pX*2+(cols-1)*dx),H=Math.max(460,pY*2+(rows-1)*dy);map.style.width=W+'px';map.style.height=H+'px';wires.setAttribute('viewBox',`0 0 ${W} ${H}`);
-const pos=new Map();sites.forEach((s,i)=>pos.set(s.id,{x:pX+(i%cols)*dx,y:pY+Math.floor(i/cols)*dy}));const grouped=new Map();for(const e of links){let a=canon(e.site),b=canon(e.destination);if(!b||a===b)continue;const k=[a,b].sort().join('|');if(!grouped.has(k))grouped.set(k,{a,b,count:0});grouped.get(k).count++}
+const {pos,W,H}=getLayout();map.style.width=W+'px';map.style.height=H+'px';wires.setAttribute('viewBox',`0 0 ${W} ${H}`);
+const grouped=new Map();for(const e of links){let a=canon(e.site),b=canon(e.destination);if(!b||a===b)continue;const k=[a,b].sort().join('|');if(!grouped.has(k))grouped.set(k,{a,b,count:0});grouped.get(k).count++}
 // Enlaces separados visualmente, com trajetos curvos como vias entre torres.
 for(const line of grouped.values()){
  const a=pos.get(line.a),b=pos.get(line.b);if(!a||!b)continue;
@@ -70,7 +108,7 @@ for(const s of sites){
  const matches=!query||canon(s.name).includes(canon(query))||s.equipment.some(x=>canon(x.name).includes(canon(query)));if(!matches)el.style.opacity='.15';
  el.addEventListener('click',()=>{selected=s.id;draw();detail()});map.append(el)
 }}
-function detail(){const out=$('details'),s=sites.find(x=>x.id===selected);if(!s){out.innerHTML='<h2>Detalhes do site</h2><p class="placeholder">Clique em um quadrado para ver os equipamentos, suas portas e as conexões.</p>';return}let html=`<h2>${esc(s.name)}</h2>`;if(s.external){const incoming=links.filter(x=>canon(x.destination)===s.id);html+=`<p class="placeholder">Este destino aparece no campo <b>direcao</b>, mas não possui cadastro próprio no JSON carregado.</p><h2>Conexões recebidas</h2>`;for(const x of incoming)html+=`<div class="linkrow"><span class="badge">${esc(x.site)}</span><div class="label">Equipamento na origem</div><div class="value">${esc(x.equipment)}</div><div class="label">Porta na origem</div><div class="value">${esc(x.port||'Não informada')}</div></div>`;out.innerHTML=html;return}
+function detail(){const out=$('details'),s=sites.find(x=>x.id===selected);if(!s){out.innerHTML='<h2>Detalhes do site</h2><p class="placeholder">Clique em um quadrado para ver os equipamentos, suas portas e as conexões.</p>';return}let html=`<h2>📡 Site: ${esc(s.name)}</h2>`;if(s.external){const incoming=links.filter(x=>canon(x.destination)===s.id);html+=`<p class="placeholder">Este destino aparece no campo <b>direcao</b>, mas não possui cadastro próprio no JSON carregado.</p><h2>Conexões recebidas</h2>`;for(const x of incoming)html+=`<div class="linkrow"><span class="badge">${esc(x.site)}</span><div class="label">Equipamento na origem</div><div class="value">${esc(x.equipment)}</div><div class="label">Porta na origem</div><div class="value">${esc(x.port||'Não informada')}</div></div>`;out.innerHTML=html;return}
 const incoming=links.filter(x=>canon(x.destination)===s.id);
 html+=`<p class="sub">${s.equipment.length} equipamento(s) • ${s.links.length} registros de saída</p><div class="linkrow incoming-list"><h2>⬅ Sites com direção para ${esc(s.name)} (${incoming.length})</h2>${incoming.length?incoming.map(x=>`<p><b>${esc(x.site)}</b> · ${esc(x.equipment)} · porta ${esc(x.port||'não informada')}</p>`).join(''):'<p>Nenhum registro de entrada identificado.</p>'}</div>`;for(const eq of s.equipment){html+=`<section><h2 style="margin-top:24px;overflow-wrap:anywhere">▣ ${esc(eq.name)}</h2>`;for(const x of eq.entries){const dist=x.distance===null||x.distance===undefined||x.distance===''?'Não informada':esc(x.distance)+' m';html+=`<div class="linkrow"><span class="badge">↗ ${esc(x.destination||'Destino não informado')}</span><div class="label">Porta do equipamento</div><div class="value">${esc(x.port||'Não informada')}</div><div class="label">DGO</div><div class="value">${esc(x.dgo||'Não informado')}</div><div class="pair"><div><div class="label">TX</div><div class="value">${esc(x.tx??'Não informado')}</div></div><div><div class="label">RX</div><div class="value">${esc(x.rx??'Não informado')}</div></div></div><div class="label">Distância</div><div class="value">${dist}</div></div>`}html+='</section>'}out.innerHTML=html}
 async function load(){const url=$('url').value.trim();if(!url){notice('Informe o link do JSON.',true);return}notice('Carregando dados...');try{const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);parse(await res.json())}catch(ex){notice('Não foi possível carregar o JSON: '+ex.message+'. Você também pode usar “Abrir JSON local”.',true);$('empty').textContent='Use “Abrir JSON local” para importar os dados.'}}
@@ -80,5 +118,41 @@ viewport.addEventListener('pointerdown',e=>{if(e.target.closest('.site')||e.butt
 viewport.addEventListener('pointermove',e=>{if(!pan||pan.id!==e.pointerId)return;viewport.scrollLeft=pan.left-(e.clientX-pan.x);viewport.scrollTop=pan.top-(e.clientY-pan.y)});
 function endPan(e){if(!pan||pan.id!==e.pointerId)return;pan=null;viewport.classList.remove('dragging');if(viewport.hasPointerCapture(e.pointerId))viewport.releasePointerCapture(e.pointerId)}
 viewport.addEventListener('pointerup',endPan);viewport.addEventListener('pointercancel',endPan);viewport.addEventListener('lostpointercapture',()=>{pan=null;viewport.classList.remove('dragging')});
+
+let zoomFactor=1;
+function setZoom(val,anchorX,anchorY){
+ const m=$('map'),v=document.querySelector('.viewport');
+ if(!m||!v)return;
+ const old=zoomFactor;
+ const next=Math.max(.12,Math.min(2.5,Number(val)||1));
+ const px=anchorX??v.clientWidth/2,py=anchorY??v.clientHeight/2;
+ const mapX=(v.scrollLeft+px)/old,mapY=(v.scrollTop+py)/old;
+ zoomFactor=next;m.style.zoom=String(next);
+ v.scrollLeft=mapX*next-px;v.scrollTop=mapY*next-py;
+ $('zoomLevel').textContent=Math.round(next*100)+'%';
+}
+function fitMap(){
+ const v=document.querySelector('.viewport'),m=$('map');
+ const w=parseFloat(m.style.width),h=parseFloat(m.style.height);
+ if(!(w>0&&h>0))return;
+ const f=Math.min(1,(v.clientWidth-35)/w,(v.clientHeight-35)/h);
+ zoomFactor=1;m.style.zoom='1';setZoom(f,0,0);v.scrollLeft=0;v.scrollTop=0;
+}
+// Roda do mouse: zoom centrado na posição do ponteiro.
+// O listener não é passivo, pois precisa impedir a rolagem da página.
+const zoomViewport=document.querySelector('.viewport');
+zoomViewport.addEventListener('wheel',e=>{
+  if(!sites.length)return;
+  e.preventDefault();
+  const box=zoomViewport.getBoundingClientRect();
+  const x=e.clientX-box.left-zoomViewport.clientLeft;
+  const y=e.clientY-box.top-zoomViewport.clientTop;
+  const factor=Math.exp(-Math.max(-200,Math.min(200,e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1)))*.0015);
+  setZoom(zoomFactor*factor,x,y);
+},{passive:false});
+$('zoomIn').addEventListener('click',e=>{e.stopPropagation();setZoom(zoomFactor*1.25)});
+$('zoomOut').addEventListener('click',e=>{e.stopPropagation();setZoom(zoomFactor/1.25)});
+$('fitMap').addEventListener('click',e=>{e.stopPropagation();fitMap()});
+$('refreshTop').addEventListener('click',load);
 $('load').addEventListener('click',load);$('upload').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{parse(JSON.parse(await f.text()))}catch(ex){notice('Erro no arquivo: '+ex.message,true)}});$('search').addEventListener('input',e=>{query=e.target.value;draw()});$('reset').addEventListener('click',()=>{query='';selected='';$('search').value='';draw();detail()});load();})();
 </script></body></html>
