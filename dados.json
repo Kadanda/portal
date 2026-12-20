@@ -4341,6 +4341,24 @@
         "rx": 38,
         "distancia": 24950.96
       }
+    ],
+    "PBJPA_PCX01": [
+      {
+        "portaEquipamento": "AG1",
+        "direcao": "YEX",
+        "dgo": "02 GVT LADO A | GABINETE SALA DE INTERCONEXÃO | FILA 02 | BT 2B",
+        "tx": null,
+        "rx": null,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "AG2",
+        "direcao": "YEX",
+        "dgo": "02 GVT LADO A | GABINETE SALA DE INTERCONEXÃO | FILA 02 | BT 2B",
+        "tx": null,
+        "rx": null,
+        "distancia": ""
+      }
     ]
   },
   "JPA (CCC)": {
@@ -6747,26 +6765,6 @@
         "portaEquipamento": "0/6/0",
         "direcao": "DTN",
         "dgo": "GABINETE APM30",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      }
-    ]
-  },
-  "YCA (BSC TIM)": {
-    "PBJPA_PCX01": [
-      {
-        "portaEquipamento": "AG1",
-        "direcao": "YEX",
-        "dgo": "02 GVT LADO A | GABINETE SALA DE INTERCONEXÃO | FILA 02 | BT 2B",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "AG2",
-        "direcao": "YEX",
-        "dgo": "02 GVT LADO A | GABINETE SALA DE INTERCONEXÃO | FILA 02 | BT 2B",
         "tx": null,
         "rx": null,
         "distancia": ""
