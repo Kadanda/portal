@@ -5161,18 +5161,6 @@
       }
     ]
   },
-  "O.N.S": {
-    "I-BR-PB-SRI-ONS-HL5D-01": [
-      {
-        "portaEquipamento": "0/3/0",
-        "direcao": "JPA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
-        "tx": 1,
-        "rx": 2,
-        "distancia": ""
-      }
-    ]
-  },
   "ONT": {
     "I-BR-PB-SRI-ONT-HL5G-01": [
       {
@@ -5600,6 +5588,14 @@
         "tx": 7,
         "rx": 8,
         "distancia": 2047
+      },
+      {
+        "portaEquipamento": "0/3/0",
+        "direcao": "JPA",
+        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "tx": 1,
+        "rx": 2,
+        "distancia": ""
       }
     ]
   },
