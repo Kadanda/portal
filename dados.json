@@ -3765,18 +3765,6 @@
       }
     ]
   },
-  "VPT": {
-    "I-BR-PB-JPA-VPT-HL5G-01": [
-      {
-        "portaEquipamento": "0/2/1",
-        "direcao": "VAL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
-        "tx": 7,
-        "rx": 8,
-        "distancia": 2480
-      }
-    ]
-  },
   "VAL": {
     "I-BR-PB-JPA-VAL-HL5G-01": [
       {
@@ -6980,6 +6968,16 @@
         "tx": null,
         "rx": null,
         "distancia": 9200
+      }
+    ],
+    "I-BR-PB-JPA-VPT-HL5G-01": [
+      {
+        "portaEquipamento": "0/2/1",
+        "direcao": "VAL",
+        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "tx": 7,
+        "rx": 8,
+        "distancia": 2480
       }
     ]
   },
