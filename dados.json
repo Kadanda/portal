@@ -1671,306 +1671,6 @@
       }
     ]
   },
-  "JPA": {
-    "M-BR-PB-JPA-JPA-GWD-01": [
-      {
-        "portaEquipamento": "3/0/0",
-        "direcao": "XTL",
-        "dgo": "1 | GABINETE CONTAINER 2 | FILA 1A | BT 7",
-        "tx": 5,
-        "rx": 6,
-        "distancia": 31740.03
-      },
-      {
-        "portaEquipamento": "3/1/9",
-        "direcao": "RPB",
-        "dgo": "06 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 17,
-        "rx": 18,
-        "distancia": 9283.66
-      },
-      {
-        "portaEquipamento": "3/0/0",
-        "direcao": "XTL",
-        "dgo": "01 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 5,
-        "rx": 6,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "3/1/1",
-        "direcao": "TWR",
-        "dgo": "05 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 3,
-        "rx": 4,
-        "distancia": 4469.58
-      },
-      {
-        "portaEquipamento": "3/1/0",
-        "direcao": "ECL",
-        "dgo": "02 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 5,
-        "rx": 6,
-        "distancia": 10834.56
-      },
-      {
-        "portaEquipamento": "2/1/0",
-        "direcao": "CZS",
-        "dgo": "10 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 11,
-        "rx": 12,
-        "distancia": ""
-      }
-    ],
-    "I-BR-PB-JPA-JPA-HL5D-01": [
-      {
-        "portaEquipamento": "0/3/7",
-        "direcao": "MIM",
-        "dgo": "06 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 3,
-        "rx": 4,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/3/1",
-        "direcao": "PQV",
-        "dgo": "06 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 23,
-        "rx": 24,
-        "distancia": 12376.25
-      },
-      {
-        "portaEquipamento": "0/3/5",
-        "direcao": "CFT",
-        "dgo": "10 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 13,
-        "rx": 14,
-        "distancia": 10267.08
-      },
-      {
-        "portaEquipamento": "0/1/3",
-        "direcao": "TVN",
-        "dgo": "03 | GABINETE VIVIAN | FILA 1A | BT 01",
-        "tx": 17,
-        "rx": 18,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/4/8",
-        "direcao": "RBP",
-        "dgo": "06 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 21,
-        "rx": 22,
-        "distancia": 9213
-      },
-      {
-        "portaEquipamento": "0/3/8",
-        "direcao": "WAM",
-        "dgo": "02 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 17,
-        "rx": 18,
-        "distancia": 4361.98
-      },
-      {
-        "portaEquipamento": "0/4/7",
-        "direcao": "ESP",
-        "dgo": "09 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 35,
-        "rx": 36,
-        "distancia": 2664
-      },
-      {
-        "portaEquipamento": "0/4/1",
-        "direcao": "PQV",
-        "dgo": "02 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 29,
-        "rx": 30,
-        "distancia": 7915.23
-      },
-      {
-        "portaEquipamento": "0/1/5",
-        "direcao": "TWR",
-        "dgo": "08 | GABINETE CONTAINER 2 | FILA B | BT 04",
-        "tx": 1,
-        "rx": 2,
-        "distancia": 1078
-      },
-      {
-        "portaEquipamento": "0/1/9",
-        "direcao": "JTR",
-        "dgo": "15 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 9,
-        "rx": 10,
-        "distancia": 2047
-      },
-      {
-        "portaEquipamento": "",
-        "direcao": "EST",
-        "dgo": "GABINETE CONTAINER 2",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "",
-        "direcao": "EST",
-        "dgo": "GABINETE CONTAINER 2",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/4/4",
-        "direcao": "CPV",
-        "dgo": "16 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 5,
-        "rx": 6,
-        "distancia": 5251
-      }
-    ],
-    "JPAPBH68/03": [
-      {
-        "portaEquipamento": "SL.13 FIU-IN/FIU-OUT",
-        "direcao": "YEJ",
-        "dgo": "02 | GABINETE VIVIAN | FILA A | BT 01",
-        "tx": 1,
-        "rx": 2,
-        "distancia": 5260
-      }
-    ],
-    "M-BR-PB-JPA-JPA-GWC-02": [
-      {
-        "portaEquipamento": "2/1/8",
-        "direcao": "XBC",
-        "dgo": "06 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 7,
-        "rx": 8,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "13/2/12",
-        "direcao": "YEX",
-        "dgo": "05 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 25,
-        "rx": 25,
-        "distancia": 2812.47
-      }
-    ],
-    "M-BR-PB-JPA-JPA-GWD-02": [
-      {
-        "portaEquipamento": "5/0/0",
-        "direcao": "SRB",
-        "dgo": "10 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 5,
-        "rx": 6,
-        "distancia": 17367.32
-      },
-      {
-        "portaEquipamento": "3/1/9",
-        "direcao": "CLU",
-        "dgo": "GABINETE CONTAINER 2",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "3/1/0",
-        "direcao": "YVP",
-        "dgo": "02 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 19,
-        "rx": 20,
-        "distancia": ""
-      }
-    ],
-    "M-BR-PB-JPA-JPA-GWC-01": [
-      {
-        "portaEquipamento": "2/1/6",
-        "direcao": "CND",
-        "dgo": "08 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 17,
-        "rx": 18,
-        "distancia": 29433.15
-      },
-      {
-        "portaEquipamento": "13/1/8",
-        "direcao": "YVP",
-        "dgo": "01 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 19,
-        "rx": 20,
-        "distancia": 4552.52
-      }
-    ],
-    "I-BR-PB-JPA-JPA-HL4-02": [
-      {
-        "portaEquipamento": "0/6/4",
-        "direcao": "O.N.S",
-        "dgo": "05 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
-        "tx": 27,
-        "rx": 28,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/6/4",
-        "direcao": "ONS",
-        "dgo": "05 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 27,
-        "rx": 28,
-        "distancia": 33087.41
-      },
-      {
-        "portaEquipamento": "0/6/2",
-        "direcao": "BJM",
-        "dgo": "GABINETE CONTAINER 2",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/6/0",
-        "direcao": "ONQ",
-        "dgo": "15 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 13,
-        "rx": 14,
-        "distancia": 20231
-      },
-      {
-        "portaEquipamento": "0/6/3",
-        "direcao": "SRB",
-        "dgo": "15 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 11,
-        "rx": 12,
-        "distancia": 17333
-      }
-    ],
-    "I-BR-PB-JPA-JPA-HL4-01": [
-      {
-        "portaEquipamento": "0/6/2",
-        "direcao": "ONS",
-        "dgo": "15 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 15,
-        "rx": 16,
-        "distancia": 21269
-      },
-      {
-        "portaEquipamento": "0/5/5",
-        "direcao": "ONQ",
-        "dgo": "07 | GABINETE CONTAINER 2 | FILA A | BT 05",
-        "tx": 23,
-        "rx": 24,
-        "distancia": 34439
-      }
-    ],
-    "JPAPBA32-1": [
-      {
-        "portaEquipamento": "SL.06 PT. LINE",
-        "direcao": "MTG",
-        "dgo": "06 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 15,
-        "rx": 16,
-        "distancia": ""
-      }
-    ]
-  },
   "XTL": {
     "M-BR-PB-JPA-XTL-GWD-01": [
       {
@@ -4676,6 +4376,22 @@
         "tx": 1,
         "rx": 2,
         "distancia": ""
+      },
+      {
+        "portaEquipamento": "2/1/8",
+        "direcao": "XBC",
+        "dgo": "06 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 7,
+        "rx": 8,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "13/2/12",
+        "direcao": "YEX",
+        "dgo": "05 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 25,
+        "rx": 25,
+        "distancia": 2812.47
       }
     ],
     "I-BR-PB-JPA-JPA-HL5D-01": [
@@ -4710,6 +4426,284 @@
         "tx": 29,
         "rx": 30,
         "distancia": 4066
+      },
+      {
+        "portaEquipamento": "0/3/7",
+        "direcao": "MIM",
+        "dgo": "06 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 3,
+        "rx": 4,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/3/1",
+        "direcao": "PQV",
+        "dgo": "06 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 23,
+        "rx": 24,
+        "distancia": 12376.25
+      },
+      {
+        "portaEquipamento": "0/3/5",
+        "direcao": "CFT",
+        "dgo": "10 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 13,
+        "rx": 14,
+        "distancia": 10267.08
+      },
+      {
+        "portaEquipamento": "0/1/3",
+        "direcao": "TVN",
+        "dgo": "03 | GABINETE VIVIAN | FILA 1A | BT 01",
+        "tx": 17,
+        "rx": 18,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/4/8",
+        "direcao": "RBP",
+        "dgo": "06 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 21,
+        "rx": 22,
+        "distancia": 9213
+      },
+      {
+        "portaEquipamento": "0/3/8",
+        "direcao": "WAM",
+        "dgo": "02 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 17,
+        "rx": 18,
+        "distancia": 4361.98
+      },
+      {
+        "portaEquipamento": "0/4/7",
+        "direcao": "ESP",
+        "dgo": "09 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 35,
+        "rx": 36,
+        "distancia": 2664
+      },
+      {
+        "portaEquipamento": "0/4/1",
+        "direcao": "PQV",
+        "dgo": "02 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 29,
+        "rx": 30,
+        "distancia": 7915.23
+      },
+      {
+        "portaEquipamento": "0/1/5",
+        "direcao": "TWR",
+        "dgo": "08 | GABINETE CONTAINER 2 | FILA B | BT 04",
+        "tx": 1,
+        "rx": 2,
+        "distancia": 1078
+      },
+      {
+        "portaEquipamento": "0/1/9",
+        "direcao": "JTR",
+        "dgo": "15 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 9,
+        "rx": 10,
+        "distancia": 2047
+      },
+      {
+        "portaEquipamento": "",
+        "direcao": "EST",
+        "dgo": "GABINETE CONTAINER 2",
+        "tx": null,
+        "rx": null,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "",
+        "direcao": "EST",
+        "dgo": "GABINETE CONTAINER 2",
+        "tx": null,
+        "rx": null,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/4/4",
+        "direcao": "CPV",
+        "dgo": "16 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 5,
+        "rx": 6,
+        "distancia": 5251
+      }
+    ],
+    "M-BR-PB-JPA-JPA-GWD-01": [
+      {
+        "portaEquipamento": "3/0/0",
+        "direcao": "XTL",
+        "dgo": "1 | GABINETE CONTAINER 2 | FILA 1A | BT 7",
+        "tx": 5,
+        "rx": 6,
+        "distancia": 31740.03
+      },
+      {
+        "portaEquipamento": "3/1/9",
+        "direcao": "RPB",
+        "dgo": "06 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 17,
+        "rx": 18,
+        "distancia": 9283.66
+      },
+      {
+        "portaEquipamento": "3/0/0",
+        "direcao": "XTL",
+        "dgo": "01 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 5,
+        "rx": 6,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "3/1/1",
+        "direcao": "TWR",
+        "dgo": "05 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 3,
+        "rx": 4,
+        "distancia": 4469.58
+      },
+      {
+        "portaEquipamento": "3/1/0",
+        "direcao": "ECL",
+        "dgo": "02 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 5,
+        "rx": 6,
+        "distancia": 10834.56
+      },
+      {
+        "portaEquipamento": "2/1/0",
+        "direcao": "CZS",
+        "dgo": "10 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 11,
+        "rx": 12,
+        "distancia": ""
+      }
+    ],
+    "JPAPBH68/03": [
+      {
+        "portaEquipamento": "SL.13 FIU-IN/FIU-OUT",
+        "direcao": "YEJ",
+        "dgo": "02 | GABINETE VIVIAN | FILA A | BT 01",
+        "tx": 1,
+        "rx": 2,
+        "distancia": 5260
+      }
+    ],
+    "M-BR-PB-JPA-JPA-GWD-02": [
+      {
+        "portaEquipamento": "5/0/0",
+        "direcao": "SRB",
+        "dgo": "10 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 5,
+        "rx": 6,
+        "distancia": 17367.32
+      },
+      {
+        "portaEquipamento": "3/1/9",
+        "direcao": "CLU",
+        "dgo": "GABINETE CONTAINER 2",
+        "tx": null,
+        "rx": null,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "3/1/0",
+        "direcao": "YVP",
+        "dgo": "02 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 19,
+        "rx": 20,
+        "distancia": ""
+      }
+    ],
+    "M-BR-PB-JPA-JPA-GWC-01": [
+      {
+        "portaEquipamento": "2/1/6",
+        "direcao": "CND",
+        "dgo": "08 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 17,
+        "rx": 18,
+        "distancia": 29433.15
+      },
+      {
+        "portaEquipamento": "13/1/8",
+        "direcao": "YVP",
+        "dgo": "01 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 19,
+        "rx": 20,
+        "distancia": 4552.52
+      }
+    ],
+    "I-BR-PB-JPA-JPA-HL4-02": [
+      {
+        "portaEquipamento": "0/6/4",
+        "direcao": "O.N.S",
+        "dgo": "05 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
+        "tx": 27,
+        "rx": 28,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/6/4",
+        "direcao": "ONS",
+        "dgo": "05 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 27,
+        "rx": 28,
+        "distancia": 33087.41
+      },
+      {
+        "portaEquipamento": "0/6/2",
+        "direcao": "BJM",
+        "dgo": "GABINETE CONTAINER 2",
+        "tx": null,
+        "rx": null,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/6/0",
+        "direcao": "ONQ",
+        "dgo": "15 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 13,
+        "rx": 14,
+        "distancia": 20231
+      },
+      {
+        "portaEquipamento": "0/6/3",
+        "direcao": "SRB",
+        "dgo": "15 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 11,
+        "rx": 12,
+        "distancia": 17333
+      }
+    ],
+    "I-BR-PB-JPA-JPA-HL4-01": [
+      {
+        "portaEquipamento": "0/6/2",
+        "direcao": "ONS",
+        "dgo": "15 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 15,
+        "rx": 16,
+        "distancia": 21269
+      },
+      {
+        "portaEquipamento": "0/5/5",
+        "direcao": "ONQ",
+        "dgo": "07 | GABINETE CONTAINER 2 | FILA A | BT 05",
+        "tx": 23,
+        "rx": 24,
+        "distancia": 34439
+      }
+    ],
+    "JPAPBA32-1": [
+      {
+        "portaEquipamento": "SL.06 PT. LINE",
+        "direcao": "MTG",
+        "dgo": "06 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "tx": 15,
+        "rx": 16,
+        "distancia": ""
       }
     ]
   },
