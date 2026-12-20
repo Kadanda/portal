@@ -606,6 +606,30 @@ button:disabled{opacity:.6;cursor:not-allowed}
   font-size:11px;
 }
 
+
+/* MOVIMENTAÇÃO DE EQUIPAMENTOS */
+.btn-move{color:#fff;background:#2563eb;padding:8px 11px;font-size:11px}
+.btn-move:hover{background:#1d4ed8;filter:none}
+.equipment-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.move-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.move-summary-card{background:var(--card-soft);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.move-summary-card small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.move-summary-card strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.move-preview{border:1px solid var(--line);border-radius:11px;background:var(--card-soft);padding:13px;margin:14px 0}
+.move-preview-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;font-size:12px;font-weight:800}
+.move-preview-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:260px;overflow:auto}
+.move-port{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:11px;min-width:0;overflow-wrap:anywhere}
+.move-port strong{display:block;margin-bottom:4px}
+.move-port span{color:var(--muted)}
+.move-status{display:none;padding:11px 13px;border-radius:9px;margin-top:13px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.move-status.error{display:block;background:var(--danger-bg);color:var(--danger-text)}
+.move-status.success{display:block;background:var(--ok-bg);color:var(--ok-text)}
+.move-status.info{display:block;background:var(--primary-soft);color:var(--text)}
+.move-confirm{display:none;margin-top:14px;padding:13px;border:1px solid #a66b19;border-radius:10px;background:var(--card-soft)}
+.move-confirm.show{display:block}
+.move-confirm p{margin:6px 0 12px}
+@media(max-width:600px){.move-summary{grid-template-columns:1fr}.move-preview-list{grid-template-columns:1fr}.equipment-tools{width:100%;justify-content:space-between}.equipment-header{align-items:flex-start}}
+
 .table-wrap{overflow-x:auto}
 
 table{
@@ -1120,7 +1144,7 @@ tr:hover td{background:var(--table-hover)}
           <button class="btn-light" type="button" onclick="alternarJsonFusao()">{ } Visualizar JSON resultante</button>
         </div>
         <div class="merge-json-panel" id="painelJsonFusao">
-          <div class="merge-json-head"><span>JSON do site fusionado</span><button class="btn-light" type="button" onclick="copiarJsonFusao()">Copiar JSON</button></div>
+          <div class="merge-json-head"><span>Prévia do dados.json após a fusão</span><button class="btn-light" type="button" onclick="copiarJsonFusao()">Copiar JSON</button></div>
           <pre id="jsonFusao">Selecione pelo menos dois sites e escolha o destino.</pre>
         </div>
       </div>
@@ -1146,6 +1170,44 @@ tr:hover td{background:var(--table-hover)}
   </div>
 </div>
 
+<!-- MODAL DE MOVIMENTAÇÃO DE EQUIPAMENTO -->
+<div class="modal" id="modalMover">
+  <div class="modal-box" style="max-width:760px">
+    <h3>⇢ Mover equipamento</h3>
+    <p>Transfira o equipamento selecionado e todas as suas portas para outro site. Se o equipamento já existir no destino, as portas serão incorporadas sem substituir as que já estão cadastradas.</p>
+    <div class="move-summary">
+      <div class="move-summary-card"><small>Site de origem</small><strong id="moveOrigem">—</strong></div>
+      <div class="move-summary-card"><small>Equipamento</small><strong id="moveEquipamento">—</strong></div>
+      <div class="move-summary-card"><small>Portas a transferir</small><strong id="moveTotalPortas">0</strong></div>
+    </div>
+    <div class="form-field">
+      <label for="moveDestino">Site de destino</label>
+      <select id="moveDestino" onchange="atualizarPreviewMovimentacao()" style="width:100%;padding:12px 14px;border:1px solid var(--input-border);border-radius:9px;background:var(--input);color:var(--text);font:inherit"></select>
+    </div>
+    <div class="move-preview">
+      <div class="move-preview-head"><span>Prévia das portas que serão movidas</span><span id="moveDestinoResumo" style="color:var(--muted);font-weight:500"></span></div>
+      <div class="move-preview-list" id="moveListaPortas"><div class="merge-empty">Selecione um equipamento.</div></div>
+    </div>
+    <div class="form-field">
+      <label for="moveSenha">Senha de autorização</label>
+      <input type="password" id="moveSenha" placeholder="Digite a senha de autorização" autocomplete="off">
+    </div>
+    <div class="move-status" id="moveStatus" aria-live="polite"></div>
+    <div class="move-confirm" id="moveConfirmacao">
+      <strong>Confirmar movimentação?</strong>
+      <p id="moveTextoConfirmacao"></p>
+      <div class="modal-actions">
+        <button class="btn-light" type="button" onclick="cancelarMovimentacao()">Voltar</button>
+        <button class="btn-move" type="button" id="btnExecutarMovimentacao" onclick="confirmarMovimentacao()">Confirmar e mover</button>
+      </div>
+    </div>
+    <div class="modal-actions" id="moveAcoes">
+      <button class="btn-light" type="button" onclick="fecharModalMover()">Cancelar</button>
+      <button class="btn-move" type="button" id="btnRevisarMovimentacao" onclick="revisarMovimentacao()">Revisar movimentação</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const URL_DADOS =
   "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
@@ -1162,6 +1224,8 @@ let carregamentoEmAndamento = false;
 let exclusaoEmAndamento = false;
 let edicaoEmAndamento = false;
 let fusaoEmAndamento = false;
+let equipamentoMover = null;
+let movimentacaoEmAndamento = false;
 
 /* TEMA */
 
@@ -1371,7 +1435,8 @@ async function carregarDados() {
     carregamentoEmAndamento ||
     exclusaoEmAndamento ||
     edicaoEmAndamento ||
-    fusaoEmAndamento
+    fusaoEmAndamento ||
+    movimentacaoEmAndamento
   ) return;
 
   carregamentoEmAndamento = true;
@@ -1710,8 +1775,11 @@ function renderizarEquipamentos() {
             ${escaparHTML(equip)}
           </div>
 
-          <div class="equipment-count">
-            ${registros.length} porta(s) exibida(s)
+          <div class="equipment-tools">
+            <div class="equipment-count">
+              ${registros.length} porta(s) exibida(s)
+            </div>
+            <button class="btn-move" type="button" onclick="abrirModalMover(event,'${escaparJS(siteAtual)}','${escaparJS(equip)}')">⇢ Mover equipamento</button>
           </div>
         </div>
 
@@ -2003,6 +2071,125 @@ async function salvarEdicao() {
 }
 
 
+/* MOVIMENTAÇÃO DE EQUIPAMENTO */
+
+function abrirModalMover(event, origem, equipamento) {
+  if (event) event.stopPropagation();
+  if (movimentacaoEmAndamento) return;
+  const portas = dados[origem]?.[equipamento];
+  if (!Array.isArray(portas)) return;
+  equipamentoMover = {origem, equipamento, quantidade:portas.length};
+  document.getElementById("moveOrigem").textContent = origem;
+  document.getElementById("moveEquipamento").textContent = equipamento;
+  document.getElementById("moveTotalPortas").textContent = portas.length;
+  document.getElementById("moveSenha").value = "";
+  document.getElementById("moveStatus").className = "move-status";
+  document.getElementById("moveStatus").textContent = "";
+  document.getElementById("moveConfirmacao").classList.remove("show");
+  document.getElementById("moveAcoes").style.display = "flex";
+  const select = document.getElementById("moveDestino");
+  const destinos = Object.keys(dados).filter(site => site !== origem).sort((a,b) => a.localeCompare(b,"pt-BR",{numeric:true,sensitivity:"base"}));
+  select.innerHTML = destinos.length
+    ? '<option value="">Selecione o site de destino</option>' + destinos.map(site => `<option value="${escaparHTML(site)}">${escaparHTML(site)}</option>`).join("")
+    : '<option value="">Não há outro site cadastrado</option>';
+  select.disabled = !destinos.length;
+  document.getElementById("moveListaPortas").innerHTML = portas.length
+    ? portas.map((porta,i) => `<div class="move-port"><strong>${escaparHTML(porta?.portaEquipamento || `Porta ${i+1}`)}</strong><span>Direção: ${escaparHTML(porta?.direcao || "Não informada")}<br>DGO: ${escaparHTML(porta?.dgo || "Não informado")}</span></div>`).join("")
+    : '<div class="merge-empty">Este equipamento não possui portas cadastradas.</div>';
+  document.getElementById("moveDestinoResumo").textContent = `${portas.length} porta(s)`;
+  document.getElementById("modalMover").style.display = "flex";
+  atualizarPreviewMovimentacao();
+}
+
+function atualizarPreviewMovimentacao() {
+  if (!equipamentoMover) return;
+  const destino = document.getElementById("moveDestino").value;
+  const jaExiste = destino && Array.isArray(dados[destino]?.[equipamentoMover.equipamento]);
+  document.getElementById("moveDestinoResumo").textContent = !destino
+    ? "Escolha um destino"
+    : jaExiste ? "Equipamento existente: as portas serão incorporadas" : "Novo equipamento no destino";
+}
+
+function mostrarStatusMovimentacao(mensagem,tipo="info") {
+  const el = document.getElementById("moveStatus");
+  el.className = "move-status " + tipo;
+  el.textContent = mensagem;
+}
+
+function fecharModalMover() {
+  if (movimentacaoEmAndamento) return;
+  document.getElementById("modalMover").style.display = "none";
+  document.getElementById("moveSenha").value = "";
+  equipamentoMover = null;
+}
+
+function cancelarMovimentacao() {
+  if (movimentacaoEmAndamento) return;
+  document.getElementById("moveConfirmacao").classList.remove("show");
+  document.getElementById("btnRevisarMovimentacao").disabled = false;
+}
+
+function revisarMovimentacao() {
+  if (!equipamentoMover || movimentacaoEmAndamento) return;
+  const destino = document.getElementById("moveDestino").value;
+  const chave = document.getElementById("moveSenha").value.trim();
+  if (!destino) return mostrarStatusMovimentacao("Selecione um site de destino.","error");
+  if (!chave) {
+    mostrarStatusMovimentacao("Informe a senha de autorização.","error");
+    document.getElementById("moveSenha").focus();
+    return;
+  }
+  const portas = dados[equipamentoMover.origem]?.[equipamentoMover.equipamento];
+  if (!Array.isArray(portas)) return mostrarStatusMovimentacao("O equipamento não foi encontrado na origem. Atualize os dados.","error");
+  const jaExiste = Array.isArray(dados[destino]?.[equipamentoMover.equipamento]);
+  document.getElementById("moveTextoConfirmacao").textContent = `O equipamento ${equipamentoMover.equipamento} será movido de ${equipamentoMover.origem} para ${destino}, com ${portas.length} porta(s). ${jaExiste ? "O equipamento já existe no destino; as portas serão adicionadas às atuais." : "O equipamento será criado no site de destino."} O equipamento será removido da origem após a gravação no GitHub.`;
+  document.getElementById("moveConfirmacao").classList.add("show");
+  document.getElementById("moveConfirmacao").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+async function confirmarMovimentacao() {
+  if (!equipamentoMover || movimentacaoEmAndamento) return;
+  const destino = document.getElementById("moveDestino").value;
+  const chave = document.getElementById("moveSenha").value.trim();
+  if (!destino || !chave) return;
+  movimentacaoEmAndamento = true;
+  const botao = document.getElementById("btnExecutarMovimentacao");
+  botao.disabled = true;
+  botao.textContent = "Movendo...";
+  document.getElementById("btnRevisarMovimentacao").disabled = true;
+  mostrarStatusMovimentacao("Transferindo o equipamento e aguardando a gravação no GitHub...","info");
+  try {
+    const resposta = await fetch(URL_WORKER,{
+      method:"POST",
+      headers:{"Content-Type":"application/json","X-Cadastro-Key":chave},
+      body:JSON.stringify({acao:"MOVER_EQUIPAMENTO",siteOrigem:equipamentoMover.origem,siteDestino:destino,equipamento:equipamentoMover.equipamento})
+    });
+    const resultado = await resposta.json().catch(() => ({}));
+    if (!resposta.ok || resultado.ok === false) throw new Error(resultado.erro || resultado.error || resultado.message || "Não foi possível mover o equipamento.");
+    mostrarStatusMovimentacao(`Movimentação concluída! ${resultado.quantidadePortasTransferidas ?? equipamentoMover.quantidade} porta(s) transferida(s) para ${destino}.`,"success");
+    document.getElementById("moveConfirmacao").classList.remove("show");
+    document.getElementById("moveAcoes").style.display = "none";
+    document.getElementById("moveSenha").value = "";
+    if (siteAtual === equipamentoMover.origem) {
+      // Se a origem ficou sem equipamentos, o carregamento decidirá voltar à lista.
+    }
+    movimentacaoEmAndamento = false;
+    await carregarDados();
+    setTimeout(() => {
+      document.getElementById("modalMover").style.display = "none";
+      document.getElementById("moveAcoes").style.display = "flex";
+      equipamentoMover = null;
+    },900);
+  } catch(erro) {
+    mostrarStatusMovimentacao("Erro ao mover: " + erro.message,"error");
+    movimentacaoEmAndamento = false;
+    botao.disabled = false;
+    document.getElementById("btnRevisarMovimentacao").disabled = false;
+  } finally {
+    botao.textContent = "Confirmar e mover";
+  }
+}
+
 /* FUSÃO DE SITES */
 
 function abrirModalFusao() {
@@ -2076,15 +2263,14 @@ function renderizarPreviewFusao(selecionados) {
 function gerarObjetoJsonFusao(selecionados) {
   const destino = document.getElementById("siteDestinoFusao").value;
   if (selecionados.length < 2 || !destino || !selecionados.includes(destino)) return null;
-  // A prévia mostra somente o objeto do site de destino já consolidado.
-  // O inventário completo continua sendo preservado no envio ao Worker.
-  const resultado = {};
-  resultado[destino] = JSON.parse(JSON.stringify(dados[destino] || {}));
+  const resultado = JSON.parse(JSON.stringify(dados));
+  if (!resultado[destino] || typeof resultado[destino] !== "object") resultado[destino] = {};
   selecionados.filter(site => site !== destino).forEach(site => {
-    Object.entries(dados[site] || {}).forEach(([equipamento, portas]) => {
+    Object.entries(resultado[site] || {}).forEach(([equipamento, portas]) => {
       if (!Array.isArray(resultado[destino][equipamento])) resultado[destino][equipamento] = [];
-      if (Array.isArray(portas)) resultado[destino][equipamento].push(...JSON.parse(JSON.stringify(portas)));
+      if (Array.isArray(portas)) resultado[destino][equipamento].push(...portas);
     });
+    delete resultado[site];
   });
   return resultado;
 }
@@ -2250,6 +2436,14 @@ document.getElementById("modalFusao").addEventListener(
   }
 );
 
+document.getElementById("moveSenha").addEventListener("keydown",event => {
+  if (event.key === "Enter") revisarMovimentacao();
+  if (event.key === "Escape") fecharModalMover();
+});
+document.getElementById("modalMover").addEventListener("click",event => {
+  if (event.target.id === "modalMover") fecharModalMover();
+});
+
 /* INICIALIZAÇÃO */
 
 carregarDados();
@@ -2259,7 +2453,8 @@ setInterval(() => {
     !document.hidden &&
     !exclusaoEmAndamento &&
     !edicaoEmAndamento &&
-    !fusaoEmAndamento
+    !fusaoEmAndamento &&
+    !movimentacaoEmAndamento
   ) {
     carregarDados();
   }
