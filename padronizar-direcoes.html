@@ -1,0 +1,720 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optical Network | Padronização de Direções</title>
+<style>
+:root{
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  color-scheme:dark;
+  --bg:#0b1220;--panel:#111c2e;--soft:#17243a;
+  --line:#293a54;--text:#e8eef8;--muted:#9aabc2;
+  --blue:#2675df;--green:#16865b;--red:#b83c4b;
+  --input:#0d1728;--shadow:0 12px 34px #0003;
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f1f5fa;--panel:#fff;--soft:#f5f8fc;
+  --line:#dce4ef;--text:#172338;--muted:#66758b;
+  --blue:#1769d2;--green:#16865b;--red:#bd3548;
+  --input:#fff;--shadow:0 10px 28px #23344a12;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+header{
+  padding:25px clamp(16px,4vw,48px);
+  background:linear-gradient(120deg,#102b50,#123f78);
+  color:white
+}
+header .top{
+  display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap
+}
+h1{font-size:clamp(22px,3vw,30px);margin:0 0 7px}
+header p{margin:0;color:#d4e5fb}
+.wrap{max-width:1500px;margin:auto;padding:22px clamp(12px,3vw,34px) 50px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.btn{
+  border:0;border-radius:9px;padding:11px 15px;
+  font-weight:700;cursor:pointer;background:var(--blue);color:white
+}
+.btn:hover{filter:brightness(1.1)}
+.btn.secondary{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{font-size:13px;color:var(--muted);margin-left:auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px;margin:16px 0}
+.stat,.panel{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:13px;box-shadow:var(--shadow)
+}
+.stat{padding:15px}
+.stat small{display:block;color:var(--muted);font-size:12px}
+.stat strong{display:block;font-size:25px;margin-top:5px}
+.layout{
+  display:grid;grid-template-columns:minmax(320px,.9fr) minmax(0,1.5fr);
+  gap:15px;align-items:start
+}
+.panel{padding:17px;min-width:0}
+.panel h2{font-size:17px;margin:0 0 12px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.search{
+  width:100%;padding:12px;border:1px solid var(--line);
+  border-radius:9px;background:var(--input);color:var(--text);margin:0 0 10px
+}
+.groups{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto}
+.group{
+  padding:12px;border:1px solid var(--line);border-radius:10px;
+  background:var(--soft);cursor:pointer;text-align:left;color:var(--text)
+}
+.group.active{border-color:var(--blue);box-shadow:0 0 0 2px #2675df33}
+.group .gtitle{font-weight:800;display:flex;justify-content:space-between;gap:8px}
+.group small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
+.pill{
+  display:inline-block;padding:3px 7px;border-radius:20px;
+  background:#2675df22;color:var(--blue);font-size:11px;font-weight:800
+}
+.editor{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:12px 0}
+.field{flex:1;min-width:190px}
+.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.field input{
+  width:100%;padding:11px;border:1px solid var(--line);
+  border-radius:8px;background:var(--input);color:var(--text)
+}
+.variant-list{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.variant{
+  font-size:12px;background:var(--soft);border:1px solid var(--line);
+  border-radius:7px;padding:7px 9px
+}
+.tablewrap{overflow:auto;max-height:54vh;border:1px solid var(--line);border-radius:9px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:650px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--soft);z-index:1;color:var(--muted)}
+td code{color:var(--blue);font-family:ui-monospace,monospace}
+.empty{padding:25px;text-align:center;color:var(--muted)}
+.notice{
+  padding:11px 13px;background:#2675df15;
+  border:1px solid #2675df55;border-radius:9px;
+  font-size:12px;line-height:1.5;margin:12px 0
+}
+.hidden{display:none!important}
+.bottom{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.file{display:none}
+footer{color:var(--muted);font-size:12px;margin-top:16px}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  .groups{max-height:38vh}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .status{width:100%;margin:0}
+}
+@media(max-width:480px){
+  header{padding:20px 15px}
+  .wrap{padding:14px 10px 35px}
+  .panel{padding:13px}
+  .btn{flex:1}
+  .stats{gap:8px}
+  .stat{padding:12px}
+  .stat strong{font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top">
+    <div>
+      <h1>Optical Network | Padronização de Direções</h1>
+      <p>Identifique grafias diferentes e padronize os destinos do inventário.</p>
+    </div>
+    <button class="btn secondary" id="themeBtn">Alternar tema</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="toolbar">
+  <button class="btn" id="loadBtn">↻ Carregar dados do GitHub</button>
+  <button class="btn secondary" id="fileBtn">Abrir JSON do computador</button>
+  <input class="file" type="file" id="fileInput" accept=".json,application/json">
+  <button class="btn secondary" id="exportBtn" disabled>Baixar JSON corrigido</button>
+  <button class="btn secondary" id="copyBtn" disabled>Copiar JSON</button>
+  <span class="status" id="status">Aguardando carregamento.</span>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <small>Sites no JSON</small>
+    <strong id="sitesCount">—</strong>
+  </div>
+  <div class="stat">
+    <small>Direções cadastradas</small>
+    <strong id="directionsCount">—</strong>
+  </div>
+  <div class="stat">
+    <small>Grupos encontrados</small>
+    <strong id="variantsCount">—</strong>
+  </div>
+  <div class="stat">
+    <small>Correções aplicadas</small>
+    <strong id="changesCount">0</strong>
+  </div>
+</div>
+
+<div class="notice">
+  A página identifica diferenças de maiúsculas, minúsculas e espaços.
+  Também sugere agrupamentos por sufixos entre parênteses.
+  Exemplo: <b>JPA</b>, <b>jpa(ccc)</b> e <b>JPA (CCC)</b>.
+  Confira os grupos antes de aplicar, pois nomes semelhantes podem representar destinos diferentes.
+</div>
+
+<div class="layout">
+
+<section class="panel">
+  <h2>Incoerências encontradas</h2>
+  <input class="search" id="search" placeholder="Buscar site, direção ou equipamento..." disabled>
+  <div class="hint" id="groupHint">Carregue o JSON para analisar.</div>
+  <div class="groups" id="groups">
+    <div class="empty">Nenhum arquivo carregado.</div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 id="detailTitle">Detalhes do grupo</h2>
+  <div id="detailEmpty" class="empty">
+    Selecione um grupo à esquerda para revisar as variações.
+  </div>
+
+  <div id="detail" class="hidden">
+    <div class="hint" id="detailInfo"></div>
+
+    <div class="variant-list" id="variantList"></div>
+
+    <div class="editor">
+      <div class="field">
+        <label for="canonical">Nome definitivo para a direção</label>
+        <input id="canonical" list="siteOptions" placeholder="Ex.: JPA">
+        <datalist id="siteOptions"></datalist>
+      </div>
+      <button class="btn green" id="applyBtn">Aplicar neste grupo</button>
+    </div>
+
+    <div class="hint">
+      A aplicação altera todas as ocorrências das grafias exibidas,
+      inclusive em outros sites e equipamentos.
+    </div>
+
+    <div class="bottom">
+      <button class="btn secondary" id="showAllBtn">Ver ocorrências</button>
+    </div>
+
+    <div class="tablewrap" id="occurrenceWrap" style="margin-top:12px">
+      <table>
+        <thead>
+          <tr>
+            <th>Site de origem</th>
+            <th>Equipamento</th>
+            <th>Porta</th>
+            <th>Direção atual</th>
+          </tr>
+        </thead>
+        <tbody id="occurrences"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="bottom">
+  <button class="btn green" id="exportBottom" disabled>Baixar JSON corrigido</button>
+  <button class="btn secondary" id="resetBtn" disabled>Desfazer correções</button>
+</div>
+
+<footer>
+  O arquivo original no GitHub não é alterado automaticamente.
+  Baixe o JSON corrigido e publique-o no repositório após conferir.
+</footer>
+
+</main>
+
+<script>
+'use strict';
+
+const JSON_URL =
+'https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json';
+
+let originalData = null;
+let workingData = null;
+let groupsData = [];
+let selectedKey = null;
+let applied = 0;
+
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+}[c]));
+
+function setStatus(s){
+  $('status').textContent = s;
+}
+
+function deepClone(v){
+  return JSON.parse(JSON.stringify(v));
+}
+
+function norm(s){
+  return String(s ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g,'')
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g,' ')
+    .replace(/\s*\(\s*/g,'(')
+    .replace(/\s*\)\s*/g,')');
+}
+
+function groupKey(s){
+  let v = norm(s);
+
+  // JPA, JPA(CCC) e JPA (CCC) ficam no mesmo grupo.
+  v = v.replace(/\s*\([^()]*\)\s*$/,'').trim();
+
+  return v.replace(/[\s._-]+/g,'');
+}
+
+function collect(){
+
+  const map = new Map();
+  let total = 0;
+
+  for(const [site,equipments] of Object.entries(workingData || {})){
+
+    if(!equipments || typeof equipments !== 'object' || Array.isArray(equipments))
+      continue;
+
+    for(const [equipment,ports] of Object.entries(equipments)){
+
+      if(!Array.isArray(ports)) continue;
+
+      ports.forEach((port,index)=>{
+
+        if(!port || typeof port !== 'object' ||
+           port.direcao == null ||
+           String(port.direcao).trim() === '') return;
+
+        total++;
+
+        const value = String(port.direcao);
+        const key = groupKey(value);
+
+        if(!map.has(key)){
+          map.set(key,{
+            key,
+            variants:new Map(),
+            items:[]
+          });
+        }
+
+        const g = map.get(key);
+
+        g.variants.set(
+          value,
+          (g.variants.get(value) || 0) + 1
+        );
+
+        g.items.push({
+          site,
+          equipment,
+          index,
+          porta:port.portaEquipamento ?? '',
+          direcao:value
+        });
+
+      });
+    }
+  }
+
+  const siteNames = Object.keys(workingData || {});
+
+  groupsData = [...map.values()]
+    .filter(g=>{
+
+      const values = [...g.variants.keys()];
+
+      const hasFormatDiff = values.length > 1;
+
+      const matchingSite = siteNames.find(
+        s => groupKey(s) === g.key
+      );
+
+      const siteMatch = matchingSite &&
+        values.some(v=>norm(v) !== norm(matchingSite));
+
+      return hasFormatDiff || siteMatch;
+
+    })
+    .sort((a,b)=>a.key.localeCompare(b.key));
+
+  $('sitesCount').textContent =
+    siteNames.length.toLocaleString('pt-BR');
+
+  $('directionsCount').textContent =
+    total.toLocaleString('pt-BR');
+
+  $('variantsCount').textContent =
+    groupsData.length.toLocaleString('pt-BR');
+
+  $('changesCount').textContent =
+    applied.toLocaleString('pt-BR');
+
+  $('groupHint').textContent =
+    `${groupsData.length} grupos para revisar`;
+
+  $('siteOptions').innerHTML = siteNames
+    .sort()
+    .map(s=>`<option value="${esc(s)}"></option>`)
+    .join('');
+
+  $('search').disabled = false;
+  $('exportBtn').disabled = false;
+  $('copyBtn').disabled = false;
+  $('exportBottom').disabled = false;
+  $('resetBtn').disabled = false;
+
+  renderGroups();
+}
+
+function renderGroups(){
+
+  const q = norm($('search').value || '');
+
+  const list = groupsData.filter(g=>
+    [
+      g.key,
+      ...g.variants.keys(),
+      ...g.items.map(x=>x.site+' '+x.equipment)
+    ].some(v=>norm(v).includes(q))
+  );
+
+  $('groups').innerHTML = list.length
+    ? list.map(g=>{
+
+      const variants = [...g.variants.keys()];
+
+      return `
+        <button class="group ${selectedKey===g.key?'active':''}"
+          data-key="${esc(g.key)}">
+
+          <span class="gtitle">
+            <span>${esc(variants[0])}
+              ${variants.length>1?' ↔ '+esc(variants[1]):''}
+            </span>
+            <span class="pill">${g.items.length} ocorr.</span>
+          </span>
+
+          <small>
+            ${variants.length} grafias:
+            ${variants.map(esc).join(' · ')}
+            ${variants.length>2?' …':''}
+          </small>
+
+        </button>
+      `;
+
+    }).join('')
+    : '<div class="empty">Nenhum grupo encontrado.</div>';
+
+  document.querySelectorAll('.group').forEach(b=>{
+    b.addEventListener('click',()=>{
+      selectGroup(b.dataset.key);
+    });
+  });
+}
+
+function selectGroup(key){
+
+  selectedKey = key;
+
+  const g = groupsData.find(x=>x.key===key);
+
+  if(!g) return;
+
+  $('detailEmpty').classList.add('hidden');
+  $('detail').classList.remove('hidden');
+
+  $('detailTitle').textContent = 'Revisar e padronizar';
+
+  $('detailInfo').textContent =
+    `${g.items.length} ocorrência(s) em `+
+    `${new Set(g.items.map(x=>x.site)).size} site(s) e `+
+    `${new Set(g.items.map(x=>x.equipment)).size} equipamento(s).`;
+
+  $('variantList').innerHTML =
+    [...g.variants.entries()]
+      .map(([v,n])=>`
+        <span class="variant">
+          ${esc(v)} <b>(${n})</b>
+        </span>
+      `)
+      .join('');
+
+  const first = [...g.variants.keys()]
+    .sort((a,b)=>a.length-b.length)[0];
+
+  $('canonical').value = first;
+
+  $('occurrences').innerHTML = g.items.map(x=>`
+    <tr>
+      <td><b>${esc(x.site)}</b></td>
+      <td>${esc(x.equipment)}</td>
+      <td>${esc(x.porta)}</td>
+      <td><code>${esc(x.direcao)}</code></td>
+    </tr>
+  `).join('');
+
+  renderGroups();
+}
+
+function applyGroup(){
+
+  const g = groupsData.find(x=>x.key===selectedKey);
+
+  if(!g) return;
+
+  const value = $('canonical').value.trim();
+
+  if(!value){
+    alert('Informe o nome definitivo.');
+    return;
+  }
+
+  const variants = new Set(g.variants.keys());
+
+  let count = 0;
+
+  for(const x of g.items){
+
+    const p = workingData?.[x.site]?.[x.equipment]?.[x.index];
+
+    if(p && variants.has(String(p.direcao))){
+      p.direcao = value;
+      count++;
+    }
+  }
+
+  if(count){
+
+    applied += count;
+
+    collect();
+
+    // Atualiza a seleção e a lista com o nome novo.
+    const newKey = groupKey(value);
+
+    if(groupsData.some(g=>g.key===newKey)){
+      selectGroup(newKey);
+    }
+
+    setStatus(
+      `${count} ocorrência(s) padronizada(s) para "${value}".`
+    );
+  }
+}
+
+function download(){
+
+  if(!workingData) return;
+
+  const blob = new Blob(
+    [JSON.stringify(workingData,null,2)],
+    {type:'application/json'}
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+
+  a.href = url;
+  a.download = 'dados-direcoes-padronizadas.json';
+
+  a.click();
+
+  URL.revokeObjectURL(url);
+
+  setStatus('JSON corrigido gerado para download.');
+}
+
+async function loadRemote(){
+
+  setStatus('Carregando dados do GitHub…');
+
+  $('loadBtn').disabled = true;
+
+  try{
+
+    const r = await fetch(JSON_URL+'?t='+Date.now(),{
+      cache:'no-store'
+    });
+
+    if(!r.ok) throw new Error(`HTTP ${r.status}`);
+
+    const data = await r.json();
+
+    if(!data || Array.isArray(data) || typeof data !== 'object')
+      throw new Error('Formato JSON inesperado.');
+
+    originalData = deepClone(data);
+    workingData = deepClone(data);
+
+    applied = 0;
+    selectedKey = null;
+
+    collect();
+
+    $('detail').classList.add('hidden');
+    $('detailEmpty').classList.remove('hidden');
+
+    setStatus('Inventário carregado diretamente do GitHub.');
+
+  }catch(e){
+
+    setStatus(
+      'Falha ao carregar: '+e.message+
+      '. Tente abrir o JSON manualmente.'
+    );
+
+  }finally{
+
+    $('loadBtn').disabled = false;
+
+  }
+}
+
+$('loadBtn').addEventListener('click',loadRemote);
+
+$('fileBtn').addEventListener('click',()=>{
+  $('fileInput').click();
+});
+
+$('fileInput').addEventListener('change',async e=>{
+
+  const f = e.target.files[0];
+
+  if(!f) return;
+
+  try{
+
+    const d = JSON.parse(await f.text());
+
+    if(!d || Array.isArray(d) || typeof d !== 'object')
+      throw new Error('Formato inválido');
+
+    originalData = deepClone(d);
+    workingData = deepClone(d);
+
+    applied = 0;
+    selectedKey = null;
+
+    collect();
+
+    $('detail').classList.add('hidden');
+    $('detailEmpty').classList.remove('hidden');
+
+    setStatus(`Arquivo ${f.name} carregado.`);
+
+  }catch(err){
+
+    setStatus('Erro ao abrir JSON: '+err.message);
+
+  }
+
+  e.target.value = '';
+
+});
+
+$('search').addEventListener('input',renderGroups);
+
+$('applyBtn').addEventListener('click',applyGroup);
+
+$('exportBtn').addEventListener('click',download);
+$('exportBottom').addEventListener('click',download);
+
+$('copyBtn').addEventListener('click',async()=>{
+
+  if(!workingData) return;
+
+  try{
+
+    await navigator.clipboard.writeText(
+      JSON.stringify(workingData,null,2)
+    );
+
+    setStatus('JSON copiado para a área de transferência.');
+
+  }catch(e){
+
+    setStatus('Não foi possível copiar. Use o botão de download.');
+
+  }
+
+});
+
+$('resetBtn').addEventListener('click',()=>{
+
+  if(!originalData) return;
+
+  if(!confirm('Desfazer todas as correções desta sessão?'))
+    return;
+
+  workingData = deepClone(originalData);
+
+  applied = 0;
+  selectedKey = null;
+
+  collect();
+
+  $('detail').classList.add('hidden');
+  $('detailEmpty').classList.remove('hidden');
+
+  setStatus('Todas as correções foram desfeitas.');
+
+});
+
+$('showAllBtn').addEventListener('click',()=>{
+  $('occurrenceWrap').scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+});
+
+$('themeBtn').addEventListener('click',()=>{
+
+  const t = document.documentElement.dataset.theme === 'dark'
+    ? 'light'
+    : 'dark';
+
+  document.documentElement.dataset.theme = t;
+
+  try{
+    localStorage.setItem('optical-theme',t);
+  }catch(e){}
+
+});
+
+try{
+  const t = localStorage.getItem('optical-theme');
+  if(t) document.documentElement.dataset.theme = t;
+}catch(e){}
+
+loadRemote();
+
+</script>
+</body>
+</html>
