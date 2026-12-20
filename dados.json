@@ -1635,10 +1635,10 @@
       },
       {
         "portaEquipamento": "0/3/0",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "GABINETE OMIBRA | FILA A | BT 02",
-        "tx": null,
-        "rx": null,
+        "tx": "",
+        "rx": "",
         "distancia": ""
       }
     ],
