@@ -2519,78 +2519,6 @@
       }
     ]
   },
-  "ANO": {
-    "I-BR-PB-JPA-ANO-HL5D-01": [
-      {
-        "portaEquipamento": "0/3/4",
-        "direcao": "CBQ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/4/1",
-        "direcao": "CBQ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/3/3",
-        "direcao": "WAN",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/4/3",
-        "direcao": "WAN",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      }
-    ],
-    "I-BR-PB-JPA-ANO-HL5G-01": [
-      {
-        "portaEquipamento": "0/2/0",
-        "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
-        "tx": 5,
-        "rx": 6,
-        "distancia": 5586
-      }
-    ],
-    "I-BR-PB-JPA-ANO-HL4-01": [
-      {
-        "portaEquipamento": "0/2/0/0",
-        "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON_2 | FILA A | BT 02",
-        "tx": 9,
-        "rx": 10,
-        "distancia": 7169
-      },
-      {
-        "portaEquipamento": "0/3/0/0",
-        "direcao": "YEX",
-        "dgo": "GABINETE GPON_2 | FILA A",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/2/0/2",
-        "direcao": "YEX",
-        "dgo": "GABINETE GPON_2",
-        "tx": null,
-        "rx": null,
-        "distancia": 14535
-      }
-    ]
-  },
   "CBQ": {
     "I-BR-PB-JPA-CBQ-HL5G-01": [
       {
@@ -3524,6 +3452,76 @@
         "tx": 1,
         "rx": 2,
         "distancia": 5000
+      }
+    ],
+    "I-BR-PB-JPA-ANO-HL5D-01": [
+      {
+        "portaEquipamento": "0/3/4",
+        "direcao": "CBQ",
+        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "tx": null,
+        "rx": null,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/4/1",
+        "direcao": "CBQ",
+        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "tx": null,
+        "rx": null,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/3/3",
+        "direcao": "WAN",
+        "dgo": "01 | GABINETE APM30 | FILA ÚNICA",
+        "tx": null,
+        "rx": null,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/4/3",
+        "direcao": "WAN",
+        "dgo": "01 | GABINETE APM30 | FILA ÚNICA",
+        "tx": null,
+        "rx": null,
+        "distancia": ""
+      }
+    ],
+    "I-BR-PB-JPA-ANO-HL5G-01": [
+      {
+        "portaEquipamento": "0/2/0",
+        "direcao": "XBC",
+        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "tx": 5,
+        "rx": 6,
+        "distancia": 5586
+      }
+    ],
+    "I-BR-PB-JPA-ANO-HL4-01": [
+      {
+        "portaEquipamento": "0/2/0/0",
+        "direcao": "YEX",
+        "dgo": "01 | GABINETE GPON_2 | FILA A | BT 02",
+        "tx": 9,
+        "rx": 10,
+        "distancia": 7169
+      },
+      {
+        "portaEquipamento": "0/3/0/0",
+        "direcao": "YEX",
+        "dgo": "GABINETE GPON_2 | FILA A",
+        "tx": null,
+        "rx": null,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/2/0/2",
+        "direcao": "YEX",
+        "dgo": "GABINETE GPON_2",
+        "tx": null,
+        "rx": null,
+        "distancia": 14535
       }
     ]
   },
