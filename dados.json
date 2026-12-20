@@ -3967,6 +3967,26 @@
         "rx": 10,
         "distancia": ""
       }
+    ],
+    "OLT_ALCATEL 7360": [
+      {
+        "portaEquipamento": "nt-a:xfp:1",
+        "direcao": "YEX",
+        "dgo": "01 | GABINETE ARMÁRIO V2 | FILA ÚNICA | BT 01",
+        "tx": 9,
+        "rx": 10,
+        "distancia": 18955.21
+      }
+    ],
+    "PBJPA_G1A44": [
+      {
+        "portaEquipamento": "nt-a:xfp:3",
+        "direcao": "LTI",
+        "dgo": "01 | GABINETE GPON | FILA 01 | BT 01",
+        "tx": 5,
+        "rx": 6,
+        "distancia": 1300
+      }
     ]
   },
   "SRB": {
@@ -4320,28 +4340,6 @@
         "tx": 37,
         "rx": 38,
         "distancia": 24950.96
-      }
-    ]
-  },
-  "A44(G99)": {
-    "OLT_ALCATEL 7360": [
-      {
-        "portaEquipamento": "nt-a:xfp:1",
-        "direcao": "YEX",
-        "dgo": "01 | GABINETE ARMÁRIO V2 | FILA ÚNICA | BT 01",
-        "tx": 9,
-        "rx": 10,
-        "distancia": 18955.21
-      }
-    ],
-    "PBJPA_G1A44": [
-      {
-        "portaEquipamento": "nt-a:xfp:3",
-        "direcao": "LTI",
-        "dgo": "01 | GABINETE GPON | FILA 01 | BT 01",
-        "tx": 5,
-        "rx": 6,
-        "distancia": 1300
       }
     ]
   },
