@@ -1189,16 +1189,6 @@
         "rx": 2,
         "distancia": ""
       }
-    ],
-    "I-BR-PB-JPA-XBC-GWD-01": [
-      {
-        "portaEquipamento": "11/0/1",
-        "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE OMIMBRA | FILA A | BT 2A",
-        "tx": 1,
-        "rx": 2,
-        "distancia": ""
-      }
     ]
   },
   "POC": {
@@ -1668,6 +1658,16 @@
         "tx": 9,
         "rx": 10,
         "distancia": 8247
+      }
+    ],
+    "I-BR-PB-JPA-XBC-GWD-01": [
+      {
+        "portaEquipamento": "11/0/1",
+        "direcao": "JPA (CCC)",
+        "dgo": "01 | GABINETE OMIMBRA | FILA A | BT 2A",
+        "tx": 1,
+        "rx": 2,
+        "distancia": ""
       }
     ]
   },
