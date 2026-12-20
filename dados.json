@@ -133,7 +133,7 @@
       },
       {
         "portaEquipamento": "9/1/1",
-        "direcao": "A44(G99)",
+        "direcao": "JPA_A44(G99)",
         "dgo": "12 | GABINETE SWITCH | FILA F | BT 01",
         "tx": 19,
         "rx": 20,
@@ -149,7 +149,7 @@
       },
       {
         "portaEquipamento": "8/3/1",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 METROPOLITANNO LADO A | GABINETE SWITCH | FILA F | BT 01",
         "tx": 41,
         "rx": 42,
@@ -263,7 +263,7 @@
       },
       {
         "portaEquipamento": "1/1/C19/1",
-        "direcao": "ANO",
+        "direcao": "ANO (M08)",
         "dgo": "02 | GABINETE SWITCH | FILA F | BT 01",
         "tx": 9,
         "rx": 10,
@@ -271,7 +271,7 @@
       },
       {
         "portaEquipamento": "1/1/9",
-        "direcao": "ANO",
+        "direcao": "ANO (M08)",
         "dgo": "06 METROPOLITANO LADO B | GABINETE SWITCH | FILA F | BT 01",
         "tx": 71,
         "rx": 72,
@@ -409,7 +409,7 @@
       },
       {
         "portaEquipamento": "1/1/C19/1",
-        "direcao": "ANO",
+        "direcao": "ANO (M08)",
         "dgo": "11 | GABINETE SWITCH | FILA F | BT 01",
         "tx": 9,
         "rx": 10,
@@ -809,7 +809,7 @@
     "PBJPA_EPM01": [
       {
         "portaEquipamento": "AG1",
-        "direcao": "YCA (BSC TIM)",
+        "direcao": "YCA (BSC TIM/INTELIG)",
         "dgo": "01 METROPOLITANO LADO A | GABINETE SWITCH | FILA F | BT 01",
         "tx": null,
         "rx": null,
@@ -817,7 +817,7 @@
       },
       {
         "portaEquipamento": "AG2",
-        "direcao": "YCA (BSC TIM)",
+        "direcao": "YCA (BSC TIM/INTELIG)",
         "dgo": "07 | GABINETE SWITCH | FILA F | BT 01",
         "tx": null,
         "rx": null,
@@ -1085,7 +1085,7 @@
       },
       {
         "portaEquipamento": "0/3/0",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE OMIBRA | FILA 2A | BT 01",
         "tx": 3,
         "rx": 4,
@@ -1529,7 +1529,7 @@
       },
       {
         "portaEquipamento": "0/3/9",
-        "direcao": "ANO",
+        "direcao": "ANO (M08)",
         "dgo": "06 | GABINETE OMIMBRA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
@@ -1643,7 +1643,7 @@
       },
       {
         "portaEquipamento": "2/0/1",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE OMIMBRA | FILA B | BT 02",
         "tx": 1,
         "rx": 2,
@@ -1675,7 +1675,7 @@
     "M-BR-PB-JPA-XTL-GWD-01": [
       {
         "portaEquipamento": "9/0/1",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "03 | GABINETE OMIMBRA | FILA B | BT 01",
         "tx": 5,
         "rx": 10,
@@ -1691,7 +1691,7 @@
       },
       {
         "portaEquipamento": "9/0/1",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "00 | GABINETE OMIMBRA | FILA B | BT 01",
         "tx": 3,
         "rx": 4,
@@ -2203,7 +2203,7 @@
     "M-BR-PB-JPA-CLU-GWS-01": [
       {
         "portaEquipamento": "0/0/9",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT BTS3012",
         "tx": 1,
         "rx": 2,
@@ -2289,7 +2289,7 @@
     "M-BR-PB-JPA-RPB-GWS-01": [
       {
         "portaEquipamento": "0/0/9",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 1,
         "rx": 2,
@@ -2307,7 +2307,7 @@
     "I-BR-PB-JPA-RPB-HL5G-01": [
       {
         "portaEquipamento": "0/2/1",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 9,
         "rx": 10,
@@ -2327,7 +2327,7 @@
     "I-BR-PB-JPA-MIM-HL5G-0": [
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 1,
         "rx": 2,
@@ -2357,7 +2357,7 @@
     "I-BR-PB-JPA-PQV-HL5G-01": [
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
         "tx": 35,
         "rx": 36,
@@ -2365,7 +2365,7 @@
       },
       {
         "portaEquipamento": "0/2/1",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
         "tx": 33,
         "rx": 34,
@@ -2523,7 +2523,7 @@
     "I-BR-PB-JPA-CBQ-HL5G-01": [
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "ANO",
+        "direcao": "ANO (M08)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 3,
         "rx": 4,
@@ -2531,7 +2531,7 @@
       },
       {
         "portaEquipamento": "0/2/1",
-        "direcao": "ANO",
+        "direcao": "ANO (M08)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 1,
         "rx": 2,
@@ -2687,7 +2687,7 @@
     "I-BR-PB-JPA-CFT-HL5G-01": [
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
         "tx": 9,
         "rx": 10,
@@ -2865,7 +2865,7 @@
       },
       {
         "portaEquipamento": "7/0/1",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
@@ -2941,7 +2941,7 @@
       },
       {
         "portaEquipamento": "0/3/0",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 20,
         "rx": 21,
@@ -3407,7 +3407,7 @@
     "M-BR-PB-JPA-TWR-GWS-01": [
       {
         "portaEquipamento": "gi0/11",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 1,
         "rx": 2,
@@ -3427,7 +3427,7 @@
     "I-BR-PB-JPA-TWR-HL5-01": [
       {
         "portaEquipamento": "0/2/1",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 5,
         "rx": 6,
@@ -3661,7 +3661,7 @@
     "I-BR-PB-JPA-VAL-HL5G-01": [
       {
         "portaEquipamento": "0/0/0/18",
-        "direcao": "VPT",
+        "direcao": "VPT (OI)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 7,
         "rx": 8,
@@ -3749,7 +3749,7 @@
     "I-BR-PB-JPA-TVN-HL5G-01": [
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 5,
         "rx": 6,
@@ -3789,7 +3789,7 @@
     "M-BR-PB-JPA-ECL-GWS-01": [
       {
         "portaEquipamento": "0/8",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
         "tx": 5,
         "rx": 6,
@@ -3873,7 +3873,7 @@
     "M-BR-PB-SRI-SRB-GWS-01": [
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
         "tx": 1,
         "rx": 2,
@@ -3907,7 +3907,7 @@
       },
       {
         "portaEquipamento": "0/4/0",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
         "tx": 7,
         "rx": 8,
@@ -3915,7 +3915,7 @@
       },
       {
         "portaEquipamento": "0/3/0",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
         "tx": 9,
         "rx": 10,
@@ -4483,7 +4483,7 @@
     "JPAPBH68/03": [
       {
         "portaEquipamento": "SL.13 FIU-IN/FIU-OUT",
-        "direcao": "YEJ",
+        "direcao": "YEJ (EMBRATEL)",
         "dgo": "02 | GABINETE VIVIAN | FILA A | BT 01",
         "tx": 1,
         "rx": 2,
@@ -4545,7 +4545,7 @@
     "I-BR-PB-JPA-JPA-HL4-02": [
       {
         "portaEquipamento": "0/6/4",
-        "direcao": "O.N.S",
+        "direcao": "ONS",
         "dgo": "05 | GABINETE CONTAINER 2 | FILA 1A | BT 07",
         "tx": 27,
         "rx": 28,
@@ -4673,7 +4673,7 @@
     "YEBPEH68/05": [
       {
         "portaEquipamento": "6-13FIU-1",
-        "direcao": "YEJ",
+        "direcao": "YEJ (EMBRATEL)",
         "dgo": "GABINETE SALA TX",
         "tx": null,
         "rx": null,
@@ -4715,7 +4715,7 @@
     "M-BR-PB-CWX-CND-GWD-02": [
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "02 | GABINETE OMIMBRA | FILA 1A | BT 04",
         "tx": 3,
         "rx": 4,
@@ -4841,7 +4841,7 @@
       },
       {
         "portaEquipamento": "0/0/0/18",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 3,
         "rx": 4,
@@ -4881,7 +4881,7 @@
     "I-BR-PB-JPA-RPB-HL5G-01": [
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 7,
         "rx": 8,
@@ -5225,7 +5225,7 @@
       },
       {
         "portaEquipamento": "0/2/1",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 3,
         "rx": 4,
@@ -5255,7 +5255,7 @@
     "YEJPBH68/10": [
       {
         "portaEquipamento": "SL.4 FIU-IN/FIU-OUT",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE SALA MUX | FILA 0B | BT 04",
         "tx": 1,
         "rx": 2,
@@ -5307,7 +5307,7 @@
     "M-BR-PB-JPA-LTI-GWS-01": [
       {
         "portaEquipamento": "0/0/9",
-        "direcao": "A44",
+        "direcao": "JPA_A44(G99)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 3,
         "rx": 4,
@@ -5395,7 +5395,7 @@
     "M-BR-PB-JPA-YVP-GWD-01": [
       {
         "portaEquipamento": "6/1/6",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE 4° ANDAR VIVO SALA_2 | FILA A | BT 01",
         "tx": 1,
         "rx": 2,
@@ -5403,7 +5403,7 @@
       },
       {
         "portaEquipamento": "6/1/7",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "02 | GABINETE 4° ANDAR VIVO SALA_2 | FILA A | BT 01",
         "tx": 1,
         "rx": 2,
@@ -5535,7 +5535,7 @@
     "I-BR-PB-SRI-ONS-HL5D-01": [
       {
         "portaEquipamento": "0/3/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 1,
         "rx": 2,
@@ -5543,7 +5543,7 @@
       },
       {
         "portaEquipamento": "0/4/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 02",
         "tx": 3,
         "rx": 4,
@@ -5675,7 +5675,7 @@
     "I-BR-PB-JPA-ONE-HL5G-01": [
       {
         "portaEquipamento": "0/2/1",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 3,
         "rx": 4,
@@ -5683,7 +5683,7 @@
       },
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 1,
         "rx": 2,
@@ -5703,7 +5703,7 @@
       },
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 7,
         "rx": 8,
@@ -5787,7 +5787,7 @@
     "I-BR-PB-JPA-BJM-HL5D-01": [
       {
         "portaEquipamento": "0/3/0",
-        "direcao": "JPA(CCC)",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE GAB. TX T2 | FILA ÚNICA | BT 01",
         "tx": 7,
         "rx": 8,
@@ -5835,7 +5835,7 @@
       },
       {
         "portaEquipamento": "0/4/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE GAB. TX T2 | FILA ÚNICA | BT 01",
         "tx": 9,
         "rx": 10,
@@ -6181,7 +6181,7 @@
     "I-BR-PB-JPA-ESP-HL5G-01": [
       {
         "portaEquipamento": "0/2/1",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 5,
         "rx": 6,
@@ -6219,7 +6219,7 @@
     "I-BR-PB-SRI-ONQ-HL5D-01": [
       {
         "portaEquipamento": "0/4/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": null,
         "rx": null,
@@ -6227,7 +6227,7 @@
       },
       {
         "portaEquipamento": "0/3/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": null,
         "rx": null,
@@ -6293,7 +6293,7 @@
     "M-BR-PB-JPA-CZS-GWS-01": [
       {
         "portaEquipamento": "0/2/16",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 1,
         "rx": 2,
@@ -6953,7 +6953,7 @@
     "MTGPBA32-01": [
       {
         "portaEquipamento": "SL.02 PT. LINE",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE TX | FILA A | BT 01",
         "tx": null,
         "rx": null,
@@ -7511,7 +7511,7 @@
     "I-BR-PB-JPA-EST-HL5G-01": [
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
         "tx": 2,
         "rx": 3,
@@ -7519,7 +7519,7 @@
       },
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
         "tx": 5,
         "rx": 6,
@@ -7591,7 +7591,7 @@
     "I-BR-PB-JPA-CPV-HL5G-01": [
       {
         "portaEquipamento": "0/0/0/19",
-        "direcao": "JPA",
+        "direcao": "JPA (CCC)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 5,
         "rx": 6,
@@ -7615,7 +7615,7 @@
     "I-BR-PB-JPA-WAN-HL5G-01": [
       {
         "portaEquipamento": "0/2/0",
-        "direcao": "ANO",
+        "direcao": "ANO (M08)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 11,
         "rx": 12,
@@ -7623,7 +7623,7 @@
       },
       {
         "portaEquipamento": "0/2/1",
-        "direcao": "ANO",
+        "direcao": "ANO (M08)",
         "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 9,
         "rx": 10,
