@@ -5536,7 +5536,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "JPA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 02",
+        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
         "tx": 1,
         "rx": 2,
         "distancia": 33087.41
