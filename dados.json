@@ -3259,28 +3259,6 @@
       }
     ]
   },
-  "YEJ": {
-    "YEJPBH68/10": [
-      {
-        "portaEquipamento": "SL.4 FIU-IN/FIU-OUT",
-        "direcao": "JPA",
-        "dgo": "01 | GABINETE SALA MUX | FILA 0B | BT 04",
-        "tx": 1,
-        "rx": 2,
-        "distancia": 5260
-      }
-    ],
-    "YEJPBH68/5": [
-      {
-        "portaEquipamento": "7-13FIU",
-        "direcao": "YEB",
-        "dgo": "01 | GABINETE SALA MUX | FILA 1A | BT 01",
-        "tx": 7,
-        "rx": 14,
-        "distancia": ""
-      }
-    ]
-  },
   "A42(I05)": {
     "ALCATEL PBJPA_G1A42": [
       {
@@ -5298,6 +5276,26 @@
         "direcao": "YEX",
         "dgo": "01 | GABINETE SALA MUX | FILA 0B | BT 03",
         "tx": 13,
+        "rx": 14,
+        "distancia": ""
+      }
+    ],
+    "YEJPBH68/10": [
+      {
+        "portaEquipamento": "SL.4 FIU-IN/FIU-OUT",
+        "direcao": "JPA",
+        "dgo": "01 | GABINETE SALA MUX | FILA 0B | BT 04",
+        "tx": 1,
+        "rx": 2,
+        "distancia": 5260
+      }
+    ],
+    "YEJPBH68/5": [
+      {
+        "portaEquipamento": "7-13FIU",
+        "direcao": "YEB",
+        "dgo": "01 | GABINETE SALA MUX | FILA 1A | BT 01",
+        "tx": 7,
         "rx": 14,
         "distancia": ""
       }
