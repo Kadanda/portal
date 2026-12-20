@@ -210,6 +210,119 @@ button:disabled{opacity:.6;cursor:not-allowed}
   background:var(--red);
 }
 
+.btn-merge{
+  color:white;
+  background:#013a75;
+}
+
+.btn-merge:hover{
+  background:#024b96;
+  filter:none;
+}
+
+.merge-sites-list{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  max-height:230px;
+  overflow:auto;
+  padding:10px;
+  background:var(--card-soft);
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin-bottom:14px;
+}
+
+.merge-site-option{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  padding:9px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--card);
+  font-size:12px;
+  overflow-wrap:anywhere;
+  cursor:pointer;
+}
+
+.merge-site-option input{
+  flex:0 0 auto;
+  width:16px;
+  height:16px;
+  accent-color:var(--primary);
+}
+
+.merge-status{
+  display:none;
+  padding:10px 12px;
+  border-radius:9px;
+  font-size:12px;
+  line-height:1.5;
+  margin-top:12px;
+  overflow-wrap:anywhere;
+}
+
+.merge-status.error{
+  display:block;
+  color:var(--danger-text);
+  background:var(--danger-bg);
+}
+
+.merge-status.success{
+  display:block;
+  color:var(--ok-text);
+  background:var(--ok-bg);
+}
+
+.merge-preview{
+  margin:14px 0;
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--card-soft);
+}
+.merge-preview-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
+.merge-preview-head strong{font-size:13px}
+.merge-preview-head span{font-size:11px;color:var(--muted)}
+.merge-preview-list{display:grid;gap:9px;max-height:290px;overflow:auto}
+.merge-preview-site{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.merge-preview-site summary{cursor:pointer;padding:10px 12px;font-size:12px;font-weight:750;display:flex;justify-content:space-between;gap:10px}
+.merge-preview-site summary small{font-weight:500;color:var(--muted)}
+.merge-preview-equip{padding:9px 12px;border-top:1px solid var(--line)}
+.merge-preview-equip strong{font-size:11px;overflow-wrap:anywhere}
+.merge-preview-ports{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.merge-preview-port{font-size:10px;padding:4px 7px;border-radius:6px;background:var(--card-soft);border:1px solid var(--line);color:var(--text)}
+.merge-empty{font-size:12px;color:var(--muted);padding:10px}
+.merge-confirm{display:none;margin-top:14px;padding:14px;border-radius:12px;border:1px solid #a66b19;background:var(--card-soft)}
+.merge-confirm.show{display:block}
+.merge-confirm strong{display:block;margin-bottom:6px;font-size:13px}
+.merge-confirm p{margin:0 0 12px}
+.merge-result{display:none;margin-top:12px;padding:14px;border-radius:12px;background:var(--ok-bg);color:var(--ok-text);font-size:12px;line-height:1.6}
+.merge-result.show{display:block}
+.merge-result strong{font-size:14px}
+.merge-actions-secondary{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+.merge-sites-list{max-height:340px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.merge-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.5fr);gap:20px;align-items:start}
+.merge-left,.merge-right{min-width:0}
+.merge-left{display:grid;gap:14px}
+.merge-left .form-field{margin:0!important}
+.merge-right .merge-preview{margin:0;min-height:420px}
+.merge-preview-list{max-height:520px;gap:12px}
+.merge-preview-site summary{font-size:13px;padding:12px 14px}
+.merge-preview-equip{padding:11px 14px}
+.merge-preview-equip strong{font-size:12px}
+.merge-preview-port{font-size:11px;padding:5px 8px}
+.merge-json-tools{display:flex;justify-content:flex-end;margin-top:12px}
+.merge-json-panel{display:none;margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.merge-json-panel.show{display:block}
+.merge-json-panel pre{margin:0;padding:14px;max-height:360px;overflow:auto;white-space:pre;font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text)}
+.merge-json-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:var(--card-soft);border-bottom:1px solid var(--line);font-size:12px;font-weight:750}
+@media(max-width:760px){.merge-layout{grid-template-columns:1fr}.merge-right .merge-preview{min-height:0}.merge-preview-list{max-height:340px}.merge-sites-list{grid-template-columns:1fr}}
+@media(max-width:420px){.merge-sites-list{grid-template-columns:1fr}}
+
+
 .filter{
   display:flex;
   align-items:center;
@@ -603,7 +716,7 @@ tr:hover td{background:var(--table-hover)}
 
 .modal-box{
   width:100%;
-  max-width:460px;
+  max-width:1120px;
   max-height:calc(100vh - 40px);
   overflow-y:auto;
   background:var(--modal-bg);
@@ -793,6 +906,7 @@ tr:hover td{background:var(--table-hover)}
       Somente sites com portas incompletas
     </label>
 
+    <button class="btn-merge" onclick="abrirModalFusao()">⇄ Fundir</button>
     <button class="btn-update" onclick="carregarDados()">↻ Atualizar</button>
   </div>
 
@@ -958,6 +1072,80 @@ tr:hover td{background:var(--table-hover)}
   </div>
 </div>
 
+
+<!-- MODAL DE FUSÃO DE SITES -->
+
+<div class="modal" id="modalFusao">
+  <div class="modal-box">
+
+    <h3>Fundir sites</h3>
+
+    <p>
+      Selecione pelo menos dois sites. Os equipamentos e todas as portas
+      dos sites de origem serão incorporados ao site de destino.
+      Os sites de origem serão removidos após a gravação no GitHub.
+    </p>
+
+    <div class="merge-layout">
+      <div class="merge-left">
+        <div class="form-field">
+          <label>1. Selecione os sites que participarão da fusão</label>
+          <div class="merge-sites-list" id="listaSitesFusao"></div>
+        </div>
+        <div class="form-field">
+          <label for="siteDestinoFusao">2. Site que permanecerá como destino</label>
+          <select id="siteDestinoFusao" onchange="atualizarJsonFusao()"
+            style="width:100%;padding:12px 14px;border:1px solid var(--input-border);border-radius:9px;background:var(--input);color:var(--text);font:inherit;">
+            <option value="">Selecione primeiro os sites</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="senhaFusao">3. Senha de autorização</label>
+          <input type="password" id="senhaFusao"
+            placeholder="Digite a senha de autorização"
+            autocomplete="off">
+        </div>
+      </div>
+      <div class="merge-right">
+        <div class="merge-preview" aria-live="polite">
+          <div class="merge-preview-head">
+            <strong>Equipamentos e portas que serão considerados</strong>
+            <span id="resumoFusao">Selecione os sites para visualizar</span>
+          </div>
+          <div class="merge-preview-list" id="previewSitesFusao">
+            <div class="merge-empty">Nenhum site selecionado.</div>
+          </div>
+        </div>
+        <div class="merge-json-tools">
+          <button class="btn-light" type="button" onclick="alternarJsonFusao()">{ } Visualizar JSON resultante</button>
+        </div>
+        <div class="merge-json-panel" id="painelJsonFusao">
+          <div class="merge-json-head"><span>JSON do site fusionado</span><button class="btn-light" type="button" onclick="copiarJsonFusao()">Copiar JSON</button></div>
+          <pre id="jsonFusao">Selecione pelo menos dois sites e escolha o destino.</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="merge-status" id="statusFusao"></div>
+    <div class="merge-confirm" id="confirmacaoFusao">
+      <strong>Confirmar fusão definitiva?</strong>
+      <p id="textoConfirmacaoFusao"></p>
+      <div class="merge-actions-secondary">
+        <button class="btn-light" type="button" onclick="cancelarConfirmacaoFusao()">Voltar</button>
+        <button class="btn-merge" type="button" id="btnExecutarFusao" onclick="executarFusao()">Confirmar e fundir</button>
+      </div>
+    </div>
+    <div class="merge-result" id="resultadoFusao"></div>
+
+    <div class="modal-actions" id="acoesFusao">
+      <button class="btn-light" onclick="fecharModalFusao()">Cancelar</button>
+      <button class="btn-merge" id="btnConfirmarFusao"
+        onclick="confirmarFusao()">Revisar fusão</button>
+    </div>
+
+  </div>
+</div>
+
 <script>
 const URL_DADOS =
   "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
@@ -973,6 +1161,7 @@ let registroEditar = null;
 let carregamentoEmAndamento = false;
 let exclusaoEmAndamento = false;
 let edicaoEmAndamento = false;
+let fusaoEmAndamento = false;
 
 /* TEMA */
 
@@ -1181,7 +1370,8 @@ async function carregarDados() {
   if (
     carregamentoEmAndamento ||
     exclusaoEmAndamento ||
-    edicaoEmAndamento
+    edicaoEmAndamento ||
+    fusaoEmAndamento
   ) return;
 
   carregamentoEmAndamento = true;
@@ -1812,6 +2002,197 @@ async function salvarEdicao() {
   }
 }
 
+
+/* FUSÃO DE SITES */
+
+function abrirModalFusao() {
+  if (fusaoEmAndamento) return;
+  const modal = document.getElementById("modalFusao");
+  const lista = document.getElementById("listaSitesFusao");
+  const sites = Object.keys(dados).sort((a,b) => a.localeCompare(b,"pt-BR",{numeric:true,sensitivity:"base"}));
+  lista.innerHTML = sites.map(site => `
+    <label class="merge-site-option">
+      <input type="checkbox" class="site-fusao-checkbox" value="${escaparHTML(site)}" onchange="atualizarDestinoFusao()">
+      <span>${escaparHTML(site)}</span>
+    </label>
+  `).join("");
+  document.getElementById("senhaFusao").value = "";
+  document.getElementById("statusFusao").className = "merge-status";
+  document.getElementById("statusFusao").textContent = "";
+  document.getElementById("confirmacaoFusao").classList.remove("show");
+  document.getElementById("resultadoFusao").classList.remove("show");
+  document.getElementById("painelJsonFusao").classList.remove("show");
+  document.getElementById("acoesFusao").style.display = "flex";
+  atualizarDestinoFusao();
+  modal.style.display = "flex";
+  if (sites.length < 2) mostrarStatusFusao("É necessário ter pelo menos dois sites cadastrados para realizar uma fusão.", "error");
+}
+
+function sitesSelecionadosFusao() {
+  return Array.from(document.querySelectorAll(".site-fusao-checkbox:checked")).map(input => input.value);
+}
+
+function atualizarDestinoFusao() {
+  const selecionados = sitesSelecionadosFusao();
+  const select = document.getElementById("siteDestinoFusao");
+  const destinoAnterior = select.value;
+  if (selecionados.length < 2) {
+    select.innerHTML = '<option value="">Selecione pelo menos dois sites</option>';
+    select.disabled = true;
+  } else {
+    select.disabled = false;
+    select.innerHTML = '<option value="">Escolha o site de destino</option>' + selecionados.map(site => `<option value="${escaparHTML(site)}">${escaparHTML(site)}</option>`).join("");
+    select.value = selecionados.includes(destinoAnterior) ? destinoAnterior : selecionados[0];
+  }
+  renderizarPreviewFusao(selecionados);
+}
+
+function renderizarPreviewFusao(selecionados) {
+  const preview = document.getElementById("previewSitesFusao");
+  const resumo = document.getElementById("resumoFusao");
+  let totalEquipamentos = 0, totalPortas = 0;
+  if (!selecionados.length) {
+    preview.innerHTML = '<div class="merge-empty">Marque os sites acima para ver os equipamentos e suas portas.</div>';
+    resumo.textContent = "Aguardando seleção";
+    atualizarJsonFusao(selecionados);
+    return;
+  }
+  preview.innerHTML = selecionados.map(site => {
+    const equipamentos = Object.entries(dados[site] || {}).sort((a,b) => a[0].localeCompare(b[0],"pt-BR",{numeric:true,sensitivity:"base"}));
+    const portasSite = equipamentos.reduce((n,[,lista]) => n + (Array.isArray(lista) ? lista.length : 0),0);
+    totalEquipamentos += equipamentos.length;
+    totalPortas += portasSite;
+    const conteudo = equipamentos.length ? equipamentos.map(([equip,lista]) => `
+      <div class="merge-preview-equip">
+        <strong>${escaparHTML(equip)}</strong>
+        <div class="merge-preview-ports">${(Array.isArray(lista)?lista:[]).map(reg => `<span class="merge-preview-port">${escaparHTML(reg?.portaEquipamento || "Porta não informada")} · ${escaparHTML(reg?.direcao || "Sem direção")}</span>`).join("") || '<span class="merge-preview-port">Sem portas cadastradas</span>'}</div>
+      </div>`).join("") : '<div class="merge-empty">Nenhum equipamento cadastrado.</div>';
+    return `<details class="merge-preview-site" open><summary><span>${escaparHTML(site)}</span><small>${equipamentos.length} equipamento(s) · ${portasSite} porta(s)</small></summary>${conteudo}</details>`;
+  }).join("");
+  resumo.textContent = `${selecionados.length} sites · ${totalEquipamentos} equipamentos · ${totalPortas} portas`;
+  atualizarJsonFusao(selecionados);
+}
+
+function gerarObjetoJsonFusao(selecionados) {
+  const destino = document.getElementById("siteDestinoFusao").value;
+  if (selecionados.length < 2 || !destino || !selecionados.includes(destino)) return null;
+  // A prévia mostra somente o objeto do site de destino já consolidado.
+  // O inventário completo continua sendo preservado no envio ao Worker.
+  const resultado = {};
+  resultado[destino] = JSON.parse(JSON.stringify(dados[destino] || {}));
+  selecionados.filter(site => site !== destino).forEach(site => {
+    Object.entries(dados[site] || {}).forEach(([equipamento, portas]) => {
+      if (!Array.isArray(resultado[destino][equipamento])) resultado[destino][equipamento] = [];
+      if (Array.isArray(portas)) resultado[destino][equipamento].push(...JSON.parse(JSON.stringify(portas)));
+    });
+  });
+  return resultado;
+}
+
+function atualizarJsonFusao(selecionados = sitesSelecionadosFusao()) {
+  const destino = document.getElementById("siteDestinoFusao").value;
+  const jsonEl = document.getElementById("jsonFusao");
+  const objeto = gerarObjetoJsonFusao(selecionados);
+  jsonEl.textContent = objeto
+    ? JSON.stringify(objeto, null, 2)
+    : "Selecione pelo menos dois sites e escolha o site de destino para gerar a prévia do JSON.";
+}
+
+function alternarJsonFusao() {
+  const painel = document.getElementById("painelJsonFusao");
+  painel.classList.toggle("show");
+  if (painel.classList.contains("show")) painel.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+async function copiarJsonFusao() {
+  const texto = document.getElementById("jsonFusao").textContent;
+  try {
+    await navigator.clipboard.writeText(texto);
+    mostrarStatusFusao("JSON copiado para a área de transferência.", "success");
+  } catch (e) {
+    mostrarStatusFusao("Não foi possível copiar automaticamente. Selecione e copie o conteúdo do painel JSON.", "error");
+  }
+}
+
+function fecharModalFusao() {
+  if (fusaoEmAndamento) return;
+  document.getElementById("modalFusao").style.display = "none";
+  document.getElementById("senhaFusao").value = "";
+}
+
+function mostrarStatusFusao(mensagem, tipo) {
+  const status = document.getElementById("statusFusao");
+  status.className = "merge-status " + tipo;
+  status.textContent = mensagem;
+}
+
+function cancelarConfirmacaoFusao() {
+  document.getElementById("confirmacaoFusao").classList.remove("show");
+  document.getElementById("btnConfirmarFusao").disabled = false;
+}
+
+function confirmarFusao() {
+  if (fusaoEmAndamento) return;
+  const selecionados = sitesSelecionadosFusao();
+  const destino = document.getElementById("siteDestinoFusao").value;
+  const chave = document.getElementById("senhaFusao").value.trim();
+  if (selecionados.length < 2) return mostrarStatusFusao("Selecione pelo menos dois sites.", "error");
+  if (!destino || !selecionados.includes(destino)) return mostrarStatusFusao("Escolha um dos sites selecionados como destino.", "error");
+  if (!chave) {
+    mostrarStatusFusao("Informe a senha de autorização.", "error");
+    document.getElementById("senhaFusao").focus();
+    return;
+  }
+  const origens = selecionados.filter(site => site !== destino);
+  const equipamentos = selecionados.reduce((n,site) => n + Object.keys(dados[site] || {}).length,0);
+  const portas = selecionados.reduce((n,site) => n + contarPortasSite(site),0);
+  document.getElementById("textoConfirmacaoFusao").textContent = `O site ${destino} será mantido. ${origens.join(", ")} será(ão) incorporado(s) e removido(s). Serão processados ${equipamentos} equipamento(s) e ${portas} porta(s). Esta alteração será gravada no GitHub.`;
+  document.getElementById("confirmacaoFusao").classList.add("show");
+  document.getElementById("confirmacaoFusao").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+async function executarFusao() {
+  if (fusaoEmAndamento) return;
+  const selecionados = sitesSelecionadosFusao();
+  const destino = document.getElementById("siteDestinoFusao").value;
+  const chave = document.getElementById("senhaFusao").value.trim();
+  const origens = selecionados.filter(site => site !== destino);
+  fusaoEmAndamento = true;
+  const botao = document.getElementById("btnExecutarFusao");
+  botao.disabled = true;
+  botao.textContent = "Fundindo...";
+  document.getElementById("btnConfirmarFusao").disabled = true;
+  mostrarStatusFusao("Enviando a fusão e aguardando a gravação no GitHub...", "success");
+  try {
+    const resposta = await fetch(URL_WORKER, {
+      method:"POST",
+      headers:{"Content-Type":"application/json","X-Cadastro-Key":chave},
+      body:JSON.stringify({acao:"FUNDIR",sitesSelecionados:selecionados,siteDestino:destino})
+    });
+    const resultado = await resposta.json().catch(() => ({}));
+    if (!resposta.ok || resultado.ok === false) throw new Error(resultado.erro || resultado.error || resultado.message || "Não foi possível realizar a fusão.");
+    document.getElementById("confirmacaoFusao").classList.remove("show");
+    document.getElementById("acoesFusao").style.display = "none";
+    document.getElementById("senhaFusao").value = "";
+    mostrarStatusFusao("Fusão gravada com sucesso.", "success");
+    const box = document.getElementById("resultadoFusao");
+    box.innerHTML = `<strong>Fusão concluída!</strong><br>Site mantido: <b>${escaparHTML(destino)}</b><br>Sites incorporados: ${origens.map(escaparHTML).join(", ")}<br>Equipamentos transferidos: <b>${resultado.quantidadeEquipamentosTransferidos ?? "—"}</b><br>Portas transferidas: <b>${resultado.quantidadePortasTransferidas ?? "—"}</b><div class="merge-actions-secondary"><button class="btn-merge" type="button" onclick="fecharModalFusao()">Concluir</button></div>`;
+    box.classList.add("show");
+    siteAtual = "";
+    document.getElementById("detailView").style.display = "none";
+    document.getElementById("sitesView").style.display = "block";
+    fusaoEmAndamento = false;
+    await carregarDados();
+  } catch (erro) {
+    mostrarStatusFusao("Erro ao fundir: " + erro.message, "error");
+    botao.disabled = false;
+    document.getElementById("btnConfirmarFusao").disabled = false;
+  } finally {
+    fusaoEmAndamento = false;
+    botao.textContent = "Confirmar e fundir";
+  }
+}
+
 /* EVENTOS */
 
 document.getElementById("pesquisa").addEventListener(
@@ -1844,6 +2225,13 @@ document.getElementById("editSenha").addEventListener(
   }
 );
 
+document.getElementById("senhaFusao").addEventListener(
+  "keydown",event => {
+    if (event.key === "Enter") confirmarFusao();
+    if (event.key === "Escape") fecharModalFusao();
+  }
+);
+
 document.getElementById("modalAutorizacao").addEventListener(
   "click",event => {
     if (event.target.id === "modalAutorizacao") fecharModal();
@@ -1856,6 +2244,12 @@ document.getElementById("modalEdicao").addEventListener(
   }
 );
 
+document.getElementById("modalFusao").addEventListener(
+  "click",event => {
+    if (event.target.id === "modalFusao") fecharModalFusao();
+  }
+);
+
 /* INICIALIZAÇÃO */
 
 carregarDados();
@@ -1864,7 +2258,8 @@ setInterval(() => {
   if (
     !document.hidden &&
     !exclusaoEmAndamento &&
-    !edicaoEmAndamento
+    !edicaoEmAndamento &&
+    !fusaoEmAndamento
   ) {
     carregarDados();
   }
