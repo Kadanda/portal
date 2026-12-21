@@ -114,6 +114,7 @@ tr:last-child td{border-bottom:0}
 .badge-site{display:inline-block;background:var(--soft);border:1px solid var(--border);border-radius:5px;padding:3px 6px;margin:2px;font-size:10px}
 .selection-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
 .search{max-width:360px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}.modal-backdrop.open{display:flex}.modal{width:min(980px,100%);max-height:90vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.4)}.modal-head,.modal-foot{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}.modal-head h3{margin:0;font-size:16px}.modal-body{padding:16px 18px;overflow:auto}.modal-foot{border-top:1px solid var(--border);border-bottom:0;justify-content:flex-end}.toast{position:fixed;right:18px;bottom:18px;z-index:10000;background:var(--card);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow);padding:13px 17px;border-radius:10px;max-width:min(420px,calc(100% - 36px));display:none}.toast.show{display:block}
 footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:750px){
   main{padding:13px}header{padding:14px}
@@ -139,6 +140,10 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 <main>
   <section class="panel toolbar">
     <div class="field">
+      <label>Alcance da auditoria e das alterações</label>
+      <select id="scopeSelect"><option value="site">Somente site selecionado</option><option value="global">Todo o JSON</option></select>
+    </div>
+    <div class="field" id="siteField">
       <label>Site selecionado</label>
       <select id="siteSelect"></select>
     </div>
@@ -182,7 +187,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 
   <div id="categoryContent"></div>
 </main>
-
+<div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Pré-visualização</h3><button class="btn secondary small" id="modalClose" type="button">Fechar</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot"><button class="btn secondary" id="modalCancel" type="button">Cancelar</button><button class="btn" id="modalConfirm" type="button">Confirmar alterações</button></div></div></div><div class="toast" id="toast" role="status"></div>
 <footer>Optical Network • Alterações locais até a exportação do JSON.</footer>
 
 <script>
@@ -194,7 +199,7 @@ let database={};
 let originalDatabase={};
 let selectedSite="";
 let activeCategory="missing";
-let dgoScope="site";
+let auditScope="site";
 let dgoGroupsCache=[];
 
 const $=id=>document.getElementById(id);
@@ -240,25 +245,36 @@ function updateRecord(site,equipment,index,field,value){
 function parseDGO(value){
   const original=String(value??"").trim();
   if(!original)return null;
-  const parts=original.split("|").map(x=>x.trim());
-  if(parts.length<4)return null;
-  const prefix=parts[0];
-  const filaIndex=parts.findIndex(x=>/^FILA\s*/i.test(x));
-  const btIndex=parts.findIndex(x=>/^BT\s*/i.test(x));
-  if(!prefix||filaIndex<2||btIndex<=filaIndex)return null;
-  const cabinet=parts.slice(1,filaIndex).join(" | ").trim();
-  const fila=parts[filaIndex].replace(/^FILA\s*/i,"").trim();
-  const bt=parts[btIndex].replace(/^BT\s*/i,"").trim();
-  if(!cabinet||!fila||!bt)return null;
+  const parts=original.split("|").map(x=>x.trim()).filter(Boolean);
+  if(!parts.length)return null;
+  let prefix="",start=0;
+  if(parts.length>1 && /^\d+(?:\.\d+)?$/.test(parts[0])){prefix=parts[0];start=1;}
+  let fila=null,bt=null;const cabinetParts=[];
+  for(let i=start;i<parts.length;i++){
+    const part=parts[i];
+    if(/^FILA(?:\s|$)/i.test(part))fila=part.replace(/^FILA\s*/i,"").trim();
+    else if(/^BT(?:\s|$)/i.test(part))bt=part.replace(/^BT\s*/i,"").trim();
+    else cabinetParts.push(part);
+  }
+  const cabinet=cabinetParts.join(" | ").trim();
+  if(!cabinet&&fila===null&&bt===null)return null;
   return {prefix,cabinet,fila,bt};
 }
 function buildDGO(parsed,values){
-  return [
-    parsed.prefix,values.cabinet,
-    "FILA "+values.fila,"BT "+values.bt
-  ].join(" | ");
+  const parts=[];if(parsed.prefix)parts.push(parsed.prefix);
+  if(values.cabinet)parts.push(values.cabinet);
+  if(values.fila!==null&&values.fila!==undefined&&values.fila!=="")parts.push("FILA "+values.fila);
+  if(values.bt!==null&&values.bt!==undefined&&values.bt!=="")parts.push("BT "+values.bt);
+  return parts.join(" | ");
 }
-
+function currentRecords(){return auditScope==="global"?getAllRecords():getRecords(selectedSite);}
+function currentScopeLabel(){return auditScope==="global"?"TODO O JSON":"somente o site "+selectedSite;}
+function currentAudit(){
+  const records=currentRecords();
+  const missingPorts=records.map(item=>({...item,missing:getMissingFields(item.record)})).filter(item=>item.missing.length);
+  return {records,missingPorts,missingFieldCount:missingPorts.reduce((n,x)=>n+x.missing.length,0),
+    duplicates:getDuplicateGroups(records),directionGroups:getVariationGroups(records,"direcao")};
+}
 function getMissingFields(record){
   const fields=[
     ["portaEquipamento","Porta"],
@@ -305,7 +321,7 @@ function getVariationGroups(records,field){
   });
   return [...map.values()].map(m=>[...m.entries()]).filter(g=>g.length>1);
 }
-function getDgoGroups(scope){
+function getDgoGroups(scope=auditScope){
   const records=scope==="global"?getAllRecords():getRecords(selectedSite);
   const map=new Map();
   records.forEach(item=>{
@@ -358,26 +374,18 @@ function selectSite(site){
   renderCurrentSite();
 }
 function renderCurrentSite(){
-  if(!selectedSite||!database[selectedSite]){
-    $("siteTitle").textContent="Nenhum site selecionado";
-    $("siteSubtitle").textContent="Carregue um JSON para iniciar.";
-    $("categoryContent").innerHTML=`<div class="empty">Nenhum dado disponível.</div>`;
-    return;
-  }
-  const audit=auditSite(selectedSite);
-  const equipmentCount=Object.keys(getEquipment(selectedSite)).length;
-  $("siteTitle").textContent=selectedSite;
-  $("siteSubtitle").textContent=`${equipmentCount} equipamentos · ${audit.records.length} portas`;
+  if(!getSites().length){$("siteTitle").textContent="Nenhum site disponível";$("siteSubtitle").textContent="Carregue um JSON para iniciar.";$("categoryContent").innerHTML=`<div class="empty">Nenhum dado disponível.</div>`;return;}
+  const audit=currentAudit(),records=currentRecords();
+  const uniqueEquipment=new Set(records.map(x=>x.site+"|"+x.equipment)).size;
+  $("siteTitle").textContent=auditScope==="global"?"Todo o JSON":selectedSite;
+  $("siteSubtitle").textContent=auditScope==="global"?`${getSites().length} sites · ${uniqueEquipment} equipamentos · ${records.length} portas`:`${Object.keys(getEquipment(selectedSite)).length} equipamentos · ${records.length} portas`;
   $("siteProblemCount").textContent=`${audit.missingPorts.length} portas com problemas`;
-  $("statEquip").textContent=equipmentCount;
-  $("statPorts").textContent=audit.records.length;
-  $("statProblems").textContent=audit.missingPorts.length;
-  $("statMissing").textContent=audit.missingFieldCount;
-  $("countMissing").textContent=audit.missingPorts.length;
-  $("countDgo").textContent=getDgoGroups("site").length;
-  $("countEquipment").textContent=equipmentCount;
-  $("countDirections").textContent=audit.directionGroups.length;
+  $("statEquip").textContent=uniqueEquipment;$("statPorts").textContent=records.length;
+  $("statProblems").textContent=audit.missingPorts.length;$("statMissing").textContent=audit.missingFieldCount;
+  $("countMissing").textContent=audit.missingPorts.length;$("countDgo").textContent=getDgoGroups().length;
+  $("countEquipment").textContent=uniqueEquipment;$("countDirections").textContent=audit.directionGroups.length;
   $("countDuplicates").textContent=audit.duplicates.length;
+  $("siteField").style.display=auditScope==="global"?"none":"";$("siteChips").style.display=auditScope==="global"?"none":"";
   renderCategory();
 }
 function setActiveCategory(category){
@@ -389,7 +397,7 @@ function setActiveCategory(category){
 }
 function renderCategory(){
   if(!selectedSite)return;
-  const audit=auditSite(selectedSite);
+  const audit=currentAudit();
   const content=$("categoryContent");
   if(activeCategory==="missing")content.innerHTML=renderMissing(audit);
   if(activeCategory==="dgo")content.innerHTML=renderDGO();
@@ -430,109 +438,62 @@ function renderMissing(audit){
     </div>`;
 }
 
-/* DGO */
+/* DGO: selecionar variações existentes e escolher uma como padrão */
 function renderDGO(){
-  dgoGroupsCache=getDgoGroups(dgoScope);
-  const global=dgoScope==="global";
+  dgoGroupsCache=getDgoGroups(auditScope);
   const total=dgoGroupsCache.reduce((n,g)=>n+g.items.length,0);
-
+  if(!dgoGroupsCache.length)return `<div class="empty">Nenhuma descrição de DGO foi encontrada no alcance escolhido.</div>`;
   return `
     <div class="notice">
-      Escolha o alcance da alteração. No modo global, as descrições são reunidas
-      em todo o JSON. Você escolhe individualmente quais descrições serão modificadas.
+      Foram encontradas <strong>${dgoGroupsCache.length} descrições diferentes de DGO</strong>,
+      somando <strong>${total} ocorrências</strong> ${auditScope==="global"?"em todo o JSON":"no site "+escapeHTML(selectedSite)}.
+      Marque as variações que deseja substituir e escolha uma das próprias variações como padrão.
     </div>
-
-    <div class="scope-switch">
-      <button class="scope-btn ${!global?"active":""}" data-scope="site">
-        Somente site selecionado: ${escapeHTML(selectedSite)}
-      </button>
-      <button class="scope-btn ${global?"active":""}" data-scope="global">
-        Todo o JSON (${getSites().length} sites)
-      </button>
-    </div>
-
-    <div class="notice">
-      <strong>${dgoGroupsCache.length}</strong> descrições diferentes ·
-      <strong>${total}</strong> ocorrências
-      ${global?"em todo o JSON":"no site "+escapeHTML(selectedSite)}.
-      Descrições iguais são agrupadas.
-    </div>
-
     <div class="editor">
-      <strong>Componentes que serão modificados</strong>
-      <div style="display:flex;gap:16px;flex-wrap:wrap;margin:13px 0">
-        <label class="checkbox-line"><input type="checkbox" id="changeCabinet" checked> Alterar gabinete</label>
-        <label class="checkbox-line"><input type="checkbox" id="changeFila"> Alterar FILA</label>
-        <label class="checkbox-line"><input type="checkbox" id="changeBT"> Alterar BT</label>
+      <div class="field" style="width:100%;max-width:900px">
+        <label>Descrição que será aplicada em massa (padrão escolhido)</label>
+        <select id="dgoReplacement">
+          ${dgoGroupsCache.map((g,i)=>`<option value="${i}">${escapeHTML(g.value)} — ${g.items.length} ocorrência(s)</option>`).join("")}
+        </select>
       </div>
-      <div class="editor-row">
-        <div class="field"><label>Novo gabinete</label><input id="dgoCabinet" placeholder="Ex.: GABINETE APM30"></div>
-        <div class="field"><label>Nova FILA</label><input id="dgoFila" placeholder="Ex.: A ou UNICA"></div>
-        <div class="field"><label>Novo BT</label><input id="dgoBT" placeholder="Ex.: 01 ou UNICO"></div>
-        <button class="btn" id="applyDgo">Aplicar aos selecionados</button>
-      </div>
-      <p class="muted" style="font-size:11px;margin:10px 0 0">
-        O prefixo numérico inicial de cada registro será preservado.
-      </p>
+      <p class="group-meta" style="margin:10px 0 0">A descrição escolhida será copiada exatamente como está no JSON. Prefixo, gabinete, FILA e BT serão mantidos conforme a opção selecionada.</p>
+      <button class="btn" id="applyDgo" style="margin-top:12px">Substituir variações selecionadas</button>
     </div>
-
     <div class="selection-bar">
-      <label class="checkbox-line"><input type="checkbox" id="selectAllDgo"> Selecionar todas as descrições válidas exibidas</label>
-      <input class="search" id="dgoSearch" placeholder="Pesquisar descrição ou site...">
+      <label class="checkbox-line"><input type="checkbox" id="selectAllDgo"> Selecionar todas as variações visíveis para substituição</label>
+      <input class="search" id="dgoSearch" placeholder="Filtrar qualquer DGO, gabinete, FILA ou BT...">
     </div>
-    <div id="dgoGroups">${renderDgoGroupCards(dgoGroupsCache)}</div>
-  `;
+    <div id="dgoGroups">${renderDgoGroupCards(dgoGroupsCache)}</div>`;
 }
 function renderDgoGroupCards(groups){
-  if(!groups.length)return `<div class="empty">Nenhuma descrição encontrada.</div>`;
   return groups.map((group,index)=>{
     const sites=[...new Set(group.items.map(item=>item.site))].sort();
-    const valid=!!group.parsed;
-    return `
-      <div class="group-card dgo-group-card" data-search="${escapeHTML((group.value+" "+sites.join(" ")).toLowerCase())}">
-        <div class="group-title">
-          <label class="checkbox-line"><input type="checkbox" class="dgo-select" data-index="${index}" ${valid?"":"disabled"}></label>
-          <strong>${group.value?escapeHTML(group.value):"(DGO não preenchido)"}</strong>
-          <span class="group-meta">${group.items.length} ocorrência(s)</span>
-          ${valid?`<span class="pill" style="background:rgba(22,132,91,.12);color:var(--success)">Editável</span>`:`<span class="pill">Formato inválido</span>`}
-        </div>
-        <div class="group-meta" style="margin-bottom:9px">
-          Sites encontrados:
-          ${sites.map(site=>`<span class="badge-site">${escapeHTML(site)}</span>`).join("")}
-        </div>
-        ${valid?`<div class="group-meta" style="margin-bottom:9px">
-          Gabinete: <strong>${escapeHTML(group.parsed.cabinet)}</strong> ·
-          FILA: <strong>${escapeHTML(group.parsed.fila)}</strong> ·
-          BT: <strong>${escapeHTML(group.parsed.bt)}</strong>
-        </div>`:""}
-        <details>
-          <summary class="muted" style="cursor:pointer;font-size:11px">Ver as ${group.items.length} ocorrências desta descrição</summary>
-          <div class="table-wrap" style="margin-top:8px">
-            <table><thead><tr><th>Site</th><th>Equipamento</th><th>Porta</th><th>Direção</th></tr></thead>
-            <tbody>${group.items.map(item=>`<tr>
-              <td>${escapeHTML(item.site)}</td><td>${escapeHTML(item.equipment)}</td>
-              <td>${escapeHTML(item.record.portaEquipamento)}</td><td>${escapeHTML(item.record.direcao)}</td>
-            </tr>`).join("")}</tbody></table>
-          </div>
-        </details>
-      </div>`;
+    return `<div class="group-card dgo-group-card" data-search="${escapeHTML((group.value+" "+sites.join(" ")).toLowerCase())}">
+      <div class="group-title">
+        <label class="checkbox-line"><input type="checkbox" class="dgo-select" data-index="${index}"></label>
+        <strong>${escapeHTML(group.value||"(DGO vazio)")}</strong>
+        <span class="group-meta">${group.items.length} ocorrência(s)</span>
+      </div>
+      <div class="group-meta">Sites encontrados: ${sites.map(site=>`<span class="badge-site">${escapeHTML(site)}</span>`).join("")}</div>
+      <details style="margin-top:9px">
+        <summary class="muted" style="cursor:pointer;font-size:11px">Ver as ${group.items.length} ocorrências</summary>
+        <div class="table-wrap" style="margin-top:8px"><table>
+          <thead><tr><th>Site</th><th>Equipamento</th><th>Porta</th><th>Direção</th></tr></thead>
+          <tbody>${group.items.map(item=>`<tr><td>${escapeHTML(item.site)}</td><td>${escapeHTML(item.equipment)}</td><td>${escapeHTML(item.record.portaEquipamento)}</td><td>${escapeHTML(item.record.direcao)}</td></tr>`).join("")}</tbody>
+        </table></div>
+      </details>
+    </div>`;
   }).join("");
 }
 
 /* Equipamentos */
 function renderEquipment(){
-  const equipment=Object.keys(getEquipment(selectedSite));
-  if(!equipment.length)return `<div class="empty">Nenhum equipamento encontrado.</div>`;
-  return `<div class="notice">A alteração de equipamento atua somente no site selecionado.</div>
-    ${equipment.map(name=>`
-      <div class="group-card">
-        <div class="group-title"><strong>${escapeHTML(name)}</strong>
-          <span class="group-meta">${getEquipment(selectedSite)[name].length} porta(s)</span></div>
-        <div class="editor-row">
-          <div class="field"><label>Novo nome</label><input class="equipment-target" data-source="${escapeHTML(name)}" value="${escapeHTML(name)}"></div>
-          <button class="btn small apply-equipment" data-source="${escapeHTML(name)}">Aplicar</button>
-        </div>
-      </div>`).join("")}`;
+  const sites=auditScope==="global"?getSites():[selectedSite],cards=[];
+  sites.forEach(site=>Object.keys(getEquipment(site)).forEach(name=>cards.push(`<div class="group-card">
+    <div class="group-title"><strong>${escapeHTML(name)}</strong><span class="badge-site">${escapeHTML(site)}</span><span class="group-meta">${getEquipment(site)[name].length} porta(s)</span></div>
+    <div class="editor-row"><div class="field"><label>Novo nome</label><input class="equipment-target" data-site="${escapeHTML(site)}" data-source="${escapeHTML(name)}" value="${escapeHTML(name)}"></div>
+    <button class="btn small apply-equipment" data-site="${escapeHTML(site)}" data-source="${escapeHTML(name)}">Aplicar</button></div></div>`)));
+  return cards.length?`<div class="notice">As alterações respeitam o alcance escolhido. Equipamentos de destino existentes serão unidos dentro do mesmo site.</div>${cards.join("")}`:`<div class="empty">Nenhum equipamento encontrado.</div>`;
 }
 
 /* Direções */
@@ -575,36 +536,32 @@ function renderDuplicates(audit){
     </div>`).join("")}`;
 }
 
+/* Diálogos internos personalizados */
+let modalResolver=null;
+function showToast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove("show"),3500);}
+function showModal(title,body,label="Confirmar"){ $("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalConfirm").textContent=label;$("appModal").classList.add("open");return new Promise(resolve=>modalResolver=resolve); }
+function closeModal(value){$("appModal").classList.remove("open");if(modalResolver){const r=modalResolver;modalResolver=null;r(value);}}
+$("modalClose").addEventListener("click",()=>closeModal(false));$("modalCancel").addEventListener("click",()=>closeModal(false));$("modalConfirm").addEventListener("click",()=>closeModal(true));$("appModal").addEventListener("click",e=>{if(e.target===$("appModal"))closeModal(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("appModal").classList.contains("open"))closeModal(false)});
+
 /* Eventos */
 function bindCategoryEvents(){
   if(activeCategory==="dgo"){
-    document.querySelectorAll("[data-scope]").forEach(btn=>{
-      btn.addEventListener("click",()=>{
-        dgoScope=btn.dataset.scope;
-        renderCategory();
-      });
-    });
-
     $("selectAllDgo")?.addEventListener("change",()=>{
-      document.querySelectorAll(".dgo-select:not(:disabled)").forEach(cb=>{
+      document.querySelectorAll(".dgo-select").forEach(cb=>{
         const card=cb.closest(".dgo-group-card");
         if(card&&!card.hidden)cb.checked=$("selectAllDgo").checked;
       });
     });
-
     $("dgoSearch")?.addEventListener("input",event=>{
       const query=event.target.value.toLowerCase().trim();
-      document.querySelectorAll(".dgo-group-card").forEach(card=>{
-        card.hidden=!card.dataset.search.includes(query);
-      });
+      document.querySelectorAll(".dgo-group-card").forEach(card=>card.hidden=!card.dataset.search.includes(query));
     });
-
     $("applyDgo")?.addEventListener("click",applyDgoMass);
   }
 
   if(activeCategory==="equipment"){
     document.querySelectorAll(".apply-equipment").forEach(btn=>
-      btn.addEventListener("click",()=>applyEquipment(btn.dataset.source))
+      btn.addEventListener("click",()=>applyEquipment(btn.dataset.site,btn.dataset.source))
     );
   }
 
@@ -621,110 +578,66 @@ function bindCategoryEvents(){
   }
 }
 
-/* Alteração de DGO por seleção */
-function applyDgoMass(){
-  const changeCabinet=$("changeCabinet").checked;
-  const changeFila=$("changeFila").checked;
-  const changeBT=$("changeBT").checked;
-  const cabinet=$("dgoCabinet").value.trim();
-  const fila=$("dgoFila").value.trim();
-  const bt=$("dgoBT").value.trim();
-
-  if(!changeCabinet&&!changeFila&&!changeBT){
-    alert("Marque pelo menos um componente para alterar.");return;
-  }
-  if(changeCabinet&&!cabinet){alert("Informe o novo gabinete.");return}
-  if(changeFila&&!fila){alert("Informe a nova FILA.");return}
-  if(changeBT&&!bt){alert("Informe o novo BT.");return}
-
-  const selectedIndexes=[...document.querySelectorAll(".dgo-select:checked")]
-    .map(cb=>Number(cb.dataset.index));
-  if(!selectedIndexes.length){alert("Marque pelo menos uma descrição de DGO.");return}
-
-  const selectedGroups=selectedIndexes.map(index=>dgoGroupsCache[index]).filter(Boolean);
-  const selectedOccurrences=selectedGroups.reduce((n,g)=>n+g.items.length,0);
-  const scopeText=dgoScope==="global"?"TODO O JSON":"somente o site "+selectedSite;
-
-  const confirmText=
-    `Confirma a alteração de ${selectedGroups.length} descrição(ões), `+
-    `abrangendo ${selectedOccurrences} ocorrência(s), em ${scopeText}?\n\n`+
-    `Gabinete: ${changeCabinet?cabinet:"manter original"}\n`+
-    `FILA: ${changeFila?fila:"manter original"}\n`+
-    `BT: ${changeBT?bt:"manter original"}`;
-
-  if(!confirm(confirmText))return;
-
-  let changed=0,skipped=0;
-  selectedGroups.forEach(group=>{
-    if(!group.parsed){skipped+=group.items.length;return}
-    group.items.forEach(item=>{
-      const parsed=parseDGO(item.record.dgo);
-      if(!parsed){skipped++;return}
-      const newValue=buildDGO(parsed,{
-        cabinet:changeCabinet?cabinet:parsed.cabinet,
-        fila:changeFila?fila:parsed.fila,
-        bt:changeBT?bt:parsed.bt
-      });
-      updateRecord(item.site,item.equipment,item.index,"dgo",newValue);
-      changed++;
-    });
+/* Substituição em massa das descrições de DGO */
+function preserveDgoNumber(source,target){
+  const src=String(source??"").trim(),dst=String(target??"").trim();
+  const re=/^(\d+(?:[.,]\d+)?)\s*\|\s*/;const m=src.match(re);
+  const body=dst.replace(re,"");
+  return m?m[1]+" | "+body:body;
+}
+async function applyDgoMass(){
+  const indexes=[...document.querySelectorAll(".dgo-select:checked")].map(cb=>Number(cb.dataset.index));
+  if(!indexes.length){showToast("Marque pelo menos uma descrição para substituir.");return;}
+  const targetGroup=dgoGroupsCache[Number($("dgoReplacement").value)];
+  if(!targetGroup){showToast("Escolha uma descrição padrão.");return;}
+  const groups=indexes.map(i=>dgoGroupsCache[i]).filter(Boolean).filter(g=>g.value!==targetGroup.value);
+  const changes=[];groups.forEach(g=>g.items.forEach(item=>{const before=String(item.record.dgo??"");const after=preserveDgoNumber(before,targetGroup.value);if(before!==after)changes.push({item,before,after});}));
+  if(!changes.length){showToast("Nenhuma alteração necessária.");return;}
+  const rows=changes.map((c,i)=>{
+    const numberMatch=String(c.before??"").trim().match(/^(\d+(?:[.,]\d+)?)\s*\|\s*/);
+    const fixedNumber=numberMatch?numberMatch[1]+" | ":"";
+    const editableBody=numberMatch?c.after.replace(/^\d+(?:[.,]\d+)?\s*\|\s*/,""):c.after;
+    c.fixedNumber=fixedNumber;
+    return `<tr>
+      <td>${escapeHTML(c.item.site)}<br><span class="group-meta">${escapeHTML(c.item.equipment)} · ${escapeHTML(c.item.record.portaEquipamento||"sem porta")}</span></td>
+      <td>${escapeHTML(c.before)}</td>
+      <td><div style="display:flex;align-items:center;gap:6px;min-width:300px">${fixedNumber?`<strong style="white-space:nowrap">${escapeHTML(fixedNumber)}</strong>`:""}<input class="dgo-row-edit" data-change="${i}" type="text" value="${escapeHTML(editableBody)}" aria-label="Novo DGO para ${escapeHTML(c.item.site)}" style="width:100%;min-width:180px;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font:inherit"></div></td>
+    </tr>`;
+  }).join("");
+  const body=`<div class="notice"><strong>${changes.length} registro(s) serão alterados.</strong><br>Alcance: ${escapeHTML(currentScopeLabel())}. Você pode editar o novo DGO diretamente em cada linha. A numeração inicial de cada registro fica preservada e não pode ser alterada aqui. Nada será alterado até confirmar.</div><div class="table-wrap"><table style="min-width:900px"><thead><tr><th>Site / Equipamento / Porta</th><th>Como está agora</th><th>Novo DGO — editável</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  if(!await showModal("Prévia da substituição em massa",body,"Confirmar substituição"))return;
+  changes.forEach((c,i)=>{
+    const field=document.querySelector(`.dgo-row-edit[data-change="${i}"]`);
+    const edited=String(field?.value??"").trim();
+    c.after=(c.fixedNumber||"")+edited;
   });
-
-  setStatus(`${changed} registros de DGO alterados.`);
-  renderCurrentSite();
-  alert(`${changed} ocorrência(s) alterada(s) em ${scopeText}.`+
-    (skipped?`\n${skipped} ocorrência(s) ignoradas por formato inválido.`:""));
+  const validChanges=changes.filter(c=>String(c.after).trim());
+  if(!validChanges.length){showToast("Nenhum DGO válido foi informado.");return;}
+  validChanges.forEach(c=>updateRecord(c.item.site,c.item.equipment,c.item.index,"dgo",c.after));
+  setStatus(`${validChanges.length} registros de DGO substituídos.`);renderCurrentSite();showToast(`${validChanges.length} ocorrência(s) atualizada(s).`);
 }
 
 /* Equipamentos */
-function applyEquipment(source){
-  const input=[...document.querySelectorAll(".equipment-target")].find(el=>el.dataset.source===source);
-  const target=input?.value.trim();
-  if(!target){alert("Informe o nome de destino.");return}
-  if(target===source)return;
-  const data=getEquipment(selectedSite);
-  if(!data[source])return;
-  if(!confirm(`Alterar "${source}" para "${target}" no site ${selectedSite}?`))return;
-  if(data[target])data[target]=[...data[target],...data[source]];
-  else data[target]=data[source];
-  delete data[source];
-  renderCurrentSite();
-  setStatus("Equipamento atualizado.");
+async function applyEquipment(site,source){
+ const input=[...document.querySelectorAll(".equipment-target")].find(el=>el.dataset.source===source&&el.dataset.site===site);const target=input?.value.trim();
+ if(!target){showToast("Informe o nome de destino.");return;}if(target===source)return;const data=getEquipment(site);if(!data[source])return;
+ const n=data[source].length,existing=data[target]?.length||0;const body=`<div class="group-card"><small>ATUAL</small><h3>${escapeHTML(source)}</h3>${n} porta(s)</div><div class="group-card"><small>RESULTADO</small><h3>${escapeHTML(target)}</h3>${n+existing} porta(s) após a união${existing?` (${existing} já existentes + ${n} transferidas)`:""}</div><div class="notice">Confira o resultado antes de confirmar. Nenhuma porta será descartada.</div>`;
+ if(!await showModal("Prévia da alteração de equipamento",body,"Confirmar alteração"))return;
+ if(data[target])data[target]=[...data[target],...data[source]];else data[target]=data[source];delete data[source];renderCurrentSite();setStatus("Equipamento atualizado.");showToast("Equipamento atualizado.");
 }
 
 /* Direções */
-function applyDirection(index){
-  const input=document.querySelector(`.direction-target[data-index="${index}"]`);
-  const target=input?.value.trim();
-  if(!target){alert("Informe a direção padrão.");return}
-  const group=auditSite(selectedSite).directionGroups[index];
-  if(!group)return;
-  const count=group.reduce((n,[,items])=>n+items.length,0);
-  if(!confirm(`Padronizar ${count} registros para "${target}" no site ${selectedSite}?`))return;
-  group.forEach(([,items])=>items.forEach(item=>
-    updateRecord(selectedSite,item.equipment,item.index,"direcao",target.toUpperCase())
-  ));
-  renderCurrentSite();
-  setStatus("Direções padronizadas.");
+async function applyDirection(index){
+ const input=document.querySelector(`.direction-target[data-index="${index}"]`);const target=input?.value.trim();if(!target){showToast("Informe a direção padrão.");return;}
+ const group=currentAudit().directionGroups[index];if(!group)return;const changes=group.flatMap(([before,items])=>items.map(item=>({item,before,after:target.toUpperCase()}))).filter(c=>c.before!==c.after);if(!changes.length){showToast("Nenhuma alteração necessária.");return;}
+ const rows=changes.map(c=>`<tr><td>${escapeHTML(c.item.site)}</td><td>${escapeHTML(c.item.equipment)}</td><td>${escapeHTML(c.item.record.portaEquipamento)}</td><td>${escapeHTML(c.before)}</td><td><strong>${escapeHTML(c.after)}</strong></td></tr>`).join("");const body=`<div class="notice">${changes.length} registro(s) serão alterados em ${escapeHTML(currentScopeLabel())}.</div><div class="table-wrap"><table><thead><tr><th>Site</th><th>Equipamento</th><th>Porta</th><th>Atual</th><th>Novo</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ if(!await showModal("Prévia da padronização de direção",body,"Confirmar padronização"))return;changes.forEach(c=>updateRecord(c.item.site,c.item.equipment,c.item.index,"direcao",c.after));renderCurrentSite();setStatus("Direções padronizadas.");showToast("Direções padronizadas.");
 }
 
 /* Fundir duplicatas */
-function mergeDuplicateGroup(index){
-  const group=auditSite(selectedSite).duplicates[index];
-  if(!group||group.length<2)return;
-  if(!confirm(`Fundir ${group.length} registros? O primeiro será mantido.`))return;
-
-  const removals=new Map();
-  group.slice(1).forEach(item=>{
-    if(!removals.has(item.equipment))removals.set(item.equipment,[]);
-    removals.get(item.equipment).push(item.index);
-  });
-  removals.forEach((indexes,equipment)=>{
-    indexes.sort((a,b)=>b-a).forEach(i=>database[selectedSite][equipment].splice(i,1));
-    if(database[selectedSite][equipment].length===0)delete database[selectedSite][equipment];
-  });
-  renderCurrentSite();
-  setStatus("Duplicatas removidas.");
+async function mergeDuplicateGroup(index){
+ const group=currentAudit().duplicates[index];if(!group||group.length<2)return;const rows=group.map((item,i)=>`<tr><td>${i===0?"MANTER":"REMOVER"}</td><td>${escapeHTML(item.equipment)}</td><td>${escapeHTML(item.record.portaEquipamento)}</td><td>${escapeHTML(item.record.dgo)}</td><td>${escapeHTML(item.record.tx)}</td><td>${escapeHTML(item.record.rx)}</td></tr>`).join("");const body=`<div class="notice">O primeiro registro será mantido, inclusive sua distância. Os demais serão removidos.</div><div class="table-wrap"><table><thead><tr><th>Ação</th><th>Equipamento</th><th>Porta</th><th>DGO</th><th>TX</th><th>RX</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ if(!await showModal("Prévia da fusão de duplicatas",body,"Confirmar fusão"))return;const removals=new Map();group.slice(1).forEach(item=>{const key=item.site+"|||"+item.equipment;if(!removals.has(key))removals.set(key,[]);removals.get(key).push(item.index);});removals.forEach((indexes,key)=>{const [site,equipment]=key.split("|||");indexes.sort((a,b)=>b-a).forEach(i=>database[site][equipment].splice(i,1));if(database[site][equipment].length===0)delete database[site][equipment];});renderCurrentSite();setStatus("Duplicatas removidas.");showToast("Fusão concluída.");
 }
 
 /* Carregamento remoto */
@@ -775,9 +688,9 @@ function loadLocalFile(file){
       renderSiteSelector();
       renderCurrentSite();
       setStatus("Arquivo local carregado: "+file.name);
-    }catch(error){alert("Erro ao ler JSON: "+error.message)}
+    }catch(error){showToast("Erro ao ler JSON: "+error.message)}
   };
-  reader.onerror=()=>alert("Não foi possível ler o arquivo selecionado.");
+  reader.onerror=()=>showToast("Não foi possível ler o arquivo selecionado.");
   reader.readAsText(file);
 }
 
@@ -792,12 +705,13 @@ function exportJSON(){
   URL.revokeObjectURL(url);
   setStatus("JSON exportado.");
 }
-function undoAll(){
-  if(!confirm("Desfazer todas as alterações desde o carregamento do JSON?"))return;
+async function undoAll(){
+  const body=`<div class="notice">Todas as alterações desde o carregamento do JSON serão descartadas.</div>`;
+  if(!await showModal("Desfazer alterações",body,"Desfazer tudo"))return;
   database=clone(originalDatabase);
   renderSiteSelector();
   renderCurrentSite();
-  setStatus("Alterações desfeitas.");
+  setStatus("Alterações desfeitas.");showToast("Alterações desfeitas.");
 }
 
 /* Tema */
@@ -811,6 +725,7 @@ function initTheme(){
 
 /* Inicialização */
 $("siteSelect").addEventListener("change",e=>selectSite(e.target.value));
+$("scopeSelect").addEventListener("change",e=>{auditScope=e.target.value;renderCurrentSite();});
 $("fileInput").addEventListener("change",e=>loadLocalFile(e.target.files[0]));
 $("reloadBtn").addEventListener("click",loadRemote);
 $("exportBtn").addEventListener("click",exportJSON);
