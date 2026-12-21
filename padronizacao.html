@@ -62,7 +62,7 @@ header p{margin:0;color:#d4e5fb}
 }
 .panel{padding:17px;min-width:0}
 .panel h2{font-size:17px;margin:0 0 12px}
-.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.hint{font-size:12px;color:var(--muted);line-height:1.6}
 .search,.field input,.categorySelect{
   width:100%;padding:12px;border:1px solid var(--line);
   border-radius:9px;background:var(--input);color:var(--text)
@@ -80,8 +80,8 @@ header p{margin:0;color:#d4e5fb}
 .group small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
 .pill{
   display:inline-block;padding:3px 7px;border-radius:20px;
-  background:#2675df22;color:var(--blue);font-size:11px;font-weight:800;
-  white-space:nowrap
+  background:#2675df22;color:var(--blue);font-size:11px;
+  font-weight:800;white-space:nowrap
 }
 .pill.warn{background:#b8792022;color:var(--orange)}
 .editor{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:12px 0}
@@ -93,7 +93,7 @@ header p{margin:0;color:#d4e5fb}
   border-radius:7px;padding:7px 9px;overflow-wrap:anywhere
 }
 .tablewrap{overflow:auto;max-height:54vh;border:1px solid var(--line);border-radius:9px}
-table{width:100%;border-collapse:collapse;font-size:12px;min-width:780px}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:850px}
 th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{position:sticky;top:0;background:var(--soft);z-index:1;color:var(--muted)}
 td code{color:var(--blue);font-family:ui-monospace,monospace}
@@ -136,7 +136,7 @@ footer{color:var(--muted);font-size:12px;margin-top:16px}
   <div class="top">
     <div>
       <h1>Optical Network | Auditoria do Inventário</h1>
-      <p>Identifique e padronize direções, equipamentos, portas e DGO.</p>
+      <p>Padronização de direções, equipamentos, portas e DGO.</p>
     </div>
     <button class="btn secondary" id="themeBtn">Alternar tema</button>
   </div>
@@ -154,7 +154,7 @@ footer{color:var(--muted);font-size:12px;margin-top:16px}
 </div>
 
 <div class="stats">
-  <div class="stat"><small>Sites no JSON</small><strong id="sitesCount">—</strong></div>
+  <div class="stat"><small>Sites</small><strong id="sitesCount">—</strong></div>
   <div class="stat"><small>Equipamentos</small><strong id="equipCount">—</strong></div>
   <div class="stat"><small>Portas</small><strong id="portsCount">—</strong></div>
   <div class="stat"><small>Grupos para revisar</small><strong id="groupsCount">—</strong></div>
@@ -162,17 +162,12 @@ footer{color:var(--muted);font-size:12px;margin-top:16px}
 </div>
 
 <div class="notice">
-  <b>Auditoria de quatro categorias:</b> Direção, Equipamento, Porta e DGO.
-  As sugestões são agrupamentos para revisão. Confira os nomes antes de aplicar.
-</div>
-
-<div class="warning">
-  <b>Regra obrigatória do DGO:</b>
-  a numeração inicial, como <b>01</b> em
-  <code>01 | GABINETE APM30 | FILA 01 | BT 01</code>,
-  será preservada individualmente em cada registro.
-  A padronização modifica somente a descrição depois do primeiro separador
-  <b>|</b>. Registros sem numeração inicial serão sinalizados.
+  <b>DGO:</b> os registros são agrupados pelo número inicial e pelo gabinete.
+  Você escolhe a descrição completa que deseja manter. A numeração inicial
+  de cada registro permanece intacta.
+  <br><br>
+  <b>Portas:</b> uma duplicidade só é apontada quando coincidem
+  site, equipamento, número inicial do DGO, direção e número da porta.
 </div>
 
 <div class="layout">
@@ -205,15 +200,15 @@ footer{color:var(--muted);font-size:12px;margin-top:16px}
   </div>
 
   <div id="detail" class="hidden">
+
     <div class="hint" id="detailInfo"></div>
 
     <div class="variant-list" id="variantList"></div>
 
     <div class="warning hidden" id="dgoRule">
-      <b>Preservação da numeração:</b>
-      a página manterá o número original de cada registro.
-      Exemplo: um DGO iniciado por <b>02 |</b> continuará iniciado por
-      <b>02 |</b>, mesmo que a descrição seja padronizada.
+      <b>Regra do DGO:</b> será alterada somente a descrição após o primeiro
+      separador. O número inicial será preservado individualmente em cada
+      registro.
     </div>
 
     <div class="editor">
@@ -221,7 +216,7 @@ footer{color:var(--muted);font-size:12px;margin-top:16px}
         <label id="canonicalLabel" for="canonical">Nome definitivo</label>
         <input id="canonical" placeholder="Digite o nome padrão">
       </div>
-      <button class="btn green" id="applyBtn">Aplicar correção</button>
+      <button class="btn green" id="applyBtn">Aplicar correção em massa</button>
     </div>
 
     <div class="hint" id="applyHint"></div>
@@ -229,7 +224,13 @@ footer{color:var(--muted);font-size:12px;margin-top:16px}
     <div class="warning hidden" id="equipmentWarning">
       Renomear um equipamento altera a chave do JSON.
       Se já existir outro equipamento com o nome de destino,
-      as listas de portas poderão ser reunidas.
+      as listas de portas serão reunidas.
+    </div>
+
+    <div class="warning hidden" id="doorWarning">
+      A duplicidade considera todos os cinco critérios simultaneamente:
+      site, equipamento, número do DGO, direção e porta.
+      Registros que não coincidam nesses critérios não serão agrupados.
     </div>
 
     <div class="bottom">
@@ -245,13 +246,14 @@ footer{color:var(--muted);font-size:12px;margin-top:16px}
             <th>Porta</th>
             <th>Direção</th>
             <th>DGO</th>
-            <th>Numeração DGO</th>
+            <th>Número DGO</th>
             <th>Ocorrência</th>
           </tr>
         </thead>
         <tbody id="occurrences"></tbody>
       </table>
     </div>
+
   </div>
 </section>
 
@@ -277,12 +279,14 @@ const JSON_URL =
 
 let originalData=null;
 let workingData=null;
+
 let allGroups={
   direcao:[],
   equipamento:[],
   porta:[],
   dgo:[]
 };
+
 let selectedKey=null;
 let applied=0;
 
@@ -304,58 +308,61 @@ function deepClone(v){
   return JSON.parse(JSON.stringify(v));
 }
 
-function compact(s){
-  return String(s??'')
+function normalizeText(value){
+  return String(value??'')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g,'')
     .trim()
-    .toUpperCase();
+    .toUpperCase()
+    .replace(/\s+/g,' ');
 }
 
-function norm(s){
-  return compact(s)
-    .replace(/\s+/g,' ')
-    .replace(/\s*\(\s*/g,'(')
-    .replace(/\s*\)\s*/g,')');
-}
-
-function directionKey(s){
-  return norm(s)
+function directionKey(value){
+  return normalizeText(value)
     .replace(/\s*\([^()]*\)\s*$/,'')
     .replace(/[\s._-]+/g,'');
 }
 
-function equipmentKey(s){
-  return compact(s).replace(/[^A-Z0-9]/g,'');
+function equipmentKey(value){
+  return normalizeText(value).replace(/[^A-Z0-9]/g,'');
 }
 
-function portKey(s){
-  const value=String(s??'').trim();
+function portKey(value){
+  const raw=String(value??'').trim();
 
-  if(!value)return '';
+  if(!raw)return '';
 
-  const parts=value.match(/\d+/g);
+  const parts=raw.match(/\d+/g);
 
-  if(!parts || parts.join('')!==value.replace(/\D/g,'')){
-    return norm(value).replace(/\s+/g,'').replace(/[-_]/g,'/');
+  if(!parts || parts.join('')!==raw.replace(/\D/g,'')){
+    return normalizeText(raw)
+      .replace(/\s+/g,'')
+      .replace(/[-_]/g,'/');
   }
 
   return parts.map(x=>String(Number(x))).join('/');
 }
 
+/* =========================================================
+   DGO
+========================================================= */
+
 /*
-  REGRA DGO
-
   Exemplo:
-  01 | GABINETE APM30 | FILA 01 | BT 01
+  01 | GABINETE APM30 | FILA UNICA | BT UNICO
 
-  prefix = 01
-  description = GABINETE APM30 | FILA 01 | BT 01
+  prefixo: 01
+  gabinete: GABINETE APM30
+  descrição: GABINETE APM30 | FILA UNICA | BT UNICO
 
-  O prefixo é preservado individualmente por registro.
+  O agrupamento considera:
+  número inicial + gabinete.
+
+  A aplicação substitui somente a descrição.
 */
 
 function parseDGO(value){
+
   const raw=String(value??'').trim();
 
   const match=raw.match(/^(\d+)\s*\|\s*(.*)$/);
@@ -364,28 +371,57 @@ function parseDGO(value){
     return {
       valid:false,
       prefix:'',
-      description:raw
+      description:raw,
+      cabinet:''
+    };
+  }
+
+  const prefix=match[1];
+  const description=match[2].trim();
+
+  const parts=description.split('|');
+
+  const cabinet=(parts[0]||'').trim();
+
+  if(!cabinet){
+    return {
+      valid:false,
+      prefix:'',
+      description:raw,
+      cabinet:''
     };
   }
 
   return {
     valid:true,
-    prefix:match[1],
-    description:match[2].trim()
+    prefix,
+    description,
+    cabinet
   };
 }
 
-function dgoKey(value){
+function dgoGroupKey(value){
+
   const parsed=parseDGO(value);
 
   if(!parsed.valid)return null;
 
-  return norm(parsed.description)
-    .replace(/\s+/g,' ')
-    .replace(/\s*\|\s*/g,'|');
+  return [
+    parsed.prefix,
+    normalizeText(parsed.cabinet)
+  ].join('::');
 }
 
-function emptyGroup(category,key,label){
+function dgoNumber(value){
+  const parsed=parseDGO(value);
+  return parsed.valid?parsed.prefix:'';
+}
+
+/* =========================================================
+   GRUPOS
+========================================================= */
+
+function makeGroup(category,key,label){
   return {
     category,
     key,
@@ -396,9 +432,10 @@ function emptyGroup(category,key,label){
   };
 }
 
-function addItem(map,category,key,value,item){
+function addGroupItem(map,category,key,value,item){
+
   if(!map.has(key)){
-    map.set(key,emptyGroup(category,key,value));
+    map.set(key,makeGroup(category,key,value));
   }
 
   const g=map.get(key);
@@ -413,7 +450,13 @@ function addItem(map,category,key,value,item){
     ...item,
     oldValue:v
   });
+
+  return g;
 }
+
+/* =========================================================
+   AUDITORIA
+========================================================= */
 
 function buildAudit(){
 
@@ -431,29 +474,31 @@ function buildAudit(){
 
   for(const [site,equipments] of Object.entries(workingData||{})){
 
-    if(!equipments ||
-       typeof equipments!=='object' ||
-       Array.isArray(equipments))continue;
+    if(
+      !equipments ||
+      typeof equipments!=='object' ||
+      Array.isArray(equipments)
+    )continue;
 
     const equipmentNames=Object.keys(equipments);
-    const localEquipmentMap=new Map();
+    const equipmentVariants=new Map();
 
     for(const equipment of equipmentNames){
 
       equipmentTotal++;
 
-      const ek=equipmentKey(equipment);
+      const eKey=equipmentKey(equipment);
 
-      if(!localEquipmentMap.has(ek)){
-        localEquipmentMap.set(ek,[]);
+      if(!equipmentVariants.has(eKey)){
+        equipmentVariants.set(eKey,[]);
       }
 
-      localEquipmentMap.get(ek).push(equipment);
+      equipmentVariants.get(eKey).push(equipment);
 
-      addItem(
+      addGroupItem(
         maps.equipamento,
         'equipamento',
-        site+'::'+ek,
+        site+'::'+eKey,
         equipment,
         {
           site,
@@ -470,11 +515,11 @@ function buildAudit(){
 
       if(!Array.isArray(ports))continue;
 
-      const duplicatePorts=new Map();
+      for(let index=0;index<ports.length;index++){
 
-      ports.forEach((port,index)=>{
+        const port=ports[index];
 
-        if(!port || typeof port!=='object')return;
+        if(!port || typeof port!=='object')continue;
 
         portTotal++;
 
@@ -488,21 +533,23 @@ function buildAudit(){
           dgo:port.dgo??''
         };
 
-        // DIREÇÕES
+        /* DIREÇÃO */
 
-        if(String(port.direcao??'').trim()){
+        const direction=String(port.direcao??'').trim();
 
-          addItem(
+        if(direction){
+
+          addGroupItem(
             maps.direcao,
             'direcao',
-            directionKey(port.direcao),
-            port.direcao,
+            directionKey(direction),
+            direction,
             {...base,field:'direcao'}
           );
 
         }else{
 
-          addItem(
+          addGroupItem(
             maps.direcao,
             'direcao',
             'VAZIO::'+site+'::'+equipment+'::'+index,
@@ -512,17 +559,27 @@ function buildAudit(){
 
         }
 
-        // DGO
+        /* DGO */
 
         const dgo=String(port.dgo??'').trim();
 
-        if(dgo){
+        if(!dgo){
+
+          addGroupItem(
+            maps.dgo,
+            'dgo',
+            'VAZIO::'+site+'::'+equipment+'::'+index,
+            '(VAZIO)',
+            {...base,field:'dgo',kind:'missing'}
+          );
+
+        }else{
 
           const parsed=parseDGO(dgo);
 
           if(!parsed.valid){
 
-            addItem(
+            addGroupItem(
               maps.dgo,
               'dgo',
               'SEM_NUMERO::'+site+'::'+equipment+'::'+index,
@@ -532,9 +589,9 @@ function buildAudit(){
 
           }else{
 
-            const key=dgoKey(dgo);
+            const key=dgoGroupKey(dgo);
 
-            addItem(
+            addGroupItem(
               maps.dgo,
               'dgo',
               key,
@@ -543,81 +600,12 @@ function buildAudit(){
                 ...base,
                 field:'dgo',
                 prefix:parsed.prefix,
-                description:parsed.description
+                description:parsed.description,
+                cabinet:parsed.cabinet
               }
             );
 
           }
-
-        }else{
-
-          addItem(
-            maps.dgo,
-            'dgo',
-            'VAZIO::'+site+'::'+equipment+'::'+index,
-            '(VAZIO)',
-            {...base,field:'dgo',kind:'missing'}
-          );
-
-        }
-
-        // PORTAS
-
-        if(String(port.portaEquipamento??'').trim()){
-
-          const pk=portKey(port.portaEquipamento);
-          const duplicateKey=equipment+'::'+pk;
-
-          if(!duplicatePorts.has(duplicateKey)){
-            duplicatePorts.set(duplicateKey,[]);
-          }
-
-          duplicatePorts.get(duplicateKey).push({
-            ...base,
-            field:'porta'
-          });
-
-          addItem(
-            maps.porta,
-            'porta',
-            site+'::'+equipment+'::'+pk,
-            port.portaEquipamento,
-            {...base,field:'porta'}
-          );
-
-        }else{
-
-          addItem(
-            maps.porta,
-            'porta',
-            'VAZIO::'+site+'::'+equipment+'::'+index,
-            '(VAZIO)',
-            {...base,field:'porta',kind:'missing'}
-          );
-
-        }
-
-      });
-
-      // PORTAS DUPLICADAS
-
-      for(const [dupKey,items] of duplicatePorts){
-
-        if(items.length>1){
-
-          const gkey='DUPLICADA::'+site+'::'+dupKey;
-
-          const g=emptyGroup(
-            'porta',
-            gkey,
-            items[0].porta
-          );
-
-          g.kind='duplicate';
-          g.variants.set(items[0].porta,items.length);
-          g.items=items;
-
-          maps.porta.set(gkey,g);
 
         }
 
@@ -625,14 +613,13 @@ function buildAudit(){
 
     }
 
-    // EQUIPAMENTOS DUPLICADOS
+    /* EQUIPAMENTOS COM GRAFIAS EQUIVALENTES */
 
-    for(const [ek,names] of localEquipmentMap){
+    for(const [key,names] of equipmentVariants){
 
       if(names.length>1){
 
-        const gkey=site+'::'+ek;
-        const g=maps.equipamento.get(gkey);
+        const g=maps.equipamento.get(site+'::'+key);
 
         if(g)g.kind='duplicate';
 
@@ -642,7 +629,7 @@ function buildAudit(){
 
   }
 
-  // FILTRO DE DIREÇÕES
+  /* DIREÇÕES */
 
   allGroups.direcao=[
     ...maps.direcao.values()
@@ -651,11 +638,13 @@ function buildAudit(){
     g.variants.size>1 ||
     sites.some(site=>
       directionKey(site)===g.key &&
-      [...g.variants.keys()].some(v=>norm(v)!==norm(site))
+      [...g.variants.keys()].some(v=>
+        normalizeText(v)!==normalizeText(site)
+      )
     )
   );
 
-  // FILTRO DE EQUIPAMENTOS
+  /* EQUIPAMENTOS */
 
   allGroups.equipamento=[
     ...maps.equipamento.values()
@@ -664,17 +653,133 @@ function buildAudit(){
     g.variants.size>1
   );
 
-  // FILTRO DE PORTAS
+  /* PORTAS
+     A chave de duplicidade precisa conter:
+     SITE + EQUIPAMENTO + NÚMERO DGO + DIREÇÃO + PORTA.
+  */
 
-  allGroups.porta=[
-    ...maps.porta.values()
-  ].filter(g=>
-    g.kind==='duplicate' ||
-    g.kind==='missing' ||
-    g.variants.size>1
-  );
+  const duplicateMap=new Map();
+  const missingPorts=[];
 
-  // FILTRO DE DGO
+  for(const [site,equipments] of Object.entries(workingData||{})){
+
+    if(!equipments || typeof equipments!=='object')continue;
+
+    for(const [equipment,ports] of Object.entries(equipments)){
+
+      if(!Array.isArray(ports))continue;
+
+      for(let index=0;index<ports.length;index++){
+
+        const port=ports[index];
+
+        if(!port || typeof port!=='object')continue;
+
+        const porta=String(port.portaEquipamento??'').trim();
+        const direction=String(port.direcao??'').trim();
+        const dgo=String(port.dgo??'').trim();
+
+        if(!porta){
+
+          missingPorts.push({
+            site,equipment,index,port,
+            porta:'',
+            direcao:direction,
+            dgo,
+            field:'porta',
+            kind:'missing'
+          });
+
+          continue;
+
+        }
+
+        const number=dgoNumber(dgo);
+
+        /*
+          Sem número de DGO ou direção preenchida,
+          não é possível confirmar duplicidade.
+          Portanto, não gerar falso positivo.
+        */
+
+        if(!number || !direction)continue;
+
+        const compositeKey=[
+          site,
+          equipment,
+          number,
+          normalizeText(direction),
+          portKey(porta)
+        ].join('|||');
+
+        if(!duplicateMap.has(compositeKey)){
+          duplicateMap.set(compositeKey,[]);
+        }
+
+        duplicateMap.get(compositeKey).push({
+          site,
+          equipment,
+          index,
+          port,
+          porta,
+          direcao:direction,
+          dgo,
+          field:'porta'
+        });
+
+      }
+
+    }
+
+  }
+
+  const doorGroups=[];
+
+  for(const [key,items] of duplicateMap){
+
+    if(items.length<2)continue;
+
+    const first=items[0];
+
+    const g=makeGroup(
+      'porta',
+      'DUPLICADA::'+key,
+      first.porta
+    );
+
+    g.kind='duplicate';
+    g.variants.set(first.porta,items.length);
+    g.items=items;
+
+    doorGroups.push(g);
+
+  }
+
+  for(const item of missingPorts){
+
+    const g=makeGroup(
+      'porta',
+      'VAZIO::'+item.site+'::'+item.equipment+'::'+item.index,
+      '(VAZIO)'
+    );
+
+    g.kind='missing';
+    g.variants.set('(VAZIO)',1);
+    g.items=[item];
+
+    doorGroups.push(g);
+
+  }
+
+  allGroups.porta=doorGroups;
+
+  /* DGO
+     Agrupa por prefixo + gabinete.
+     Assim, por exemplo:
+     01 | GABINETE APM30 | FILA UNICA | BT UNICO
+     01 | GABINETE APM30 | FILA ÚNICA | BT 01
+     ficam no mesmo grupo.
+  */
 
   allGroups.dgo=[
     ...maps.dgo.values()
@@ -685,10 +790,14 @@ function buildAudit(){
   );
 
   for(const category of Object.keys(allGroups)){
+
     allGroups[category].sort((a,b)=>
       a.label.localeCompare(b.label)
     );
+
   }
+
+  /* CONTADORES */
 
   $('sitesCount').textContent=
     sites.length.toLocaleString('pt-BR');
@@ -715,7 +824,12 @@ function buildAudit(){
   $('resetBtn').disabled=false;
 
   renderGroups();
+
 }
+
+/* =========================================================
+   EXIBIÇÃO
+========================================================= */
 
 function currentCategory(){
   return $('category').value;
@@ -727,7 +841,7 @@ function currentGroups(){
 
 function renderGroups(){
 
-  const q=norm($('search').value||'');
+  const q=normalizeText($('search').value||'');
   const groups=currentGroups();
 
   const list=groups.filter(g=>[
@@ -737,7 +851,7 @@ function renderGroups(){
     ...g.items.map(x=>
       x.site+' '+x.equipment+' '+x.porta+' '+x.direcao+' '+x.dgo
     )
-  ].some(v=>norm(v).includes(q)));
+  ].some(v=>normalizeText(v).includes(q)));
 
   $('groupHint').textContent=
     `${groups.length} grupo(s) nesta categoria. ${list.length} exibido(s).`;
@@ -749,9 +863,21 @@ function renderGroups(){
 
       let badge=`${g.items.length} ocorr.`;
 
-      if(g.kind==='duplicate')badge='DUPLICADO';
+      if(g.kind==='duplicate')badge='DUPLICADA';
       if(g.kind==='missing')badge='VAZIO';
-      if(g.kind==='invalid')badge='SEM NUMERAÇÃO';
+      if(g.kind==='invalid')badge='SEM NÚMERO';
+
+      let description='';
+
+      if(g.category==='dgo'){
+        description='Mesmo número inicial e gabinete';
+      }else if(g.category==='porta' && g.kind==='duplicate'){
+        description='Mesmo site, equipamento, DGO e direção';
+      }else if(g.kind==='missing'){
+        description='Campo sem preenchimento';
+      }else{
+        description=`${variants.length} variação(ões)`;
+      }
 
       return `
         <button class="group ${selectedKey===g.key?'active':''}"
@@ -765,15 +891,7 @@ function renderGroups(){
           </span>
 
           <small>
-            ${
-              g.kind==='duplicate'
-                ?'Possível duplicidade. Confira os registros.'
-                :g.kind==='missing'
-                  ?'Campo sem preenchimento.'
-                  :g.kind==='invalid'
-                    ?'DGO sem número inicial seguido de |.'
-                    :`${variants.length} variação(ões): ${variants.map(esc).join(' · ')}`
-            }
+            ${description}
             <br>
             ${new Set(g.items.map(x=>x.site)).size} site(s)
           </small>
@@ -789,6 +907,7 @@ function renderGroups(){
       selectGroup(b.dataset.key);
     });
   });
+
 }
 
 function selectGroup(key){
@@ -805,7 +924,7 @@ function selectGroup(key){
   const labels={
     direcao:'Nome definitivo para a direção',
     equipamento:'Nome definitivo para o equipamento',
-    porta:'Formato definitivo para a porta',
+    porta:'Número definitivo da porta',
     dgo:'Descrição definitiva do DGO (sem numeração)'
   };
 
@@ -813,21 +932,19 @@ function selectGroup(key){
 
   if(g.category==='dgo' && g.kind!=='invalid' && g.kind!=='missing'){
 
-    const first=[...g.variants.keys()].sort((a,b)=>a.length-b.length)[0];
+    const first=[...g.variants.keys()]
+      .sort((a,b)=>a.length-b.length)[0];
+
     $('canonical').value=first||'';
 
   }else{
 
     $('canonical').value=
-      g.kind==='missing'?'':
-      ([...g.variants.keys()].sort((a,b)=>a.length-b.length)[0]||'');
+      g.kind==='missing'
+        ?''
+        :([...g.variants.keys()][0]||'');
 
   }
-
-  $('canonical').placeholder=
-    g.category==='dgo'
-      ?'Ex.: GABINETE OMIBRA | FILA A | BT 02'
-      :'Digite o nome padrão';
 
   $('detailTitle').textContent={
     direcao:'Revisar direção',
@@ -856,18 +973,29 @@ function selectGroup(key){
     g.category!=='equipamento'
   );
 
+  $('doorWarning').classList.toggle(
+    'hidden',
+    g.category!=='porta'
+  );
+
   $('applyHint').textContent=
     g.category==='dgo'
-      ?'Informe somente a descrição, sem a numeração inicial. A página manterá o prefixo original de cada registro.'
+      ?'Digite a descrição completa, sem o número inicial. A página manterá o prefixo de cada registro.'
       :g.category==='equipamento'
         ?'A correção renomeia a chave do equipamento no site.'
         :g.category==='porta'
-          ?'A correção altera somente o campo portaEquipamento dos registros exibidos.'
-          :'A correção altera somente o campo direcao dos registros exibidos.';
+          ?'A correção altera somente portaEquipamento nos registros deste grupo.'
+          :'A correção altera somente o campo direcao dos registros deste grupo.';
 
   $('occurrences').innerHTML=g.items.map(x=>{
 
     const parsed=parseDGO(x.dgo);
+
+    let occurrence='Variação';
+
+    if(x.kind==='missing')occurrence='Campo vazio';
+    if(x.kind==='invalid')occurrence='DGO sem numeração';
+    if(g.kind==='duplicate')occurrence='Porta duplicada';
 
     return `
       <tr>
@@ -877,24 +1005,19 @@ function selectGroup(key){
         <td>${esc(x.direcao)}</td>
         <td>${esc(x.dgo)}</td>
         <td>${parsed.valid?esc(parsed.prefix):'Não identificada'}</td>
-        <td>
-          ${
-            x.kind==='missing'
-              ?'Campo vazio'
-              :x.kind==='invalid'
-                ?'DGO sem numeração'
-                :g.kind==='duplicate'
-                  ?'Possível duplicidade'
-                  :'Variação'
-          }
-        </td>
+        <td>${occurrence}</td>
       </tr>
     `;
 
   }).join('');
 
   renderGroups();
+
 }
+
+/* =========================================================
+   APLICAÇÃO DAS CORREÇÕES
+========================================================= */
 
 function applyGroup(){
 
@@ -911,7 +1034,7 @@ function applyGroup(){
 
   let count=0;
 
-  // EQUIPAMENTOS
+  /* EQUIPAMENTOS */
 
   if(g.category==='equipamento'){
 
@@ -972,7 +1095,7 @@ function applyGroup(){
 
   }
 
-  // DIREÇÃO, PORTA E DGO
+  /* DEMAIS CAMPOS */
 
   else{
 
@@ -998,25 +1121,34 @@ function applyGroup(){
 
       unique.add(id);
 
+      /* DGO: PRESERVAR NÚMERO ORIGINAL */
+
       if(g.category==='dgo'){
 
         const parsed=parseDGO(p.dgo);
 
-        // Nunca inventar prefixo.
-        // Registros sem prefixo são apenas sinalizados.
         if(!parsed.valid){
 
           alert(
-            'Este DGO não possui numeração inicial válida. '+
-            'Ele não será alterado automaticamente. '+
-            'Corrija a numeração manualmente no JSON e carregue novamente.'
+            'Este registro não possui número inicial válido. '+
+            'Ele não será alterado automaticamente.'
           );
 
           continue;
 
         }
 
-        // PRESERVA O PREFIXO INDIVIDUAL DE CADA REGISTRO.
+        /*
+          Exemplo:
+          Atual: 01 | GABINETE APM30 | FILA UNICA | BT UNICO
+          Escolhido: GABINETE APM30 | FILA ÚNICA | BT UNICO
+
+          Resultado:
+          01 | GABINETE APM30 | FILA ÚNICA | BT UNICO
+
+          O prefixo é recuperado do próprio registro.
+        */
+
         const newDgo=parsed.prefix+' | '+value;
 
         if(p.dgo!==newDgo){
@@ -1063,6 +1195,10 @@ function applyGroup(){
 
 }
 
+/* =========================================================
+   ARQUIVOS
+========================================================= */
+
 function download(){
 
   if(!workingData)return;
@@ -1082,11 +1218,12 @@ function download(){
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 
   setStatus('JSON corrigido gerado para download.');
+
 }
 
 function loadData(data,label){
 
-  if(!data||Array.isArray(data)||typeof data!=='object'){
+  if(!data || Array.isArray(data) || typeof data!=='object'){
     throw new Error('Formato JSON inesperado.');
   }
 
@@ -1102,6 +1239,7 @@ function loadData(data,label){
   buildAudit();
 
   setStatus(label);
+
 }
 
 async function loadRemote(){
@@ -1138,6 +1276,10 @@ async function loadRemote(){
   }
 
 }
+
+/* =========================================================
+   EVENTOS
+========================================================= */
 
 $('loadBtn').addEventListener('click',loadRemote);
 
