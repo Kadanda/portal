@@ -483,7 +483,7 @@
       },
       {
         "portaEquipamento": "7/0/2",
-        "direcao": "JPA_G1I06",
+        "direcao": "PBJPA_G1I06-IP4",
         "dgo": "06 METROPOLITANO LADO A | GABINETE SWITCH | FILA F | BT 01",
         "tx": 67,
         "rx": 68,
@@ -491,7 +491,7 @@
       },
       {
         "portaEquipamento": "8/0/2",
-        "direcao": "JPA_G1I06",
+        "direcao": "PBJPA_G1I06-IP4",
         "dgo": "07 | GABINETE SWITCH | FILA F | BT 01",
         "tx": 31,
         "rx": 32,
@@ -707,7 +707,7 @@
       },
       {
         "portaEquipamento": "8/0/8",
-        "direcao": "JPA_G1I06",
+        "direcao": "PBJPA_G1I06-IP4",
         "dgo": "08 | GABINETE SWITCH | FILA F | BT 01",
         "tx": 25,
         "rx": 26,
@@ -715,7 +715,7 @@
       },
       {
         "portaEquipamento": "7/0/8",
-        "direcao": "JPA_G1I06",
+        "direcao": "PBJPA_G1I06-IP4",
         "dgo": "06 METROPOLITANO LADO A | GABINETE SWITCH | FILA F | BT 01",
         "tx": 19,
         "rx": 20,
