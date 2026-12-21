@@ -87,7 +87,8 @@ button{font:inherit;cursor:pointer}
 .status-label{display:block;font-weight:750;color:var(--text)}
 .status-detail{display:block;margin-top:2px;color:var(--muted);font-size:10px}
 
-/* AVISO COMPACTO DE PUBLICAÇÃO NA SIDEBAR */
+/* AVISO DE PUBLICAÇÃO */
+
 .deploy-alert{
   display:flex;
   align-items:center;
@@ -134,6 +135,15 @@ button{font:inherit;cursor:pointer}
 .deploy-alert.error .deploy-dot{
   background:#ef4444;
   box-shadow:0 0 9px #ef444490
+}
+.deploy-alert.unavailable{
+  color:var(--muted);
+  background:var(--hover);
+  border-color:var(--line)
+}
+.deploy-alert.unavailable .deploy-dot{
+  background:#94a3b8;
+  box-shadow:none
 }
 
 .version{margin-top:17px;color:var(--muted);font-size:10px;line-height:1.8}
@@ -299,10 +309,9 @@ button{font:inherit;cursor:pointer}
   <div class="sidebar-bottom">
     <div class="system-status">
 
-      <!-- AVISO DE PUBLICAÇÃO: ACIMA DA CONEXÃO -->
       <div class="deploy-alert loading" id="deployAlert" role="status" aria-live="polite">
         <span class="deploy-dot"></span>
-        <span id="deployText">Em atualização</span>
+        <span id="deployText">Verificando publicação...</span>
       </div>
 
       <div class="status-item">
@@ -724,6 +733,10 @@ async function verificarInventario(){
   }
 }
 
+/* =========================================================
+   EVENTOS DE CONEXÃO
+========================================================= */
+
 window.addEventListener("online",()=>{
   verificarConexao();
   verificarDeploy();
@@ -731,7 +744,7 @@ window.addEventListener("online",()=>{
 
 window.addEventListener("offline",()=>{
   verificarConexao();
-  atualizarDeploy("error");
+  atualizarDeploy("unavailable","Sem conexão");
 });
 
 /* =========================================================
@@ -741,33 +754,40 @@ window.addEventListener("offline",()=>{
 const GITHUB_REPO="Kadanda/portal";
 
 const DEPLOY_API=
-  `https://api.github.com/repos/${GITHUB_REPO}/actions/runs?per_page=20`;
+  `https://api.github.com/repos/${GITHUB_REPO}/actions/runs?per_page=30`;
 
 let deployVerificando=false;
 
-function atualizarDeploy(tipo){
+function atualizarDeploy(tipo,mensagem){
   const alerta=document.getElementById("deployAlert");
   const texto=document.getElementById("deployText");
 
   if(!alerta||!texto)return;
 
-  alerta.classList.remove("success","error","loading");
+  alerta.classList.remove(
+    "success",
+    "error",
+    "loading",
+    "unavailable"
+  );
+
   alerta.classList.add(tipo);
 
   const mensagens={
     loading:"Em atualização",
     success:"Atualizado",
-    error:"Falha na publicação"
+    error:"Falha na publicação",
+    unavailable:"Status indisponível"
   };
 
-  texto.textContent=mensagens[tipo]||"Em atualização";
+  texto.textContent=mensagem||mensagens[tipo];
 }
 
 async function verificarDeploy(){
   if(deployVerificando)return;
 
   if(!navigator.onLine){
-    atualizarDeploy("error");
+    atualizarDeploy("unavailable","Sem conexão");
     return;
   }
 
@@ -782,54 +802,118 @@ async function verificarDeploy(){
     });
 
     if(!resposta.ok){
-      throw Error("HTTP "+resposta.status);
+      throw Error("GitHub API HTTP "+resposta.status);
     }
 
     const resultado=await resposta.json();
-    const execucoes=resultado.workflow_runs||[];
 
-    const publicacao=execucoes.find(run=>{
-      const identificacao=(
-        (run.name||"")+" "+
-        (run.path||"")+" "+
-        (run.display_title||"")
-      ).toLowerCase();
+    if(!Array.isArray(resultado.workflow_runs)){
+      throw Error("Resposta inválida da API");
+    }
 
-      return identificacao.includes("pages-build-deployment")||
-             identificacao.includes("pages build and deployment");
+    const execucoes=resultado.workflow_runs;
+
+    /*
+      Identifica execuções relacionadas ao GitHub Pages.
+      Não considera qualquer workflow do repositório
+      como uma publicação.
+    */
+
+    const publicacoes=execucoes.filter(run=>{
+      const nome=(run.name||"").toLowerCase();
+      const caminho=(run.path||"").toLowerCase();
+
+      return (
+        nome.includes("pages build and deployment") ||
+        nome.includes("pages-build-deployment") ||
+        caminho.includes("pages")
+      );
     });
 
-    if(!publicacao){
-      atualizarDeploy("loading");
+    if(!publicacoes.length){
+      atualizarDeploy(
+        "unavailable",
+        "Publicação não identificada"
+      );
       return;
     }
 
-    if(publicacao.status!=="completed"){
-      atualizarDeploy("loading");
+    /*
+      Ordena pela data de criação e utiliza
+      a execução mais recente.
+    */
+
+    publicacoes.sort((a,b)=>{
+      return new Date(b.created_at)-new Date(a.created_at);
+    });
+
+    const ultima=publicacoes[0];
+
+    /*
+      Execução ainda em andamento.
+    */
+
+    if(ultima.status!=="completed"){
+      atualizarDeploy("loading","Em atualização");
       return;
     }
 
-    if(publicacao.conclusion==="success"){
-      atualizarDeploy("success");
+    /*
+      Publicação concluída com sucesso.
+    */
+
+    if(ultima.conclusion==="success"){
+      atualizarDeploy("success","Atualizado");
       return;
     }
+
+    /*
+      Falha efetiva na execução.
+    */
 
     if([
       "failure",
-      "cancelled",
       "timed_out",
-      "action_required",
       "startup_failure"
-    ].includes(publicacao.conclusion)){
-      atualizarDeploy("error");
+    ].includes(ultima.conclusion)){
+      atualizarDeploy("error","Falha na publicação");
       return;
     }
 
-    atualizarDeploy("loading");
+    /*
+      Execuções canceladas ou situações
+      não conclusivas não são tratadas
+      como falha de publicação.
+    */
+
+    if(ultima.conclusion==="cancelled"){
+      atualizarDeploy(
+        "unavailable",
+        "Publicação cancelada"
+      );
+      return;
+    }
+
+    atualizarDeploy(
+      "unavailable",
+      "Status indisponível"
+    );
 
   }catch(erro){
-    console.error("Erro ao verificar publicação:",erro);
-    atualizarDeploy("error");
+    console.error(
+      "Erro ao verificar publicação:",
+      erro
+    );
+
+    /*
+      Erro na consulta da API não significa
+      que a publicação tenha falhado.
+    */
+
+    atualizarDeploy(
+      "unavailable",
+      "Não foi possível verificar"
+    );
 
   }finally{
     deployVerificando=false;
