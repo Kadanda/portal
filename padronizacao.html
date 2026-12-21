@@ -13,7 +13,6 @@
   --input:#0c1728;--border:#293a54;--text:#e8eef8;
   --muted:#93a4bb;--blue:#1677e8;--blue2:#0d5fc4;
   --green:#168653;--red:#c33c4b;--yellow:#bd861b;
-  --shadow:0 12px 35px rgba(0,0,0,.2);
 }
 [data-theme="light"]{
   color-scheme:light;
@@ -21,7 +20,6 @@
   --input:#fff;--border:#dce4ef;--text:#182538;
   --muted:#64748b;--blue:#1769d2;--blue2:#1055ad;
   --green:#168653;--red:#c33c4b;--yellow:#bd861b;
-  --shadow:0 10px 28px rgba(20,40,70,.08);
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}
@@ -29,25 +27,22 @@ button,input,select{font:inherit}
 button{
   cursor:pointer;border:1px solid var(--border);
   background:var(--panel2);color:var(--text);
-  padding:10px 14px;border-radius:9px;font-weight:650;
-  font-size:13px;transition:.15s
+  padding:10px 14px;border-radius:9px;font-weight:650;font-size:13px
 }
-button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button:hover{filter:brightness(1.12)}
 button.primary{background:var(--blue);border-color:var(--blue);color:white}
 button.danger{background:var(--red);border-color:var(--red);color:white}
 button.success{background:var(--green);border-color:var(--green);color:white}
-button.small{padding:7px 10px;font-size:12px}
-button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+button:disabled{opacity:.4;cursor:not-allowed}
 header{
-  padding:22px clamp(16px,4vw,48px);background:var(--panel);
-  border-bottom:1px solid var(--border);
+  padding:22px clamp(16px,4vw,48px);
+  background:var(--panel);border-bottom:1px solid var(--border);
   display:flex;align-items:center;justify-content:space-between;gap:15px
 }
 .brand{display:flex;align-items:center;gap:13px}
 .logo{
   width:43px;height:43px;border-radius:12px;display:grid;
-  place-items:center;background:var(--blue);color:white;
-  font-weight:900;font-size:20px
+  place-items:center;background:var(--blue);color:white;font-weight:900
 }
 h1{font-size:20px;margin:0 0 4px}
 .subtitle{color:var(--muted);font-size:12px}
@@ -55,7 +50,7 @@ h1{font-size:20px;margin:0 0 4px}
 main{max-width:1500px;margin:auto;padding:24px clamp(12px,3vw,35px) 60px}
 .panel{
   background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:18px;box-shadow:var(--shadow)
+  border-radius:15px;padding:18px
 }
 .toolbar{
   display:grid;grid-template-columns:minmax(220px,1fr) auto auto;
@@ -65,10 +60,8 @@ main{max-width:1500px;margin:auto;padding:24px clamp(12px,3vw,35px) 60px}
 label{font-size:12px;font-weight:700;color:var(--muted)}
 input,select{
   width:100%;min-width:0;padding:11px 12px;border-radius:9px;
-  border:1px solid var(--border);background:var(--input);
-  color:var(--text);outline:none
+  border:1px solid var(--border);background:var(--input);color:var(--text)
 }
-input:focus,select:focus{border-color:var(--blue)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
 .stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:15px}
 .stat strong{display:block;font-size:25px;margin-bottom:4px}
@@ -85,7 +78,7 @@ input:focus,select:focus{border-color:var(--blue)}
   color:var(--text);border-radius:9px;padding:9px 12px;
   font-size:12px;font-weight:750
 }
-.site-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.site-chip.active{background:var(--blue);border-color:var(--blue);color:white}
 .issue-card{
   background:var(--panel);border:1px solid var(--border);
   border-radius:13px;margin-bottom:13px;overflow:hidden
@@ -136,8 +129,8 @@ td{overflow-wrap:anywhere}
 .toast{
   position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
   background:var(--panel2);border:1px solid var(--border);
-  padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);
-  z-index:20;font-size:13px;max-width:90%;text-align:center
+  padding:12px 18px;border-radius:10px;z-index:20;
+  font-size:13px;max-width:90%;text-align:center
 }
 @media(max-width:760px){
   header{align-items:flex-start;flex-direction:column}
@@ -176,9 +169,9 @@ td{overflow-wrap:anywhere}
 
 <main>
   <div class="notice">
-    <b>Auditoria restrita por site.</b> Somente sites com incoerências aparecem.
-    Correções em massa nunca alteram os demais sites.
-    Distância não é considerada incoerência e não interfere na fusão.
+    <b>Auditoria por site.</b> Somente sites com incoerências aparecem.
+    As alterações em massa afetam exclusivamente o site selecionado.
+    Distância não é considerada incoerência nem critério de fusão.
   </div>
 
   <div class="toolbar panel">
@@ -205,7 +198,7 @@ td{overflow-wrap:anywhere}
       <span class="tag red" id="siteTotalLabel">0 sites</span>
     </div>
     <div id="siteChips" class="site-list">
-      <span class="muted">Carregue o inventário para iniciar.</span>
+      <span class="muted">Carregue um JSON para iniciar.</span>
     </div>
   </div>
 
@@ -226,7 +219,7 @@ td{overflow-wrap:anywhere}
 
   <div id="noIssues" class="empty hidden">
     <strong>Nenhuma incoerência encontrada</strong>
-    Todos os sites estão sem divergências detectáveis pelas regras desta auditoria.
+    Todos os sites estão sem divergências detectáveis.
   </div>
 </main>
 
@@ -235,8 +228,7 @@ td{overflow-wrap:anywhere}
 <script>
 "use strict";
 
-const JSON_URL =
-"https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json";
+const JSON_URL="https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json";
 
 let originalData=null;
 let workingData=null;
@@ -252,79 +244,134 @@ function escapeHTML(value){
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   })[c]);
 }
+
 function normalizeText(v){
   return String(v??"").normalize("NFD")
     .replace(/[\u0300-\u036f]/g,"").trim()
     .replace(/\s+/g," ").toUpperCase();
 }
-function compactKey(v){return normalizeText(v).replace(/[^A-Z0-9]/g,"")}
-function directionKey(v){
-  return normalizeText(v).replace(/\s*\([^)]*\)\s*$/,"").replace(/[\s._-]+/g,"");
-}
-function equipmentKey(v){return compactKey(v)}
 
+function compactKey(v){
+  return normalizeText(v).replace(/[^A-Z0-9]/g,"");
+}
+
+function directionKey(v){
+  return normalizeText(v)
+    .replace(/\s*\([^)]*\)\s*$/,"")
+    .replace(/[\s._-]+/g,"");
+}
+
+function equipmentKey(v){
+  return compactKey(v);
+}
+
+/*
+  Extrai separadamente:
+  - Número inicial
+  - Gabinete
+  - Fila
+  - BT
+
+  Exemplo:
+  01 | GABINETE APM30 | FILA A | BT 01
+
+  prefix = 01
+  cabinet = GABINETE APM30
+  fila = A
+  bt = 01
+*/
 function parseDGO(value){
   const text=String(value??"").trim();
   const match=text.match(/^(\d+)\s*\|\s*(.*)$/);
-  if(!match)return {valid:false,prefix:"",description:text,bt:"",cabinet:""};
+
+  if(!match){
+    return {
+      valid:false,prefix:"",description:text,
+      cabinet:"",fila:"",bt:"",parts:[]
+    };
+  }
 
   const description=match[2].trim();
   const parts=description.split("|").map(v=>v.trim());
 
-  /*
-    O BT é extraído do último segmento.
-    Exemplos:
-    BT 01 -> 01
-    BT UNICO -> UNICO
-    BT ÚNICO -> UNICO
-  */
-  const last=parts[parts.length-1]||"";
-  const btMatch=last.match(/^BT\s*(.*?)$/i);
-  const bt=btMatch?normalizeText(btMatch[1]):"";
+  const cabinet=parts[0]||"";
+  let fila="";
+  let bt="";
+
+  parts.forEach(part=>{
+    const filaMatch=part.match(/^FILA\s*(.*?)$/i);
+    if(filaMatch)fila=normalizeText(filaMatch[1]);
+
+    const btMatch=part.match(/^BT\s*(.*?)$/i);
+    if(btMatch)bt=normalizeText(btMatch[1]);
+  });
 
   return {
     valid:true,
     prefix:match[1],
     description,
-    cabinet:normalizeText(parts[0]||""),
-    bt
+    cabinet:normalizeText(cabinet),
+    fila,
+    bt,
+    parts
   };
 }
 
+/* Normaliza números de TX e RX */
 function numericValue(value){
   if(value===null||value===undefined||String(value).trim()==="")return null;
+
   let s=String(value).trim().replace(/\s/g,"");
+
   if(s.includes(",")&&s.includes(".")){
-    if(s.lastIndexOf(",")>s.lastIndexOf("."))s=s.replace(/\./g,"").replace(",",".");
-    else s=s.replace(/,/g,"");
-  }else s=s.replace(",",".");
+    if(s.lastIndexOf(",")>s.lastIndexOf(".")){
+      s=s.replace(/\./g,"").replace(",",".");
+    }else{
+      s=s.replace(/,/g,"");
+    }
+  }else{
+    s=s.replace(",",".");
+  }
+
   const n=Number(s);
   return Number.isFinite(n)?n:null;
 }
+
 function numericEqual(a,b){
-  const x=numericValue(a),y=numericValue(b);
+  const x=numericValue(a);
+  const y=numericValue(b);
   return x!==null&&y!==null&&x===y;
 }
+
 function sameValue(a,b){
   return String(a??"").trim()===String(b??"").trim();
 }
+
 function getPortArray(data,site,equipment){
   const value=data?.[site]?.[equipment];
   return Array.isArray(value)?value:null;
 }
+
 function allEquipment(data,site){
   const result=[];
   const siteData=data?.[site];
+
   if(!siteData||typeof siteData!=="object")return result;
+
   Object.entries(siteData).forEach(([equipment,ports])=>{
     if(Array.isArray(ports)){
       ports.forEach((port,index)=>{
-        result.push({site,equipment,index,port:port&&typeof port==="object"?port:{}});
+        result.push({
+          site,equipment,index,
+          port:port&&typeof port==="object"?port:{}
+        });
       });
     }
   });
+
   return result;
 }
+
 function showToast(message){
   $("toast").textContent=message;
   $("toast").classList.remove("hidden");
@@ -332,10 +379,14 @@ function showToast(message){
   toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3000);
 }
 
-/* AUDITORIA */
+/* =========================================================
+   AUDITORIA
+========================================================= */
+
 function auditSite(data,site){
   const rows=allEquipment(data,site);
   const issues=[];
+
   const equipmentGroups=new Map();
   const directionGroups=new Map();
   const dgoGroups=new Map();
@@ -349,93 +400,132 @@ function auditSite(data,site){
   rows.forEach(row=>{
     const {equipment,port}=row;
 
+    /* EQUIPAMENTOS */
     const eKey=equipmentKey(equipment);
-    if(eKey)addGroup(equipmentGroups,eKey,{...row,variant:equipment});
-
-    const direction=String(port.direcao??"").trim();
-    if(!direction){
-      issues.push({
-        type:"missing-direction",title:"Direção não preenchida",
-        description:"Registro sem direção.",rows:[row]
-      });
-    }else{
-      addGroup(directionGroups,directionKey(direction),{...row,variant:direction});
+    if(eKey){
+      addGroup(equipmentGroups,eKey,{...row,variant:equipment});
     }
 
+    /* DIREÇÕES */
+    const direction=String(port.direcao??"").trim();
+
+    if(!direction){
+      issues.push({
+        type:"missing-direction",
+        title:"Direção não preenchida",
+        description:"Registro sem direção.",
+        rows:[row]
+      });
+    }else{
+      addGroup(directionGroups,directionKey(direction),{
+        ...row,variant:direction
+      });
+    }
+
+    /* DGO */
+    const parsed=parseDGO(port.dgo);
     const dgo=String(port.dgo??"").trim();
-    const parsed=parseDGO(dgo);
 
     if(!dgo){
       issues.push({
-        type:"missing-dgo",title:"DGO não preenchido",
-        description:"Registro sem descrição de DGO.",rows:[row]
+        type:"missing-dgo",
+        title:"DGO não preenchido",
+        description:"Registro sem descrição de DGO.",
+        rows:[row]
       });
     }else if(!parsed.valid){
       issues.push({
-        type:"invalid-dgo",title:"Numeração inicial do DGO inválida",
+        type:"invalid-dgo",
+        title:"Numeração inicial do DGO inválida",
         description:"O DGO precisa começar com número seguido de |.",
         rows:[row]
       });
     }else{
       /*
-        Agrupa somente quando coincidem número inicial,
-        gabinete e BT. Assim, BT 01 e BT 02 não se misturam.
+        A chave inclui número inicial, gabinete, FILA e BT.
+        Nenhuma fila ou BT diferente será agrupada.
       */
-      const key=[
+      const dgoKey=[
         parsed.prefix,
         parsed.cabinet,
+        parsed.fila,
         parsed.bt
       ].join("::");
 
-      addGroup(dgoGroups,key,{
-        ...row,variant:parsed.description,
-        prefix:parsed.prefix,bt:parsed.bt
+      addGroup(dgoGroups,dgoKey,{
+        ...row,
+        variant:parsed.description,
+        prefix:parsed.prefix,
+        fila:parsed.fila,
+        bt:parsed.bt
       });
     }
 
+    /* CAMPOS VAZIOS */
     if(!String(port.portaEquipamento??"").trim()){
       issues.push({
-        type:"missing-port",title:"Porta não preenchida",
-        description:"Registro sem número de porta.",rows:[row]
+        type:"missing-port",
+        title:"Porta não preenchida",
+        description:"Registro sem número de porta.",
+        rows:[row]
       });
     }
+
     if(port.tx===null||port.tx===undefined||String(port.tx).trim()===""){
       issues.push({
-        type:"missing-tx",title:"TX não preenchido",
-        description:"Registro sem potência TX.",rows:[row]
+        type:"missing-tx",
+        title:"TX não preenchido",
+        description:"Registro sem potência TX.",
+        rows:[row]
       });
     }
+
     if(port.rx===null||port.rx===undefined||String(port.rx).trim()===""){
       issues.push({
-        type:"missing-rx",title:"RX não preenchido",
-        description:"Registro sem potência RX.",rows:[row]
+        type:"missing-rx",
+        title:"RX não preenchido",
+        description:"Registro sem potência RX.",
+        rows:[row]
       });
     }
 
     /*
-      Chave para detectar candidatos a duplicidade:
-      equipamento + número inicial do DGO + BT + direção
-      + porta + TX numérico + RX numérico.
-      Distância NÃO participa da chave.
+      DUPLICIDADE:
+      Site é o contexto atual.
+      Equipamento, número DGO, gabinete, fila, BT,
+      direção, porta, TX e RX precisam coincidir.
+      Distância não participa.
     */
-    const prefix=parsed.valid?parsed.prefix:"";
-    const bt=parsed.valid?parsed.bt:"";
-    const dirKey=directionKey(direction);
-    const porta=normalizeText(port.portaEquipamento);
     const tx=numericValue(port.tx);
     const rx=numericValue(port.rx);
+    const porta=normalizeText(port.portaEquipamento);
+    const dirKey=directionKey(direction);
 
-    if(equipment&&prefix&&bt&&direction&&porta&&tx!==null&&rx!==null){
-      const key=[
-        compactKey(equipment),prefix,bt,dirKey,porta,tx,rx
+    if(
+      equipment&&parsed.valid&&parsed.prefix&&
+      parsed.cabinet&&parsed.fila!==""&&parsed.bt!==""&&
+      direction&&porta&&tx!==null&&rx!==null
+    ){
+      const duplicateKey=[
+        compactKey(equipment),
+        parsed.prefix,
+        parsed.cabinet,
+        parsed.fila,
+        parsed.bt,
+        dirKey,
+        porta,
+        tx,
+        rx
       ].join("::");
 
-      addGroup(portGroups,key,{...row,txNumeric:tx,rxNumeric:rx});
+      addGroup(portGroups,duplicateKey,{...row});
     }
   });
 
+  /* EQUIPAMENTOS COM GRAFIAS DIFERENTES */
   equipmentGroups.forEach(group=>{
     const variants=[...new Set(group.map(x=>x.variant))];
+
     if(variants.length>1){
       issues.push({
         type:"equipment-variation",
@@ -446,52 +536,58 @@ function auditSite(data,site){
     }
   });
 
+  /* DIREÇÕES */
   directionGroups.forEach(group=>{
     const variants=[...new Set(group.map(x=>x.variant))];
+
     if(variants.length>1){
       issues.push({
         type:"direction-variation",
         title:"Direções com grafias diferentes",
-        description:"As direções possuem variações de escrita ou sufixos.",
+        description:"Foram encontradas variações de escrita ou sufixos.",
         rows:group,variants
       });
     }
   });
 
+  /* DGO */
   dgoGroups.forEach(group=>{
     const variants=[...new Set(group.map(x=>x.variant))];
+
     if(variants.length>1){
       issues.push({
         type:"dgo-variation",
         title:"Descrições de DGO divergentes",
-        description:"Mesmo número inicial, gabinete e BT, mas descrições diferentes.",
-        rows:group,variants,prefix:group[0].prefix,bt:group[0].bt
+        description:"Mesmo número inicial, gabinete, fila e BT, mas descrições diferentes.",
+        rows:group,
+        variants,
+        prefix:group[0].prefix,
+        fila:group[0].fila,
+        bt:group[0].bt
       });
     }
   });
 
+  /* PORTAS DUPLICADAS */
   portGroups.forEach(group=>{
     if(group.length<2)return;
 
-    /*
-      Para fundir, exige igualdade dos campos de identificação
-      e das potências. Distância é ignorada.
-      O BT é comparado separadamente e também faz parte da chave.
-    */
     const first=group[0].port;
     const firstDgo=parseDGO(first.dgo);
 
     const canMerge=group.every(item=>{
       const p=item.port;
       const parsed=parseDGO(p.dgo);
+
       return (
-        parsed.valid &&
-        parsed.prefix===firstDgo.prefix &&
-        parsed.bt===firstDgo.bt &&
-        sameValue(p.dgo,first.dgo) &&
-        sameValue(p.direcao,first.direcao) &&
-        sameValue(p.portaEquipamento,first.portaEquipamento) &&
-        numericEqual(p.tx,first.tx) &&
+        parsed.valid&&
+        parsed.prefix===firstDgo.prefix&&
+        parsed.cabinet===firstDgo.cabinet&&
+        parsed.fila===firstDgo.fila&&
+        parsed.bt===firstDgo.bt&&
+        sameValue(p.direcao,first.direcao)&&
+        sameValue(p.portaEquipamento,first.portaEquipamento)&&
+        numericEqual(p.tx,first.tx)&&
         numericEqual(p.rx,first.rx)
       );
     });
@@ -500,9 +596,10 @@ function auditSite(data,site){
       type:"duplicate-port",
       title:"Portas potencialmente duplicadas",
       description:canMerge
-        ?"Todos os campos obrigatórios coincidem, incluindo o BT. A distância será ignorada na fusão."
-        :"Há diferenças nos dados. A fusão não está disponível.",
-      rows:group,canMerge
+        ?"Todos os campos obrigatórios coincidem, incluindo gabinete, fila e BT. Distância será ignorada."
+        :"Existem diferenças nos registros. A fusão está bloqueada.",
+      rows:group,
+      canMerge
     });
   });
 
@@ -511,16 +608,22 @@ function auditSite(data,site){
 
 function auditAll(data){
   const results=[];
+
   Object.keys(data||{}).forEach(site=>{
     const result=auditSite(data,site);
     if(result.issues.length)results.push(result);
   });
+
   return results;
 }
 
-/* INTERFACE */
+/* =========================================================
+   EXIBIÇÃO
+========================================================= */
+
 function refreshAudit(preferredSite){
   if(!workingData)return;
+
   auditCache=auditAll(workingData);
 
   $("statSites").textContent=auditCache.length;
@@ -560,6 +663,7 @@ function refreshAudit(preferredSite){
   select.value=currentSite;
   renderSiteChips();
   renderCurrentSite();
+
   $("exportBtn").disabled=false;
   $("undoBtn").disabled=false;
 }
@@ -601,16 +705,18 @@ function renderVariationIssue(issue,index){
 
   if(issue.type==="dgo-variation"){
     label="Descrição definitiva do DGO";
-    placeholder="Ex.: GABINETE APM30 | FILA ÚNICA | BT 01";
-    hint="A numeração inicial e o BT de cada registro serão preservados. Se digitar uma descrição com número inicial, esse número será ignorado.";
+    placeholder="Ex.: GABINETE APM30 | FILA A | BT 01";
+    hint="A numeração inicial, a FILA e o BT de cada registro serão preservados. A descrição do gabinete será padronizada.";
   }
+
   if(issue.type==="direction-variation"){
     label="Direção definitiva";
     placeholder="Ex.: JPA";
   }
+
   if(issue.type==="equipment-variation"){
     label="Nome definitivo do equipamento";
-    placeholder="Digite o nome correto do equipamento";
+    placeholder="Digite o nome correto";
   }
 
   return `<article class="issue-card">
@@ -620,21 +726,26 @@ function renderVariationIssue(issue,index){
     </div>
     <div class="issue-body">
       <p class="muted" style="font-size:12px">${escapeHTML(issue.description)}</p>
+
       <div class="variant-list">
         ${issue.variants.map(v=>`<div class="variant">${escapeHTML(v)}</div>`).join("")}
       </div>
+
       <div class="field">
         <label>${label}</label>
         <input data-canonical="${index}" value="${escapeHTML(initial)}"
           placeholder="${escapeHTML(placeholder)}">
       </div>
+
       ${hint?`<p class="muted" style="font-size:11px">${escapeHTML(hint)}</p>`:""}
+
       <div class="editor-row">
         <div class="muted" style="font-size:11px">
-          Aplicação restrita ao site <b>${escapeHTML(currentSite)}</b>.
+          Correção restrita ao site <b>${escapeHTML(currentSite)}</b>.
         </div>
         <button class="primary" data-apply-variation="${index}">Aplicar neste site</button>
       </div>
+
       ${renderRowsTable(issue.rows)}
     </div>
   </article>`;
@@ -652,13 +763,18 @@ function renderDuplicateIssue(issue,index){
     </div>
     <div class="issue-body">
       <p class="muted" style="font-size:12px">${escapeHTML(issue.description)}</p>
+
       <div class="notice">
-        Critérios: mesmo site, equipamento, número inicial do DGO,
-        número final do BT, direção, porta, TX e RX.
-        A distância não é comparada nem exigida para a fusão.
+        Critérios obrigatórios: site, equipamento, número inicial do DGO,
+        gabinete, FILA, BT, direção, porta, TX e RX.
+        A distância não participa da comparação.
       </div>
+
       ${renderRowsTable(issue.rows)}
-      <div style="display:flex;justify-content:flex-end;margin-top:12px">${action}</div>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:12px">
+        ${action}
+      </div>
     </div>
   </article>`;
 }
@@ -682,29 +798,41 @@ function renderCurrentSite(){
 
   $("siteContent").classList.remove("hidden");
   $("currentSiteTitle").textContent=currentSite;
-  $("currentSiteInfo").textContent=
-    Object.keys(workingData[currentSite]||{}).filter(
-      key=>Array.isArray(workingData[currentSite][key])
-    ).length+" equipamentos · "+result.rows.length+" portas";
-  $("currentIssueCount").textContent=result.issues.length+" incoerências";
 
-  $("statEquip").textContent=Object.keys(workingData[currentSite]||{}).filter(
-    key=>Array.isArray(workingData[currentSite][key])
-  ).length;
+  const equipmentCount=Object.keys(workingData[currentSite]||{})
+    .filter(key=>Array.isArray(workingData[currentSite][key])).length;
+
+  $("currentSiteInfo").textContent=
+    equipmentCount+" equipamentos · "+result.rows.length+" portas";
+
+  $("currentIssueCount").textContent=result.issues.length+" incoerências";
+  $("statEquip").textContent=equipmentCount;
   $("statPorts").textContent=result.rows.length;
   $("statIssues").textContent=result.issues.length;
 
   $("issuesContainer").innerHTML=result.issues.map((issue,index)=>{
-    if(["direction-variation","equipment-variation","dgo-variation"].includes(issue.type))
+    if([
+      "direction-variation",
+      "equipment-variation",
+      "dgo-variation"
+    ].includes(issue.type)){
       return renderVariationIssue(issue,index);
-    if(issue.type==="duplicate-port")return renderDuplicateIssue(issue,index);
+    }
+
+    if(issue.type==="duplicate-port"){
+      return renderDuplicateIssue(issue,index);
+    }
+
     return renderMissingIssue(issue);
   }).join("");
 
   renderSiteChips();
 }
 
-/* APLICAÇÃO DE PADRÕES */
+/* =========================================================
+   CORREÇÕES EM MASSA
+========================================================= */
+
 function applyVariation(index){
   const result=auditCache.find(x=>x.site===currentSite);
   const issue=result?.issues[index];
@@ -712,13 +840,20 @@ function applyVariation(index){
 
   const input=document.querySelector(`[data-canonical="${index}"]`);
   const value=input?.value.trim();
-  if(!value){showToast("Informe o padrão desejado.");return;}
+
+  if(!value){
+    showToast("Informe o padrão desejado.");
+    return;
+  }
 
   if(issue.type==="direction-variation"){
     issue.rows.forEach(row=>{
       const ports=getPortArray(workingData,currentSite,row.equipment);
-      if(ports?.[row.index])ports[row.index].direcao=value.toUpperCase();
+      if(ports?.[row.index]){
+        ports[row.index].direcao=value.toUpperCase();
+      }
     });
+
     showToast("Direções padronizadas neste site.");
   }
 
@@ -727,58 +862,80 @@ function applyVariation(index){
       const ports=getPortArray(workingData,currentSite,row.equipment);
       if(!ports?.[row.index])return;
 
-      const parsed=parseDGO(ports[row.index].dgo);
-      if(!parsed.valid)return;
-
-      let description=value;
-      const typed=parseDGO(value);
-      if(typed.valid)description=typed.description;
+      const original=parseDGO(ports[row.index].dgo);
+      if(!original.valid)return;
 
       /*
-        Não troca o número inicial nem o BT original.
-        A descrição digitada é aplicada apenas ao miolo.
-        O BT original permanece como último segmento.
+        Preserva número inicial, FILA e BT originais.
+        A entrada do usuário serve como modelo de descrição.
       */
-      const parts=description.split("|").map(v=>v.trim());
-      const typedHasBT=/^BT\s*/i.test(parts[parts.length-1]||"");
+      let description=value;
+      const typed=parseDGO(value);
 
-      if(typedHasBT){
-        parts[parts.length-1]="BT "+parsed.bt;
-      }else{
-        parts.push("BT "+parsed.bt);
+      if(typed.valid){
+        description=typed.description;
       }
 
-      ports[row.index].dgo=parsed.prefix+" | "+parts.join(" | ");
+      let parts=description.split("|").map(v=>v.trim());
+
+      /* Remove os segmentos FILA e BT digitados */
+      parts=parts.filter(part=>
+        !/^FILA\s*/i.test(part)&&
+        !/^BT\s*/i.test(part)
+      );
+
+      /* Mantém o gabinete e outros segmentos da descrição */
+      const finalParts=[
+        ...parts,
+        "FILA "+original.fila,
+        "BT "+original.bt
+      ];
+
+      ports[row.index].dgo=
+        original.prefix+" | "+finalParts.join(" | ");
     });
-    showToast("DGO padronizado; numeração inicial e BT preservados.");
+
+    showToast("DGO padronizado. Número, FILA e BT preservados.");
   }
 
   if(issue.type==="equipment-variation"){
     const destination=value.toUpperCase();
     const siteData=workingData[currentSite];
 
-    if(siteData[destination]!==undefined&&!Array.isArray(siteData[destination])){
-      showToast("O equipamento de destino não possui uma lista de portas.");
+    if(
+      siteData[destination]!==undefined&&
+      !Array.isArray(siteData[destination])
+    ){
+      showToast("O destino já existe e não contém uma lista de portas.");
       return;
     }
 
-    if(!Array.isArray(siteData[destination]))siteData[destination]=[];
+    if(!Array.isArray(siteData[destination])){
+      siteData[destination]=[];
+    }
 
     const sources=[...new Set(issue.rows.map(row=>row.equipment))];
+
     sources.forEach(source=>{
       if(source===destination)return;
+
       const ports=siteData[source];
       if(!Array.isArray(ports))return;
+
       siteData[destination].push(...ports);
       delete siteData[source];
     });
+
     showToast("Equipamentos padronizados somente neste site.");
   }
 
   refreshAudit(currentSite);
 }
 
-/* FUSÃO SEGURA */
+/* =========================================================
+   FUNDIR PORTAS
+========================================================= */
+
 function mergeDuplicatePorts(index){
   const result=auditCache.find(x=>x.site===currentSite);
   const issue=result?.issues[index];
@@ -790,14 +947,17 @@ function mergeDuplicatePorts(index){
 
   if(!confirm(
     "Confirma a fusão destas portas?\n\n"+
-    "Será mantido um registro e removidas as cópias.\n"+
-    "O primeiro registro e sua distância serão preservados.\n\n"+
+    "Será mantido o primeiro registro e removidas as cópias.\n"+
+    "A distância do primeiro registro será preservada.\n\n"+
     "Somente o site "+currentSite+" será alterado."
   ))return;
 
   const grouped=new Map();
+
   issue.rows.forEach(row=>{
-    if(!grouped.has(row.equipment))grouped.set(row.equipment,[]);
+    if(!grouped.has(row.equipment)){
+      grouped.set(row.equipment,[]);
+    }
     grouped.get(row.equipment).push(row.index);
   });
 
@@ -806,19 +966,26 @@ function mergeDuplicatePorts(index){
     if(!ports)return;
 
     const unique=[...new Set(indexes)].sort((a,b)=>a-b);
-    unique.slice(1).sort((a,b)=>b-a).forEach(i=>ports.splice(i,1));
+
+    unique.slice(1).sort((a,b)=>b-a).forEach(i=>{
+      ports.splice(i,1);
+    });
   });
 
-  showToast("Portas duplicadas fundidas. Distância do primeiro registro preservada.");
+  showToast("Portas fundidas. Primeiro registro e distância preservados.");
   refreshAudit(currentSite);
 }
 
-/* ARQUIVOS */
+/* =========================================================
+   CARREGAMENTO E EXPORTAÇÃO
+========================================================= */
+
 function setData(data){
   if(!data||typeof data!=="object"||Array.isArray(data)){
     showToast("Formato de JSON inválido.");
     return;
   }
+
   originalData=clone(data);
   workingData=clone(data);
   currentSite="";
@@ -828,9 +995,14 @@ function setData(data){
 async function loadRemote(){
   $("loadBtn").disabled=true;
   $("loadBtn").textContent="Carregando...";
+
   try{
-    const response=await fetch(JSON_URL+"?t="+Date.now(),{cache:"no-store"});
+    const response=await fetch(JSON_URL+"?t="+Date.now(),{
+      cache:"no-store"
+    });
+
     if(!response.ok)throw new Error("HTTP "+response.status);
+
     setData(await response.json());
     showToast("Inventário carregado.");
   }catch(error){
@@ -844,23 +1016,33 @@ async function loadRemote(){
 
 function exportJSON(){
   if(!workingData)return;
-  const blob=new Blob([JSON.stringify(workingData,null,2)],{
-    type:"application/json;charset=utf-8"
-  });
+
+  const blob=new Blob(
+    [JSON.stringify(workingData,null,2)],
+    {type:"application/json;charset=utf-8"}
+  );
+
   const url=URL.createObjectURL(blob);
   const link=document.createElement("a");
+
   link.href=url;
   link.download="dados-inventario-corrigido.json";
+
   document.body.appendChild(link);
   link.click();
   link.remove();
+
   URL.revokeObjectURL(url);
   showToast("JSON corrigido exportado.");
 }
 
 function undoAll(){
   if(!originalData)return;
-  if(!confirm("Desfazer todas as alterações e restaurar o JSON original?"))return;
+
+  if(!confirm("Desfazer todas as alterações e restaurar o JSON original?")){
+    return;
+  }
+
   workingData=clone(originalData);
   currentSite="";
   refreshAudit();
@@ -874,12 +1056,14 @@ $("openFileBtn").addEventListener("click",()=>$("fileInput").click());
 $("fileInput").addEventListener("change",async event=>{
   const file=event.target.files?.[0];
   if(!file)return;
+
   try{
     setData(JSON.parse(await file.text()));
     showToast("JSON local carregado.");
   }catch(error){
-    showToast("Não foi possível interpretar o arquivo JSON.");
+    showToast("Não foi possível interpretar o JSON.");
   }
+
   event.target.value="";
 });
 
@@ -894,6 +1078,7 @@ $("siteSelect").addEventListener("change",event=>{
 $("siteChips").addEventListener("click",event=>{
   const button=event.target.closest("[data-site]");
   if(!button)return;
+
   currentSite=button.dataset.site;
   $("siteSelect").value=currentSite;
   renderCurrentSite();
@@ -901,12 +1086,17 @@ $("siteChips").addEventListener("click",event=>{
 
 $("issuesContainer").addEventListener("click",event=>{
   const apply=event.target.closest("[data-apply-variation]");
+
   if(apply){
     applyVariation(Number(apply.dataset.applyVariation));
     return;
   }
+
   const merge=event.target.closest("[data-merge-ports]");
-  if(merge)mergeDuplicatePorts(Number(merge.dataset.mergePorts));
+
+  if(merge){
+    mergeDuplicatePorts(Number(merge.dataset.mergePorts));
+  }
 });
 
 /* TEMA */
@@ -914,9 +1104,13 @@ function applyTheme(theme){
   document.documentElement.dataset.theme=theme;
   localStorage.setItem("optical-theme",theme);
 }
+
 applyTheme(localStorage.getItem("optical-theme")||"dark");
+
 $("themeBtn").addEventListener("click",()=>{
-  applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+  applyTheme(
+    document.documentElement.dataset.theme==="dark"?"light":"dark"
+  );
 });
 
 /* INICIALIZAÇÃO */
