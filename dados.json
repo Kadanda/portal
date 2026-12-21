@@ -7127,7 +7127,7 @@
       },
       {
         "portaEquipamento": "nt-a:xfp:1",
-        "direcao": "YEX",
+        "direcao": "YEX (SWITCH)",
         "dgo": "04 | GABINETE SALA TX | FILA 2A | BT 01",
         "tx": 5,
         "rx": 6,
