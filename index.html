@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -146,7 +145,12 @@ button{font:inherit;cursor:pointer}
   box-shadow:none
 }
 
-.version{margin-top:17px;color:var(--muted);font-size:10px;line-height:1.8}
+.version{
+  margin-top:17px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8
+}
 .version a{color:var(--primary);text-decoration:none;font-weight:750}
 .version a:hover{text-decoration:underline}
 .main{flex:1;min-width:0;display:flex;flex-direction:column}
@@ -333,7 +337,7 @@ button{font:inherit;cursor:pointer}
     </div>
 
     <div class="version">
-      PORTAL DE ATIVIDADES · v2.0
+      PORTAL DE ATIVIDADES · v<span id="portalVersion">1.208</span>
       <span style="margin:0 5px;opacity:.5">|</span>
       <a href="https://github.com/Kadanda/portal" target="_blank" rel="noopener noreferrer" title="Abrir repositório no GitHub">GitHub ↗</a>
     </div>
@@ -734,6 +738,29 @@ async function verificarInventario(){
 }
 
 /* =========================================================
+   VERSÃO AUTOMÁTICA
+========================================================= */
+
+/*
+  Versão inicial exibida enquanto o GitHub Actions
+  ainda não foi consultado.
+*/
+
+const VERSAO_INICIAL="1.208";
+
+function atualizarVersao(runNumber){
+  const elemento=document.getElementById("portalVersion");
+
+  if(!elemento)return;
+
+  const numero=Number(runNumber);
+
+  if(!Number.isInteger(numero)||numero<1)return;
+
+  elemento.textContent="1."+numero;
+}
+
+/* =========================================================
    EVENTOS DE CONEXÃO
 ========================================================= */
 
@@ -783,6 +810,22 @@ function atualizarDeploy(tipo,mensagem){
   texto.textContent=mensagem||mensagens[tipo];
 }
 
+/*
+  Identifica workflows relacionados à publicação
+  do GitHub Pages.
+*/
+
+function ehWorkflowPages(run){
+  const nome=(run.name||"").toLowerCase();
+  const caminho=(run.path||"").toLowerCase();
+
+  return (
+    nome.includes("pages build and deployment") ||
+    nome.includes("pages-build-deployment") ||
+    caminho.includes("pages")
+  );
+}
+
 async function verificarDeploy(){
   if(deployVerificando)return;
 
@@ -811,24 +854,11 @@ async function verificarDeploy(){
       throw Error("Resposta inválida da API");
     }
 
-    const execucoes=resultado.workflow_runs;
-
-    /*
-      Identifica execuções relacionadas ao GitHub Pages.
-      Não considera qualquer workflow do repositório
-      como uma publicação.
-    */
-
-    const publicacoes=execucoes.filter(run=>{
-      const nome=(run.name||"").toLowerCase();
-      const caminho=(run.path||"").toLowerCase();
-
-      return (
-        nome.includes("pages build and deployment") ||
-        nome.includes("pages-build-deployment") ||
-        caminho.includes("pages")
-      );
-    });
+    const publicacoes=resultado.workflow_runs
+      .filter(ehWorkflowPages)
+      .sort((a,b)=>{
+        return new Date(b.created_at)-new Date(a.created_at);
+      });
 
     if(!publicacoes.length){
       atualizarDeploy(
@@ -839,52 +869,48 @@ async function verificarDeploy(){
     }
 
     /*
-      Ordena pela data de criação e utiliza
-      a execução mais recente.
+      A versão é atualizada somente com a execução
+      de publicação mais recente que terminou com sucesso.
+      Assim, uma execução com falha não altera a versão.
     */
 
-    publicacoes.sort((a,b)=>{
-      return new Date(b.created_at)-new Date(a.created_at);
+    const ultimaBemSucedida=publicacoes.find(run=>{
+      return (
+        run.status==="completed" &&
+        run.conclusion==="success"
+      );
     });
 
-    const ultima=publicacoes[0];
+    if(ultimaBemSucedida){
+      atualizarVersao(ultimaBemSucedida.run_number);
+    }
 
     /*
-      Execução ainda em andamento.
+      O indicador de publicação considera a execução
+      mais recente, independentemente do resultado.
     */
+
+    const ultima=publicacoes[0];
 
     if(ultima.status!=="completed"){
       atualizarDeploy("loading","Em atualização");
       return;
     }
 
-    /*
-      Publicação concluída com sucesso.
-    */
-
     if(ultima.conclusion==="success"){
       atualizarDeploy("success","Atualizado");
       return;
     }
 
-    /*
-      Falha efetiva na execução.
-    */
-
     if([
       "failure",
       "timed_out",
-      "startup_failure"
+      "startup_failure",
+      "action_required"
     ].includes(ultima.conclusion)){
       atualizarDeploy("error","Falha na publicação");
       return;
     }
-
-    /*
-      Execuções canceladas ou situações
-      não conclusivas não são tratadas
-      como falha de publicação.
-    */
 
     if(ultima.conclusion==="cancelled"){
       atualizarDeploy(
@@ -906,8 +932,8 @@ async function verificarDeploy(){
     );
 
     /*
-      Erro na consulta da API não significa
-      que a publicação tenha falhado.
+      Falha na API não significa falha na publicação.
+      A versão inicial permanece visível.
     */
 
     atualizarDeploy(
@@ -923,6 +949,9 @@ async function verificarDeploy(){
 /* =========================================================
    INICIALIZAÇÃO
 ========================================================= */
+
+document.getElementById("portalVersion").textContent=
+  VERSAO_INICIAL.replace("1.","");
 
 aplicarTema(temaInicial());
 
