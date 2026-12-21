@@ -2212,7 +2212,23 @@
     ]
   },
   "A07": {
-    "SWS-PBJPA_O1A07": [
+    "SW-PBJPA-01A07": [
+      {
+        "portaEquipamento": "0/2/9",
+        "direcao": "SMA",
+        "dgo": "01 | GABINETE ARMÁRIO V2 | FILA A | BT 01",
+        "tx": 3,
+        "rx": 4,
+        "distancia": 801
+      },
+      {
+        "portaEquipamento": "0/2/10",
+        "direcao": "SMA",
+        "dgo": "01 | GABINETE ARMÁRIO V2 | FILA A | BT 01",
+        "tx": 1,
+        "rx": 2,
+        "distancia": 800
+      },
       {
         "portaEquipamento": "0/2/1",
         "direcao": "YEX",
@@ -2228,24 +2244,6 @@
         "tx": 9,
         "rx": 10,
         "distancia": 10657.64
-      }
-    ],
-    "SW-PBJPA-01A07": [
-      {
-        "portaEquipamento": "0/2/9",
-        "direcao": "SMA",
-        "dgo": "01 | GABINETE ARMÁRIO V2 | FILA 01 | BT 01",
-        "tx": 3,
-        "rx": 4,
-        "distancia": 801
-      },
-      {
-        "portaEquipamento": "0/2/10",
-        "direcao": "SMA",
-        "dgo": "01 | GABINETE ARMÁRIO V2 | FILA 01 | BT 01",
-        "tx": 1,
-        "rx": 2,
-        "distancia": 800
       }
     ]
   },
@@ -3150,16 +3148,6 @@
     ]
   },
   "A42(I05)": {
-    "ALCATEL PBJPA_G1A42": [
-      {
-        "portaEquipamento": "nt-a:xfp:1",
-        "direcao": "YEX",
-        "dgo": "01 | GABINETE ARMÁRIO | FILA ÚNICA | BT 01",
-        "tx": 1,
-        "rx": 2,
-        "distancia": 9906.32
-      }
-    ],
     "ALCATEL 7360 PBJPA_G1A42": [
       {
         "portaEquipamento": "nt-a:xfp:2",
@@ -3168,6 +3156,14 @@
         "tx": 3,
         "rx": 4,
         "distancia": 16474.81
+      },
+      {
+        "portaEquipamento": "nt-a:xfp:1",
+        "direcao": "YEX",
+        "dgo": "01 | GABINETE ARMÁRIO | FILA ÚNICA | BT 01",
+        "tx": 1,
+        "rx": 2,
+        "distancia": 9906.32
       }
     ]
   },
