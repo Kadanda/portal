@@ -26,6 +26,14 @@
 body{margin:0;background:var(--bg);color:var(--text);font-size:14px}
 button,input,select{font:inherit}
 button{cursor:pointer}
+header{
+  background:var(--card);border-bottom:1px solid var(--border);
+  padding:17px 22px;display:flex;align-items:center;
+  justify-content:space-between;gap:15px;flex-wrap:wrap
+}
+.brand h1{font-size:20px;margin:0 0 4px}
+.brand p{font-size:12px;color:var(--muted);margin:0}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
 main{max-width:1600px;margin:auto;padding:22px}
 .panel,.card{
   background:var(--card);border:1px solid var(--border);
@@ -121,6 +129,8 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 </head>
 
 <body>
+
+
 <main>
   <section class="panel toolbar">
     <div class="field">
@@ -136,7 +146,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
       <input type="file" id="fileInput" accept=".json,application/json">
     </div>
     <button class="btn" id="reloadBtn">Recarregar JSON remoto</button>
-    <button class="btn secondary" id="themeBtn">Alternar tema</button>
+    <button class="btn" id="saveWorkerBtn">Salvar JSON no GitHub</button>
     <button class="btn secondary" id="undoBtn">Desfazer alterações</button>
     <button class="btn secondary" id="exportBtn">Exportar JSON</button>
     <span class="status" id="status">Aguardando carregamento...</span>
@@ -175,12 +185,14 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
   <div id="categoryContent"></div>
 </main>
 <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Pré-visualização</h3><button class="btn secondary small" id="modalClose" type="button">Fechar</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot"><button class="btn secondary" id="modalCancel" type="button">Cancelar</button><button class="btn" id="modalConfirm" type="button">Confirmar alterações</button></div></div></div><div class="toast" id="toast" role="status"></div>
-<footer>Optical Network • Alterações locais até a exportação do JSON.</footer>
+<footer>Optical Network • Alterações enviadas ao GitHub pelo Cloudflare Worker.</footer>
 
 <script>
 "use strict";
 
 const JSON_URL="https://raw.githubusercontent.com/Kadanda/portal/main/dados.json";
+const WORKER_URL="https://cadastro-json.somosmugiwara.workers.dev/registro";
+let workerKey=""; // Solicitada somente ao salvar; nunca bloqueia a abertura da página.
 
 let database={};
 let originalDatabase={};
@@ -853,7 +865,7 @@ function loadLocalFile(file){
   reader.readAsText(file);
 }
 
-/* Exportação e desfazer */
+/* Exportação local */
 function exportJSON(){
   const blob=new Blob([JSON.stringify(database,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob);
@@ -864,8 +876,67 @@ function exportJSON(){
   URL.revokeObjectURL(url);
   setStatus("JSON exportado.");
 }
+
+/* Gravação integral pelo Cloudflare Worker */
+async function saveThroughWorker(){
+  if(!database || typeof database!=="object" || Array.isArray(database)){
+    showToast("Não há um JSON válido para salvar.");
+    return;
+  }
+
+  if(!workerKey){
+    const body=`<div class="notice">Informe o código de autorização do Worker. Isso serve <strong>somente para gravar o JSON</strong>; não bloqueia nem controla o acesso à página.</div>
+      <label style="display:grid;gap:7px;font-size:12px;font-weight:700;color:var(--muted)">Código do Worker
+        <input id="workerKeyInput" type="password" autocomplete="off" placeholder="Código de gravação">
+      </label>`;
+    if(!await showModal("Autorizar gravação no Worker",body,"Continuar"))return;
+    workerKey=String($("workerKeyInput")?.value||"").trim();
+    if(!workerKey){showToast("Informe o código para gravar no Worker.");return;}
+  }
+
+  const button=$("saveWorkerBtn");
+  button.disabled=true;
+  setStatus("Enviando inventário completo ao Cloudflare Worker...");
+  try{
+    // O Worker fornecido recebe POST /registro com acao SALVAR_JSON e dados.
+    const payload={acao:"SALVAR_JSON",dados:database};
+    const body=JSON.stringify(payload);
+    const bodySize=new TextEncoder().encode(body).length;
+    if(bodySize>5*1024*1024){
+      throw new Error("O JSON ultrapassa o limite de 5 MB aceito pelo Worker.");
+    }
+
+    const response=await fetch(WORKER_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "X-Cadastro-Key":workerKey
+      },
+      body
+    });
+    const raw=await response.text();
+    let result={};
+    try{result=raw?JSON.parse(raw):{};}catch{}
+
+    if(!response.ok || result.ok!==true){
+      if(response.status===401){workerKey="";}
+      throw new Error(result.erro||result.error||result.message||`Erro HTTP ${response.status}`);
+    }
+
+    originalDatabase=clone(database);
+    const commitInfo=result.commit?" Commit registrado no GitHub.":"";
+    setStatus(`JSON salvo no GitHub pelo Worker. Sites: ${result.sites??Object.keys(database).length}.`);
+    showToast((result.mensagem||"Inventário completo salvo no GitHub com sucesso.")+commitInfo);
+  }catch(error){
+    setStatus("Falha ao salvar pelo Worker: "+error.message);
+    showToast("Falha ao salvar: "+error.message);
+  }finally{
+    button.disabled=false;
+  }
+}
+
 async function undoAll(){
-  const body=`<div class="notice">Todas as alterações desde o carregamento do JSON serão descartadas.</div>`;
+  const body=`<div class="notice">Todas as alterações desde o último carregamento ou salvamento serão descartadas.</div>`;
   if(!await showModal("Desfazer alterações",body,"Desfazer tudo"))return;
   database=clone(originalDatabase);
   renderSiteSelector();
@@ -873,13 +944,20 @@ async function undoAll(){
   setStatus("Alterações desfeitas.");showToast("Alterações desfeitas.");
 }
 
-/* Tema */
-function applyTheme(theme){
+/* Tema: somente index.html controla optical-theme. Esta página apenas acompanha. */
+function applyThemeFromIndex(theme){
+  if(theme!=="light"&&theme!=="dark")return;
   document.documentElement.dataset.theme=theme;
-  localStorage.setItem("optical-theme",theme);
 }
 function initTheme(){
-  applyTheme(localStorage.getItem("optical-theme")||"dark");
+  applyThemeFromIndex(localStorage.getItem("optical-theme")||"dark");
+  window.addEventListener("storage",event=>{
+    if(event.key==="optical-theme")applyThemeFromIndex(event.newValue||"dark");
+  });
+  window.addEventListener("message",event=>{
+    const value=event.data?.theme||event.data?.opticalTheme;
+    if(value==="light"||value==="dark")applyThemeFromIndex(value);
+  });
 }
 
 /* Inicialização */
@@ -889,9 +967,7 @@ $("fileInput").addEventListener("change",e=>loadLocalFile(e.target.files[0]));
 $("reloadBtn").addEventListener("click",loadRemote);
 $("exportBtn").addEventListener("click",exportJSON);
 $("undoBtn").addEventListener("click",undoAll);
-$("themeBtn").addEventListener("click",()=>{
-  applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
-});
+$("saveWorkerBtn").addEventListener("click",saveThroughWorker);
 document.querySelectorAll(".category-btn").forEach(btn=>
   btn.addEventListener("click",()=>setActiveCategory(btn.dataset.category))
 );
