@@ -4,7 +4,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "OMV",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 2291
@@ -12,7 +12,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 21417
@@ -20,7 +20,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 14403
@@ -32,7 +32,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "OMS",
-        "dgo": "01 | GABINETE APM30 | FILA 01 | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 2291
@@ -40,7 +40,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "GSL",
-        "dgo": "01 | GABINETE APM30 | FILA 01 | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 6652
@@ -328,14 +328,6 @@
         "distancia": 14744.64
       },
       {
-        "portaEquipamento": "1/1/C31/3",
-        "direcao": "XBC",
-        "dgo": "06 METROPOLITANO LADO B | GABINETE SWITCH | FILA F | BT 01",
-        "tx": 5,
-        "rx": 6,
-        "distancia": ""
-      },
-      {
         "portaEquipamento": "esat-1/1/10",
         "direcao": "BSM",
         "dgo": "06 METROPOLITANO LADO B | GABINETE SWITCH | FILA F | BT 01",
@@ -464,14 +456,6 @@
         "tx": 15,
         "rx": 16,
         "distancia": 10588.3
-      },
-      {
-        "portaEquipamento": "7/1/2",
-        "direcao": "JPG",
-        "dgo": "06 METROPOLITANO LADO A | GABINETE SWITCH | FILA F | BT 01",
-        "tx": 15,
-        "rx": 16,
-        "distancia": 6890
       },
       {
         "portaEquipamento": "8/1/2",
@@ -902,7 +886,7 @@
       {
         "portaEquipamento": "0/11",
         "direcao": "AND",
-        "dgo": "1 | GABINETE APM30 | FILA ÚNICA",
+        "dgo": "1 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 6423.03
@@ -912,7 +896,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "RDC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 3256
@@ -920,7 +904,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "AND",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 6423.03
@@ -932,7 +916,7 @@
       {
         "portaEquipamento": "0/11",
         "direcao": "MAG",
-        "dgo": "1 | GABINETE APM30 | FILA 1 | BT 1",
+        "dgo": "1 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 6423.03
@@ -940,7 +924,7 @@
       {
         "portaEquipamento": "GE 0/8",
         "direcao": "XKB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -950,7 +934,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "MAG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 6423.03
@@ -958,7 +942,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XKB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 3332.09
@@ -966,7 +950,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 1964
@@ -974,7 +958,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 3299
@@ -986,7 +970,7 @@
       {
         "portaEquipamento": "0/2/10",
         "direcao": "HBH",
-        "dgo": "1 | GABINETE APM30 | FILA ÚNICA | BT 1",
+        "dgo": "1 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 4117.12
@@ -1016,7 +1000,7 @@
       {
         "portaEquipamento": "0/2/9",
         "direcao": "AEB",
-        "dgo": "1 | GABINETE APM30 | FILA ÚNICA | BT 1",
+        "dgo": "1 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 4117.12
@@ -1026,7 +1010,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "DMA",
-        "dgo": "01 | GABINETE BTS | FILA UNICA | BT UNICO",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": ""
@@ -1196,7 +1180,7 @@
       {
         "portaEquipamento": "",
         "direcao": "XKB",
-        "dgo": "1 | GABINETE APM30 | FILA ÚNICA | BT 1",
+        "dgo": "1 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -1850,7 +1834,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XKB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -1858,7 +1842,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XKB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -1866,7 +1850,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 6783.48
@@ -1874,7 +1858,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -1886,7 +1870,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XKB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -1894,7 +1878,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE APM30 | FILA 01 | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -1902,7 +1886,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "BES",
-        "dgo": "01 | GABINETE APM30 | FILA 01 | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 5885
@@ -1910,7 +1894,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "BES",
-        "dgo": "01 | GABINETE APM30 | FILA 01 | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -1950,14 +1934,6 @@
         "tx": 33,
         "rx": 34,
         "distancia": 4644
-      },
-      {
-        "portaEquipamento": "0/5/6",
-        "direcao": "CLU",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 02",
-        "tx": 33,
-        "rx": 34,
-        "distancia": 4636.73
       },
       {
         "portaEquipamento": "0/6/6",
@@ -2056,14 +2032,6 @@
         "tx": 7,
         "rx": 8,
         "distancia": 17248.79
-      },
-      {
-        "portaEquipamento": "nt-a:xfp:1",
-        "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 01",
-        "tx": 7,
-        "rx": 8,
-        "distancia": 14699.99
       }
     ],
     "PBJPA_G1N03_1": [
@@ -2088,7 +2056,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "CLU",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 4542.31
@@ -2096,7 +2064,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "RPB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 9500
@@ -2156,7 +2124,7 @@
       {
         "portaEquipamento": "0/11",
         "direcao": "RPB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 9487.81
@@ -2204,7 +2172,7 @@
       {
         "portaEquipamento": "0/0/9",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT BTS3012",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -2214,7 +2182,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 4,
         "rx": 5,
         "distancia": 4542.31
@@ -2222,7 +2190,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "BES",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -2290,7 +2258,7 @@
       {
         "portaEquipamento": "0/0/9",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 9283.66
@@ -2298,7 +2266,7 @@
       {
         "portaEquipamento": "0/0/11",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 9487.81
@@ -2308,7 +2276,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 9298.98
@@ -2316,7 +2284,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 9500
@@ -2328,7 +2296,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -2338,7 +2306,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -2346,7 +2314,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -2358,7 +2326,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 35,
         "rx": 36,
         "distancia": 12376.25
@@ -2366,7 +2334,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 33,
         "rx": 34,
         "distancia": 7915.23
@@ -2386,7 +2354,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "MAG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 3256
@@ -2398,7 +2366,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XTL",
-        "dgo": "02 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "02 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 1811
@@ -2406,7 +2374,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -2418,7 +2386,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 1600
@@ -2426,7 +2394,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "OMZ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 1520
@@ -2462,7 +2430,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XKB",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 6120
@@ -2470,7 +2438,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "BES",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": ""
@@ -2482,7 +2450,7 @@
       {
         "portaEquipamento": "1/1/2",
         "direcao": "TV CABO BRANCO",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 1391
@@ -2490,7 +2458,7 @@
       {
         "portaEquipamento": "1/0/2",
         "direcao": "TV CABO BRANCO",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -2524,7 +2492,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ANO (M08)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -2532,7 +2500,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "ANO (M08)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -2564,7 +2532,7 @@
       {
         "portaEquipamento": "0/4/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 10574
@@ -2572,7 +2540,7 @@
       {
         "portaEquipamento": "0/3/5",
         "direcao": "ONG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 19,
         "rx": 20,
         "distancia": 2758
@@ -2580,7 +2548,7 @@
       {
         "portaEquipamento": "0/4/5",
         "direcao": "ONG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 21,
         "rx": 22,
         "distancia": 2733
@@ -2588,7 +2556,7 @@
       {
         "portaEquipamento": "0/3/3",
         "direcao": "GMM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 15,
         "rx": 16,
         "distancia": 1935
@@ -2596,7 +2564,7 @@
       {
         "portaEquipamento": "0/4/3",
         "direcao": "GMM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 31,
         "rx": 32,
         "distancia": 3878
@@ -2612,7 +2580,7 @@
       {
         "portaEquipamento": "0/3/6",
         "direcao": "VFG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 25,
         "rx": 26,
         "distancia": ""
@@ -2620,7 +2588,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "VFG",
-        "dgo": "02 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "02 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -2628,7 +2596,7 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "VLN",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": "",
         "rx": "",
         "distancia": ""
@@ -2636,7 +2604,7 @@
       {
         "portaEquipamento": "0/3/9",
         "direcao": "ONW",
-        "dgo": "02 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "02 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 2325
@@ -2644,7 +2612,7 @@
       {
         "portaEquipamento": "0/4/2",
         "direcao": "VAL",
-        "dgo": "GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -2652,7 +2620,7 @@
       {
         "portaEquipamento": "0/4/9",
         "direcao": "ONW",
-        "dgo": "02 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "02 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 1600
@@ -2664,7 +2632,7 @@
       {
         "portaEquipamento": "0/11",
         "direcao": "BEM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 2620
@@ -2676,7 +2644,7 @@
       {
         "portaEquipamento": "0/0/11",
         "direcao": "LSL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 2620
@@ -2688,7 +2656,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 10267.08
@@ -2696,7 +2664,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "BJM",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -2704,7 +2672,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "BJM",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -2812,7 +2780,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -2820,7 +2788,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 26709.2
@@ -2830,7 +2798,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "GOO",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -2838,7 +2806,7 @@
       {
         "portaEquipamento": "0/2/2",
         "direcao": "GOO",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 5479
@@ -3072,7 +3040,7 @@
       {
         "portaEquipamento": "0/3/1",
         "direcao": "ESO",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 4871
@@ -3080,7 +3048,7 @@
       {
         "portaEquipamento": "0/4/2",
         "direcao": "OMV",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 15,
         "rx": 16,
         "distancia": 6652
@@ -3088,7 +3056,7 @@
       {
         "portaEquipamento": "0/3/6",
         "direcao": "GTA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 19,
         "rx": 20,
         "distancia": 3468
@@ -3096,7 +3064,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "GTA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 13,
         "rx": 14,
         "distancia": 3410
@@ -3104,7 +3072,7 @@
       {
         "portaEquipamento": "GE0/3/0(10G)",
         "direcao": "MOR",
-        "dgo": "GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3112,7 +3080,7 @@
       {
         "portaEquipamento": "GE0/3/3(10G)",
         "direcao": "OMW",
-        "dgo": "GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3120,7 +3088,7 @@
       {
         "portaEquipamento": "GE0/3/4(10G)",
         "direcao": "OMT",
-        "dgo": "GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3128,7 +3096,7 @@
       {
         "portaEquipamento": "GE0/3/5(10G)",
         "direcao": "OMU",
-        "dgo": "GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3136,7 +3104,7 @@
       {
         "portaEquipamento": "GE0/4/0(10G)",
         "direcao": "MOR",
-        "dgo": "GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3144,7 +3112,7 @@
       {
         "portaEquipamento": "GE0/4/3(10G)",
         "direcao": "OMW",
-        "dgo": "GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3152,7 +3120,7 @@
       {
         "portaEquipamento": "GE0/4/5(10G)",
         "direcao": "OMT",
-        "dgo": "GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3160,7 +3128,7 @@
       {
         "portaEquipamento": "GE0/4/6(10G)",
         "direcao": "OMU",
-        "dgo": "GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3172,7 +3140,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "GSL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 4871
@@ -3370,7 +3338,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "KUI",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -3408,7 +3376,7 @@
       {
         "portaEquipamento": "gi0/11",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 4469.58
@@ -3418,7 +3386,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "COL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 2779
@@ -3428,7 +3396,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 1078
@@ -3458,7 +3426,7 @@
       {
         "portaEquipamento": "0/3/4",
         "direcao": "CBQ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3466,7 +3434,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "CBQ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3474,7 +3442,7 @@
       {
         "portaEquipamento": "0/3/3",
         "direcao": "WAN",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3482,7 +3450,7 @@
       {
         "portaEquipamento": "0/4/3",
         "direcao": "WAN",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3492,7 +3460,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 5586
@@ -3530,7 +3498,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -3542,7 +3510,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "OMR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 2639
@@ -3550,7 +3518,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "OMN",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 6,
         "rx": 6,
         "distancia": 2145
@@ -3572,7 +3540,7 @@
       {
         "portaEquipamento": "0/3/5",
         "direcao": "CJB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 2639
@@ -3582,7 +3550,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "OMN",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 3006
@@ -3594,7 +3562,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 7825.92
@@ -3606,7 +3574,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": ""
@@ -3614,7 +3582,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 2694.13
@@ -3626,7 +3594,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 11675
@@ -3634,7 +3602,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "OMT",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 5200
@@ -3642,7 +3610,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "BOA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 2325
@@ -3650,7 +3618,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "BOA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 15,
         "rx": 16,
         "distancia": 1600
@@ -3662,7 +3630,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "VPT (OI)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 2480
@@ -3670,7 +3638,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "BOA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3682,7 +3650,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 4863.84
@@ -3690,7 +3658,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3698,7 +3666,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3750,7 +3718,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -3758,7 +3726,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "WAM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": 1004
@@ -3790,7 +3758,7 @@
       {
         "portaEquipamento": "0/8",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 10834.56
@@ -3800,7 +3768,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 4728
@@ -3808,7 +3776,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -3874,7 +3842,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 17367.32
@@ -3884,7 +3852,7 @@
       {
         "portaEquipamento": "0/4/3",
         "direcao": "AEJ",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 17,
         "rx": 18,
         "distancia": 5856
@@ -3892,7 +3860,7 @@
       {
         "portaEquipamento": "0/3/3",
         "direcao": "AEJ",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 15,
         "rx": 16,
         "distancia": 3811
@@ -3900,7 +3868,7 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "MLT",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 13,
         "rx": 14,
         "distancia": 3764
@@ -3908,7 +3876,7 @@
       {
         "portaEquipamento": "0/4/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 25342.52
@@ -3916,7 +3884,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 17333
@@ -3948,7 +3916,7 @@
       {
         "portaEquipamento": "gi0/0/11",
         "direcao": "PAZ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 5,
         "distancia": 7732.21
@@ -3958,7 +3926,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "PAZ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 3658.09
@@ -3966,7 +3934,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "AFG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": ""
@@ -3978,7 +3946,7 @@
       {
         "portaEquipamento": "gi0/0/11",
         "direcao": "NIP",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 7732.21
@@ -3988,7 +3956,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 2170
@@ -3996,7 +3964,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "NIP",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 3658.09
@@ -4008,7 +3976,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 9185.42
@@ -4016,7 +3984,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "OMT",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 4649.49
@@ -4024,7 +3992,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "GSL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -4032,7 +4000,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "GSL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -4196,7 +4164,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "JPG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -4598,14 +4566,6 @@
         "tx": 1,
         "rx": 9,
         "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/6/3",
-        "direcao": "SRB",
-        "dgo": "15 | GABINETE CONTAINER 2 | FILA A | BT 07",
-        "tx": 11,
-        "rx": 12,
-        "distancia": 17333
       }
     ],
     "I-BR-PB-JPA-JPA-HL4-01": [
@@ -4736,7 +4696,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "CND",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 6600
@@ -4748,7 +4708,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "OMW",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 4649.49
@@ -4756,7 +4716,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ONW",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 5200
@@ -4764,7 +4724,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "GSL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -4772,7 +4732,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "GSL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -4784,7 +4744,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -4792,7 +4752,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 7731
@@ -4800,7 +4760,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "YEX",
-        "dgo": "02 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "02 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 4568
@@ -4810,7 +4770,7 @@
       {
         "portaEquipamento": "0/8",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -4822,7 +4782,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "JTR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 2883
@@ -4834,7 +4794,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "GNZ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 2883
@@ -4842,7 +4802,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 2047
@@ -4854,7 +4814,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ONC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 1520
@@ -4882,7 +4842,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 9213
@@ -4894,7 +4854,7 @@
       {
         "portaEquipamento": "0/3/7",
         "direcao": "ONY",
-        "dgo": "01 | GABINETE APM30 | FILA A | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 3016
@@ -4902,7 +4862,7 @@
       {
         "portaEquipamento": "",
         "direcao": "ONY",
-        "dgo": "01 | GABINETE APM30 | FILA A | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 3741
@@ -4912,7 +4872,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "SRB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 3764
@@ -4930,7 +4890,7 @@
       {
         "portaEquipamento": "0/4/0",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 33,
         "rx": 34,
         "distancia": ""
@@ -4938,7 +4898,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 21,
         "rx": 22,
         "distancia": ""
@@ -4946,7 +4906,7 @@
       {
         "portaEquipamento": "0/3/3",
         "direcao": "OLF",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 13,
         "rx": 14,
         "distancia": ""
@@ -4954,7 +4914,7 @@
       {
         "portaEquipamento": "0/3/4",
         "direcao": "OLL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 19,
         "rx": 20,
         "distancia": ""
@@ -4962,7 +4922,7 @@
       {
         "portaEquipamento": "0/3/5",
         "direcao": "SES",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 17,
         "rx": 18,
         "distancia": ""
@@ -4970,7 +4930,7 @@
       {
         "portaEquipamento": "0/3/6",
         "direcao": "OLJ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 15,
         "rx": 16,
         "distancia": ""
@@ -4978,7 +4938,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "OLF",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 25,
         "rx": 26,
         "distancia": ""
@@ -4986,7 +4946,7 @@
       {
         "portaEquipamento": "0/4/2",
         "direcao": "OLL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 31,
         "rx": 32,
         "distancia": ""
@@ -4994,7 +4954,7 @@
       {
         "portaEquipamento": "0/4/3",
         "direcao": "SES",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 29,
         "rx": 30,
         "distancia": ""
@@ -5002,7 +4962,7 @@
       {
         "portaEquipamento": "0/4/4",
         "direcao": "OLJ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 27,
         "rx": 28,
         "distancia": ""
@@ -5014,7 +4974,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "MLT",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 3016
@@ -5022,7 +4982,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "MLT",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 3741
@@ -5034,7 +4994,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 11570
@@ -5042,7 +5002,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "MLT",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -5050,7 +5010,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "MLT",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -5062,7 +5022,7 @@
       {
         "portaEquipamento": "0/3/3",
         "direcao": "MES",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 19,
         "rx": 20,
         "distancia": 7552
@@ -5070,7 +5030,7 @@
       {
         "portaEquipamento": "0/4/3",
         "direcao": "MES",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 21,
         "rx": 22,
         "distancia": 2770
@@ -5078,7 +5038,7 @@
       {
         "portaEquipamento": "0/4/0",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 17,
         "rx": 18,
         "distancia": 13157
@@ -5086,7 +5046,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": 8800
@@ -5094,7 +5054,7 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "DUS",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -5102,7 +5062,7 @@
       {
         "portaEquipamento": "0/4/2",
         "direcao": "DII",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 31,
         "rx": 32,
         "distancia": ""
@@ -5110,7 +5070,7 @@
       {
         "portaEquipamento": "0/3/6",
         "direcao": "LVD",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 5902
@@ -5118,7 +5078,7 @@
       {
         "portaEquipamento": "0/4/6",
         "direcao": "LVD",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 7758
@@ -5126,7 +5086,7 @@
       {
         "portaEquipamento": "0/3/5",
         "direcao": "DII",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 29,
         "rx": 30,
         "distancia": 2628
@@ -5134,7 +5094,7 @@
       {
         "portaEquipamento": "0/4/4",
         "direcao": "DUS",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 33,
         "rx": 34,
         "distancia": 5479
@@ -5166,7 +5126,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 17281.19
@@ -5178,7 +5138,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 8979
@@ -5186,7 +5146,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 13371
@@ -5198,7 +5158,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "SRB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 5856
@@ -5206,7 +5166,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "SRB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 3811
@@ -5218,7 +5178,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "TVN",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 1004
@@ -5226,7 +5186,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 4361.98
@@ -5278,7 +5238,7 @@
       {
         "portaEquipamento": "0/2/9",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 8247
@@ -5288,7 +5248,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "DMA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 3853
@@ -5308,7 +5268,7 @@
       {
         "portaEquipamento": "0/0/9",
         "direcao": "JPA_A44(G99)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 1300
@@ -5318,7 +5278,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "DTJ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -5330,7 +5290,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "HBH",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 1756
@@ -5338,7 +5298,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "AEB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -5416,7 +5376,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "MMG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 2226
@@ -5440,7 +5400,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "XKB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": 3315
@@ -5448,7 +5408,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "XKB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 2050
@@ -5460,7 +5420,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 1839.89
@@ -5468,7 +5428,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -5480,7 +5440,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 5184
@@ -5488,7 +5448,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 3291
@@ -5536,7 +5496,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 33087.41
@@ -5544,7 +5504,7 @@
       {
         "portaEquipamento": "0/4/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 02",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 21269
@@ -5552,7 +5512,7 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "SRC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 02",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -5560,7 +5520,7 @@
       {
         "portaEquipamento": "0/4/3",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30_2 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 20001.48
@@ -5568,7 +5528,7 @@
       {
         "portaEquipamento": "0/3/3",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30_2 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": 19711
@@ -5576,15 +5536,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "SPP",
-        "dgo": "01 | GABINETE APM30_2 | FILA ÚNICA | BT 01",
-        "tx": 7,
-        "rx": 8,
-        "distancia": 2047
-      },
-      {
-        "portaEquipamento": "0/4/1",
-        "direcao": "SPP",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 02",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 2047
@@ -5616,7 +5568,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -5636,7 +5588,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 4557
@@ -5644,7 +5596,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -5656,7 +5608,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "CJB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 2145
@@ -5664,7 +5616,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "OMR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 3006
@@ -5676,7 +5628,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 2215
@@ -5684,7 +5636,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 3103
@@ -5696,7 +5648,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "TWR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 2779
@@ -5704,7 +5656,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 3845
@@ -5716,7 +5668,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 15730
@@ -5728,7 +5680,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -5736,7 +5688,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 1500
@@ -5748,7 +5700,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 13,
         "rx": 14,
         "distancia": 2364
@@ -5756,7 +5708,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 15,
         "rx": 16,
         "distancia": 2132
@@ -5768,7 +5720,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 4798.13
@@ -5776,7 +5728,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -5880,7 +5832,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ONS",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 02",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 9,
         "distancia": ""
@@ -5888,7 +5840,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "POP",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 02",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": ""
@@ -5900,7 +5852,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 15720
@@ -5908,7 +5860,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "BJM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 10192.13
@@ -5962,7 +5914,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 1.925
@@ -5970,7 +5922,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 1740
@@ -5982,7 +5934,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "BOI",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 5147.15
@@ -5994,7 +5946,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "WAK",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 5147.15
@@ -6006,7 +5958,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XKB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -6014,7 +5966,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XKB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 6024
@@ -6026,7 +5978,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XAS",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 13,
         "rx": 14,
         "distancia": ""
@@ -6034,7 +5986,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XAS",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": ""
@@ -6082,7 +6034,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "XKB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -6102,7 +6054,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 2595
@@ -6114,7 +6066,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -6122,7 +6074,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPG",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 3591
@@ -6162,7 +6114,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 2770
@@ -6170,7 +6122,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 3400
@@ -6182,7 +6134,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 2664
@@ -6190,7 +6142,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": ""
@@ -6198,7 +6150,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": 1100
@@ -6210,7 +6162,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 18675
@@ -6220,7 +6172,7 @@
       {
         "portaEquipamento": "0/4/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 20231
@@ -6228,7 +6180,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 34439
@@ -6236,7 +6188,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "SRK",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 5446
@@ -6244,7 +6196,7 @@
       {
         "portaEquipamento": "",
         "direcao": "TII",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6256,7 +6208,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "GOO",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 15,
         "rx": 16,
         "distancia": ""
@@ -6264,7 +6216,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "GOO",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 2628
@@ -6276,7 +6228,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "BJM",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6284,7 +6236,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 7975
@@ -6294,7 +6246,7 @@
       {
         "portaEquipamento": "0/2/16",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -6302,7 +6254,7 @@
       {
         "portaEquipamento": "0/2/17",
         "direcao": "CAR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -6314,7 +6266,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "BJM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 13,
         "rx": 14,
         "distancia": 1295
@@ -6322,7 +6274,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "BJM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": ""
@@ -6334,7 +6286,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "BJM",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6346,7 +6298,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "BJM",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6356,7 +6308,7 @@
       {
         "portaEquipamento": "0/11",
         "direcao": "CZS",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6368,7 +6320,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "MOR",
-        "dgo": "GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6376,7 +6328,7 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "RGL",
-        "dgo": "GABINETE BTS3012",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6384,7 +6336,7 @@
       {
         "portaEquipamento": "0/3/4",
         "direcao": "ESO",
-        "dgo": "GABINETE BTS3012",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6392,7 +6344,7 @@
       {
         "portaEquipamento": "0/4/0",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -6400,7 +6352,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "KUI",
-        "dgo": "GABINETE BTS3012",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6408,7 +6360,7 @@
       {
         "portaEquipamento": "0/4/2",
         "direcao": "LTI",
-        "dgo": "02 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "02 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": ""
@@ -6416,7 +6368,7 @@
       {
         "portaEquipamento": "0/3/7",
         "direcao": "OMY",
-        "dgo": "02 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "02 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 15,
         "rx": 16,
         "distancia": 6415
@@ -6424,7 +6376,7 @@
       {
         "portaEquipamento": "0/4/7",
         "direcao": "OMY",
-        "dgo": "02 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "02 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 17,
         "rx": 18,
         "distancia": 2070
@@ -6448,7 +6400,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "GOO",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 5902
@@ -6456,7 +6408,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "GOO",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 7758
@@ -6476,7 +6428,7 @@
       {
         "portaEquipamento": "0/4/0",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 4067
@@ -6484,7 +6436,7 @@
       {
         "portaEquipamento": "0/3/4",
         "direcao": "OMO",
-        "dgo": "02 | GABINETE APM30 | FILA 01 | BT 01",
+        "dgo": "02 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 5885
@@ -6492,7 +6444,7 @@
       {
         "portaEquipamento": "",
         "direcao": "OMO",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6500,7 +6452,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 4600
@@ -6510,7 +6462,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "BJB",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -6560,7 +6512,7 @@
       {
         "portaEquipamento": "0/3/3",
         "direcao": "CVM",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 13,
         "rx": 14,
         "distancia": 3853
@@ -6568,7 +6520,7 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "OMK",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 33,
         "rx": 34,
         "distancia": 5081
@@ -6576,7 +6528,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "OMK",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 35,
         "rx": 36,
         "distancia": 10.465
@@ -6584,7 +6536,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 4190.15
@@ -6592,7 +6544,7 @@
       {
         "portaEquipamento": "0/4/0",
         "direcao": "XBC",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6608,7 +6560,7 @@
       {
         "portaEquipamento": "0/3/4",
         "direcao": "BAD",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6616,7 +6568,7 @@
       {
         "portaEquipamento": "0/3/5",
         "direcao": "AEB",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6624,7 +6576,7 @@
       {
         "portaEquipamento": "0/3/6",
         "direcao": "OMZ",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6632,7 +6584,7 @@
       {
         "portaEquipamento": "0/3/7",
         "direcao": "CCY",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6648,7 +6600,7 @@
       {
         "portaEquipamento": "0/4/2",
         "direcao": "AEB",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6656,7 +6608,7 @@
       {
         "portaEquipamento": "0/4/3",
         "direcao": "CVM",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6664,7 +6616,7 @@
       {
         "portaEquipamento": "0/4/4",
         "direcao": "BAD",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6672,7 +6624,7 @@
       {
         "portaEquipamento": "0/4/5",
         "direcao": "HBH",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6680,7 +6632,7 @@
       {
         "portaEquipamento": "0/4/6",
         "direcao": "OMZ",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6688,7 +6640,7 @@
       {
         "portaEquipamento": "0/4/7",
         "direcao": "CCY",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6696,7 +6648,7 @@
       {
         "portaEquipamento": "0/4/8",
         "direcao": "ONA",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6704,7 +6656,7 @@
       {
         "portaEquipamento": "0/4/9",
         "direcao": "XBC",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6712,7 +6664,7 @@
       {
         "portaEquipamento": "0/5/0",
         "direcao": "DTN",
-        "dgo": "02 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "02 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 25,
         "rx": 26,
         "distancia": ""
@@ -6720,7 +6672,7 @@
       {
         "portaEquipamento": "0/6/0",
         "direcao": "DTN",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6732,7 +6684,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -6740,7 +6692,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "GSL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6748,7 +6700,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "GSL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -6798,7 +6750,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 1890.93
@@ -6806,7 +6758,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 4066
@@ -6818,7 +6770,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "AST",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 3500
@@ -6826,7 +6778,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "PBJPA_G1I06-IP4",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 13,
         "rx": 14,
         "distancia": 3172
@@ -6834,7 +6786,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "PBJPA_G1I06-IP4",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 15,
         "rx": 16,
         "distancia": 2686
@@ -6846,7 +6798,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "RGR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 3500
@@ -6854,7 +6806,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "PBJPA_G1I06-IP4",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 3134
@@ -6866,7 +6818,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 14610
@@ -6874,7 +6826,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "MLT",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": ""
@@ -6882,7 +6834,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "MLT",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": ""
@@ -6942,7 +6894,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "VAL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 2480
@@ -6966,7 +6918,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "PLR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 1704
@@ -6974,7 +6926,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "PLR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 2270
@@ -6986,7 +6938,7 @@
       {
         "portaEquipamento": "0/2/2",
         "direcao": "ONK",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 1704
@@ -6994,7 +6946,7 @@
       {
         "portaEquipamento": "0/2/3",
         "direcao": "ONK",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 2270
@@ -7006,7 +6958,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "DTJ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": 6415
@@ -7014,7 +6966,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "DTJ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 2070
@@ -7026,7 +6978,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 12611
@@ -7038,7 +6990,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": ""
@@ -7046,7 +6998,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": ""
@@ -7070,7 +7022,7 @@
       {
         "portaEquipamento": "",
         "direcao": "NIP",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -7236,7 +7188,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 6026
@@ -7248,7 +7200,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 3045
@@ -7260,7 +7212,7 @@
       {
         "portaEquipamento": "0/2/8",
         "direcao": "A07",
-        "dgo": "01 | GABINETE APM30 | FILA 01 | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 800
@@ -7268,7 +7220,7 @@
       {
         "portaEquipamento": "0/2/9",
         "direcao": "A07",
-        "dgo": "01 | GABINETE APM30 | FILA 01 | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 800
@@ -7280,7 +7232,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "DMA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 5081
@@ -7288,7 +7240,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "DMA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 13,
         "rx": 14,
         "distancia": 10.465
@@ -7300,7 +7252,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 7,
         "rx": 8,
         "distancia": 2900
@@ -7308,7 +7260,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 9702
@@ -7320,7 +7272,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "GSL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 13,
         "rx": 14,
         "distancia": 3468
@@ -7328,7 +7280,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "GSL",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": 3410
@@ -7340,7 +7292,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "BOA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 2758
@@ -7348,7 +7300,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "BOA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 2733
@@ -7360,7 +7312,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "BOA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 1935
@@ -7368,7 +7320,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "BOA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 3878
@@ -7380,7 +7332,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "MLT",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -7388,7 +7340,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "MLT",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 13,
         "rx": 14,
         "distancia": ""
@@ -7400,7 +7352,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "MLT",
-        "dgo": "GABINETE APM30",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -7408,7 +7360,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "MLT",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -7420,7 +7372,7 @@
       {
         "portaEquipamento": "0/2/16",
         "direcao": "CNJ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 5151
@@ -7432,7 +7384,7 @@
       {
         "portaEquipamento": "0/2/17",
         "direcao": "OME",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": 5151
@@ -7464,7 +7416,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "GBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 1936.86
@@ -7472,7 +7424,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "GBC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -7484,7 +7436,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "ONS",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": 2047
@@ -7492,18 +7444,10 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "POP",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/2/1",
-        "direcao": "ONS",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
-        "tx": 3,
-        "rx": 4,
-        "distancia": 2047
       }
     ]
   },
@@ -7512,7 +7456,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 2,
         "rx": 3,
         "distancia": ""
@@ -7520,7 +7464,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE BTS3012 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -7552,7 +7496,7 @@
       {
         "portaEquipamento": "",
         "direcao": "SRK",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -7560,7 +7504,7 @@
       {
         "portaEquipamento": "",
         "direcao": "ONQ",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -7592,7 +7536,7 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 5,
         "rx": 6,
         "distancia": 5251
@@ -7604,7 +7548,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "BOA",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -7616,7 +7560,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "ANO (M08)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 11,
         "rx": 12,
         "distancia": ""
@@ -7624,7 +7568,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "ANO (M08)",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 9,
         "rx": 10,
         "distancia": ""
@@ -7636,7 +7580,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "SRC",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 02",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -7644,7 +7588,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "SPP",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 02",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -7656,7 +7600,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": 8833
@@ -7664,7 +7608,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
         "tx": null,
         "rx": null,
         "distancia": ""
