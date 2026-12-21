@@ -47,7 +47,7 @@
       }
     ]
   },
-  "YEX": {
+  "YEX (SWITCH)": {
     "SW-PBJPA_EP07": [
       {
         "portaEquipamento": "1/4/1 (JPA_EPW02_22/9)",
@@ -3380,9 +3380,7 @@
         "tx": 7,
         "rx": 8,
         "distancia": 2779
-      }
-    ],
-    "I-BR-PB-JPA-TWR-HL5-01": [
+      },
       {
         "portaEquipamento": "0/2/1",
         "direcao": "JPA (CCC)",
