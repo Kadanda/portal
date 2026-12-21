@@ -1142,7 +1142,7 @@
       {
         "portaEquipamento": "0/3/1",
         "direcao": "BSM",
-        "dgo": "- | GABINETE OMIBRA | FILA A | BT 02",
+        "dgo": "GABINETE ARMÁRIO GPON | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": 9891
@@ -1228,7 +1228,7 @@
       {
         "portaEquipamento": "nt-a:xfp:1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 04",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 04",
         "tx": 19,
         "rx": 20,
         "distancia": ""
@@ -1236,7 +1236,7 @@
       {
         "portaEquipamento": "nt-b:xfp:1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 04",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 04",
         "tx": 15,
         "rx": 16,
         "distancia": 7877
@@ -1656,7 +1656,7 @@
       {
         "portaEquipamento": "9/0/1",
         "direcao": "JPA (CCC)",
-        "dgo": "03 | GABINETE OMIMBRA | FILA B | BT 01",
+        "dgo": "03 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 10,
         "distancia": 31740.03
@@ -1664,7 +1664,7 @@
       {
         "portaEquipamento": "8/0/1",
         "direcao": "XKB",
-        "dgo": "04 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "04 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": 14484.35
@@ -1672,7 +1672,7 @@
       {
         "portaEquipamento": "9/0/1",
         "direcao": "JPA (CCC)",
-        "dgo": "00 | GABINETE OMIMBRA | FILA B | BT 01",
+        "dgo": "00 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -1680,7 +1680,7 @@
       {
         "portaEquipamento": "9/1/2",
         "direcao": "UHU",
-        "dgo": "03 | GABINETE OMIMBRA | FILA B | BT 01",
+        "dgo": "03 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 10,
         "distancia": ""
@@ -1690,7 +1690,7 @@
       {
         "portaEquipamento": "0/4/8",
         "direcao": "RDC",
-        "dgo": "04 | GABINETE OMIMBRA | FILA B | BT 01",
+        "dgo": "04 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 13,
         "rx": 14,
         "distancia": ""
@@ -1698,7 +1698,7 @@
       {
         "portaEquipamento": "0/3/7",
         "direcao": "OMO",
-        "dgo": "04 | GABINETE OMIMBRA | FILA B | BT 01",
+        "dgo": "04 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 17,
         "rx": 18,
         "distancia": ""
@@ -1706,7 +1706,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "TMB",
-        "dgo": "- | GABINETE OMIMBRA | FILA 1B | BT 01",
+        "dgo": "GABINETE OMIBRA | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": 1811
@@ -1714,7 +1714,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "YEX",
-        "dgo": "05 | GABINETE OMIMBRA | FILA B | BT 01",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 19,
         "rx": 20,
         "distancia": 3539
@@ -1722,7 +1722,7 @@
       {
         "portaEquipamento": "0/4/4",
         "direcao": "OMX",
-        "dgo": "05 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 29,
         "rx": 30,
         "distancia": ""
@@ -1730,7 +1730,7 @@
       {
         "portaEquipamento": "0/3/4",
         "direcao": "OMX",
-        "dgo": "04 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "04 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 27,
         "rx": 28,
         "distancia": 1500
@@ -1738,7 +1738,7 @@
       {
         "portaEquipamento": "0/3/6",
         "direcao": "OMQ",
-        "dgo": "04 | GABINETE OMIMBRA | FILA B | BT 01",
+        "dgo": "04 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 25,
         "rx": 26,
         "distancia": 4798.13
@@ -1746,7 +1746,7 @@
       {
         "portaEquipamento": "0/3/8",
         "direcao": "JJL",
-        "dgo": "05 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 6,
         "distancia": 1.925
@@ -1754,7 +1754,7 @@
       {
         "portaEquipamento": "0/4/2",
         "direcao": "JJL",
-        "dgo": "05 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 35,
         "rx": 36,
         "distancia": 1740
@@ -1762,7 +1762,7 @@
       {
         "portaEquipamento": "0/4/6",
         "direcao": "OMQ",
-        "dgo": "05 | GABINETE OMIMBRA | FILA B | BT 01",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 25,
         "rx": 26,
         "distancia": ""
@@ -1770,7 +1770,7 @@
       {
         "portaEquipamento": "0/3/5",
         "direcao": "JLS",
-        "dgo": "03 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "03 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 15,
         "rx": 16,
         "distancia": 2770
@@ -1778,7 +1778,7 @@
       {
         "portaEquipamento": "0/4/5",
         "direcao": "JLS",
-        "dgo": "03 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "03 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 17,
         "rx": 18,
         "distancia": 3400
@@ -1786,7 +1786,7 @@
       {
         "portaEquipamento": "0/3/1",
         "direcao": "YEX",
-        "dgo": "05 | GABINETE OMIMBRA | FILA B | BT 01",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 21,
         "rx": 22,
         "distancia": 2240
@@ -1794,7 +1794,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "YEX",
-        "dgo": "04 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "04 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": 35000
@@ -1802,7 +1802,7 @@
       {
         "portaEquipamento": "",
         "direcao": "MIM",
-        "dgo": "GABINETE OMIMBRA",
+        "dgo": "GABINETE OMIBRA | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -1810,7 +1810,7 @@
       {
         "portaEquipamento": "",
         "direcao": "MIM",
-        "dgo": "GABINETE OMIMBRA",
+        "dgo": "GABINETE OMIBRA | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -1818,7 +1818,7 @@
       {
         "portaEquipamento": "",
         "direcao": "TMB",
-        "dgo": "GABINETE OMIMBRA",
+        "dgo": "GABINETE OMIBRA | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -1902,7 +1902,7 @@
       {
         "portaEquipamento": "0/8/0",
         "direcao": "YEX",
-        "dgo": "1 | GABINETE GPON | FILA A | BT 01",
+        "dgo": "1 | GABINETE ARMÁRIO GPON | FILA A | BT 01",
         "tx": 9,
         "rx": 10,
         "distancia": 16700
@@ -1910,7 +1910,7 @@
       {
         "portaEquipamento": "0/7/2",
         "direcao": "YEX",
-        "dgo": "1 | GABINETE GPON | FILA A | BT 01",
+        "dgo": "1 | GABINETE ARMÁRIO GPON | FILA A | BT 01",
         "tx": 11,
         "rx": 12,
         "distancia": 17071.94
@@ -1918,7 +1918,7 @@
       {
         "portaEquipamento": "0/5/5",
         "direcao": "CLU",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 02",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 02",
         "tx": 29,
         "rx": 30,
         "distancia": 4632.26
@@ -1926,7 +1926,7 @@
       {
         "portaEquipamento": "0/5/6",
         "direcao": "CLU",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 02",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 02",
         "tx": 33,
         "rx": 34,
         "distancia": 4644
@@ -1934,7 +1934,7 @@
       {
         "portaEquipamento": "0/6/6",
         "direcao": "CLU",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 02",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 02",
         "tx": 35,
         "rx": 36,
         "distancia": 4644
@@ -1942,7 +1942,7 @@
       {
         "portaEquipamento": "0/7/1",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 01",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 01",
         "tx": 13,
         "rx": 14,
         "distancia": 14744.64
@@ -1950,7 +1950,7 @@
       {
         "portaEquipamento": "0/8/1",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 01",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 01",
         "tx": 17,
         "rx": 18,
         "distancia": 14350
@@ -1958,7 +1958,7 @@
       {
         "portaEquipamento": "0/8/2",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 01",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 01",
         "tx": 19,
         "rx": 20,
         "distancia": 14452.91
@@ -1966,7 +1966,7 @@
       {
         "portaEquipamento": "0/7/0",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA 1A | BT 02",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA 1A | BT 02",
         "tx": 15,
         "rx": 16,
         "distancia": 14800
@@ -1974,7 +1974,7 @@
       {
         "portaEquipamento": "0/8/6",
         "direcao": "BES",
-        "dgo": "01 | GABINETE GPON | FILA ÚNICA | BT 02",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA ÚNICA | BT 02",
         "tx": 23,
         "rx": 24,
         "distancia": 4067
@@ -1982,7 +1982,7 @@
       {
         "portaEquipamento": "0/8/0",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 02",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 02",
         "tx": 9,
         "rx": 10,
         "distancia": 16700
@@ -1990,7 +1990,7 @@
       {
         "portaEquipamento": "0/7/6",
         "direcao": "BES",
-        "dgo": "01 | GABINETE GPON | FILA ÚNICA | BT 02",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA ÚNICA | BT 02",
         "tx": 21,
         "rx": 22,
         "distancia": 4600
@@ -1998,7 +1998,7 @@
       {
         "portaEquipamento": "0/5/7",
         "direcao": "XKB",
-        "dgo": "02 | GABINETE GPON | FILA A | BT 01",
+        "dgo": "02 | GABINETE ARMÁRIO GPON | FILA A | BT 01",
         "tx": 11,
         "rx": 12,
         "distancia": 9891
@@ -2006,7 +2006,7 @@
       {
         "portaEquipamento": "0/6/7",
         "direcao": "XKB",
-        "dgo": "02 | GABINETE GPON | FILA A | BT 01",
+        "dgo": "02 | GABINETE ARMÁRIO GPON | FILA A | BT 01",
         "tx": 13,
         "rx": 14,
         "distancia": ""
@@ -2016,7 +2016,7 @@
       {
         "portaEquipamento": "nt-a:xfp:1",
         "direcao": "YEX",
-        "dgo": "1 | GABINETE GPON | FILA A | BT 01",
+        "dgo": "1 | GABINETE ARMÁRIO GPON | FILA A | BT 01",
         "tx": 5,
         "rx": 6,
         "distancia": 16700
@@ -2024,7 +2024,7 @@
       {
         "portaEquipamento": "nt-a:xfp:1",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 01",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 01",
         "tx": 7,
         "rx": 8,
         "distancia": 17248.79
@@ -2034,7 +2034,7 @@
       {
         "portaEquipamento": "0/9/0",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA 1A | BT 1",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA 1A | BT 1",
         "tx": 1,
         "rx": 2,
         "distancia": 17248.79
@@ -2042,7 +2042,7 @@
       {
         "portaEquipamento": "0/9/1",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA 1A | BT 1",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA 1A | BT 1",
         "tx": 3,
         "rx": 4,
         "distancia": 14699.99
@@ -2070,7 +2070,7 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "ECL",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 02",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 02",
         "tx": 25,
         "rx": 26,
         "distancia": 4728
@@ -2078,7 +2078,7 @@
       {
         "portaEquipamento": "0/4/2",
         "direcao": "ECL",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 02",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 02",
         "tx": 27,
         "rx": 28,
         "distancia": ""
@@ -2086,7 +2086,7 @@
       {
         "portaEquipamento": "0/3/3",
         "direcao": "LJA",
-        "dgo": "02 | GABINETE GPON | FILA ÚNICA | BT 02",
+        "dgo": "02 | GABINETE ARMÁRIO GPON | FILA ÚNICA | BT 02",
         "tx": 1,
         "rx": 2,
         "distancia": 6783.48
@@ -2094,7 +2094,7 @@
       {
         "portaEquipamento": "0/4/3",
         "direcao": "LJA",
-        "dgo": "02 | GABINETE GPON | FILA ÚNICA | BT 02",
+        "dgo": "02 | GABINETE ARMÁRIO GPON | FILA ÚNICA | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -2102,7 +2102,7 @@
       {
         "portaEquipamento": "0/4/4",
         "direcao": "AND",
-        "dgo": "02 | GABINETE GPON | FILA A | BT 02",
+        "dgo": "02 | GABINETE ARMÁRIO GPON | FILA A | BT 02",
         "tx": 19,
         "rx": 20,
         "distancia": 1964
@@ -2110,7 +2110,7 @@
       {
         "portaEquipamento": "0/3/1",
         "direcao": "AND",
-        "dgo": "02 | GABINETE GPON | FILA A | BT 02",
+        "dgo": "02 | GABINETE ARMÁRIO GPON | FILA A | BT 02",
         "tx": 17,
         "rx": 18,
         "distancia": 3299
@@ -2132,7 +2132,7 @@
       {
         "portaEquipamento": "nt-a:xfp:1",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 03",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 03",
         "tx": 13,
         "rx": 14,
         "distancia": 4632.26
@@ -2140,7 +2140,7 @@
       {
         "portaEquipamento": "nt-axfp:2",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 03",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 03",
         "tx": 9,
         "rx": 10,
         "distancia": 4644
@@ -2150,7 +2150,7 @@
       {
         "portaEquipamento": "nt-a:xfp:1",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 03",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 03",
         "tx": 15,
         "rx": 16,
         "distancia": 4636.73
@@ -2158,7 +2158,7 @@
       {
         "portaEquipamento": "nt-a:xfp:2",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 03",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 03",
         "tx": 11,
         "rx": 12,
         "distancia": 4644
@@ -2196,7 +2196,7 @@
       {
         "portaEquipamento": "0/0/0/0",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA ÚNICA | BT 03",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA ÚNICA | BT 03",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -2204,7 +2204,7 @@
       {
         "portaEquipamento": "0/1/0/2",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA ÚNICA | BT 03",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA ÚNICA | BT 03",
         "tx": 5,
         "rx": 6,
         "distancia": 13397
@@ -2342,7 +2342,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "XTL",
-        "dgo": "01 | GABINETE OMIMBRA | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -2814,7 +2814,7 @@
       {
         "portaEquipamento": "9/1/2",
         "direcao": "DUS",
-        "dgo": "05 | GABINETE OMIMBRA | FILA A | BT A2",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -2822,7 +2822,7 @@
       {
         "portaEquipamento": "6/0/0",
         "direcao": "DUS",
-        "dgo": "02 | GABINETE OMIMBRA | FILA A | BT A2",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 7,
         "rx": 8,
         "distancia": 26709.2
@@ -2838,7 +2838,7 @@
       {
         "portaEquipamento": "9/1/1",
         "direcao": "JPA_01I01",
-        "dgo": "05 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
         "distancia": 10955.77
@@ -2858,7 +2858,7 @@
       {
         "portaEquipamento": "0/3/6",
         "direcao": "OLJ",
-        "dgo": "06 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "06 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 21,
         "rx": 22,
         "distancia": 11570
@@ -2898,7 +2898,7 @@
       {
         "portaEquipamento": "0/3/3",
         "direcao": "SYT",
-        "dgo": "05 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": 13740
@@ -2906,7 +2906,7 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "SRY",
-        "dgo": "05 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 9,
         "rx": 10,
         "distancia": ""
@@ -2938,7 +2938,7 @@
       {
         "portaEquipamento": "0/3/1",
         "direcao": "SES",
-        "dgo": "06 | GABINETE OMIMBRA | FILA A | BT A2",
+        "dgo": "06 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 7,
         "rx": 8,
         "distancia": 14610
@@ -2954,7 +2954,7 @@
       {
         "portaEquipamento": "0/6/3",
         "direcao": "MLT",
-        "dgo": "02 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 9,
         "rx": 10,
         "distancia": 28500
@@ -2990,7 +2990,7 @@
       {
         "portaEquipamento": "0/2/5",
         "direcao": "MLT",
-        "dgo": "06 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "06 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -2998,7 +2998,7 @@
       {
         "portaEquipamento": "0/1/5",
         "direcao": "MLT",
-        "dgo": "08 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "08 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 21,
         "rx": 22,
         "distancia": ""
@@ -3464,7 +3464,7 @@
       {
         "portaEquipamento": "0/2/0/0",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON_2 | FILA A | BT 02",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 02",
         "tx": 9,
         "rx": 10,
         "distancia": 7169
@@ -3472,7 +3472,7 @@
       {
         "portaEquipamento": "0/3/0/0",
         "direcao": "YEX",
-        "dgo": "GABINETE GPON_2 | FILA A",
+        "dgo": "GABINETE ARMÁRIO GPON | FILA A",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3480,7 +3480,7 @@
       {
         "portaEquipamento": "0/2/0/2",
         "direcao": "YEX",
-        "dgo": "GABINETE GPON_2",
+        "dgo": "GABINETE ARMÁRIO GPON",
         "tx": null,
         "rx": null,
         "distancia": 14535
@@ -3522,7 +3522,7 @@
       {
         "portaEquipamento": "NT-A:XFP:1",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 04",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 04",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -3824,7 +3824,7 @@
       {
         "portaEquipamento": "nt-a:xfp:3",
         "direcao": "LTI",
-        "dgo": "01 | GABINETE GPON | FILA 01 | BT 01",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA 01 | BT 01",
         "tx": 5,
         "rx": 6,
         "distancia": 1300
@@ -3890,7 +3890,7 @@
       {
         "portaEquipamento": "nt-a:xfp:1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 04",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 04",
         "tx": 21,
         "rx": 22,
         "distancia": 13771
@@ -3898,7 +3898,7 @@
       {
         "portaEquipamento": "nt-b:xfp:1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 04",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 04",
         "tx": 17,
         "rx": 18,
         "distancia": ""
@@ -4658,7 +4658,7 @@
       {
         "portaEquipamento": "0/9/0",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE ARMARIO GPON | FILA F | BT 01",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA F | BT 01",
         "tx": 11,
         "rx": 12,
         "distancia": ""
@@ -4670,7 +4670,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "JPA (CCC)",
-        "dgo": "02 | GABINETE OMIMBRA | FILA 1A | BT 04",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": 29433.15
@@ -4678,7 +4678,7 @@
       {
         "portaEquipamento": "0/2/16",
         "direcao": "OMF",
-        "dgo": "02 | GABINETE OMIMBRA | FILA A | BT 04",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
         "distancia": 6600
@@ -6070,7 +6070,7 @@
       {
         "portaEquipamento": "nt-a:xfp:1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 04",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 04",
         "tx": 23,
         "rx": 24,
         "distancia": ""
@@ -6078,7 +6078,7 @@
       {
         "portaEquipamento": "nt-b:xfp:1",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE GPON | FILA A | BT 04",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 04",
         "tx": 13,
         "rx": 14,
         "distancia": ""
@@ -6688,7 +6688,7 @@
       {
         "portaEquipamento": "nt-b:xfp:1",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE GPON | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA ÚNICA | BT 01",
         "tx": 7,
         "rx": 8,
         "distancia": 13933
@@ -6696,7 +6696,7 @@
       {
         "portaEquipamento": "nt-a:xfp:1",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE GPON | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA ÚNICA | BT 01",
         "tx": 1,
         "rx": 2,
         "distancia": 3258
@@ -6706,7 +6706,7 @@
       {
         "portaEquipamento": "nt-a:xfp:1",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE GPON | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA ÚNICA | BT 01",
         "tx": 3,
         "rx": 4,
         "distancia": 3258
@@ -6714,7 +6714,7 @@
       {
         "portaEquipamento": "nt-b:xfp:1",
         "direcao": "MOR",
-        "dgo": "01 | GABINETE GPON | FILA ÚNICA | BT 01",
+        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA ÚNICA | BT 01",
         "tx": 5,
         "rx": 6,
         "distancia": 13933
