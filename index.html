@@ -1,24 +1,1436 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1220"><title>Portal de Atividades</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>Portal de Atividades</title>
+
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--sidebar:#101b2e;--card:#142137;--hover:#1a2b45;--text:#edf4ff;--muted:#91a2ba;--line:#293b55;--primary:#4388ff;--soft:#18345a;--shadow:0 12px 35px #0003;--header:70px} :root[data-theme=light]{color-scheme:light;--bg:#f2f5fa;--sidebar:#fff;--card:#fff;--hover:#f2f6fc;--text:#17243a;--muted:#718096;--line:#e0e7f0;--primary:#2563eb;--soft:#eaf2ff;--shadow:0 10px 30px #192d4b12}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text)}body{min-height:100vh;overflow-x:hidden}button{font:inherit;cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:260px;flex-shrink:0;background:var(--sidebar);border-right:1px solid var(--line);padding:23px 16px;display:flex;flex-direction:column;z-index:100}.brand{display:flex;align-items:center;gap:12px;padding:3px 9px 25px;border-bottom:1px solid var(--line)}.brand-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;color:white;font-weight:900;background:linear-gradient(135deg,#438cff,#174db7);box-shadow:0 7px 18px #2563eb35}.brand-name{font-size:15px;font-weight:900;letter-spacing:.3px}.brand-subtitle{font-size:9px;color:var(--muted);margin-top:4px;letter-spacing:.5px}.nav-label{font-size:10px;font-weight:850;letter-spacing:1.2px;color:var(--muted);padding:25px 10px 11px}.nav{display:flex;flex-direction:column;gap:7px}.nav-item{width:100%;min-height:49px;display:flex;align-items:center;gap:12px;border:1px solid transparent;border-radius:12px;padding:12px 13px;background:transparent;color:var(--muted);text-align:left;font-size:13px;font-weight:750;transition:.2s}.nav-item:hover{background:var(--hover);color:var(--text)}.nav-item.active{background:var(--soft);color:var(--primary);border-color:#3478f62e}.nav-icon{width:23px;text-align:center;font-size:19px;flex-shrink:0}.sidebar-bottom{margin-top:auto;padding:18px 9px 0;border-top:1px solid var(--line)}.system-status{display:flex;flex-direction:column;gap:15px}.status-item{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;line-height:1.4}.status-indicator{width:9px;height:9px;flex-shrink:0;border-radius:50%;background:#94a3b8}.online{background:#22c55e;box-shadow:0 0 9px #22c55e70}.offline{background:#ef4444;box-shadow:0 0 9px #ef444470}.loading{background:#eab308;box-shadow:0 0 9px #eab30870}.status-label{display:block;font-weight:750;color:var(--text)}.status-detail{display:block;margin-top:2px;color:var(--muted);font-size:10px}.version{margin-top:17px;color:var(--muted);font-size:10px}.main{flex:1;min-width:0;display:flex;flex-direction:column}.topbar{position:sticky;top:0;z-index:40;min-height:var(--header);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 28px;background:var(--sidebar);border-bottom:1px solid var(--line)}.topbar-left{display:flex;align-items:center;gap:13px;min-width:0}.page-heading{min-width:0}.page-heading h1{font-size:17px;margin:0;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.page-heading p{font-size:11px;color:var(--muted);margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.theme-button,.menu-button{display:grid;place-items:center;width:43px;height:43px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--text);font-size:19px}.menu-button{display:none}.content{width:100%;max-width:1500px;margin:0 auto;padding:27px 30px}.welcome{position:relative;overflow:hidden;padding:30px;border-radius:20px;color:white;background:linear-gradient(115deg,#142d53,#1e4b83 65%,#2563eb);box-shadow:var(--shadow);margin-bottom:27px}.welcome:after{content:"◈";position:absolute;right:35px;top:-45px;font-size:190px;opacity:.07}.welcome-label{font-size:10px;font-weight:900;letter-spacing:1.5px;color:#b9d6ff;margin-bottom:11px}.welcome h2{position:relative;margin:0;font-size:26px;font-weight:900;line-height:1.25}.welcome p{position:relative;margin:10px 0 0;color:#d0e0f7;font-size:13px;line-height:1.7;max-width:650px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:27px 0 15px}.section-heading h2{margin:0;font-size:15px;font-weight:900}.section-heading span{color:var(--muted);font-size:11px}.modules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.module-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;min-height:195px;padding:21px;border:1px solid var(--line);border-radius:17px;background:var(--card);box-shadow:var(--shadow);text-align:left;color:var(--text);transition:.2s}.module-card:hover{transform:translateY(-3px);border-color:var(--primary);background:var(--hover)}.module-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:14px;background:var(--soft);color:var(--primary);font-size:23px;margin-bottom:17px}.module-card h3{margin:0;font-size:15px;font-weight:900}.module-card p{margin:9px 0 25px;color:var(--muted);font-size:11px;line-height:1.7}.module-arrow{position:absolute;right:19px;bottom:17px;color:var(--primary);font-size:19px;font-weight:900}.quick-info{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:22px}.info-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:19px}.info-title{font-size:12px;font-weight:900;margin-bottom:8px}.info-text{color:var(--muted);font-size:11px;line-height:1.7}.module-view{display:none;flex:1;min-height:0;width:100%}.module-view.active{display:flex;flex-direction:column}.module-frame{display:block;width:100%;height:calc(100vh - var(--header));height:calc(100dvh - var(--header));min-height:500px;border:0;background:var(--bg)}.dashboard-view.hidden{display:none}.footer{padding:17px 25px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;text-align:center;letter-spacing:.3px}.sidebar-overlay{display:none}
-@media(max-width:1100px){.sidebar{width:235px}.content{padding:24px}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){:root{--header:65px}.sidebar{position:fixed;top:0;bottom:0;left:0;width:min(300px,85vw);height:100dvh;padding:20px 15px;transform:translateX(-105%);transition:transform .25s;box-shadow:var(--shadow);z-index:120}.sidebar.open{transform:translateX(0)}.sidebar-overlay{display:block;position:fixed;inset:0;z-index:110;background:#0007;opacity:0;visibility:hidden;transition:.25s}.sidebar-overlay.show{opacity:1;visibility:visible}.menu-button{display:grid}.topbar{padding:9px 13px;gap:8px}.topbar-left{gap:10px}.page-heading h1{font-size:15px}.page-heading p{font-size:10px}.theme-button,.menu-button{width:42px;height:42px}.content{padding:17px 14px 22px}.welcome{padding:23px 20px;border-radius:17px;margin-bottom:23px}.welcome:after{right:5px;top:-20px;font-size:125px}.welcome h2{font-size:22px;max-width:300px}.welcome p{font-size:12px}.section-heading{margin:23px 2px 13px}.modules{grid-template-columns:1fr;gap:12px}.module-card{min-height:unset;padding:17px 45px 17px 17px;border-radius:15px;display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto auto;column-gap:14px;align-items:center}.module-icon{grid-column:1;grid-row:1/3;width:47px;height:47px;margin:0}.module-card h3{grid-column:2;grid-row:1;font-size:14px;align-self:end}.module-card p{grid-column:2;grid-row:2;margin:5px 0 0;font-size:11px;line-height:1.5;align-self:start}.module-arrow{right:15px;top:50%;bottom:auto;transform:translateY(-50%)}.quick-info{grid-template-columns:1fr;gap:11px;margin-top:17px}.module-frame{height:calc(100dvh - var(--header));min-height:450px}.footer{padding:15px 12px;font-size:9px;line-height:1.5}}@media(max-width:380px){.page-heading h1{font-size:13px}.page-heading p{font-size:9px}.topbar{padding-left:9px;padding-right:9px}.content{padding-left:11px;padding-right:11px}.welcome{padding:20px 17px}.welcome h2{font-size:20px}.module-card{padding:15px 40px 15px 15px;column-gap:11px}.module-card h3{font-size:13px}.module-card p{font-size:10px}}@media(min-width:761px){.sidebar{position:sticky;top:0;height:100vh;height:100dvh}}@media(hover:none){.module-card:hover{transform:none}.nav-item:hover{background:transparent}}
-</style></head><body>
-<div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-icon">ON</div><div><div class="brand-name">PORTAL DE ATIVIDADES</div><div class="brand-subtitle">PLATAFORMA INTEGRADA</div></div></div><div class="nav-label">MENU PRINCIPAL</div><nav class="nav">
-<button class="nav-item active" data-page="inicio" onclick="navigate('inicio')"><span class="nav-icon">⌂</span>Início</button><button class="nav-item" data-page="enlace" onclick="navigate('enlace')"><span class="nav-icon">⌁</span>Registro de Ocorrência</button><button class="nav-item" data-page="consulta" onclick="navigate('consulta')"><span class="nav-icon">⌕</span>Consulta de Informações</button><button class="nav-item" data-page="cadastro" onclick="navigate('cadastro')"><span class="nav-icon">＋</span>Cadastro de Informações</button><button class="nav-item" data-page="padronizacao" onclick="navigate('padronizacao')"><span class="nav-icon">⚙</span>Padronização</button></nav>
-<div class="sidebar-bottom"><div class="system-status"><div class="status-item"><span class="status-indicator loading" id="connectionDot"></span><div><span class="status-label" id="connectionStatus">Verificando conexão...</span><span class="status-detail">Conexão com a internet</span></div></div><div class="status-item"><span class="status-indicator loading" id="inventoryDot"></span><div><span class="status-label" id="inventoryStatus">Verificando inventário...</span><span class="status-detail" id="inventoryDetail">Aguardando carregamento</span></div></div></div><div class="version">PORTAL DE ATIVIDADES · v2.0</div></div></aside><div class="sidebar-overlay" id="sidebarOverlay" onclick="fecharMenu()"></div>
-<main class="main"><header class="topbar"><div class="topbar-left"><button class="menu-button" id="menuButton" type="button" onclick="toggleMenu()" aria-label="Abrir menu" aria-expanded="false">☰</button><div class="page-heading"><h1 id="pageTitle">Visão geral</h1><p id="pageSubtitle">Central de Operações</p></div></div><div class="top-actions"><button class="theme-button" id="themeToggle" type="button" title="Alternar tema" aria-label="Alternar tema">☀️</button></div></header>
-<section class="dashboard-view" id="dashboardView"><div class="content"><div class="welcome"><div class="welcome-label">OPTICAL NETWORK · CENTRAL DE OPERAÇÕES</div><h2>Bem-vindo ao Portal de Atividades</h2><p>Acesse os módulos de registro, consulta, cadastro e padronização do inventário da rede óptica em um único ambiente integrado.</p></div><div class="section-heading"><h2>Módulos do sistema</h2><span>Selecione para acessar</span></div><div class="modules">
-<button class="module-card" onclick="navigate('enlace')"><div class="module-icon">⌁</div><h3>Cadastro de Ocorrência</h3><p>Registre ocorrências, informações das pontas A e B, potência óptica, distância e dados técnicos do enlace.</p><span class="module-arrow">→</span></button><button class="module-card" onclick="navigate('consulta')"><div class="module-icon">⌕</div><h3>Consulta de Enlaces</h3><p>Consulte sites, equipamentos, portas, preenchimento dos registros e situação do inventário óptico.</p><span class="module-arrow">→</span></button><button class="module-card" onclick="navigate('cadastro')"><div class="module-icon">＋</div><h3>Cadastro de Informações</h3><p>Cadastre novos registros ou edite informações existentes diretamente no inventário.</p><span class="module-arrow">→</span></button><button class="module-card" onclick="navigate('padronizacao')"><div class="module-icon">⚙</div><h3>Padronização do Inventário</h3><p>Identifique variações e padronize descrições de DGO e informações do inventário óptico.</p><span class="module-arrow">→</span></button></div><div class="section-heading"><h2>Ambiente integrado</h2></div><div class="quick-info"><div class="info-card"><div class="info-title">Inventário centralizado</div><div class="info-text">Os módulos utilizam o inventário JSON hospedado no GitHub e os serviços de atualização disponibilizados pelo Worker.</div></div><div class="info-card"><div class="info-title">Acesso unificado</div><div class="info-text">Navegue entre os módulos sem precisar abrir várias abas. O tema visual é controlado por este portal.</div></div></div></div><footer class="footer">OPTICAL NETWORK · SISTEMA DE GERENCIAMENTO DE REDE ÓPTICA</footer></section>
-<section class="module-view" id="enlaceView"><iframe class="module-frame" id="enlaceFrame" title="Cadastro de ocorrência" data-src="https://kadanda.github.io/portal/enlace.html"></iframe></section><section class="module-view" id="consultaView"><iframe class="module-frame" id="consultaFrame" title="Consulta de enlaces" data-src="https://kadanda.github.io/portal/consulta.html"></iframe></section><section class="module-view" id="cadastroView"><iframe class="module-frame" id="cadastroFrame" title="Cadastro de informações" data-src="https://kadanda.github.io/portal/cadastro.html"></iframe></section><section class="module-view" id="padronizacaoView"><iframe class="module-frame" id="padronizacaoFrame" title="Padronização do inventário" data-src="https://kadanda.github.io/portal/padronizacao.html"></iframe></section></main></div>
+:root{
+  color-scheme:dark;
+  --bg:#0b1220;
+  --sidebar:#101b2e;
+  --card:#142137;
+  --hover:#1a2b45;
+  --text:#edf4ff;
+  --muted:#91a2ba;
+  --line:#293b55;
+  --primary:#4388ff;
+  --soft:#18345a;
+  --shadow:0 12px 35px #0003;
+  --header:70px
+}
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#f2f5fa;
+  --sidebar:#fff;
+  --card:#fff;
+  --hover:#f2f6fc;
+  --text:#17243a;
+  --muted:#718096;
+  --line:#e0e7f0;
+  --primary:#2563eb;
+  --soft:#eaf2ff;
+  --shadow:0 10px 30px #192d4b12
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent
+}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text)
+}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden
+}
+
+button{
+  font:inherit;
+  cursor:pointer
+}
+
+.app{
+  display:flex;
+  min-height:100vh
+}
+
+.sidebar{
+  width:260px;
+  flex-shrink:0;
+  background:var(--sidebar);
+  border-right:1px solid var(--line);
+  padding:23px 16px;
+  display:flex;
+  flex-direction:column;
+  z-index:100
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:3px 9px 25px;
+  border-bottom:1px solid var(--line)
+}
+
+.brand-icon{
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  color:white;
+  font-weight:900;
+  background:linear-gradient(135deg,#438cff,#174db7);
+  box-shadow:0 7px 18px #2563eb35
+}
+
+.brand-name{
+  font-size:15px;
+  font-weight:900;
+  letter-spacing:.3px
+}
+
+.brand-subtitle{
+  font-size:9px;
+  color:var(--muted);
+  margin-top:4px;
+  letter-spacing:.5px
+}
+
+.nav-label{
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:1.2px;
+  color:var(--muted);
+  padding:25px 10px 11px
+}
+
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:7px
+}
+
+.nav-item{
+  width:100%;
+  min-height:49px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border:1px solid transparent;
+  border-radius:12px;
+  padding:12px 13px;
+  background:transparent;
+  color:var(--muted);
+  text-align:left;
+  font-size:13px;
+  font-weight:750;
+  transition:.2s
+}
+
+.nav-item:hover{
+  background:var(--hover);
+  color:var(--text)
+}
+
+.nav-item.active{
+  background:var(--soft);
+  color:var(--primary);
+  border-color:#3478f62e
+}
+
+.nav-icon{
+  width:23px;
+  text-align:center;
+  font-size:19px;
+  flex-shrink:0
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+  padding:18px 9px 0;
+  border-top:1px solid var(--line)
+}
+
+.system-status{
+  display:flex;
+  flex-direction:column;
+  gap:15px
+}
+
+.status-item{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.4
+}
+
+.status-indicator{
+  width:9px;
+  height:9px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#94a3b8
+}
+
+.online{
+  background:#22c55e;
+  box-shadow:0 0 9px #22c55e70
+}
+
+.offline{
+  background:#ef4444;
+  box-shadow:0 0 9px #ef444470
+}
+
+.loading{
+  background:#eab308;
+  box-shadow:0 0 9px #eab30870
+}
+
+.status-label{
+  display:block;
+  font-weight:750;
+  color:var(--text)
+}
+
+.status-detail{
+  display:block;
+  margin-top:2px;
+  color:var(--muted);
+  font-size:10px
+}
+
+.version{
+  margin-top:17px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8
+}
+
+.version a{
+  color:var(--primary);
+  text-decoration:none;
+  font-weight:750
+}
+
+.version a:hover{
+  text-decoration:underline
+}
+
+.main{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column
+}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:40;
+  min-height:var(--header);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 28px;
+  background:var(--sidebar);
+  border-bottom:1px solid var(--line)
+}
+
+.topbar-left{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-width:0
+}
+
+.page-heading{
+  min-width:0
+}
+
+.page-heading h1{
+  font-size:17px;
+  margin:0;
+  font-weight:900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+
+.page-heading p{
+  font-size:11px;
+  color:var(--muted);
+  margin:4px 0 0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis
+}
+
+.theme-button,.menu-button{
+  display:grid;
+  place-items:center;
+  width:43px;
+  height:43px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:var(--card);
+  color:var(--text);
+  font-size:19px
+}
+
+.menu-button{
+  display:none
+}
+
+.content{
+  width:100%;
+  max-width:1500px;
+  margin:0 auto;
+  padding:27px 30px
+}
+
+.welcome{
+  position:relative;
+  overflow:hidden;
+  padding:30px;
+  border-radius:20px;
+  color:white;
+  background:linear-gradient(115deg,#142d53,#1e4b83 65%,#2563eb);
+  box-shadow:var(--shadow);
+  margin-bottom:22px
+}
+
+.welcome:after{
+  content:"◈";
+  position:absolute;
+  right:35px;
+  top:-45px;
+  font-size:190px;
+  opacity:.07
+}
+
+.welcome-label{
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:1.5px;
+  color:#b9d6ff;
+  margin-bottom:11px
+}
+
+.welcome h2{
+  position:relative;
+  margin:0;
+  font-size:26px;
+  font-weight:900;
+  line-height:1.25
+}
+
+.welcome p{
+  position:relative;
+  margin:10px 0 0;
+  color:#d0e0f7;
+  font-size:13px;
+  line-height:1.7;
+  max-width:650px
+}
+
+/* ALERTA DE PUBLICAÇÃO DO GITHUB */
+
+.deploy-alert{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:fit-content;
+  max-width:100%;
+  margin:0 0 25px;
+  padding:11px 15px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--card);
+  color:var(--muted);
+  font-size:12px;
+  font-weight:750;
+  transition:.25s
+}
+
+.deploy-dot{
+  width:9px;
+  height:9px;
+  flex-shrink:0;
+  border-radius:50%;
+  background:#eab308;
+  box-shadow:0 0 8px #eab30870
+}
+
+.deploy-alert.success{
+  color:#16a34a;
+  border-color:#22c55e55;
+  background:#22c55e12
+}
+
+.deploy-alert.success .deploy-dot{
+  background:#22c55e;
+  box-shadow:0 0 9px #22c55e90
+}
+
+.deploy-alert.error{
+  color:#ef4444;
+  border-color:#ef444455;
+  background:#ef444412
+}
+
+.deploy-alert.error .deploy-dot{
+  background:#ef4444;
+  box-shadow:0 0 9px #ef444490
+}
+
+.deploy-alert.loading{
+  color:#ca8a04;
+  border-color:#eab30855;
+  background:#eab30812
+}
+
+.deploy-alert.loading .deploy-dot{
+  background:#eab308;
+  box-shadow:0 0 9px #eab30890
+}
+
+.deploy-link{
+  margin-left:5px;
+  color:inherit;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  white-space:nowrap
+}
+
+.section-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:27px 0 15px
+}
+
+.section-heading h2{
+  margin:0;
+  font-size:15px;
+  font-weight:900
+}
+
+.section-heading span{
+  color:var(--muted);
+  font-size:11px
+}
+
+.modules{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px
+}
+
+.module-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  width:100%;
+  min-height:195px;
+  padding:21px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:var(--card);
+  box-shadow:var(--shadow);
+  text-align:left;
+  color:var(--text);
+  transition:.2s
+}
+
+.module-card:hover{
+  transform:translateY(-3px);
+  border-color:var(--primary);
+  background:var(--hover)
+}
+
+.module-icon{
+  width:47px;
+  height:47px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  background:var(--soft);
+  color:var(--primary);
+  font-size:23px;
+  margin-bottom:17px
+}
+
+.module-card h3{
+  margin:0;
+  font-size:15px;
+  font-weight:900
+}
+
+.module-card p{
+  margin:9px 0 25px;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7
+}
+
+.module-arrow{
+  position:absolute;
+  right:19px;
+  bottom:17px;
+  color:var(--primary);
+  font-size:19px;
+  font-weight:900
+}
+
+.quick-info{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+  margin-top:22px
+}
+
+.info-card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:19px
+}
+
+.info-title{
+  font-size:12px;
+  font-weight:900;
+  margin-bottom:8px
+}
+
+.info-text{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7
+}
+
+.module-view{
+  display:none;
+  flex:1;
+  min-height:0;
+  width:100%
+}
+
+.module-view.active{
+  display:flex;
+  flex-direction:column
+}
+
+.module-frame{
+  display:block;
+  width:100%;
+  height:calc(100vh - var(--header));
+  height:calc(100dvh - var(--header));
+  min-height:500px;
+  border:0;
+  background:var(--bg)
+}
+
+.dashboard-view.hidden{
+  display:none
+}
+
+.footer{
+  padding:17px 25px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:10px;
+  text-align:center;
+  letter-spacing:.3px
+}
+
+.sidebar-overlay{
+  display:none
+}
+
+@media(max-width:1100px){
+  .sidebar{width:235px}
+  .content{padding:24px}
+  .modules{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:760px){
+  :root{--header:65px}
+
+  .sidebar{
+    position:fixed;
+    top:0;
+    bottom:0;
+    left:0;
+    width:min(300px,85vw);
+    height:100dvh;
+    padding:20px 15px;
+    transform:translateX(-105%);
+    transition:transform .25s;
+    box-shadow:var(--shadow);
+    z-index:120
+  }
+
+  .sidebar.open{transform:translateX(0)}
+
+  .sidebar-overlay{
+    display:block;
+    position:fixed;
+    inset:0;
+    z-index:110;
+    background:#0007;
+    opacity:0;
+    visibility:hidden;
+    transition:.25s
+  }
+
+  .sidebar-overlay.show{
+    opacity:1;
+    visibility:visible
+  }
+
+  .menu-button{display:grid}
+
+  .topbar{
+    padding:9px 13px;
+    gap:8px
+  }
+
+  .topbar-left{gap:10px}
+  .page-heading h1{font-size:15px}
+  .page-heading p{font-size:10px}
+
+  .theme-button,.menu-button{
+    width:42px;
+    height:42px
+  }
+
+  .content{padding:17px 14px 22px}
+
+  .welcome{
+    padding:23px 20px;
+    border-radius:17px;
+    margin-bottom:17px
+  }
+
+  .welcome:after{
+    right:5px;
+    top:-20px;
+    font-size:125px
+  }
+
+  .welcome h2{
+    font-size:22px;
+    max-width:300px
+  }
+
+  .welcome p{font-size:12px}
+
+  .deploy-alert{
+    width:100%;
+    padding:11px 12px;
+    font-size:11px;
+    margin-bottom:22px
+  }
+
+  .section-heading{margin:23px 2px 13px}
+
+  .modules{
+    grid-template-columns:1fr;
+    gap:12px
+  }
+
+  .module-card{
+    min-height:unset;
+    padding:17px 45px 17px 17px;
+    border-radius:15px;
+    display:grid;
+    grid-template-columns:48px minmax(0,1fr);
+    grid-template-rows:auto auto;
+    column-gap:14px;
+    align-items:center
+  }
+
+  .module-icon{
+    grid-column:1;
+    grid-row:1/3;
+    width:47px;
+    height:47px;
+    margin:0
+  }
+
+  .module-card h3{
+    grid-column:2;
+    grid-row:1;
+    font-size:14px;
+    align-self:end
+  }
+
+  .module-card p{
+    grid-column:2;
+    grid-row:2;
+    margin:5px 0 0;
+    font-size:11px;
+    line-height:1.5;
+    align-self:start
+  }
+
+  .module-arrow{
+    right:15px;
+    top:50%;
+    bottom:auto;
+    transform:translateY(-50%)
+  }
+
+  .quick-info{
+    grid-template-columns:1fr;
+    gap:11px;
+    margin-top:17px
+  }
+
+  .module-frame{
+    height:calc(100dvh - var(--header));
+    min-height:450px
+  }
+
+  .footer{
+    padding:15px 12px;
+    font-size:9px;
+    line-height:1.5
+  }
+
+  .version{font-size:10px}
+}
+
+@media(max-width:380px){
+  .page-heading h1{font-size:13px}
+  .page-heading p{font-size:9px}
+  .topbar{padding-left:9px;padding-right:9px}
+  .content{padding-left:11px;padding-right:11px}
+  .welcome{padding:20px 17px}
+  .welcome h2{font-size:20px}
+  .module-card{
+    padding:15px 40px 15px 15px;
+    column-gap:11px
+  }
+  .module-card h3{font-size:13px}
+  .module-card p{font-size:10px}
+}
+
+@media(min-width:761px){
+  .sidebar{
+    position:sticky;
+    top:0;
+    height:100vh;
+    height:100dvh
+  }
+}
+
+@media(hover:none){
+  .module-card:hover{transform:none}
+  .nav-item:hover{background:transparent}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar" id="sidebar">
+
+  <div class="brand">
+    <div class="brand-icon">ON</div>
+    <div>
+      <div class="brand-name">PORTAL DE ATIVIDADES</div>
+      <div class="brand-subtitle">PLATAFORMA INTEGRADA</div>
+    </div>
+  </div>
+
+  <div class="nav-label">MENU PRINCIPAL</div>
+
+  <nav class="nav">
+    <button class="nav-item active" data-page="inicio" onclick="navigate('inicio')">
+      <span class="nav-icon">⌂</span>Início
+    </button>
+
+    <button class="nav-item" data-page="enlace" onclick="navigate('enlace')">
+      <span class="nav-icon">⌁</span>Registro de Ocorrência
+    </button>
+
+    <button class="nav-item" data-page="consulta" onclick="navigate('consulta')">
+      <span class="nav-icon">⌕</span>Consulta de Informações
+    </button>
+
+    <button class="nav-item" data-page="cadastro" onclick="navigate('cadastro')">
+      <span class="nav-icon">＋</span>Cadastro de Informações
+    </button>
+
+    <button class="nav-item" data-page="padronizacao" onclick="navigate('padronizacao')">
+      <span class="nav-icon">⚙</span>Padronização
+    </button>
+  </nav>
+
+  <div class="sidebar-bottom">
+
+    <div class="system-status">
+
+      <div class="status-item">
+        <span class="status-indicator loading" id="connectionDot"></span>
+        <div>
+          <span class="status-label" id="connectionStatus">Verificando conexão...</span>
+          <span class="status-detail">Conexão com a internet</span>
+        </div>
+      </div>
+
+      <div class="status-item">
+        <span class="status-indicator loading" id="inventoryDot"></span>
+        <div>
+          <span class="status-label" id="inventoryStatus">Verificando inventário...</span>
+          <span class="status-detail" id="inventoryDetail">Aguardando carregamento</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="version">
+      PORTAL DE ATIVIDADES · v2.0
+      <span style="margin:0 5px;opacity:.5">|</span>
+      <a href="https://github.com/Kadanda/portal"
+         target="_blank"
+         rel="noopener noreferrer"
+         title="Abrir repositório no GitHub">GitHub ↗</a>
+    </div>
+
+  </div>
+</aside>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="fecharMenu()"></div>
+
+<main class="main">
+
+<header class="topbar">
+
+  <div class="topbar-left">
+    <button class="menu-button"
+            id="menuButton"
+            type="button"
+            onclick="toggleMenu()"
+            aria-label="Abrir menu"
+            aria-expanded="false">☰</button>
+
+    <div class="page-heading">
+      <h1 id="pageTitle">Visão geral</h1>
+      <p id="pageSubtitle">Central de Operações</p>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <button class="theme-button"
+            id="themeToggle"
+            type="button"
+            title="Alternar tema"
+            aria-label="Alternar tema">☀️</button>
+  </div>
+
+</header>
+
+<section class="dashboard-view" id="dashboardView">
+
+  <div class="content">
+
+    <div class="welcome">
+      <div class="welcome-label">OPTICAL NETWORK · CENTRAL DE OPERAÇÕES</div>
+      <h2>Bem-vindo ao Portal de Atividades</h2>
+      <p>Acesse os módulos de registro, consulta, cadastro e padronização do inventário da rede óptica em um único ambiente integrado.</p>
+    </div>
+
+    <!-- ALERTA DE PUBLICAÇÃO -->
+    <div class="deploy-alert loading" id="deployAlert">
+      <span class="deploy-dot"></span>
+      <span id="deployText">Verificando publicação do GitHub Pages...</span>
+    </div>
+
+    <div class="section-heading">
+      <h2>Módulos do sistema</h2>
+      <span>Selecione para acessar</span>
+    </div>
+
+    <div class="modules">
+
+      <button class="module-card" onclick="navigate('enlace')">
+        <div class="module-icon">⌁</div>
+        <h3>Cadastro de Ocorrência</h3>
+        <p>Registre ocorrências, informações das pontas A e B, potência óptica, distância e dados técnicos do enlace.</p>
+        <span class="module-arrow">→</span>
+      </button>
+
+      <button class="module-card" onclick="navigate('consulta')">
+        <div class="module-icon">⌕</div>
+        <h3>Consulta de Enlaces</h3>
+        <p>Consulte sites, equipamentos, portas, preenchimento dos registros e situação do inventário óptico.</p>
+        <span class="module-arrow">→</span>
+      </button>
+
+      <button class="module-card" onclick="navigate('cadastro')">
+        <div class="module-icon">＋</div>
+        <h3>Cadastro de Informações</h3>
+        <p>Cadastre novos registros ou edite informações existentes diretamente no inventário.</p>
+        <span class="module-arrow">→</span>
+      </button>
+
+      <button class="module-card" onclick="navigate('padronizacao')">
+        <div class="module-icon">⚙</div>
+        <h3>Padronização do Inventário</h3>
+        <p>Identifique variações e padronize descrições de DGO e informações do inventário óptico.</p>
+        <span class="module-arrow">→</span>
+      </button>
+
+    </div>
+
+    <div class="section-heading">
+      <h2>Ambiente integrado</h2>
+    </div>
+
+    <div class="quick-info">
+
+      <div class="info-card">
+        <div class="info-title">Inventário centralizado</div>
+        <div class="info-text">
+          Os módulos utilizam o inventário JSON hospedado no GitHub e os serviços de atualização disponibilizados pelo Worker.
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-title">Acesso unificado</div>
+        <div class="info-text">
+          Navegue entre os módulos sem precisar abrir várias abas. O tema visual é controlado por este portal.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    OPTICAL NETWORK · SISTEMA DE GERENCIAMENTO DE REDE ÓPTICA
+  </footer>
+
+</section>
+
+<section class="module-view" id="enlaceView">
+  <iframe class="module-frame"
+          id="enlaceFrame"
+          title="Cadastro de ocorrência"
+          data-src="https://kadanda.github.io/portal/enlace.html"></iframe>
+</section>
+
+<section class="module-view" id="consultaView">
+  <iframe class="module-frame"
+          id="consultaFrame"
+          title="Consulta de enlaces"
+          data-src="https://kadanda.github.io/portal/consulta.html"></iframe>
+</section>
+
+<section class="module-view" id="cadastroView">
+  <iframe class="module-frame"
+          id="cadastroFrame"
+          title="Cadastro de informações"
+          data-src="https://kadanda.github.io/portal/cadastro.html"></iframe>
+</section>
+
+<section class="module-view" id="padronizacaoView">
+  <iframe class="module-frame"
+          id="padronizacaoFrame"
+          title="Padronização do inventário"
+          data-src="https://kadanda.github.io/portal/padronizacao.html"></iframe>
+</section>
+
+</main>
+</div>
+
 <script>
-"use strict";const THEME_KEY="optical-theme";const paginas={inicio:{title:"Visão geral",subtitle:"Central de operações da rede óptica"},enlace:{title:"Cadastro de ocorrência",subtitle:"Registro e acompanhamento de ocorrências ópticas",frame:"enlaceFrame",view:"enlaceView"},consulta:{title:"Consulta de enlaces",subtitle:"Inventário, indicadores e consulta de portas",frame:"consultaFrame",view:"consultaView"},cadastro:{title:"Cadastro de informações",subtitle:"Cadastro e edição do inventário óptico",frame:"cadastroFrame",view:"cadastroView"},padronizacao:{title:"Padronização do Inventário",subtitle:"Auditoria e padronização das informações ópticas",frame:"padronizacaoFrame",view:"padronizacaoView"}};
-function aplicarTema(theme,persistir=false){if(!["light","dark"].includes(theme))return;document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;const b=document.getElementById("themeToggle");if(b){b.textContent=theme==="dark"?"☀️":"🌙";b.title=theme==="dark"?"Ativar tema claro":"Ativar tema escuro";b.setAttribute("aria-label",b.title)}if(persistir){try{localStorage.setItem(THEME_KEY,theme)}catch(e){}}sincronizarTema()}
-function temaInicial(){try{const v=localStorage.getItem(THEME_KEY);if(v==="light"||v==="dark")return v}catch(e){}return matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}function sincronizarTema(){const theme=document.documentElement.dataset.theme;document.querySelectorAll("iframe").forEach(f=>{try{f.contentWindow?.postMessage({type:"optical-theme",theme},"https://kadanda.github.io")}catch(e){}})}document.getElementById("themeToggle").addEventListener("click",()=>aplicarTema(document.documentElement.dataset.theme==="dark"?"light":"dark",true));window.addEventListener("storage",e=>{if(e.key===THEME_KEY&&e.newValue)aplicarTema(e.newValue)});document.querySelectorAll("iframe").forEach(f=>f.addEventListener("load",()=>f.contentWindow?.postMessage({type:"optical-theme",theme:document.documentElement.dataset.theme},"https://kadanda.github.io")));
-function carregarModulo(p){const c=paginas[p];if(!c?.frame)return;const f=document.getElementById(c.frame);if(!f.getAttribute("src"))f.src=f.dataset.src;else sincronizarTema()}function navigate(p){if(!paginas[p])p="inicio";document.getElementById("dashboardView").classList.toggle("hidden",p!=="inicio");document.querySelectorAll(".module-view").forEach(v=>v.classList.remove("active"));if(p!=="inicio"){const c=paginas[p];document.getElementById(c.view).classList.add("active");carregarModulo(p)}document.getElementById("pageTitle").textContent=paginas[p].title;document.getElementById("pageSubtitle").textContent=paginas[p].subtitle;document.querySelectorAll(".nav-item").forEach(i=>i.classList.toggle("active",i.dataset.page===p));fecharMenu();history.replaceState(null,"",p==="inicio"?location.pathname:location.pathname+"?pagina="+encodeURIComponent(p))}
-function toggleMenu(){document.getElementById("sidebar").classList.contains("open")?fecharMenu():abrirMenu()}function abrirMenu(){document.getElementById("sidebar").classList.add("open");document.getElementById("sidebarOverlay").classList.add("show");document.getElementById("menuButton").setAttribute("aria-expanded","true");document.body.style.overflow="hidden"}function fecharMenu(){document.getElementById("sidebar").classList.remove("open");document.getElementById("sidebarOverlay").classList.remove("show");document.getElementById("menuButton").setAttribute("aria-expanded","false");document.body.style.overflow=""}document.addEventListener("keydown",e=>{if(e.key==="Escape")fecharMenu()});window.addEventListener("resize",()=>{if(innerWidth>760)fecharMenu()});
-const INVENTORY_URL="https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";function atualizarIndicador(dotId,statusId,estado,msg){const d=document.getElementById(dotId),s=document.getElementById(statusId);if(d&&s){d.className="status-indicator "+estado;s.textContent=msg}}function verificarConexao(){const ok=navigator.onLine;atualizarIndicador("connectionDot","connectionStatus",ok?"online":"offline",ok?"Conectado":"Sem conexão");if(ok)verificarInventario();else{atualizarIndicador("inventoryDot","inventoryStatus","offline","Indisponível");document.getElementById("inventoryDetail").textContent="Aguardando conexão com a internet"}}let verificandoInventario=false;async function verificarInventario(){if(verificandoInventario||!navigator.onLine)return;verificandoInventario=true;const detalhe=document.getElementById("inventoryDetail");atualizarIndicador("inventoryDot","inventoryStatus","loading","Verificando inventário...");detalhe.textContent="Consultando arquivo no GitHub";try{const r=await fetch(INVENTORY_URL+"?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);const dados=await r.json();if(!dados||typeof dados!=="object"||Array.isArray(dados))throw Error("Formato inválido");const sites=Object.keys(dados).length,equipamentos=Object.values(dados).reduce((n,e)=>n+(e&&typeof e==="object"?Object.keys(e).length:0),0);atualizarIndicador("inventoryDot","inventoryStatus","online","Inventário carregado");detalhe.textContent=sites+" sites · "+equipamentos+" equipamentos"}catch(e){atualizarIndicador("inventoryDot","inventoryStatus","offline","Falha ao carregar");detalhe.textContent="Não foi possível acessar o dados.json";console.error(e)}finally{verificandoInventario=false}}window.addEventListener("online",verificarConexao);window.addEventListener("offline",verificarConexao);aplicarTema(temaInicial());const requested=new URLSearchParams(location.search).get("pagina");navigate(requested&&paginas[requested]?requested:"inicio");verificarConexao();setInterval(verificarConexao,60000);
-</script></body></html>
+"use strict";
+
+const THEME_KEY = "optical-theme";
+
+const paginas = {
+  inicio:{
+    title:"Visão geral",
+    subtitle:"Central de operações da rede óptica"
+  },
+  enlace:{
+    title:"Cadastro de ocorrência",
+    subtitle:"Registro e acompanhamento de ocorrências ópticas",
+    frame:"enlaceFrame",
+    view:"enlaceView"
+  },
+  consulta:{
+    title:"Consulta de enlaces",
+    subtitle:"Inventário, indicadores e consulta de portas",
+    frame:"consultaFrame",
+    view:"consultaView"
+  },
+  cadastro:{
+    title:"Cadastro de informações",
+    subtitle:"Cadastro e edição do inventário óptico",
+    frame:"cadastroFrame",
+    view:"cadastroView"
+  },
+  padronizacao:{
+    title:"Padronização do Inventário",
+    subtitle:"Auditoria e padronização das informações ópticas",
+    frame:"padronizacaoFrame",
+    view:"padronizacaoView"
+  }
+};
+
+/* =====================================================
+   TEMA
+===================================================== */
+
+function aplicarTema(theme,persistir=false){
+  if(!["light","dark"].includes(theme))return;
+
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.style.colorScheme=theme;
+
+  const b=document.getElementById("themeToggle");
+
+  if(b){
+    b.textContent=theme==="dark"?"☀️":"🌙";
+    b.title=theme==="dark"?"Ativar tema claro":"Ativar tema escuro";
+    b.setAttribute("aria-label",b.title);
+  }
+
+  if(persistir){
+    try{
+      localStorage.setItem(THEME_KEY,theme);
+    }catch(e){}
+  }
+
+  sincronizarTema();
+}
+
+function temaInicial(){
+  try{
+    const v=localStorage.getItem(THEME_KEY);
+    if(v==="light"||v==="dark")return v;
+  }catch(e){}
+
+  return matchMedia("(prefers-color-scheme: dark)").matches
+    ?"dark"
+    :"light";
+}
+
+function sincronizarTema(){
+  const theme=document.documentElement.dataset.theme;
+
+  document.querySelectorAll("iframe").forEach(f=>{
+    try{
+      f.contentWindow?.postMessage(
+        {type:"optical-theme",theme},
+        "https://kadanda.github.io"
+      );
+    }catch(e){}
+  });
+}
+
+document.getElementById("themeToggle").addEventListener("click",()=>{
+  aplicarTema(
+    document.documentElement.dataset.theme==="dark"?"light":"dark",
+    true
+  );
+});
+
+window.addEventListener("storage",e=>{
+  if(e.key===THEME_KEY&&e.newValue){
+    aplicarTema(e.newValue);
+  }
+});
+
+document.querySelectorAll("iframe").forEach(f=>{
+  f.addEventListener("load",()=>{
+    f.contentWindow?.postMessage(
+      {
+        type:"optical-theme",
+        theme:document.documentElement.dataset.theme
+      },
+      "https://kadanda.github.io"
+    );
+  });
+});
+
+/* =====================================================
+   NAVEGAÇÃO
+===================================================== */
+
+function carregarModulo(p){
+  const c=paginas[p];
+  if(!c?.frame)return;
+
+  const f=document.getElementById(c.frame);
+
+  if(!f.getAttribute("src")){
+    f.src=f.dataset.src;
+  }else{
+    sincronizarTema();
+  }
+}
+
+function navigate(p){
+  if(!paginas[p])p="inicio";
+
+  document.getElementById("dashboardView")
+    .classList.toggle("hidden",p!=="inicio");
+
+  document.querySelectorAll(".module-view").forEach(v=>{
+    v.classList.remove("active");
+  });
+
+  if(p!=="inicio"){
+    const c=paginas[p];
+    document.getElementById(c.view).classList.add("active");
+    carregarModulo(p);
+  }
+
+  document.getElementById("pageTitle").textContent=paginas[p].title;
+  document.getElementById("pageSubtitle").textContent=paginas[p].subtitle;
+
+  document.querySelectorAll(".nav-item").forEach(i=>{
+    i.classList.toggle("active",i.dataset.page===p);
+  });
+
+  fecharMenu();
+
+  history.replaceState(
+    null,
+    "",
+    p==="inicio"
+      ?location.pathname
+      :location.pathname+"?pagina="+encodeURIComponent(p)
+  );
+}
+
+/* =====================================================
+   MENU MOBILE
+===================================================== */
+
+function toggleMenu(){
+  document.getElementById("sidebar").classList.contains("open")
+    ?fecharMenu()
+    :abrirMenu();
+}
+
+function abrirMenu(){
+  document.getElementById("sidebar").classList.add("open");
+  document.getElementById("sidebarOverlay").classList.add("show");
+  document.getElementById("menuButton").setAttribute("aria-expanded","true");
+  document.body.style.overflow="hidden";
+}
+
+function fecharMenu(){
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("sidebarOverlay").classList.remove("show");
+  document.getElementById("menuButton").setAttribute("aria-expanded","false");
+  document.body.style.overflow="";
+}
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")fecharMenu();
+});
+
+window.addEventListener("resize",()=>{
+  if(innerWidth>760)fecharMenu();
+});
+
+/* =====================================================
+   STATUS DA CONEXÃO E DO INVENTÁRIO
+===================================================== */
+
+const INVENTORY_URL =
+  "https://raw.githubusercontent.com/Kadanda/portal/main/dados.json";
+
+function atualizarIndicador(dotId,statusId,estado,msg){
+  const d=document.getElementById(dotId);
+  const s=document.getElementById(statusId);
+
+  if(d&&s){
+    d.className="status-indicator "+estado;
+    s.textContent=msg;
+  }
+}
+
+function verificarConexao(){
+  const ok=navigator.onLine;
+
+  atualizarIndicador(
+    "connectionDot",
+    "connectionStatus",
+    ok?"online":"offline",
+    ok?"Conectado":"Sem conexão"
+  );
+
+  if(ok){
+    verificarInventario();
+  }else{
+    atualizarIndicador(
+      "inventoryDot",
+      "inventoryStatus",
+      "offline",
+      "Indisponível"
+    );
+
+    document.getElementById("inventoryDetail").textContent=
+      "Aguardando conexão com a internet";
+  }
+}
+
+let verificandoInventario=false;
+
+async function verificarInventario(){
+  if(verificandoInventario||!navigator.onLine)return;
+
+  verificandoInventario=true;
+
+  const detalhe=document.getElementById("inventoryDetail");
+
+  atualizarIndicador(
+    "inventoryDot",
+    "inventoryStatus",
+    "loading",
+    "Verificando inventário..."
+  );
+
+  detalhe.textContent="Consultando arquivo no GitHub";
+
+  try{
+    const r=await fetch(INVENTORY_URL+"?t="+Date.now(),{
+      cache:"no-store"
+    });
+
+    if(!r.ok)throw Error("HTTP "+r.status);
+
+    const dados=await r.json();
+
+    if(!dados||typeof dados!=="object"||Array.isArray(dados)){
+      throw Error("Formato inválido");
+    }
+
+    const sites=Object.keys(dados).length;
+
+    const equipamentos=Object.values(dados).reduce((n,e)=>{
+      return n+(e&&typeof e==="object"?Object.keys(e).length:0);
+    },0);
+
+    atualizarIndicador(
+      "inventoryDot",
+      "inventoryStatus",
+      "online",
+      "Inventário carregado"
+    );
+
+    detalhe.textContent=
+      sites+" sites · "+equipamentos+" equipamentos";
+
+  }catch(e){
+    atualizarIndicador(
+      "inventoryDot",
+      "inventoryStatus",
+      "offline",
+      "Falha ao carregar"
+    );
+
+    detalhe.textContent=
+      "Não foi possível acessar o dados.json";
+
+    console.error(e);
+
+  }finally{
+    verificandoInventario=false;
+  }
+}
+
+window.addEventListener("online",verificarConexao);
+window.addEventListener("offline",verificarConexao);
+
+/* =====================================================
+   MONITOR DE PUBLICAÇÃO DO GITHUB PAGES
+===================================================== */
+
+const GITHUB_REPO="Kadanda/portal";
+
+const DEPLOY_API=
+  `https://api.github.com/repos/${GITHUB_REPO}/actions/runs?per_page=20`;
+
+const GITHUB_ACTIONS_URL=
+  `https://github.com/${GITHUB_REPO}/actions`;
+
+let deployVerificando=false;
+let ultimoDeployId=null;
+
+function atualizarDeploy(tipo,mensagem){
+  const alerta=document.getElementById("deployAlert");
+  const texto=document.getElementById("deployText");
+
+  if(!alerta||!texto)return;
+
+  alerta.classList.remove("success","error","loading");
+  alerta.classList.add(tipo);
+
+  texto.textContent=mensagem;
+
+  if(tipo==="success"||tipo==="error"){
+    if(!document.getElementById("deployActionsLink")){
+      const link=document.createElement("a");
+      link.id="deployActionsLink";
+      link.className="deploy-link";
+      link.href=GITHUB_ACTIONS_URL;
+      link.target="_blank";
+      link.rel="noopener noreferrer";
+      link.textContent="Ver detalhes ↗";
+      alerta.appendChild(link);
+    }
+  }else{
+    document.getElementById("deployActionsLink")?.remove();
+  }
+}
+
+async function verificarDeploy(){
+  if(deployVerificando||!navigator.onLine)return;
+
+  deployVerificando=true;
+
+  try{
+    const resposta=await fetch(DEPLOY_API,{
+      cache:"no-store",
+      headers:{
+        "Accept":"application/vnd.github+json"
+      }
+    });
+
+    if(!resposta.ok){
+      throw Error("HTTP "+resposta.status);
+    }
+
+    const resultado=await resposta.json();
+    const execucoes=resultado.workflow_runs||[];
+
+    /*
+      Localiza a execução do Pages.
+      O GitHub normalmente identifica esse workflow
+      como pages-build-deployment.
+    */
+
+    const publicacao=execucoes.find(run=>{
+      const identificacao=(
+        (run.name||"")+" "+
+        (run.path||"")+" "+
+        (run.display_title||"")
+      ).toLowerCase();
+
+      return identificacao.includes("pages-build-deployment")||
+             identificacao.includes("pages build and deployment");
+    });
+
+    if(!publicacao){
+      atualizarDeploy(
+        "loading",
+        "Aguardando informações da publicação do GitHub Pages..."
+      );
+      return;
+    }
+
+    ultimoDeployId=publicacao.id;
+
+    if(publicacao.status!=="completed"){
+      atualizarDeploy(
+        "loading",
+        "Publicação do site em andamento..."
+      );
+      return;
+    }
+
+    if(publicacao.conclusion==="success"){
+      const data=publicacao.updated_at
+        ?new Date(publicacao.updated_at).toLocaleString("pt-BR")
+        :"";
+
+      atualizarDeploy(
+        "success",
+        "Publicação concluída! Site atualizado com sucesso."+
+        (data?" · "+data:"")
+      );
+
+      return;
+    }
+
+    if(publicacao.conclusion==="failure"||
+       publicacao.conclusion==="cancelled"||
+       publicacao.conclusion==="timed_out"||
+       publicacao.conclusion==="action_required"){
+
+      atualizarDeploy(
+        "error",
+        "Falha na publicação do site. Verifique o GitHub Actions."
+      );
+
+      return;
+    }
+
+    atualizarDeploy(
+      "loading",
+      "Publicação aguardando conclusão..."
+    );
+
+  }catch(erro){
+    console.error("Erro ao verificar publicação:",erro);
+
+    atualizarDeploy(
+      "error",
+      "Não foi possível verificar a publicação no GitHub."
+    );
+
+  }finally{
+    deployVerificando=false;
+  }
+}
+
+/* =====================================================
+   INICIALIZAÇÃO
+===================================================== */
+
+aplicarTema(temaInicial());
+
+const requested=new URLSearchParams(location.search).get("pagina");
+
+navigate(
+  requested&&paginas[requested]
+    ?requested
+    :"inicio"
+);
+
+verificarConexao();
+verificarDeploy();
+
+setInterval(verificarConexao,60000);
+setInterval(verificarDeploy,60000);
+
+</script>
+</body>
+</html>
