@@ -114,7 +114,11 @@ tr:last-child td{border-bottom:0}
 .badge-site{display:inline-block;background:var(--soft);border:1px solid var(--border);border-radius:5px;padding:3px 6px;margin:2px;font-size:10px}
 .selection-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
 .search{max-width:360px}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}.modal-backdrop.open{display:flex}.modal{width:min(980px,100%);max-height:90vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.4)}.modal-head,.modal-foot{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}.modal-head h3{margin:0;font-size:16px}.modal-body{padding:16px 18px;overflow:auto}.modal-foot{border-top:1px solid var(--border);border-bottom:0;justify-content:flex-end}.toast{position:fixed;right:18px;bottom:18px;z-index:10000;background:var(--card);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow);padding:13px 17px;border-radius:10px;max-width:min(420px,calc(100% - 36px));display:none}.toast.show{display:block}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.68);display:none;align-items:center;justify-content:center;padding:18px;z-index:9999}.modal-backdrop.open{display:flex}.modal{width:min(1500px,98vw);max-height:96vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 20px 70px rgba(0,0,0,.4)}.modal-head,.modal-foot{padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}.modal-head h3{margin:0;font-size:16px}.modal-body{padding:18px 22px;overflow:auto;min-height:0}.modal-foot{border-top:1px solid var(--border);border-bottom:0;justify-content:flex-end}.toast{position:fixed;right:18px;bottom:18px;z-index:10000;background:var(--card);color:var(--text);border:1px solid var(--border);box-shadow:var(--shadow);padding:13px 17px;border-radius:10px;max-width:min(420px,calc(100% - 36px));display:none}.toast.show{display:block}
+
+.dgo-mode-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 16px}.dgo-mode-controls{align-items:end;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--soft)}.dgo-mode-controls>label{display:block}.dgo-mode-controls select{min-width:min(520px,100%)}.dgo-mass-fields{display:flex;gap:10px;flex-wrap:wrap;width:100%;padding-top:8px}.dgo-mass-fields[hidden]{display:none}.dgo-mass-fields label{display:grid;gap:5px;min-width:180px;flex:1;color:var(--muted);font-size:11px;font-weight:700}.dgo-mass-fields input{padding:10px}.dgo-mode-bar label{font-weight:700;color:var(--muted);font-size:12px}.dgo-mode-bar select{max-width:520px}.dgo-preview-legend{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:12px 0 8px;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase}.dgo-preview-table{overflow:auto;border:1px solid var(--border);border-radius:12px;max-height:calc(96vh - 300px)}.dgo-preview-table table{width:100%;min-width:1080px;table-layout:fixed}.dgo-preview-table th{position:sticky;top:0;background:var(--soft);z-index:1;padding:13px}.dgo-preview-table td{width:33.333%;padding:12px;overflow-wrap:anywhere}.dgo-row-identity{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:3px 2px;color:var(--text)}.dgo-row-identity span{font-size:11px;color:var(--muted);overflow-wrap:anywhere}.dgo-current,.dgo-result{min-height:76px;padding:13px;border-radius:9px;border:1px solid var(--border);background:var(--soft);font-size:13px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}.dgo-result{border-color:rgba(80,199,149,.45);background:rgba(80,199,149,.08);font-weight:700}.dgo-editor-fields{display:grid;gap:10px}.dgo-editor-fields label{display:grid;gap:5px;color:var(--muted);font-size:11px;font-weight:700}.dgo-editor-fields input{padding:10px}.dgo-subfields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dgo-editor-fields small{color:var(--muted);font-size:10px}
+@media(max-width:750px){.modal-backdrop{padding:5px}.modal{width:100%;max-height:98vh}.modal-body{padding:12px}.dgo-preview-table{max-height:calc(98vh - 330px)}.dgo-preview-table table{min-width:900px}.dgo-preview-legend{font-size:9px;gap:6px}}
+
 footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:750px){
   main{padding:13px}header{padding:14px}
@@ -486,14 +490,70 @@ function renderDgoGroupCards(groups){
   }).join("");
 }
 
-/* Equipamentos */
+/* Equipamentos: mostrar somente grupos de nomes semelhantes */
+let similarEquipmentGroupsCache=[];
+function equipmentSimilarity(a,b){
+  const originalA=String(a??"").trim().toUpperCase();
+  const originalB=String(b??"").trim().toUpperCase();
+  const numbersA=originalA.match(/\d+/g)||[];
+  const numbersB=originalB.match(/\d+/g)||[];
+  // Números fazem parte da identidade do equipamento: GWD-01 e GWD-02 nunca são equivalentes.
+  if(numbersA.length!==numbersB.length||numbersA.some((n,i)=>n!==numbersB[i]))return 0;
+  // O identificador de modelo imediatamente antes do sufixo numérico
+  // também é parte da identidade: HL5D-01 e HL5G-01 são distintos.
+  const tokensA=originalA.split("-").filter(Boolean);
+  const tokensB=originalB.split("-").filter(Boolean);
+  if(tokensA.length<2||tokensB.length<2)return 0;
+  const modelA=tokensA[tokensA.length-2];
+  const modelB=tokensB[tokensB.length-2];
+  if(modelA!==modelB)return 0;
+  const x=normalize(originalA).replace(/[^A-Z0-9]/g,"");
+  const y=normalize(originalB).replace(/[^A-Z0-9]/g,"");
+  if(!x||!y)return 0;
+  const prev=Array.from({length:y.length+1},(_,i)=>i);
+  for(let i=1;i<=x.length;i++){
+    let diagonal=prev[0];prev[0]=i;
+    for(let j=1;j<=y.length;j++){
+      const old=prev[j];prev[j]=Math.min(prev[j]+1,prev[j-1]+1,diagonal+(x[i-1]===y[j-1]?0:1));diagonal=old;
+    }
+  }
+  return 1-prev[y.length]/Math.max(x.length,y.length);
+}
+function getSimilarEquipmentGroups(){
+  const sites=auditScope==="global"?getSites():[selectedSite],groups=[];
+  sites.forEach(site=>{
+    const names=Object.keys(getEquipment(site)).filter(n=>Array.isArray(getEquipment(site)[n]));
+    const links=names.map(()=>new Set());
+    for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++){
+      if(equipmentSimilarity(names[i],names[j])>=0.78){links[i].add(j);links[j].add(i);}
+    }
+    const seen=new Set();
+    for(let i=0;i<names.length;i++){
+      if(seen.has(i)||!links[i].size)continue;
+      const stack=[i],indices=[];seen.add(i);
+      while(stack.length){const k=stack.pop();indices.push(k);links[k].forEach(n=>{if(!seen.has(n)){seen.add(n);stack.push(n);}});}
+      if(indices.length>1)groups.push({site,names:indices.map(k=>names[k]).sort((a,b)=>a.localeCompare(b))});
+    }
+  });
+  return groups;
+}
 function renderEquipment(){
-  const sites=auditScope==="global"?getSites():[selectedSite],cards=[];
-  sites.forEach(site=>Object.keys(getEquipment(site)).forEach(name=>cards.push(`<div class="group-card">
-    <div class="group-title"><strong>${escapeHTML(name)}</strong><span class="badge-site">${escapeHTML(site)}</span><span class="group-meta">${getEquipment(site)[name].length} porta(s)</span></div>
-    <div class="editor-row"><div class="field"><label>Novo nome</label><input class="equipment-target" data-site="${escapeHTML(site)}" data-source="${escapeHTML(name)}" value="${escapeHTML(name)}"></div>
-    <button class="btn small apply-equipment" data-site="${escapeHTML(site)}" data-source="${escapeHTML(name)}">Aplicar</button></div></div>`)));
-  return cards.length?`<div class="notice">As alterações respeitam o alcance escolhido. Equipamentos de destino existentes serão unidos dentro do mesmo site.</div>${cards.join("")}`:`<div class="empty">Nenhum equipamento encontrado.</div>`;
+  similarEquipmentGroupsCache=getSimilarEquipmentGroups();
+  return `<div class="notice">Exibindo somente grupos com nomes semelhantes, dentro do mesmo site. A comparação exige que a numeração e o código de modelo final sejam iguais: por exemplo, HL5D e HL5G nunca serão agrupados automaticamente. Para unir equipamentos diferentes de propósito, use a fusão manual abaixo.</div>
+    <div class="editor" style="margin-bottom:16px">
+      <h3 style="margin:0 0 12px;font-size:14px">Fundir equipamentos manualmente</h3>
+      <div class="editor-row">
+        <div class="field"><label>Site</label><select id="manualMergeSite">${(auditScope==="global"?getSites():[selectedSite]).map(site=>`<option value="${escapeHTML(site)}">${escapeHTML(site)}</option>`).join("")}</select></div>
+        <div class="field"><label>Equipamento de origem</label><select id="manualMergeSource"></select></div>
+        <div class="field"><label>Equipamento de destino (será mantido)</label><select id="manualMergeTarget"></select></div>
+        <button class="btn" id="manualMergeBtn" type="button">Pré-visualizar fusão</button>
+      </div>
+      <p class="group-meta" style="margin:10px 0 0">A fusão manual é explícita: você escolhe exatamente quais dois equipamentos serão unidos. Todas as portas serão transferidas; o equipamento de origem será removido após a confirmação.</p>
+    </div>
+    ${similarEquipmentGroupsCache.length?similarEquipmentGroupsCache.map((group,index)=>{
+    const counts=group.names.map(name=>`${escapeHTML(name)} (${getEquipment(group.site)[name].length} portas)`);
+    return `<div class="group-card"><div class="group-title"><strong>Possíveis equivalências</strong><span class="badge-site">${escapeHTML(group.site)}</span><span class="group-meta">${group.names.length} nomes semelhantes</span></div><p class="group-meta">${counts.join(" · ")}</p><div class="editor-row"><div class="field"><label>Nome padrão que será mantido</label><select class="equipment-standard" data-index="${index}">${group.names.map(name=>`<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`).join("")}</select></div><button class="btn small apply-equipment-group" data-index="${index}">Pré-visualizar padronização</button></div></div>`;
+  }).join(""):`<div class="empty">Nenhum grupo de nomes semelhantes foi encontrado. Você ainda pode usar a fusão manual acima.</div>`}`;
 }
 
 /* Direções */
@@ -560,9 +620,12 @@ function bindCategoryEvents(){
   }
 
   if(activeCategory==="equipment"){
-    document.querySelectorAll(".apply-equipment").forEach(btn=>
-      btn.addEventListener("click",()=>applyEquipment(btn.dataset.site,btn.dataset.source))
+    document.querySelectorAll(".apply-equipment-group").forEach(btn=>
+      btn.addEventListener("click",()=>applySimilarEquipmentGroup(Number(btn.dataset.index)))
     );
+    initManualEquipmentMerge();
+    $("manualMergeSite")?.addEventListener("change",initManualEquipmentMerge);
+    $("manualMergeBtn")?.addEventListener("click",()=>manualMergeEquipment($("manualMergeSite").value,$("manualMergeSource").value,$("manualMergeTarget").value));
   }
 
   if(activeCategory==="directions"){
@@ -585,36 +648,149 @@ function preserveDgoNumber(source,target){
   const body=dst.replace(re,"");
   return m?m[1]+" | "+body:body;
 }
+function getDgoOriginalParts(value){
+  const parts=String(value??"").trim().split("|").map(part=>part.trim()).filter(Boolean);
+  let prefix="";
+  if(parts.length>1&&/^\d+(?:[.,]\d+)?$/.test(parts[0]))prefix=parts.shift();
+  let fila="",bt="",cabinet=[];
+  parts.forEach(part=>{
+    if(/^FILA(?:\s|$)/i.test(part))fila=part;
+    else if(/^BT(?:\s|$)/i.test(part))bt=part;
+    else cabinet.push(part);
+  });
+  return {prefix,cabinet:cabinet.join(" | "),fila,bt};
+}
+function dgoTargetCabinet(value){
+  const parsed=getDgoOriginalParts(value);
+  return parsed.cabinet||String(value??"").trim().replace(/^\d+(?:[.,]\d+)?\s*\|\s*/,"");
+}
 async function applyDgoMass(){
   const indexes=[...document.querySelectorAll(".dgo-select:checked")].map(cb=>Number(cb.dataset.index));
   if(!indexes.length){showToast("Marque pelo menos uma descrição para substituir.");return;}
   const targetGroup=dgoGroupsCache[Number($("dgoReplacement").value)];
   if(!targetGroup){showToast("Escolha uma descrição padrão.");return;}
   const groups=indexes.map(i=>dgoGroupsCache[i]).filter(Boolean).filter(g=>g.value!==targetGroup.value);
-  const changes=[];groups.forEach(g=>g.items.forEach(item=>{const before=String(item.record.dgo??"");const after=preserveDgoNumber(before,targetGroup.value);if(before!==after)changes.push({item,before,after});}));
+  const changes=[];
+  groups.forEach(g=>g.items.forEach(item=>{
+    const before=String(item.record.dgo??"");
+    const original=getDgoOriginalParts(before);
+    if(before!==targetGroup.value)changes.push({item,before,original});
+  }));
   if(!changes.length){showToast("Nenhuma alteração necessária.");return;}
+  const targetCabinet=dgoTargetCabinet(targetGroup.value);
   const rows=changes.map((c,i)=>{
-    const numberMatch=String(c.before??"").trim().match(/^(\d+(?:[.,]\d+)?)\s*\|\s*/);
-    const fixedNumber=numberMatch?numberMatch[1]+" | ":"";
-    const editableBody=numberMatch?c.after.replace(/^\d+(?:[.,]\d+)?\s*\|\s*/,""):c.after;
-    c.fixedNumber=fixedNumber;
-    return `<tr>
-      <td>${escapeHTML(c.item.site)}<br><span class="group-meta">${escapeHTML(c.item.equipment)} · ${escapeHTML(c.item.record.portaEquipamento||"sem porta")}</span></td>
-      <td>${escapeHTML(c.before)}</td>
-      <td><div style="display:flex;align-items:center;gap:6px;min-width:300px">${fixedNumber?`<strong style="white-space:nowrap">${escapeHTML(fixedNumber)}</strong>`:""}<input class="dgo-row-edit" data-change="${i}" type="text" value="${escapeHTML(editableBody)}" aria-label="Novo DGO para ${escapeHTML(c.item.site)}" style="width:100%;min-width:180px;padding:9px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text);font:inherit"></div></td>
+    c.fixedNumber=c.original.prefix||"";
+    const identity=`<div class="dgo-row-identity"><strong>${escapeHTML(c.item.site)}</strong><span>${escapeHTML(c.item.equipment)} · Porta ${escapeHTML(c.item.record.portaEquipamento||"sem porta")}</span></div>`;
+    return `<tr><td colspan="3">${identity}</td></tr><tr class="dgo-preview-row" data-row="${i}">
+      <td><div class="dgo-current">${escapeHTML(c.before||"(vazio)")}</div></td>
+      <td><div class="dgo-editor-fields">
+        <label>Gabinete<input class="dgo-row-edit" data-change="${i}" type="text" value="${escapeHTML(targetCabinet)}"></label>
+        <div class="dgo-subfields">
+          <label>FILA<input class="dgo-fila-edit" data-change="${i}" type="text" value="${escapeHTML(c.original.fila.replace(/^FILA\s*/i,""))}" placeholder="Sem FILA"></label>
+          <label>BT<input class="dgo-bt-edit" data-change="${i}" type="text" value="${escapeHTML(c.original.bt.replace(/^BT\s*/i,""))}" placeholder="Sem BT"></label>
+        </div>
+        <small>${c.fixedNumber?`Numeração preservada: ${escapeHTML(c.fixedNumber)}`:"Este DGO não possui numeração inicial."}</small>
+      </div></td>
+      <td><div class="dgo-result" id="dgoResult${i}"></div></td>
     </tr>`;
   }).join("");
-  const body=`<div class="notice"><strong>${changes.length} registro(s) serão alterados.</strong><br>Alcance: ${escapeHTML(currentScopeLabel())}. Você pode editar o novo DGO diretamente em cada linha. A numeração inicial de cada registro fica preservada e não pode ser alterada aqui. Nada será alterado até confirmar.</div><div class="table-wrap"><table style="min-width:900px"><thead><tr><th>Site / Equipamento / Porta</th><th>Como está agora</th><th>Novo DGO — editável</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  if(!await showModal("Prévia da substituição em massa",body,"Confirmar substituição"))return;
-  changes.forEach((c,i)=>{
-    const field=document.querySelector(`.dgo-row-edit[data-change="${i}"]`);
-    const edited=String(field?.value??"").trim();
-    c.after=(c.fixedNumber||"")+edited;
-  });
+  const body=`<div class="notice"><strong>${changes.length} registro(s) na prévia.</strong><br>Alcance: ${escapeHTML(currentScopeLabel())}. Edite os campos na coluna central e confira o resultado à direita. A numeração inicial de cada registro será preservada.</div>
+    <div class="dgo-mode-bar dgo-mode-controls">
+      <label for="dgoFilaBtMode">Como tratar FILA e BT?</label>
+      <select id="dgoFilaBtMode">
+        <option value="keep">Manter FILA e BT originais de cada registro</option>
+        <option value="mass">Definir uma FILA e um BT para TODOS (substituição massiva)</option>
+        <option value="edit">Editar FILA e BT individualmente</option>
+      </select>
+      <div id="dgoMassFields" class="dgo-mass-fields" hidden>
+        <label>FILA para todos<input id="dgoMassFila" type="text" placeholder="Ex.: ÚNICA"></label>
+        <label>BT para todos<input id="dgoMassBt" type="text" placeholder="Ex.: 01"></label>
+      </div>
+    </div>
+    <div class="dgo-preview-legend"><span>1. Como está agora</span><span>2. Coluna de edição</span><span>3. Como vai ficar</span></div>
+    <div class="dgo-preview-table"><table><thead><tr><th>Como está agora</th><th>Coluna de edição</th><th>Como vai ficar</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const modalPromise=showModal("Prévia da substituição em massa",body,"Confirmar substituição");
+  const modeSelect=$("dgoFilaBtMode");
+  const compose=(i)=>{
+    const c=changes[i];
+    const cabinet=String(document.querySelector(`.dgo-row-edit[data-change="${i}"]`)?.value??"").trim();
+    const mode=modeSelect?.value||"keep";
+    let fila=c.original.fila,bt=c.original.bt;
+    if(mode==="edit"){
+      const fv=String(document.querySelector(`.dgo-fila-edit[data-change="${i}"]`)?.value??"").trim();
+      const bv=String(document.querySelector(`.dgo-bt-edit[data-change="${i}"]`)?.value??"").trim();
+      fila=fv?(/^FILA\s*/i.test(fv)?fv:"FILA "+fv):"";
+      bt=bv?(/^BT\s*/i.test(bv)?bv:"BT "+bv):"";
+    }else if(mode==="mass"){
+      const fv=String($("dgoMassFila")?.value??"").trim();
+      const bv=String($("dgoMassBt")?.value??"").trim();
+      fila=fv?(/^FILA\s*/i.test(fv)?fv:"FILA "+fv):"";
+      bt=bv?(/^BT\s*/i.test(bv)?bv:"BT "+bv):"";
+    }
+    return [c.fixedNumber.trim(),cabinet,fila,bt].filter(part=>String(part??"").trim()!=="").join(" | ");
+  };
+  const refreshPreview=()=>{
+    const mode=modeSelect?.value||"keep";
+    const editing=mode==="edit";
+    const mass=mode==="mass";
+    document.querySelectorAll(".dgo-fila-edit,.dgo-bt-edit").forEach(input=>{input.disabled=!editing;input.style.opacity=editing?"1":".55";});
+    const massFields=$("dgoMassFields");
+    if(massFields)massFields.hidden=!mass;
+    [$("dgoMassFila"),$("dgoMassBt")].forEach(input=>{if(input){input.disabled=!mass;input.style.opacity=mass?"1":".55";}});
+    changes.forEach((c,i)=>{const out=$("dgoResult"+i);if(out)out.textContent=compose(i)||"(DGO vazio)";});
+  };
+  modeSelect?.addEventListener("change",refreshPreview);
+  document.querySelectorAll(".dgo-row-edit,.dgo-fila-edit,.dgo-bt-edit,#dgoMassFila,#dgoMassBt").forEach(input=>input.addEventListener("input",refreshPreview));
+  refreshPreview();
+  if(!await modalPromise)return;
+  changes.forEach((c,i)=>c.after=compose(i));
   const validChanges=changes.filter(c=>String(c.after).trim());
   if(!validChanges.length){showToast("Nenhum DGO válido foi informado.");return;}
   validChanges.forEach(c=>updateRecord(c.item.site,c.item.equipment,c.item.index,"dgo",c.after));
   setStatus(`${validChanges.length} registros de DGO substituídos.`);renderCurrentSite();showToast(`${validChanges.length} ocorrência(s) atualizada(s).`);
+}
+/* Fusão manual explícita de equipamentos */
+function initManualEquipmentMerge(){
+ const site=$("manualMergeSite")?.value;
+ const data=getEquipment(site||"");
+ const names=Object.keys(data).filter(name=>Array.isArray(data[name])).sort((a,b)=>a.localeCompare(b));
+ const source=$("manualMergeSource"),target=$("manualMergeTarget");
+ if(!source||!target)return;
+ const options=names.map(name=>`<option value="${escapeHTML(name)}">${escapeHTML(name)} (${data[name].length} portas)</option>`).join("");
+ source.innerHTML=options;target.innerHTML=options;
+ if(names.length>1)target.value=names[1];
+ $("manualMergeBtn").disabled=names.length<2;
+}
+async function manualMergeEquipment(site,source,target){
+ if(!site||!source||!target||source===target){showToast("Escolha dois equipamentos diferentes.");return;}
+ const data=getEquipment(site);
+ if(!Array.isArray(data[source])||!Array.isArray(data[target])){showToast("Equipamento de origem ou destino não encontrado.");return;}
+ const sourceRecords=data[source],targetRecords=data[target];
+ const body=`<div class="notice">Site: <strong>${escapeHTML(site)}</strong><br>O equipamento de origem será incorporado ao destino. Nenhuma porta será descartada.</div>
+ <div class="group-card"><strong>ORIGEM — será removido</strong><p>${escapeHTML(source)}</p><strong>${sourceRecords.length} porta(s)</strong></div>
+ <div class="group-card"><strong>DESTINO — será mantido</strong><p>${escapeHTML(target)}</p><strong>${targetRecords.length} porta(s) atuais + ${sourceRecords.length} transferidas = ${targetRecords.length+sourceRecords.length} porta(s)</strong></div>
+ <details><summary style="cursor:pointer">Ver portas que serão transferidas (${sourceRecords.length})</summary><div class="table-wrap"><table><thead><tr><th>Porta</th><th>Direção</th><th>DGO</th><th>TX</th><th>RX</th></tr></thead><tbody>${sourceRecords.map(r=>`<tr><td>${escapeHTML(r.portaEquipamento)}</td><td>${escapeHTML(r.direcao)}</td><td>${escapeHTML(r.dgo)}</td><td>${escapeHTML(r.tx)}</td><td>${escapeHTML(r.rx)}</td></tr>`).join("")}</tbody></table></div></details>`;
+ if(!await showModal("Prévia da fusão manual de equipamentos",body,"Confirmar fusão"))return;
+ // Revalida as referências antes de alterar o inventário.
+ if(!Array.isArray(data[source])||!Array.isArray(data[target])){showToast("Os equipamentos mudaram; atualize a prévia.");return;}
+ data[target]=[...data[target],...data[source]];delete data[source];
+ renderCurrentSite();setStatus(`Equipamento ${source} unido a ${target}.`);showToast("Fusão de equipamentos concluída.");
+}
+
+/* Padronização de nomes semelhantes */
+async function applySimilarEquipmentGroup(index){
+ const group=similarEquipmentGroupsCache[index];if(!group)return;
+ const standard=document.querySelector(`.equipment-standard[data-index="${index}"]`)?.value;
+ if(!standard)return;
+ const sources=group.names.filter(name=>name!==standard&&Array.isArray(getEquipment(group.site)[name]));
+ if(!sources.length){showToast("Não há nomes diferentes para padronizar neste grupo.");return;}
+ const data=getEquipment(group.site),targetCount=data[standard]?.length||0;
+ const transferCount=sources.reduce((n,name)=>n+data[name].length,0);
+ const rows=group.names.map(name=>`<tr><td>${name===standard?"MANTER COMO PADRÃO":"UNIR AO PADRÃO"}</td><td>${escapeHTML(name)}</td><td>${data[name].length}</td></tr>`).join("");
+ const body=`<div class="notice">Site: <strong>${escapeHTML(group.site)}</strong><br>Destino: <strong>${escapeHTML(standard)}</strong><br>${sources.length} equipamento(s) serão unidos, totalizando ${targetCount+transferCount} porta(s). Nenhuma porta será descartada.</div><div class="table-wrap"><table><thead><tr><th>Ação</th><th>Nome atual</th><th>Portas</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ if(!await showModal("Prévia da padronização de equipamentos",body,"Confirmar padronização"))return;
+ sources.forEach(name=>{data[standard].push(...data[name]);delete data[name];});
+ renderCurrentSite();setStatus("Grupo de equipamentos padronizado.");showToast(`${sources.length} nome(s) unidos em ${standard}.`);
 }
 
 /* Equipamentos */
