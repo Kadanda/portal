@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -85,8 +86,6 @@ button{font:inherit;cursor:pointer}
 .loading{background:#eab308;box-shadow:0 0 9px #eab30870}
 .status-label{display:block;font-weight:750;color:var(--text)}
 .status-detail{display:block;margin-top:2px;color:var(--muted);font-size:10px}
-
-/* AVISO DE PUBLICAÇÃO */
 
 .deploy-alert{
   display:flex;
@@ -313,7 +312,7 @@ button{font:inherit;cursor:pointer}
   <div class="sidebar-bottom">
     <div class="system-status">
 
-      <div class="deploy-alert loading" id="deployAlert" role="status" aria-live="polite">
+      <div class="deploy-alert loading" id="deployAlert" role="status" aria-live="polite" title="Monitoramento do GitHub Actions">
         <span class="deploy-dot"></span>
         <span id="deployText">Verificando publicação...</span>
       </div>
@@ -741,23 +740,17 @@ async function verificarInventario(){
    VERSÃO AUTOMÁTICA
 ========================================================= */
 
-/*
-  Versão inicial exibida enquanto o GitHub Actions
-  ainda não foi consultado.
-*/
-
 const VERSAO_INICIAL="1.208";
 
 function atualizarVersao(runNumber){
   const elemento=document.getElementById("portalVersion");
-
   if(!elemento)return;
 
   const numero=Number(runNumber);
 
-  if(!Number.isInteger(numero)||numero<1)return;
-
-  elemento.textContent="1."+numero;
+  if(Number.isInteger(numero)&&numero>0){
+    elemento.textContent="1."+numero;
+  }
 }
 
 /* =========================================================
@@ -781,11 +774,15 @@ window.addEventListener("offline",()=>{
 const GITHUB_REPO="Kadanda/portal";
 
 const DEPLOY_API=
-  `https://api.github.com/repos/${GITHUB_REPO}/actions/runs?per_page=30`;
+  `https://api.github.com/repos/${GITHUB_REPO}/actions/runs?per_page=100&sort=created&direction=desc`;
 
 let deployVerificando=false;
+let ultimaConsultaDeploy=0;
 
-function atualizarDeploy(tipo,mensagem){
+/* Intervalo mínimo entre consultas manuais e automáticas */
+const INTERVALO_DEPLOY=5*60*1000;
+
+function atualizarDeploy(tipo,mensagem,detalhe=""){
   const alerta=document.getElementById("deployAlert");
   const texto=document.getElementById("deployText");
 
@@ -799,21 +796,10 @@ function atualizarDeploy(tipo,mensagem){
   );
 
   alerta.classList.add(tipo);
+  texto.textContent=mensagem;
 
-  const mensagens={
-    loading:"Em atualização",
-    success:"Atualizado",
-    error:"Falha na publicação",
-    unavailable:"Status indisponível"
-  };
-
-  texto.textContent=mensagem||mensagens[tipo];
+  alerta.title=detalhe||mensagem;
 }
-
-/*
-  Identifica workflows relacionados à publicação
-  do GitHub Pages.
-*/
 
 function ehWorkflowPages(run){
   const nome=(run.name||"").toLowerCase();
@@ -826,7 +812,57 @@ function ehWorkflowPages(run){
   );
 }
 
-async function verificarDeploy(){
+async function obterMensagemErro(resposta){
+  let mensagem="";
+
+  try{
+    const dados=await resposta.json();
+    mensagem=dados.message||"";
+  }catch(e){}
+
+  if(resposta.status===403){
+    const limite=resposta.headers.get("x-ratelimit-remaining");
+    const reset=resposta.headers.get("x-ratelimit-reset");
+
+    if(limite==="0"){
+      let horario="";
+
+      if(reset){
+        const data=new Date(Number(reset)*1000);
+        horario=data.toLocaleTimeString("pt-BR",{
+          hour:"2-digit",
+          minute:"2-digit"
+        });
+      }
+
+      return horario
+        ?"Limite da API atingido (HTTP 403). Tente novamente após "+horario+"."
+        :"Limite de requisições da API atingido (HTTP 403).";
+    }
+
+    return mensagem
+      ?"Acesso negado pela API do GitHub (HTTP 403): "+mensagem
+      :"Acesso negado pela API do GitHub (HTTP 403).";
+  }
+
+  if(resposta.status===404){
+    return "Repositório ou endpoint não encontrado (HTTP 404).";
+  }
+
+  if(resposta.status===429){
+    return "Muitas consultas à API (HTTP 429). Aguarde alguns minutos.";
+  }
+
+  if(resposta.status>=500){
+    return "Instabilidade nos servidores do GitHub (HTTP "+resposta.status+").";
+  }
+
+  return mensagem
+    ?"Erro na API do GitHub (HTTP "+resposta.status+"): "+mensagem
+    :"Erro na API do GitHub (HTTP "+resposta.status+").";
+}
+
+async function verificarDeploy(forcar=false){
   if(deployVerificando)return;
 
   if(!navigator.onLine){
@@ -834,24 +870,39 @@ async function verificarDeploy(){
     return;
   }
 
+  const agora=Date.now();
+
+  if(!forcar&&agora-ultimaConsultaDeploy<INTERVALO_DEPLOY){
+    return;
+  }
+
   deployVerificando=true;
+  ultimaConsultaDeploy=agora;
+
+  atualizarDeploy("loading","Verificando publicação...");
 
   try{
-    const resposta=await fetch(DEPLOY_API,{
-      cache:"no-store",
-      headers:{
-        "Accept":"application/vnd.github+json"
+    const resposta=await fetch(
+      DEPLOY_API+"&t="+Date.now(),
+      {
+        method:"GET",
+        cache:"no-store",
+        headers:{
+          "Accept":"application/vnd.github+json",
+          "X-GitHub-Api-Version":"2022-11-28"
+        }
       }
-    });
+    );
 
     if(!resposta.ok){
-      throw Error("GitHub API HTTP "+resposta.status);
+      const mensagem=await obterMensagemErro(resposta);
+      throw Error(mensagem);
     }
 
     const resultado=await resposta.json();
 
     if(!Array.isArray(resultado.workflow_runs)){
-      throw Error("Resposta inválida da API");
+      throw Error("A API respondeu, mas não retornou a lista de execuções.");
     }
 
     const publicacoes=resultado.workflow_runs
@@ -863,21 +914,23 @@ async function verificarDeploy(){
     if(!publicacoes.length){
       atualizarDeploy(
         "unavailable",
-        "Publicação não identificada"
+        "Publicação não identificada",
+        "A consulta funcionou, mas nenhum workflow do GitHub Pages foi encontrado. Verifique o nome e o caminho do workflow."
       );
       return;
     }
 
     /*
-      A versão é atualizada somente com a execução
-      de publicação mais recente que terminou com sucesso.
-      Assim, uma execução com falha não altera a versão.
+      A versão muda somente quando uma execução do Pages
+      termina com sucesso. Uma execução com falha não altera
+      a versão já publicada.
     */
 
     const ultimaBemSucedida=publicacoes.find(run=>{
       return (
         run.status==="completed" &&
-        run.conclusion==="success"
+        run.conclusion==="success" &&
+        Number(run.run_number)>0
       );
     });
 
@@ -886,19 +939,26 @@ async function verificarDeploy(){
     }
 
     /*
-      O indicador de publicação considera a execução
-      mais recente, independentemente do resultado.
+      O indicador representa a execução mais recente.
     */
 
     const ultima=publicacoes[0];
 
     if(ultima.status!=="completed"){
-      atualizarDeploy("loading","Em atualização");
+      atualizarDeploy(
+        "loading",
+        "Publicação em andamento",
+        "Workflow: "+(ultima.name||"GitHub Pages")+" · Execução #"+ultima.run_number
+      );
       return;
     }
 
     if(ultima.conclusion==="success"){
-      atualizarDeploy("success","Atualizado");
+      atualizarDeploy(
+        "success",
+        "Publicado com sucesso",
+        "Última publicação concluída com sucesso · Execução #"+ultima.run_number
+      );
       return;
     }
 
@@ -908,37 +968,40 @@ async function verificarDeploy(){
       "startup_failure",
       "action_required"
     ].includes(ultima.conclusion)){
-      atualizarDeploy("error","Falha na publicação");
+      atualizarDeploy(
+        "error",
+        "Falha na publicação",
+        "A última execução do GitHub Pages terminou com: "+ultima.conclusion+". Execução #"+ultima.run_number
+      );
       return;
     }
 
     if(ultima.conclusion==="cancelled"){
       atualizarDeploy(
         "unavailable",
-        "Publicação cancelada"
+        "Publicação cancelada",
+        "A última execução do GitHub Pages foi cancelada. Execução #"+ultima.run_number
       );
       return;
     }
 
     atualizarDeploy(
       "unavailable",
-      "Status indisponível"
+      "Status indisponível",
+      "Conclusão retornada pelo GitHub: "+(ultima.conclusion||"não informada")
     );
 
   }catch(erro){
-    console.error(
-      "Erro ao verificar publicação:",
-      erro
-    );
+    console.error("Erro ao verificar publicação:",erro);
 
-    /*
-      Falha na API não significa falha na publicação.
-      A versão inicial permanece visível.
-    */
+    const mensagem=erro&&erro.message
+      ?erro.message
+      :"Falha de comunicação com a API do GitHub.";
 
     atualizarDeploy(
       "unavailable",
-      "Não foi possível verificar"
+      mensagem,
+      mensagem
     );
 
   }finally{
@@ -950,8 +1013,7 @@ async function verificarDeploy(){
    INICIALIZAÇÃO
 ========================================================= */
 
-document.getElementById("portalVersion").textContent=
-  VERSAO_INICIAL.replace("1.","");
+document.getElementById("portalVersion").textContent=VERSAO_INICIAL;
 
 aplicarTema(temaInicial());
 
@@ -966,8 +1028,11 @@ navigate(
 verificarConexao();
 verificarDeploy();
 
+/* Inventário: consulta a cada minuto */
 setInterval(verificarConexao,60000);
-setInterval(verificarDeploy,60000);
+
+/* GitHub Actions: consulta a cada cinco minutos */
+setInterval(()=>verificarDeploy(),5*60*1000);
 
 </script>
 </body>
