@@ -1030,7 +1030,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "POC",
-        "dgo": "2 | GABINETE TX | FILA 2A | BT 1",
+        "dgo": "2 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 9,
         "rx": 10,
         "distancia": ""
@@ -1038,7 +1038,7 @@
       {
         "portaEquipamento": "0/3/7",
         "direcao": "LJA",
-        "dgo": "2 | GABINETE OMIMBRA | FILA 2A | BT 1",
+        "dgo": "2 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -1046,7 +1046,7 @@
       {
         "portaEquipamento": "0/4/7",
         "direcao": "LJA",
-        "dgo": "2 | GABINETE OMIMBRA | FILA 2A | BT 1",
+        "dgo": "2 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 13,
         "rx": 14,
         "distancia": ""
@@ -1054,7 +1054,7 @@
       {
         "portaEquipamento": "0/3/1",
         "direcao": "OMO",
-        "dgo": "2 | GABINETE OMIMBRA | FILA 2A | BT 1",
+        "dgo": "2 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 21,
         "rx": 22,
         "distancia": ""
@@ -1062,7 +1062,7 @@
       {
         "portaEquipamento": "0/3/8",
         "direcao": "BJB",
-        "dgo": "02 | GABINETE OMIMBRA | FILA A | BT 01",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 17,
         "rx": 18,
         "distancia": 6120
@@ -1070,7 +1070,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE OMIBRA | FILA 2A | BT 01",
+        "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -1078,7 +1078,7 @@
       {
         "portaEquipamento": "0/4/4",
         "direcao": "INT",
-        "dgo": "01 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 11,
         "rx": 12,
         "distancia": 3315
@@ -1086,7 +1086,7 @@
       {
         "portaEquipamento": "0/3/4",
         "direcao": "INT",
-        "dgo": "02 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 21,
         "rx": 22,
         "distancia": 2050
@@ -1094,7 +1094,7 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "ITY",
-        "dgo": "02 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 23,
         "rx": 24,
         "distancia": ""
@@ -1102,7 +1102,7 @@
       {
         "portaEquipamento": "0/4/2",
         "direcao": "ITY",
-        "dgo": "02 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 25,
         "rx": 26,
         "distancia": ""
@@ -1110,7 +1110,7 @@
       {
         "portaEquipamento": "0/4/3",
         "direcao": "JRP",
-        "dgo": "01 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -1118,7 +1118,7 @@
       {
         "portaEquipamento": "0/4/5",
         "direcao": "JRP",
-        "dgo": "02 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 27,
         "rx": 28,
         "distancia": 6024
@@ -1126,7 +1126,7 @@
       {
         "portaEquipamento": "0/3/6",
         "direcao": "SYH",
-        "dgo": "02 | GABINETE OMIMBRA | FILA 2A | BT 01",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -1134,7 +1134,7 @@
       {
         "portaEquipamento": "0/4/9",
         "direcao": "AND",
-        "dgo": "02 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 29,
         "rx": 30,
         "distancia": 3332.09
@@ -1160,7 +1160,7 @@
       {
         "portaEquipamento": "11/0/0",
         "direcao": "XTL",
-        "dgo": "02 | GABINETE OMIMBRA | FILA 2A | BT 01",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": 14484.35
@@ -1168,7 +1168,7 @@
       {
         "portaEquipamento": "11/1/0",
         "direcao": "AND",
-        "dgo": "02 | GABINETE OMIMBRA | FILA 2B | BT 01",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -1248,7 +1248,7 @@
       {
         "portaEquipamento": "0/5/0",
         "direcao": "CJB(PBJPA_G1N09_1",
-        "dgo": "11 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "11 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -1256,7 +1256,7 @@
       {
         "portaEquipamento": "0/6/0",
         "direcao": "CJB(PBJPA_G1N09_1",
-        "dgo": "10 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "10 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
         "distancia": 7877
@@ -1264,7 +1264,7 @@
       {
         "portaEquipamento": "0/8/0",
         "direcao": "YEX",
-        "dgo": "02 | GABINETE OMIMBRA | FILA 1B | BT 01",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 6,
         "distancia": 20080.58
@@ -1272,7 +1272,7 @@
       {
         "portaEquipamento": "0/7/0",
         "direcao": "YEX",
-        "dgo": "01 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 6,
         "distancia": 9601.45
@@ -1280,7 +1280,7 @@
       {
         "portaEquipamento": "0/5/1",
         "direcao": "CJB(PBJPA_G1N09_2",
-        "dgo": "11 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "11 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 7,
         "rx": 8,
         "distancia": 13771
@@ -1288,7 +1288,7 @@
       {
         "portaEquipamento": "0/6/6",
         "direcao": "CJB(PBJPA_G1N09_2",
-        "dgo": "10 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "10 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -1296,7 +1296,7 @@
       {
         "portaEquipamento": "0/7/7",
         "direcao": "BOA",
-        "dgo": "09 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "09 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 25,
         "rx": 26,
         "distancia": 10574
@@ -1304,7 +1304,7 @@
       {
         "portaEquipamento": "0/7/1",
         "direcao": "YEX",
-        "dgo": "09 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "09 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 15,
         "rx": 16,
         "distancia": 10171.71
@@ -1312,7 +1312,7 @@
       {
         "portaEquipamento": "0/7/6",
         "direcao": "XAS",
-        "dgo": "06 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "06 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 19,
         "rx": 20,
         "distancia": ""
@@ -1320,7 +1320,7 @@
       {
         "portaEquipamento": "0/8/6",
         "direcao": "XAS",
-        "dgo": "09 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "09 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 9,
         "rx": 10,
         "distancia": 6026
@@ -1328,7 +1328,7 @@
       {
         "portaEquipamento": "0/5/2",
         "direcao": "CJB(PBJPA_G1N09_3",
-        "dgo": "11 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "11 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 9,
         "rx": 10,
         "distancia": ""
@@ -1336,7 +1336,7 @@
       {
         "portaEquipamento": "0/6/2",
         "direcao": "CJB(PBJPA_G1N09_3",
-        "dgo": "10 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "10 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -1344,7 +1344,7 @@
       {
         "portaEquipamento": "0/7/2",
         "direcao": "OMZ_N10",
-        "dgo": "09 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "09 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 33,
         "rx": 34,
         "distancia": 2900
@@ -1352,7 +1352,7 @@
       {
         "portaEquipamento": "0/7/4",
         "direcao": "OMZ_N10",
-        "dgo": "GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "GABINETE OMIBRA | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": 2900
@@ -1360,7 +1360,7 @@
       {
         "portaEquipamento": "",
         "direcao": "OMZ_N10",
-        "dgo": "GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "GABINETE OMIBRA | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": 3890
@@ -1368,7 +1368,7 @@
       {
         "portaEquipamento": "0/8/4",
         "direcao": "OMZ_N10",
-        "dgo": "GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "GABINETE OMIBRA | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": 3890
@@ -1376,7 +1376,7 @@
       {
         "portaEquipamento": "0/7/0",
         "direcao": "YEX",
-        "dgo": "GABINETE OMIMBRA",
+        "dgo": "GABINETE OMIBRA | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -1416,7 +1416,7 @@
       {
         "portaEquipamento": "0/6/9",
         "direcao": "DMA",
-        "dgo": "",
+        "dgo": "GABINETE OMIBRA | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -1426,7 +1426,7 @@
       {
         "portaEquipamento": "0/1/1",
         "direcao": "ONC",
-        "dgo": "07 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "07 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 6,
         "distancia": 1600
@@ -1434,7 +1434,7 @@
       {
         "portaEquipamento": "0/4/9",
         "direcao": "CBN",
-        "dgo": "04 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "04 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 5,
         "rx": 6,
         "distancia": ""
@@ -1442,7 +1442,7 @@
       {
         "portaEquipamento": "0/1/2",
         "direcao": "ONB",
-        "dgo": "06 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "06 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": 7825.92
@@ -1450,7 +1450,7 @@
       {
         "portaEquipamento": "0/3/7",
         "direcao": "ONW",
-        "dgo": "07 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "07 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 7,
         "rx": 8,
         "distancia": 11675
@@ -1458,7 +1458,7 @@
       {
         "portaEquipamento": "0/3/6",
         "direcao": "UBB",
-        "dgo": "02 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 19,
         "rx": 20,
         "distancia": 4863.84
@@ -1466,7 +1466,7 @@
       {
         "portaEquipamento": "0/4/1",
         "direcao": "OMW",
-        "dgo": "06 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "06 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 9,
         "rx": 10,
         "distancia": 9185.42
@@ -1474,7 +1474,7 @@
       {
         "portaEquipamento": "0/4/6",
         "direcao": "UHU",
-        "dgo": "09 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "09 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 7,
         "rx": 8,
         "distancia": ""
@@ -1482,7 +1482,7 @@
       {
         "portaEquipamento": "0/3/8",
         "direcao": "PAZ",
-        "dgo": "05 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 11,
         "rx": 12,
         "distancia": 2170
@@ -1490,7 +1490,7 @@
       {
         "portaEquipamento": "0/2/6",
         "direcao": "SMN",
-        "dgo": "09 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "09 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 13,
         "rx": 14,
         "distancia": 1839.89
@@ -1498,7 +1498,7 @@
       {
         "portaEquipamento": "0/6/2",
         "direcao": "SMN",
-        "dgo": "08 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "08 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -1506,7 +1506,7 @@
       {
         "portaEquipamento": "0/6/3",
         "direcao": "CCY",
-        "dgo": "09 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "09 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 11,
         "rx": 12,
         "distancia": 5184
@@ -1514,7 +1514,7 @@
       {
         "portaEquipamento": "0/3/9",
         "direcao": "ANO (M08)",
-        "dgo": "06 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "06 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
         "distancia": 5586
@@ -1530,7 +1530,7 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "OMS",
-        "dgo": "07 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "07 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 13,
         "rx": 14,
         "distancia": 21417
@@ -1538,7 +1538,7 @@
       {
         "portaEquipamento": "0/6/9",
         "direcao": "OMS",
-        "dgo": "06 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "06 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 13,
         "rx": 14,
         "distancia": 14403
@@ -1546,7 +1546,7 @@
       {
         "portaEquipamento": "0/6/7",
         "direcao": "OMU",
-        "dgo": "06 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "06 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 11,
         "rx": 12,
         "distancia": ""
@@ -1554,7 +1554,7 @@
       {
         "portaEquipamento": "0/1/4",
         "direcao": "OMM",
-        "dgo": "09 | GABINETE OMIMBRA | FILA A | BT 2A",
+        "dgo": "09 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 27,
         "rx": 28,
         "distancia": ""
@@ -1562,7 +1562,7 @@
       {
         "portaEquipamento": "0/2/3",
         "direcao": "OMM",
-        "dgo": "10 | GABINETE OMIMBRA | FILA A | BT 2A",
+        "dgo": "10 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 11,
         "rx": 12,
         "distancia": ""
@@ -1570,7 +1570,7 @@
       {
         "portaEquipamento": "0/1/6",
         "direcao": "CCY",
-        "dgo": "04 | GABINETE OMIMBRA | FILA A | BT 02",
+        "dgo": "04 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 13,
         "rx": 14,
         "distancia": 3291
@@ -1578,7 +1578,7 @@
       {
         "portaEquipamento": "0/4/2",
         "direcao": "CWH",
-        "dgo": "09 | GABINETE OMIMBRA | FILA A | BT 2A",
+        "dgo": "09 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": 6026
@@ -1586,7 +1586,7 @@
       {
         "portaEquipamento": "0/1/7",
         "direcao": "QUA",
-        "dgo": "11 | GABINETE OMIMBRA | FILA A | BT 2A",
+        "dgo": "11 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 23,
         "rx": 24,
         "distancia": 3045
@@ -1594,7 +1594,7 @@
       {
         "portaEquipamento": "0/3/5",
         "direcao": "OML",
-        "dgo": "11 | GABINETE OMIMBRA | FILA A | BT 2",
+        "dgo": "11 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 17,
         "rx": 18,
         "distancia": 2900
@@ -1602,7 +1602,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "OML",
-        "dgo": "11 | GABINETE OMIMBRA | FILA A | BT 2",
+        "dgo": "11 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 19,
         "rx": 20,
         "distancia": 9702
@@ -1620,7 +1620,7 @@
       {
         "portaEquipamento": "4/0/0",
         "direcao": "ALA",
-        "dgo": "02 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": ""
@@ -1628,30 +1628,26 @@
       {
         "portaEquipamento": "2/0/1",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE OMIMBRA | FILA B | BT 02",
+        "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
         "distancia": ""
-      }
-    ],
-    "M-BR-PB-JPA-GWD-01": [
-      {
-        "portaEquipamento": "4/1/8",
-        "direcao": "CVM",
-        "dgo": "05 | GABINETE OMIMBRA | FILA B | BT 02",
-        "tx": 9,
-        "rx": 10,
-        "distancia": 8247
-      }
-    ],
-    "I-BR-PB-JPA-XBC-GWD-01": [
+      },
       {
         "portaEquipamento": "11/0/1",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE OMIMBRA | FILA A | BT 2A",
+        "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
         "distancia": ""
+      },
+      {
+        "portaEquipamento": "4/1/8",
+        "direcao": "CVM",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
+        "tx": 9,
+        "rx": 10,
+        "distancia": 8247
       }
     ]
   },
@@ -2512,7 +2508,7 @@
       {
         "portaEquipamento": "0/0/0/18",
         "direcao": "BOA",
-        "dgo": "01 | GABINETE DELTA | FILA UNICA | BT UNICO",
+        "dgo": "01 | GABINETE DELTA | FILA A | BT 02",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -2838,6 +2834,14 @@
         "tx": 1,
         "rx": 2,
         "distancia": 12745
+      },
+      {
+        "portaEquipamento": "9/1/1",
+        "direcao": "JPA_01I01",
+        "dgo": "05 | GABINETE OMIMBRA | FILA A | BT 02",
+        "tx": 1,
+        "rx": 2,
+        "distancia": 10955.77
       }
     ],
     "M-BR-PB-JPA-ALA-GWD-01": [
@@ -2972,16 +2976,6 @@
         "tx": 9,
         "rx": 10,
         "distancia": ""
-      }
-    ],
-    "M-BR-PB-JJPA-ALA-GWD-02": [
-      {
-        "portaEquipamento": "9/1/1",
-        "direcao": "JPA_01I01",
-        "dgo": "05 | GABINETE OMIMBRA | FILA A | BT 02",
-        "tx": 1,
-        "rx": 2,
-        "distancia": 10955.77
       }
     ],
     "I-BR-PB-JPA-ALA-HL4-01": [
@@ -3230,7 +3224,7 @@
       {
         "portaEquipamento": "0/7/3",
         "direcao": "DTJ",
-        "dgo": "01 | GABINETE GAB.TX DELTA | FILA A | BT 02",
+        "dgo": "01 | GABINETE DELTA | FILA A | BT 02",
         "tx": 33,
         "rx": 34,
         "distancia": ""
@@ -3238,7 +3232,7 @@
       {
         "portaEquipamento": "0/8/3",
         "direcao": "DTJ",
-        "dgo": "01 | GABINETE GAB.TX DELTA | FILA A | BT 02",
+        "dgo": "01 | GABINETE DELTA | FILA A | BT 02",
         "tx": 35,
         "rx": 36,
         "distancia": ""
@@ -3302,7 +3296,7 @@
       {
         "portaEquipamento": "0/7/7",
         "direcao": "GSL",
-        "dgo": "GABINETE DELTA",
+        "dgo": "01 | GABINETE DELTA | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -3310,7 +3304,7 @@
       {
         "portaEquipamento": "0/8/7",
         "direcao": "GSL",
-        "dgo": "GABINETE DELTA",
+        "dgo": "01 | GABINETE DELTA | FILA A | BT 02",
         "tx": null,
         "rx": null,
         "distancia": ""
@@ -5865,24 +5859,6 @@
         "rx": 4,
         "distancia": 10192.13
       }
-    ],
-    "I-BR-PB-JPA-MZZ-HL5G-01": [
-      {
-        "portaEquipamento": "0/2/0",
-        "direcao": "ALA",
-        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
-        "tx": 7,
-        "rx": 8,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/2/1",
-        "direcao": "BJM",
-        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
-        "tx": 3,
-        "rx": 4,
-        "distancia": 1234
-      }
     ]
   },
   "SYT": {
@@ -6006,7 +5982,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE TX/RF | FILA B | BT 01",
+        "dgo": "01 | GABINETE ELTEK | FILA B | BT 01",
         "tx": 1,
         "rx": 2,
         "distancia": ""
@@ -6014,7 +5990,7 @@
       {
         "portaEquipamento": "0/4/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE TX/RF | FILA B | BT 01",
+        "dgo": "01 | GABINETE ELTEK | FILA B | BT 01",
         "tx": 3,
         "rx": 4,
         "distancia": 6026
