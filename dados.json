@@ -3322,6 +3322,14 @@
         "tx": 31,
         "rx": 32,
         "distancia": 2694.13
+      },
+      {
+        "portaEquipamento": "0/4/5",
+        "direcao": "CZS",
+        "dgo": "02 | GABINETE DELTA | FILA A | BT 02",
+        "tx": 19,
+        "rx": 20,
+        "distancia": 4557
       }
     ],
     "I-BR-PB-JPA-MOR-HL5G-01": [
