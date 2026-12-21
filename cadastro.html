@@ -789,6 +789,10 @@ function montarJSON(){
   }
 }
 
+/* =========================================================
+   ENVIO CORRIGIDO PARA O WORKER
+========================================================= */
+
 async function enviarRegistro(ev){
   ev.preventDefault();
 
@@ -815,6 +819,50 @@ async function enviarRegistro(ev){
   const editar=modo==='editar';
   const botao=getEl('save');
 
+  /*
+   * O Worker utiliza "equipamento".
+   * O formulário utiliza "equip".
+   *
+   * Aqui fazemos a conversão antes do envio.
+   */
+
+  let payload;
+
+  if(editar){
+
+    payload={
+      site:original.site,
+      equipamento:original.equip,
+
+      portaAntiga:original.portaEquipamento,
+      direcaoAntiga:original.direcao,
+
+      indice:original.indice,
+
+      portaEquipamento:registro.portaEquipamento,
+      direcao:registro.direcao,
+      dgo:registro.dgo,
+      tx:registro.tx,
+      rx:registro.rx,
+      distancia:registro.distancia
+    };
+
+  }else{
+
+    payload={
+      site:registro.site,
+      equipamento:registro.equip,
+
+      portaEquipamento:registro.portaEquipamento,
+      direcao:registro.direcao,
+      dgo:registro.dgo,
+      tx:registro.tx,
+      rx:registro.rx,
+      distancia:registro.distancia
+    };
+
+  }
+
   botao.disabled=true;
 
   mensagem(
@@ -824,13 +872,14 @@ async function enviarRegistro(ev){
   );
 
   try{
-    let r=await fetch(API_URL+'/registro',{
+
+    const r=await fetch(API_URL+'/registro',{
       method:editar?'PUT':'POST',
       headers:{
         'Content-Type':'application/json',
         'X-Cadastro-Key':getEl('key').value
       },
-      body:JSON.stringify(editar?{original,registro}:registro)
+      body:JSON.stringify(payload)
     });
 
     let dados;
@@ -862,18 +911,28 @@ async function enviarRegistro(ev){
 
     if(editar){
       limparCampos();
-      getEl('registroAtual').textContent='Selecione novamente o registro atualizado.';
+      original=null;
+      getEl('registroBusca').value='';
+      getEl('registroAtual').textContent=
+        'Selecione novamente o registro atualizado.';
     }else{
       limparCampos();
     }
 
   }catch(e){
+
     mensagem('Falha ao salvar: '+e.message);
 
   }finally{
+
     atualizarBotao();
+
   }
 }
+
+/* =========================================================
+   EVENTOS
+========================================================= */
 
 form.addEventListener('input',e=>{
   if(e.target.id!=='key')montarJSON();
