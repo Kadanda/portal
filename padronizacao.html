@@ -3,998 +3,1202 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Optical Network | Auditoria do Inventário</title>
 
 <style>
-:root {
-  color-scheme: dark;
+:root{
+  font-family:Inter,Segoe UI,Arial,sans-serif;
+  color-scheme:dark;
   --bg:#0b1220;
-  --panel:#111c2e;
-  --panel2:#17243a;
+  --panel:#121d30;
+  --panel2:#19263b;
   --input:#0c1728;
-  --border:#293b55;
+  --border:#293a54;
   --text:#e8eef8;
-  --muted:#94a7c2;
-  --blue:#2675df;
-  --blue2:#1559b5;
-  --green:#16865b;
-  --red:#d94b55;
-  --yellow:#c58b24;
+  --muted:#93a4bb;
+  --blue:#1677e8;
+  --blue2:#0d5fc4;
+  --green:#168653;
+  --red:#c33c4b;
+  --yellow:#bd861b;
   --shadow:0 12px 35px rgba(0,0,0,.2);
 }
-html[data-theme="light"] {
+[data-theme="light"]{
   color-scheme:light;
   --bg:#f1f5fa;
-  --panel:#ffffff;
+  --panel:#fff;
   --panel2:#f5f8fc;
-  --input:#ffffff;
+  --input:#fff;
   --border:#dce4ef;
-  --text:#182438;
-  --muted:#687990;
-  --blue:#1769cf;
-  --blue2:#1054a9;
-  --green:#138457;
-  --red:#c83743;
-  --yellow:#a87512;
-  --shadow:0 10px 28px rgba(30,50,80,.08);
+  --text:#182538;
+  --muted:#64748b;
+  --blue:#1769d2;
+  --blue2:#1055ad;
+  --green:#168653;
+  --red:#c33c4b;
+  --yellow:#bd861b;
+  --shadow:0 10px 28px rgba(20,40,70,.08);
 }
 *{box-sizing:border-box}
-body{
-  margin:0;
-  padding:24px;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,Segoe UI,Arial,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.container{max-width:1500px;margin:auto}
 header{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:16px;flex-wrap:wrap;margin-bottom:22px
+  padding:22px clamp(16px,4vw,48px);
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
 }
-.brand h1{font-size:25px;margin:0 0 6px;font-weight:800}
-.brand p{margin:0;color:var(--muted);font-size:13px}
-.header-actions{display:flex;gap:9px;flex-wrap:wrap}
-.btn{
-  border:1px solid var(--border);border-radius:10px;
-  padding:10px 15px;background:var(--panel2);
-  color:var(--text);font-weight:700;transition:.2s
+.brand{display:flex;align-items:center;gap:13px}
+.logo{
+  width:43px;height:43px;border-radius:12px;
+  display:grid;place-items:center;background:var(--blue);
+  color:white;font-weight:900;font-size:20px
 }
-.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:white}
-.btn.primary:hover{background:var(--blue2)}
-.btn.success{background:var(--green);border-color:var(--green);color:white}
-.btn.danger{background:var(--red);border-color:var(--red);color:white}
-.btn.small{padding:7px 11px;font-size:12px}
+h1{font-size:20px;margin:0 0 4px}
+.subtitle{color:var(--muted);font-size:12px}
+.header-actions{display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1500px;margin:auto;padding:24px clamp(12px,3vw,35px) 60px}
+button,.btn{
+  border:1px solid var(--border);background:var(--panel2);
+  color:var(--text);padding:10px 14px;border-radius:9px;
+  font-weight:650;font-size:13px;transition:.15s
+}
+button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.primary:hover{background:var(--blue2)}
+button.danger{background:var(--red);border-color:var(--red);color:white}
+button.success{background:var(--green);border-color:var(--green);color:white}
+button.small{padding:7px 10px;font-size:12px}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .panel{
   background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:19px;box-shadow:var(--shadow);
-  margin-bottom:17px
+  border-radius:15px;padding:18px;box-shadow:var(--shadow);
 }
-.panel-title{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;flex-wrap:wrap;margin-bottom:15px
-}
-.panel-title h2{font-size:16px;margin:0}
-.muted{color:var(--muted)}
-.small-text{font-size:12px;color:var(--muted)}
-.site-area{
-  display:grid;grid-template-columns:minmax(220px,1fr) auto;
-  gap:15px;align-items:end
+.toolbar{
+  display:grid;grid-template-columns:minmax(220px,1fr) auto auto;
+  gap:12px;align-items:end;margin-bottom:18px
 }
 .field{display:flex;flex-direction:column;gap:7px;min-width:0}
-.field label{font-size:12px;font-weight:800;color:var(--muted)}
+label{font-size:12px;font-weight:700;color:var(--muted)}
 input,select{
-  width:100%;min-width:0;background:var(--input);
-  border:1px solid var(--border);border-radius:9px;
-  color:var(--text);padding:11px 12px;outline:none
+  width:100%;min-width:0;padding:11px 12px;border-radius:9px;
+  border:1px solid var(--border);background:var(--input);color:var(--text);
+  outline:none
 }
-input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(38,117,223,.13)}
+input:focus,select:focus{border-color:var(--blue)}
 .stats{
-  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:12px;margin-bottom:17px
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;margin:18px 0
 }
-.stat{
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:15px}
+.stat strong{display:block;font-size:25px;margin-bottom:4px}
+.stat span{font-size:11px;color:var(--muted)}
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:25px 0 12px
+}
+.section-title h2{font-size:16px;margin:0}
+.muted{color:var(--muted)}
+.site-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.site-chip{
+  border:1px solid var(--red);background:rgba(195,60,75,.1);
+  color:var(--text);border-radius:9px;padding:9px 12px;
+  font-size:12px;font-weight:750
+}
+.site-chip.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.issue-card{
   background:var(--panel);border:1px solid var(--border);
-  border-radius:13px;padding:15px
+  border-radius:13px;margin-bottom:13px;overflow:hidden
 }
-.stat strong{display:block;font-size:25px;margin-bottom:5px}
-.stat span{font-size:11px;color:var(--muted);font-weight:700}
-.stat.blue strong{color:#4c9aff}
-.stat.red strong{color:#ef6972}
-.stat.yellow strong{color:#e3b34e}
-.stat.green strong{color:#35bd88}
-.stat.purple strong{color:#ae8aff}
-.toolbar{
-  display:grid;grid-template-columns:1fr minmax(190px,260px);
-  gap:12px;margin-bottom:15px
+.issue-head{
+  padding:14px 16px;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;background:var(--panel2)
 }
-.tabs{display:flex;gap:7px;flex-wrap:wrap}
-.tab{
-  background:var(--panel2);border:1px solid var(--border);
-  color:var(--muted);padding:9px 13px;border-radius:9px;
-  font-size:12px;font-weight:800
-}
-.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
-.content-grid{
-  display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.5fr);
-  gap:15px;align-items:start
-}
-.group-list{display:flex;flex-direction:column;gap:8px;max-height:690px;overflow:auto;padding-right:3px}
-.group-card{
-  width:100%;text-align:left;background:var(--panel2);
-  border:1px solid var(--border);border-radius:11px;
-  color:var(--text);padding:12px
-}
-.group-card.active{border-color:var(--blue);box-shadow:0 0 0 2px rgba(38,117,223,.16)}
-.group-card strong{display:block;font-size:13px;margin-bottom:5px;overflow-wrap:anywhere}
-.group-card span{font-size:11px;color:var(--muted)}
+.issue-head h3{font-size:14px;margin:0}
+.issue-body{padding:15px}
 .tag{
-  display:inline-block;padding:3px 7px;border-radius:6px;
-  font-size:10px;font-weight:800;background:rgba(197,139,36,.15);
-  color:#e4b653;margin-right:5px
+  display:inline-flex;padding:4px 8px;border-radius:20px;
+  font-size:10px;font-weight:800;background:rgba(189,134,27,.15);
+  color:#e4b957;border:1px solid rgba(189,134,27,.35)
 }
-.tag.error{background:rgba(217,75,85,.15);color:#ed7880}
-.tag.ok{background:rgba(22,134,91,.15);color:#49c99a}
-.detail-empty{
-  padding:45px 20px;text-align:center;color:var(--muted);
-  border:1px dashed var(--border);border-radius:12px
-}
-.detail-heading{margin-bottom:15px}
-.detail-heading h3{font-size:17px;margin:0 0 6px;overflow-wrap:anywhere}
-.detail-heading p{font-size:12px;color:var(--muted);margin:0}
-.variant-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 17px}
+.tag.red{background:rgba(195,60,75,.12);color:#f08b96;border-color:rgba(195,60,75,.3)}
+.tag.green{background:rgba(22,134,83,.12);color:#57c995;border-color:rgba(22,134,83,.3)}
+.variant-list{display:grid;gap:7px;margin:12px 0}
 .variant{
-  padding:11px;border:1px solid var(--border);
-  background:var(--panel2);border-radius:9px;
-  overflow-wrap:anywhere;font-size:12px
+  padding:9px 11px;border-radius:8px;border:1px solid var(--border);
+  background:var(--input);font-size:12px;overflow-wrap:anywhere
 }
-.variant strong{display:block;font-size:10px;color:var(--muted);margin-bottom:5px}
-.editor{
-  border-top:1px solid var(--border);padding-top:16px;margin-top:15px
+.variant b{color:var(--blue)}
+.editor-row{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:9px;align-items:end;margin-top:12px
 }
-.editor-row{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}
-.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:10px}
-table{width:100%;border-collapse:collapse;min-width:750px;font-size:12px}
-th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border);vertical-align:middle}
-th{background:var(--panel2);color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
-tr:last-child td{border-bottom:0}
-td input{padding:8px;font-size:12px}
-.notice{
-  padding:12px;border-radius:9px;background:rgba(38,117,223,.1);
-  border:1px solid rgba(38,117,223,.25);font-size:12px;
-  color:var(--text);line-height:1.5;margin-bottom:13px
-}
-.warning{
-  background:rgba(197,139,36,.1);border-color:rgba(197,139,36,.3)
-}
+.editor-row .field{min-width:0}
+.records{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:12px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+td{overflow-wrap:anywhere}
 .empty{
-  padding:28px;text-align:center;color:var(--muted);
-  border:1px dashed var(--border);border-radius:10px;font-size:13px
+  text-align:center;padding:45px 15px;color:var(--muted);
+  border:1px dashed var(--border);border-radius:13px
 }
-.footer-actions{display:flex;gap:9px;flex-wrap:wrap}
+.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:7px}
+.notice{
+  padding:12px 14px;border-radius:10px;background:rgba(22,119,232,.1);
+  border:1px solid rgba(22,119,232,.25);font-size:12px;
+  color:var(--muted);line-height:1.6;margin-bottom:16px
+}
+.site-heading{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;margin:22px 0 12px
+}
+.site-heading h2{margin:0;font-size:21px}
+.site-count{font-size:12px;color:var(--muted)}
 .hidden{display:none!important}
-#status{font-size:12px;color:var(--muted);margin-top:10px;min-height:17px}
-#jsonPreview{
-  width:100%;min-height:280px;resize:vertical;
-  font:12px Consolas,monospace;line-height:1.5
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--panel2);border:1px solid var(--border);
+  padding:12px 18px;border-radius:10px;box-shadow:var(--shadow);
+  z-index:20;font-size:13px;max-width:90%;text-align:center
 }
-@media(max-width:950px){
-  .stats{grid-template-columns:repeat(3,1fr)}
-  .content-grid{grid-template-columns:1fr}
-  .group-list{max-height:350px}
+.modal-bg{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);
+  display:grid;place-items:center;padding:15px;z-index:30
 }
-@media(max-width:600px){
-  body{padding:13px}
-  .brand h1{font-size:20px}
-  .site-area,.toolbar{grid-template-columns:1fr}
-  .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+.modal{
+  width:min(650px,100%);max-height:85vh;overflow:auto;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:20px
+}
+.modal h3{margin:0 0 10px}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:760px){
+  header{align-items:flex-start;flex-direction:column}
+  .toolbar{grid-template-columns:1fr 1fr}
+  .toolbar .field{grid-column:1/-1}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .editor-row{grid-template-columns:1fr}
+  .editor-row button{width:100%}
+}
+@media(max-width:420px){
+  .toolbar{grid-template-columns:1fr}
+  .toolbar>*{grid-column:1/-1}
+  .stats{gap:8px}
   .stat{padding:12px}
   .stat strong{font-size:21px}
-  .panel{padding:13px}
-  .editor-row{grid-template-columns:1fr}
-  .header-actions{width:100%}
-  .header-actions .btn{flex:1}
 }
 </style>
 </head>
 
 <body>
-<div class="container">
-
 <header>
   <div class="brand">
-    <h1>Optical Network | Auditoria do Inventário</h1>
-    <p>Identificação e padronização de direções, equipamentos, portas e DGO.</p>
+    <div class="logo">ON</div>
+    <div>
+      <h1>Optical Network | Auditoria do Inventário</h1>
+      <div class="subtitle">Identificação de incoerências e padronização por site</div>
+    </div>
   </div>
   <div class="header-actions">
-    <button class="btn" id="themeBtn">☀️ Alternar tema</button>
-    <button class="btn" id="loadBtn">↻ Atualizar JSON</button>
-    <button class="btn" id="fileBtn">Abrir JSON local</button>
-    <input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+    <button id="themeBtn">☀ / ☾ Tema</button>
+    <button id="openFileBtn">Abrir JSON</button>
+    <button id="exportBtn" class="primary" disabled>Exportar JSON corrigido</button>
+    <input type="file" id="fileInput" accept=".json,application/json" hidden>
   </div>
 </header>
 
-<section class="panel">
-  <div class="panel-title">
-    <h2>Seleção do site para auditoria</h2>
-    <span class="tag ok">Correção isolada por site</span>
+<main>
+  <div class="notice">
+    <b>Importante:</b> as correções são aplicadas somente ao site selecionado.
+    Os demais sites permanecem inalterados. A página não grava diretamente no GitHub:
+    depois de revisar, exporte o JSON corrigido.
   </div>
-  <div class="site-area">
+
+  <div class="toolbar panel">
     <div class="field">
-      <label for="siteSelect">SITE QUE SERÁ ANALISADO E ALTERADO</label>
+      <label for="siteSelect">SITE COM INCOERÊNCIAS</label>
       <select id="siteSelect" disabled>
-        <option value="">Carregue o inventário primeiro</option>
+        <option value="">Carregue um JSON</option>
       </select>
     </div>
-    <button class="btn primary" id="auditBtn" disabled>Auditar site selecionado</button>
-  </div>
-  <div class="notice" style="margin-top:14px;margin-bottom:0">
-    <strong>Importante:</strong> todas as alterações em massa serão aplicadas somente ao site selecionado.
-    Os demais sites não serão modificados. A exportação continuará contendo o JSON completo.
-  </div>
-  <div id="status">Aguardando carregamento do inventário.</div>
-</section>
-
-<section class="stats">
-  <div class="stat blue"><strong id="statSites">0</strong><span>SITES NO JSON</span></div>
-  <div class="stat purple"><strong id="statEquip">0</strong><span>EQUIPAMENTOS NO SITE</span></div>
-  <div class="stat green"><strong id="statPorts">0</strong><span>PORTAS NO SITE</span></div>
-  <div class="stat yellow"><strong id="statGroups">0</strong><span>INCOERÊNCIAS</span></div>
-  <div class="stat red"><strong id="statDuplicates">0</strong><span>PORTAS DUPLICADAS</span></div>
-</section>
-
-<section class="panel">
-  <div class="panel-title">
-    <h2>Tipos de auditoria</h2>
-    <span class="small-text" id="selectedSiteLabel">Nenhum site selecionado</span>
+    <button id="loadBtn" class="primary">Carregar inventário</button>
+    <button id="undoBtn" disabled>Desfazer tudo</button>
   </div>
 
-  <div class="toolbar">
-    <div class="tabs" id="tabs">
-      <button class="tab active" data-kind="all">Todas</button>
-      <button class="tab" data-kind="direction">Direções</button>
-      <button class="tab" data-kind="equipment">Equipamentos</button>
-      <button class="tab" data-kind="dgo">DGO</button>
-      <button class="tab" data-kind="port">Portas duplicadas</button>
-      <button class="tab" data-kind="missing">Campos vazios</button>
+  <div class="stats">
+    <div class="stat"><strong id="statSites">0</strong><span>Sites com incoerências</span></div>
+    <div class="stat"><strong id="statEquip">0</strong><span>Equipamentos no site</span></div>
+    <div class="stat"><strong id="statPorts">0</strong><span>Portas no site</span></div>
+    <div class="stat"><strong id="statIssues">0</strong><span>Incoerências no site</span></div>
+  </div>
+
+  <div id="sitePickerArea" class="panel">
+    <div class="section-title" style="margin-top:0">
+      <h2>Sites que precisam de revisão</h2>
+      <span class="tag red" id="siteTotalLabel">0 sites</span>
     </div>
-    <input id="searchInput" placeholder="Pesquisar incoerência...">
-  </div>
-
-  <div class="content-grid">
-    <div>
-      <div class="panel-title">
-        <h2>Incoerências encontradas</h2>
-        <span class="small-text" id="groupCount">0 itens</span>
-      </div>
-      <div class="group-list" id="groupList">
-        <div class="empty">Selecione um site para iniciar a auditoria.</div>
-      </div>
-    </div>
-
-    <div>
-      <div class="panel-title">
-        <h2>Detalhes e correção</h2>
-      </div>
-      <div id="detail">
-        <div class="detail-empty">
-          <strong>Nenhuma incoerência selecionada</strong>
-          <p>Escolha um item na lista ao lado para visualizar os registros e corrigir.</p>
-        </div>
-      </div>
+    <div id="siteChips" class="site-list">
+      <span class="muted">Carregue o inventário para iniciar a auditoria.</span>
     </div>
   </div>
-</section>
 
-<section class="panel">
-  <div class="panel-title">
-    <h2>JSON resultante</h2>
-    <span class="small-text">Inclui todos os sites do inventário</span>
-  </div>
-  <div class="notice warning">
-    O arquivo exportado contém o inventário completo. Somente os dados do site selecionado
-    recebem as alterações realizadas nesta página.
-  </div>
-  <div class="footer-actions">
-    <button class="btn primary" id="exportBtn" disabled>↓ Exportar JSON corrigido</button>
-    <button class="btn" id="copyBtn" disabled>Copiar JSON</button>
-    <button class="btn" id="previewBtn" disabled>Atualizar visualização</button>
-    <button class="btn danger" id="undoBtn" disabled>Desfazer alterações</button>
-  </div>
-  <div id="previewArea" class="hidden" style="margin-top:14px">
-    <textarea id="jsonPreview" readonly></textarea>
-  </div>
-</section>
+  <div id="siteContent" class="hidden">
+    <div class="site-heading">
+      <div>
+        <h2 id="currentSiteTitle">Site</h2>
+        <div class="site-count" id="currentSiteInfo"></div>
+      </div>
+      <span class="tag red" id="currentIssueCount">0 incoerências</span>
+    </div>
 
-</div>
+    <div class="section-title">
+      <h2>Incoerências encontradas</h2>
+      <span class="muted" style="font-size:11px">Correções limitadas ao site selecionado</span>
+    </div>
+    <div id="issuesContainer"></div>
+  </div>
+
+  <div id="noIssues" class="empty hidden">
+    <strong>Nenhuma incoerência encontrada</strong>
+    Todos os sites estão sem divergências detectáveis pelas regras desta auditoria.
+  </div>
+</main>
+
+<div id="modalRoot"></div>
+<div id="toast" class="toast hidden"></div>
 
 <script>
-(() => {
 "use strict";
 
-const JSON_URL = "https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json";
+/* =========================================================
+   CONFIGURAÇÃO
+========================================================= */
 
-const $ = id => document.getElementById(id);
+const JSON_URL =
+  "https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json";
 
 let originalData = null;
 let workingData = null;
-let selectedSite = "";
-let groups = [];
-let selectedGroupId = null;
-let activeKind = "all";
-let changed = false;
+let currentSite = "";
+let auditCache = [];
+let toastTimer = null;
 
-const clone = obj => JSON.parse(JSON.stringify(obj));
+/* =========================================================
+   UTILITÁRIOS
+========================================================= */
 
-function setStatus(message, error=false){
-  $("status").textContent = message;
-  $("status").style.color = error ? "var(--red)" : "var(--muted)";
+const $ = id => document.getElementById(id);
+
+function clone(value){
+  return JSON.parse(JSON.stringify(value));
 }
 
 function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  }[c]));
+  })[char]);
 }
 
-function normalize(value){
+function normalizeText(value){
   return String(value ?? "")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g,"")
-    .toUpperCase()
+    .trim()
     .replace(/\s+/g," ")
-    .trim();
+    .toUpperCase();
 }
 
-function compact(value){
-  return normalize(value).replace(/[^A-Z0-9]/g,"");
+function compactKey(value){
+  return normalizeText(value).replace(/[^A-Z0-9]/g,"");
 }
 
 function directionKey(value){
-  return normalize(value)
+  return normalizeText(value)
     .replace(/\s*\([^)]*\)\s*$/,"")
-    .replace(/[^A-Z0-9]/g,"");
+    .replace(/[\s._-]+/g,"");
+}
+
+function equipmentKey(value){
+  return compactKey(value);
 }
 
 function parseDGO(value){
   const text = String(value ?? "").trim();
   const match = text.match(/^(\d+)\s*\|\s*(.*)$/);
-  if(!match) return null;
 
-  const prefix = match[1];
+  if(!match){
+    return {
+      valid:false,
+      prefix:"",
+      description:text,
+      cabinet:""
+    };
+  }
+
   const description = match[2].trim();
-  const parts = description.split("|").map(x=>x.trim());
+  const parts = description.split("|").map(v=>v.trim());
 
   return {
-    prefix,
+    valid:true,
+    prefix:match[1],
     description,
-    cabinet: parts[0] || "",
-    key: normalize(parts[0] || "")
+    cabinet:normalizeText(parts[0] || "")
   };
 }
 
-function getSiteNames(){
-  if(!workingData || typeof workingData !== "object") return [];
-  return Object.keys(workingData).sort((a,b)=>a.localeCompare(b,"pt-BR"));
-}
-
-function getSiteEquipment(site){
-  const value = workingData?.[site];
-  if(!value || typeof value !== "object" || Array.isArray(value)) return [];
-  return Object.entries(value);
-}
-
-function getRecords(site){
-  const result = [];
-  for(const [equipment, ports] of getSiteEquipment(site)){
-    if(!Array.isArray(ports)) continue;
-    ports.forEach((record,index)=>{
-      if(!record || typeof record !== "object") return;
-      result.push({
-        site,
-        equipment,
-        index,
-        record,
-        id: `${equipment}::${index}`
-      });
-    });
+function numericValue(value){
+  if(value === null || value === undefined || String(value).trim() === ""){
+    return null;
   }
+
+  let text = String(value).trim().replace(/\s/g,"");
+
+  if(text.includes(",") && text.includes(".")){
+    if(text.lastIndexOf(",") > text.lastIndexOf(".")){
+      text = text.replace(/\./g,"").replace(",",".");
+    }else{
+      text = text.replace(/,/g,"");
+    }
+  }else{
+    text = text.replace(",",".");
+  }
+
+  const number = Number(text);
+  return Number.isFinite(number) ? number : null;
+}
+
+function numericEqual(a,b){
+  const na = numericValue(a);
+  const nb = numericValue(b);
+
+  if(na === null || nb === null) return false;
+  return na === nb;
+}
+
+function sameValue(a,b){
+  if(a === null || a === undefined) a = "";
+  if(b === null || b === undefined) b = "";
+  return String(a).trim() === String(b).trim();
+}
+
+function getPortArray(data,site,equipment){
+  if(!data?.[site]?.[equipment]) return null;
+  return Array.isArray(data[site][equipment]) ? data[site][equipment] : null;
+}
+
+function allEquipment(data,site){
+  const result = [];
+  const siteData = data?.[site];
+
+  if(!siteData || typeof siteData !== "object") return result;
+
+  Object.entries(siteData).forEach(([equipment,ports])=>{
+    if(Array.isArray(ports)){
+      ports.forEach((port,index)=>{
+        result.push({
+          site,
+          equipment,
+          index,
+          port:port && typeof port === "object" ? port : {}
+        });
+      });
+    }
+  });
+
   return result;
 }
 
-function makeGroup(kind,key,title,description=""){
+function dgoNumber(value){
+  const parsed = parseDGO(value);
+  return parsed.valid ? parsed.prefix : "";
+}
+
+function showToast(message){
+  $("toast").textContent = message;
+  $("toast").classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>$("toast").classList.add("hidden"),3000);
+}
+
+function countPorts(data,site){
+  return allEquipment(data,site).length;
+}
+
+/* =========================================================
+   AUDITORIA
+========================================================= */
+
+function auditSite(data,site){
+  const rows = allEquipment(data,site);
+  const issues = [];
+
+  const equipmentGroups = new Map();
+  const directionGroups = new Map();
+  const dgoGroups = new Map();
+  const portGroups = new Map();
+
+  function addGroup(map,key,item){
+    if(!map.has(key)) map.set(key,[]);
+    map.get(key).push(item);
+  }
+
+  rows.forEach(row=>{
+    const {equipment,port,index} = row;
+
+    /* EQUIPAMENTOS COM GRAFIAS EQUIVALENTES */
+    const eKey = equipmentKey(equipment);
+    if(eKey){
+      addGroup(equipmentGroups,eKey,{...row,variant:equipment});
+    }
+
+    /* DIREÇÕES */
+    const direction = String(port.direcao ?? "").trim();
+
+    if(!direction){
+      issues.push({
+        type:"missing-direction",
+        title:"Direção não preenchida",
+        description:"Registro sem direção.",
+        rows:[row]
+      });
+    }else{
+      addGroup(directionGroups,directionKey(direction),{
+        ...row,variant:direction
+      });
+    }
+
+    /* DGO */
+    const dgo = String(port.dgo ?? "").trim();
+    const parsed = parseDGO(dgo);
+
+    if(!dgo){
+      issues.push({
+        type:"missing-dgo",
+        title:"DGO não preenchido",
+        description:"Registro sem descrição de DGO.",
+        rows:[row]
+      });
+    }else if(!parsed.valid){
+      issues.push({
+        type:"invalid-dgo",
+        title:"Numeração inicial do DGO inválida",
+        description:"O DGO precisa começar com número seguido de |.",
+        rows:[row]
+      });
+    }else{
+      const dgoKey = parsed.prefix + "::" + parsed.cabinet;
+      addGroup(dgoGroups,dgoKey,{
+        ...row,
+        variant:parsed.description,
+        prefix:parsed.prefix
+      });
+    }
+
+    /* PORTA */
+    const porta = String(port.portaEquipamento ?? "").trim();
+    if(!porta){
+      issues.push({
+        type:"missing-port",
+        title:"Porta não preenchida",
+        description:"Registro sem número de porta.",
+        rows:[row]
+      });
+    }
+
+    /* TX E RX AUSENTES */
+    if(port.tx === null || port.tx === undefined || String(port.tx).trim()===""){
+      issues.push({
+        type:"missing-tx",
+        title:"TX não preenchido",
+        description:"Registro sem potência TX.",
+        rows:[row]
+      });
+    }
+
+    if(port.rx === null || port.rx === undefined || String(port.rx).trim()===""){
+      issues.push({
+        type:"missing-rx",
+        title:"RX não preenchido",
+        description:"Registro sem potência RX.",
+        rows:[row]
+      });
+    }
+
+    if(port.distancia === null || port.distancia === undefined || String(port.distancia).trim()===""){
+      issues.push({
+        type:"missing-distance",
+        title:"Distância não preenchida",
+        description:"Registro sem distância.",
+        rows:[row]
+      });
+    }
+
+    /*
+      DUPLICIDADE DE PORTAS:
+      A comparação exige:
+      - Mesmo site (a auditoria já está dentro de um site)
+      - Mesmo equipamento
+      - Mesmo número inicial do DGO
+      - Mesma direção
+      - Mesma porta
+      - Mesmo TX numérico
+      - Mesmo RX numérico
+
+      Para permitir FUNDIR, também exigimos DGO completo
+      e distância iguais.
+    */
+    const prefix = dgoNumber(port.dgo);
+    const tx = numericValue(port.tx);
+    const rx = numericValue(port.rx);
+    const dirKey = directionKey(direction);
+    const portaKey = normalizeText(porta);
+
+    if(equipment && prefix && direction && porta && tx !== null && rx !== null){
+      const duplicateKey = [
+        compactKey(equipment),
+        prefix,
+        dirKey,
+        portaKey,
+        tx,
+        rx
+      ].join("::");
+
+      addGroup(portGroups,duplicateKey,{
+        ...row,
+        txNumeric:tx,
+        rxNumeric:rx
+      });
+    }
+  });
+
+  /* EQUIPAMENTOS COM MAIS DE UMA GRAFIA */
+  equipmentGroups.forEach(group=>{
+    const variants = [...new Set(group.map(x=>x.variant))];
+
+    if(variants.length > 1){
+      issues.push({
+        type:"equipment-variation",
+        title:"Equipamentos com grafias diferentes",
+        description:"Foram encontradas chaves equivalentes dentro deste site.",
+        rows:group,
+        variants
+      });
+    }
+  });
+
+  /* DIREÇÕES COM VARIAÇÕES */
+  directionGroups.forEach(group=>{
+    const variants = [...new Set(group.map(x=>x.variant))];
+
+    if(variants.length > 1){
+      issues.push({
+        type:"direction-variation",
+        title:"Direções com grafias diferentes",
+        description:"As direções possuem variações de escrita ou sufixos.",
+        rows:group,
+        variants
+      });
+    }
+  });
+
+  /* DGO COM VARIAÇÕES */
+  dgoGroups.forEach(group=>{
+    const variants = [...new Set(group.map(x=>x.variant))];
+
+    if(variants.length > 1){
+      issues.push({
+        type:"dgo-variation",
+        title:"Descrições de DGO divergentes",
+        description:"Mesmo número e gabinete, mas com descrições diferentes.",
+        rows:group,
+        variants,
+        prefix:group[0].prefix
+      });
+    }
+  });
+
+  /* PORTAS DUPLICADAS */
+  portGroups.forEach(group=>{
+    if(group.length < 2) return;
+
+    const first = group[0].port;
+
+    const canMerge = group.every(item=>{
+      const p = item.port;
+
+      return (
+        sameValue(p.dgo,first.dgo) &&
+        sameValue(p.direcao,first.direcao) &&
+        sameValue(p.portaEquipamento,first.portaEquipamento) &&
+        numericEqual(p.tx,first.tx) &&
+        numericEqual(p.rx,first.rx) &&
+        numericEqual(p.distancia,first.distancia)
+      );
+    });
+
+    issues.push({
+      type:"duplicate-port",
+      title:canMerge ? "Portas totalmente duplicadas" : "Portas com mesma identificação",
+      description:canMerge
+        ? "Todos os campos são iguais. É possível fundir os registros com segurança."
+        : "A identificação coincide, mas existem diferenças em outros campos. Não é permitido fundir.",
+      rows:group,
+      canMerge
+    });
+  });
+
   return {
-    id: kind+"::"+key,
-    kind,key,title,description,
-    items:[],
-    variants:new Set()
+    site,
+    rows,
+    issues
   };
 }
 
-function addItem(map,kind,key,title,variant,item,description=""){
-  if(!map.has(key)) map.set(key,makeGroup(kind,key,title,description));
-  const group = map.get(key);
-  group.items.push(item);
-  if(variant !== undefined && variant !== null) group.variants.add(String(variant));
-  return group;
-}
+function auditAll(data){
+  const sites = Object.keys(data || {});
+  const results = [];
 
-function buildAudit(site){
-  const map = new Map();
-  const records = getRecords(site);
-  const equipmentEntries = getSiteEquipment(site);
-
-  // 1. Variações de nomes de equipamentos dentro do site selecionado.
-  const equipmentMap = new Map();
-  for(const [equipment,ports] of equipmentEntries){
-    const key = compact(equipment);
-    if(!key) continue;
-    if(!equipmentMap.has(key)) equipmentMap.set(key,[]);
-    equipmentMap.get(key).push({equipment,ports});
-  }
-
-  for(const [key,items] of equipmentMap){
-    const variants = [...new Set(items.map(x=>x.equipment))];
-    if(variants.length > 1){
-      const g = makeGroup("equipment",key,"Equipamentos com nomes semelhantes");
-      g.items = items.map(x=>({
-        site,equipment:x.equipment,ports:x.ports
-      }));
-      variants.forEach(v=>g.variants.add(v));
-      map.set(g.id,g);
+  sites.forEach(site=>{
+    const result = auditSite(data,site);
+    if(result.issues.length > 0){
+      results.push(result);
     }
-  }
-
-  // 2. Direções com grafias diferentes.
-  const directionMap = new Map();
-  for(const item of records){
-    const value = String(item.record.direcao ?? "").trim();
-    if(!value){
-      addItem(map,"missing","direction::"+item.id,"Direção vazia",value,item);
-      continue;
-    }
-    const key = directionKey(value);
-    if(!key) continue;
-    addItem(directionMap,"direction",key,"Variações de direção",value,item);
-  }
-
-  for(const [key,g] of directionMap){
-    if(g.variants.size > 1) map.set(g.id,g);
-  }
-
-  // 3. Variações de DGO. Agrupa pelo prefixo numérico e gabinete.
-  const dgoMap = new Map();
-  for(const item of records){
-    const value = String(item.record.dgo ?? "").trim();
-    if(!value){
-      addItem(map,"missing","dgo::"+item.id,"DGO vazio",value,item);
-      continue;
-    }
-
-    const parsed = parseDGO(value);
-    if(!parsed){
-      addItem(map,"missing","dgo-invalid::"+item.id,"DGO sem numeração inicial",value,item);
-      continue;
-    }
-
-    if(!parsed.cabinet) continue;
-    const key = parsed.prefix+"::"+compact(parsed.cabinet);
-    addItem(dgoMap,"dgo",key,"Variações de DGO",parsed.description,item,
-      "Numeração inicial preservada individualmente.");
-  }
-
-  for(const [key,g] of dgoMap){
-    if(g.variants.size > 1) map.set(g.id,g);
-  }
-
-  // 4. Portas duplicadas. Só compara se todos os campos-chave existirem.
-  const portMap = new Map();
-  for(const item of records){
-    const record = item.record;
-    const port = String(record.portaEquipamento ?? "").trim();
-    const direction = String(record.direcao ?? "").trim();
-    const dgo = parseDGO(record.dgo);
-
-    if(!port){
-      addItem(map,"missing","port::"+item.id,"Porta vazia","",item);
-      continue;
-    }
-
-    if(!direction || !dgo || !dgo.prefix) continue;
-
-    const key = [
-      item.site,
-      item.equipment,
-      dgo.prefix,
-      normalize(direction),
-      normalize(port)
-    ].join("||");
-
-    addItem(portMap,"port",key,"Portas duplicadas",port,item,
-      "Site, equipamento, número do DGO, direção e porta coincidem.");
-  }
-
-  for(const [key,g] of portMap){
-    if(g.items.length > 1) map.set(g.id,g);
-  }
-
-  // 5. RX, TX e distância vazios.
-  for(const item of records){
-    for(const field of ["tx","rx","distancia"]){
-      const value = item.record[field];
-      if(value === undefined || value === null || String(value).trim() === ""){
-        addItem(map,"missing",field+"::"+item.id,field.toUpperCase()+" vazio",value,item);
-      }
-    }
-  }
-
-  return [...map.values()].sort((a,b)=>{
-    const order = {direction:1,equipment:2,dgo:3,port:4,missing:5};
-    return (order[a.kind]||9)-(order[b.kind]||9) ||
-      a.title.localeCompare(b.title,"pt-BR");
-  });
-}
-
-function updateStats(){
-  const sites = getSiteNames();
-  const equipment = getSiteEquipment(selectedSite);
-  const records = getRecords(selectedSite);
-
-  $("statSites").textContent = sites.length;
-  $("statEquip").textContent = equipment.length;
-  $("statPorts").textContent = records.length;
-  $("statGroups").textContent = groups.length;
-  $("statDuplicates").textContent =
-    groups.filter(g=>g.kind==="port").reduce((n,g)=>n+g.items.length,0);
-
-  $("selectedSiteLabel").textContent = selectedSite
-    ? "Site em edição: "+selectedSite
-    : "Nenhum site selecionado";
-}
-
-function renderGroups(){
-  const search = normalize($("searchInput").value);
-  const filtered = groups.filter(g=>{
-    const kindMatch = activeKind==="all" || g.kind===activeKind;
-    const text = normalize(g.title+" "+g.description+" "+[...g.variants].join(" "));
-    return kindMatch && text.includes(search);
   });
 
-  $("groupCount").textContent = filtered.length+" itens";
-  const container = $("groupList");
+  return results;
+}
 
-  if(!filtered.length){
-    container.innerHTML = '<div class="empty">Nenhuma incoerência encontrada nesta categoria para o site selecionado.</div>';
-    $("detail").innerHTML = '<div class="detail-empty">Nenhuma incoerência para exibir.</div>';
-    selectedGroupId = null;
+/* =========================================================
+   EXIBIÇÃO DOS SITES COM INCOERÊNCIAS
+========================================================= */
+
+function refreshAudit(preferredSite){
+  if(!workingData) return;
+
+  auditCache = auditAll(workingData);
+
+  $("statSites").textContent = auditCache.length;
+  $("siteTotalLabel").textContent = auditCache.length + " sites";
+
+  const select = $("siteSelect");
+  const previous = preferredSite || currentSite;
+
+  select.innerHTML = "";
+
+  if(auditCache.length === 0){
+    select.innerHTML = '<option value="">Nenhum site com incoerências</option>';
+    select.disabled = true;
+    $("sitePickerArea").classList.add("hidden");
+    $("siteContent").classList.add("hidden");
+    $("noIssues").classList.remove("hidden");
+    $("statEquip").textContent = "0";
+    $("statPorts").textContent = "0";
+    $("statIssues").textContent = "0";
+    currentSite = "";
     return;
   }
 
-  container.innerHTML = filtered.map(g=>{
-    const active = g.id===selectedGroupId ? "active" : "";
-    const label = g.kind==="port" ? "DUPLICIDADE" :
-      g.kind==="missing" ? "CAMPO VAZIO" : "VARIAÇÕES";
-    const tagClass = g.kind==="missing" || g.kind==="port" ? "error" : "";
-    return `
-      <button class="group-card ${active}" data-id="${escapeHTML(g.id)}">
-        <strong>${escapeHTML(g.title)}</strong>
-        <span><span class="tag ${tagClass}">${label}</span>
-        ${g.items.length} registro(s)</span>
-        <div class="small-text" style="margin-top:7px">${escapeHTML([...g.variants].slice(0,3).join(" / ") || g.description)}</div>
-      </button>`;
+  $("noIssues").classList.add("hidden");
+  $("sitePickerArea").classList.remove("hidden");
+  select.disabled = false;
+
+  auditCache.forEach(result=>{
+    const option = document.createElement("option");
+    option.value = result.site;
+    option.textContent = result.site + " (" + result.issues.length + ")";
+    select.appendChild(option);
+  });
+
+  const exists = auditCache.some(x=>x.site === previous);
+  currentSite = exists ? previous : auditCache[0].site;
+  select.value = currentSite;
+
+  renderSiteChips();
+  renderCurrentSite();
+  $("exportBtn").disabled = false;
+  $("undoBtn").disabled = false;
+}
+
+function renderSiteChips(){
+  $("siteChips").innerHTML = auditCache.map(result=>`
+    <button class="site-chip ${result.site===currentSite?"active":""}"
+      data-site="${escapeHTML(result.site)}">
+      ${escapeHTML(result.site)}
+      <span style="opacity:.8"> · ${result.issues.length}</span>
+    </button>
+  `).join("");
+}
+
+/* =========================================================
+   RENDERIZAÇÃO DAS INCOERÊNCIAS
+========================================================= */
+
+function renderRowsTable(rows){
+  return `
+    <div class="records">
+      <table>
+        <thead>
+          <tr>
+            <th>Equipamento</th>
+            <th>Porta</th>
+            <th>Direção</th>
+            <th>DGO</th>
+            <th>TX</th>
+            <th>RX</th>
+            <th>Distância</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map(row=>`
+            <tr>
+              <td>${escapeHTML(row.equipment)}</td>
+              <td>${escapeHTML(row.port.portaEquipamento)}</td>
+              <td>${escapeHTML(row.port.direcao)}</td>
+              <td>${escapeHTML(row.port.dgo)}</td>
+              <td>${escapeHTML(row.port.tx)}</td>
+              <td>${escapeHTML(row.port.rx)}</td>
+              <td>${escapeHTML(row.port.distancia)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderVariationIssue(issue,index){
+  const variants = issue.variants || [];
+  const type = issue.type;
+
+  let label = "Novo padrão";
+  let placeholder = "Digite o valor padronizado";
+  let initial = variants[0] || "";
+  let hint = "";
+
+  if(type === "dgo-variation"){
+    label = "Descrição definitiva do DGO (sem numeração)";
+    placeholder = "Ex.: GABINETE APM30 | FILA ÚNICA | BT UNICO";
+    initial = variants[0] || "";
+    hint = `A numeração de cada registro será preservada. Exemplo: 01 | ${escapeHTML(initial)}`;
+  }
+
+  if(type === "direction-variation"){
+    label = "Direção definitiva";
+    placeholder = "Ex.: JPA";
+  }
+
+  if(type === "equipment-variation"){
+    label = "Nome definitivo do equipamento";
+    placeholder = "Digite o nome correto do equipamento";
+  }
+
+  return `
+    <article class="issue-card">
+      <div class="issue-head">
+        <h3>${escapeHTML(issue.title)}</h3>
+        <span class="tag">${issue.rows.length} registros</span>
+      </div>
+      <div class="issue-body">
+        <p class="muted" style="font-size:12px;margin:0">${escapeHTML(issue.description)}</p>
+
+        <div class="variant-list">
+          ${variants.map(v=>`
+            <div class="variant">${escapeHTML(v)}</div>
+          `).join("")}
+        </div>
+
+        <div class="field">
+          <label>${label}</label>
+          <input data-canonical="${index}" value="${escapeHTML(initial)}"
+            placeholder="${escapeHTML(placeholder)}">
+        </div>
+
+        ${hint ? `<p class="muted" style="font-size:11px;margin:8px 0">${hint}</p>` : ""}
+
+        <div class="editor-row">
+          <div class="muted" style="font-size:11px">
+            Aplicação restrita ao site <b>${escapeHTML(currentSite)}</b>.
+          </div>
+          <button class="primary" data-apply-variation="${index}">
+            Aplicar neste site
+          </button>
+        </div>
+
+        ${renderRowsTable(issue.rows)}
+      </div>
+    </article>
+  `;
+}
+
+function renderMissingIssue(issue,index){
+  return `
+    <article class="issue-card">
+      <div class="issue-head">
+        <h3>${escapeHTML(issue.title)}</h3>
+        <span class="tag red">${issue.rows.length} registros</span>
+      </div>
+      <div class="issue-body">
+        <p class="muted" style="font-size:12px">${escapeHTML(issue.description)}</p>
+        ${renderRowsTable(issue.rows)}
+      </div>
+    </article>
+  `;
+}
+
+function renderDuplicateIssue(issue,index){
+  const button = issue.canMerge
+    ? `<button class="success" data-merge-ports="${index}">Fundir portas duplicadas</button>`
+    : `<button disabled title="Existem diferenças nos campos dos registros">Fundir indisponível</button>`;
+
+  return `
+    <article class="issue-card">
+      <div class="issue-head">
+        <h3>${escapeHTML(issue.title)}</h3>
+        <span class="tag ${issue.canMerge?"green":"red"}">${issue.rows.length} ocorrências</span>
+      </div>
+      <div class="issue-body">
+        <p class="muted" style="font-size:12px">${escapeHTML(issue.description)}</p>
+
+        <div class="notice">
+          A comparação considera equipamento, número inicial do DGO, direção,
+          porta, TX e RX. Para fundir, também exige DGO completo e distância iguais.
+          TX e RX são comparados numericamente: por exemplo, 10,0 e 10.00 são iguais.
+        </div>
+
+        ${renderRowsTable(issue.rows)}
+
+        <div style="display:flex;justify-content:flex-end;margin-top:12px">
+          ${button}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderCurrentSite(){
+  const result = auditCache.find(x=>x.site === currentSite);
+  if(!result) return;
+
+  $("siteContent").classList.remove("hidden");
+  $("currentSiteTitle").textContent = currentSite;
+  $("currentSiteInfo").textContent =
+    Object.keys(workingData[currentSite] || {}).length +
+    " equipamentos · " + result.rows.length + " portas";
+  $("currentIssueCount").textContent = result.issues.length + " incoerências";
+
+  $("statEquip").textContent =
+    Object.keys(workingData[currentSite] || {}).filter(
+      key=>Array.isArray(workingData[currentSite][key])
+    ).length;
+
+  $("statPorts").textContent = result.rows.length;
+  $("statIssues").textContent = result.issues.length;
+
+  $("issuesContainer").innerHTML = result.issues.map((issue,index)=>{
+    if(issue.type === "direction-variation" ||
+       issue.type === "equipment-variation" ||
+       issue.type === "dgo-variation"){
+      return renderVariationIssue(issue,index);
+    }
+
+    if(issue.type === "duplicate-port"){
+      return renderDuplicateIssue(issue,index);
+    }
+
+    return renderMissingIssue(issue,index);
   }).join("");
 
-  container.querySelectorAll(".group-card").forEach(button=>{
-    button.addEventListener("click",()=>{
-      selectedGroupId = button.dataset.id;
-      renderGroups();
-      renderDetail();
-    });
-  });
-
-  if(!filtered.some(g=>g.id===selectedGroupId)){
-    selectedGroupId = filtered[0].id;
-    renderGroups();
-    return;
-  }
-  renderDetail();
+  renderSiteChips();
 }
 
-function findSelectedGroup(){
-  return groups.find(g=>g.id===selectedGroupId);
-}
+/* =========================================================
+   APLICAÇÃO DE CORREÇÕES
+========================================================= */
 
-function itemLocation(item){
-  return `${item.site} / ${item.equipment} / registro ${item.index+1}`;
-}
+function applyVariation(index){
+  const result = auditCache.find(x=>x.site === currentSite);
+  if(!result) return;
 
-function renderDetail(){
-  const group = findSelectedGroup();
-  if(!group){
-    $("detail").innerHTML = '<div class="detail-empty">Selecione uma incoerência.</div>';
+  const issue = result.issues[index];
+  if(!issue) return;
+
+  const input = document.querySelector(`[data-canonical="${index}"]`);
+  if(!input) return;
+
+  const value = input.value.trim();
+  if(!value){
+    showToast("Informe o padrão desejado.");
     return;
   }
 
-  let html = `
-    <div class="detail-heading">
-      <h3>${escapeHTML(group.title)}</h3>
-      <p>${escapeHTML(group.description || "Registros encontrados exclusivamente no site "+selectedSite)}</p>
-    </div>`;
-
-  if(group.kind==="direction"){
-    html += `
-      <div class="notice">Escolha a direção padronizada. A alteração será aplicada somente às ocorrências listadas deste site.</div>
-      <div class="variant-list">
-        ${[...group.variants].map(v=>`<div class="variant">${escapeHTML(v)}</div>`).join("")}
-      </div>
-      <div class="editor">
-        <div class="field">
-          <label>Direção definitiva</label>
-          <input id="canonicalValue" value="${escapeHTML([...group.variants][0]||"")}" placeholder="Ex.: JPA">
-        </div>
-        <button class="btn primary" style="margin-top:10px" id="applyBtn">Aplicar neste site</button>
-      </div>`;
-  }
-
-  else if(group.kind==="equipment"){
-    html += `
-      <div class="notice">Os equipamentos abaixo possuem nomes equivalentes. Ao padronizar, as portas serão mantidas. Se o equipamento de destino já existir, as portas serão reunidas nele.</div>
-      <div class="variant-list">
-        ${group.items.map(item=>`
-          <div class="variant">
-            <strong>${escapeHTML(item.equipment)}</strong>
-            ${Array.isArray(item.ports)?item.ports.length:0} porta(s)
-          </div>`).join("")}
-      </div>
-      <div class="editor">
-        <div class="field">
-          <label>Nome definitivo do equipamento</label>
-          <input id="canonicalValue" value="${escapeHTML(group.items[0]?.equipment||"")}" placeholder="Nome correto">
-        </div>
-        <button class="btn primary" style="margin-top:10px" id="applyBtn">Padronizar equipamentos neste site</button>
-      </div>`;
-  }
-
-  else if(group.kind==="dgo"){
-    const first = group.items[0]?.record?.dgo || "";
-    html += `
-      <div class="notice">
-        <strong>A numeração inicial será preservada.</strong><br>
-        Informe a descrição completa ou apenas a descrição após o número.
-        Cada registro manterá seu próprio prefixo numérico, como 01, 02 ou 03.
-      </div>
-      <div class="variant-list">
-        ${group.items.map(item=>`
-          <div class="variant">
-            <strong>${escapeHTML(itemLocation(item))}</strong>
-            ${escapeHTML(item.record.dgo)}
-          </div>`).join("")}
-      </div>
-      <div class="editor">
-        <div class="field">
-          <label>Descrição definitiva do DGO</label>
-          <input id="canonicalValue" value="${escapeHTML(first)}"
-            placeholder="01 | GABINETE APM30 | FILA ÚNICA | BT UNICO">
-        </div>
-        <button class="btn primary" style="margin-top:10px" id="applyBtn">Padronizar DGO neste site</button>
-      </div>`;
-  }
-
-  else if(group.kind==="port"){
-    html += `
-      <div class="notice warning">
-        Uma duplicidade só é identificada quando site, equipamento, número inicial do DGO,
-        direção e porta são iguais. Edite cada porta individualmente abaixo para diferenciá-las.
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Equipamento</th><th>Porta atual</th><th>Nova porta</th><th>Direção</th><th>Nº DGO</th></tr></thead>
-          <tbody>
-          ${group.items.map((item,i)=>`
-            <tr>
-              <td>${escapeHTML(item.equipment)}</td>
-              <td>${escapeHTML(item.record.portaEquipamento)}</td>
-              <td><input data-port-index="${i}" value="${escapeHTML(item.record.portaEquipamento)}"></td>
-              <td>${escapeHTML(item.record.direcao)}</td>
-              <td>${escapeHTML(parseDGO(item.record.dgo)?.prefix||"")}</td>
-            </tr>`).join("")}
-          </tbody>
-        </table>
-      </div>
-      <button class="btn primary" style="margin-top:12px" id="applyPortsBtn">Salvar portas deste grupo</button>`;
-  }
-
-  else if(group.kind==="missing"){
-    html += `
-      <div class="notice warning">
-        Campo ausente ou vazio. Você pode preencher o valor para os registros listados.
-        Confira cada ocorrência antes de aplicar.
-      </div>
-      <div class="variant-list">
-        ${group.items.map(item=>`
-          <div class="variant">
-            <strong>${escapeHTML(itemLocation(item))}</strong>
-            Campo: ${escapeHTML(group.title)}
-            <div style="margin-top:6px">Valor atual: ${escapeHTML(item.record.portaEquipamento || item.record.direcao || item.record.dgo || "Vazio")}</div>
-          </div>`).join("")}
-      </div>
-      ${group.items.length===1 ? `
-      <div class="editor">
-        <div class="field">
-          <label>Preencher campo</label>
-          <input id="missingValue" placeholder="Informe o valor correto">
-        </div>
-        <button class="btn primary" style="margin-top:10px" id="applyMissingBtn">Preencher registro</button>
-      </div>` : `
-      <div class="small-text">Para evitar preencher registros diferentes com o mesmo dado por engano, campos vazios são corrigidos individualmente.</div>`}`;
-  }
-
-  $("detail").innerHTML = html;
-
-  if($("applyBtn")) $("applyBtn").addEventListener("click",applyGroup);
-  if($("applyPortsBtn")) $("applyPortsBtn").addEventListener("click",applyPortEdits);
-  if($("applyMissingBtn")) $("applyMissingBtn").addEventListener("click",applyMissing);
-}
-
-function applyGroup(){
-  const group = findSelectedGroup();
-  const value = $("canonicalValue")?.value.trim();
-  if(!group || !value) return alert("Informe o valor definitivo.");
-
-  if(group.kind==="direction"){
-    group.items.forEach(item=>{
-      item.record.direcao = value.toUpperCase();
-    });
-  }
-
-  if(group.kind==="equipment"){
-    const target = value.toUpperCase();
-    const siteObject = workingData[selectedSite];
-
-    // Agrupa portas dos equipamentos de origem no equipamento de destino.
-    const combined = [];
-    const names = [...new Set(group.items.map(x=>x.equipment))];
-
-    names.forEach(name=>{
-      const ports = siteObject[name];
-      if(Array.isArray(ports)) combined.push(...ports);
+  if(issue.type === "direction-variation"){
+    issue.rows.forEach(row=>{
+      const ports = getPortArray(workingData,currentSite,row.equipment);
+      if(ports && ports[row.index]){
+        ports[row.index].direcao = value.toUpperCase();
+      }
     });
 
-    names.forEach(name=>{ delete siteObject[name]; });
-
-    if(Array.isArray(siteObject[target])){
-      siteObject[target] = [...siteObject[target],...combined];
-    } else {
-      siteObject[target] = combined;
-    }
+    showToast("Direções padronizadas somente neste site.");
   }
 
-  if(group.kind==="dgo"){
-    let description = value;
-    const supplied = parseDGO(value);
-    if(supplied) description = supplied.description;
+  if(issue.type === "dgo-variation"){
+    issue.rows.forEach(row=>{
+      const ports = getPortArray(workingData,currentSite,row.equipment);
+      if(!ports || !ports[row.index]) return;
 
-    if(!description){
-      alert("Informe uma descrição válida para o DGO.");
+      const parsed = parseDGO(ports[row.index].dgo);
+      if(!parsed.valid) return;
+
+      /*
+        Preserva a numeração original de cada DGO.
+        O texto digitado pode conter prefixo; se contiver,
+        o prefixo informado é descartado e usa-se o original.
+      */
+      let description = value;
+      const typed = parseDGO(value);
+      if(typed.valid) description = typed.description;
+
+      ports[row.index].dgo = parsed.prefix + " | " + description;
+    });
+
+    showToast("Descrições de DGO atualizadas. Numerações preservadas.");
+  }
+
+  if(issue.type === "equipment-variation"){
+    const destination = value.toUpperCase();
+
+    if(!workingData[currentSite][destination]){
+      workingData[currentSite][destination] = [];
+    }else if(!Array.isArray(workingData[currentSite][destination])){
+      showToast("O nome de destino já existe, mas não contém uma lista de portas.");
       return;
     }
 
-    group.items.forEach(item=>{
-      const parsed = parseDGO(item.record.dgo);
-      if(parsed){
-        item.record.dgo = parsed.prefix+" | "+description;
-      }
+    const sourceNames = [...new Set(issue.rows.map(row=>row.equipment))];
+
+    sourceNames.forEach(source=>{
+      if(source === destination) return;
+
+      const sourcePorts = workingData[currentSite][source];
+      if(!Array.isArray(sourcePorts)) return;
+
+      workingData[currentSite][destination].push(...sourcePorts);
+      delete workingData[currentSite][source];
     });
+
+    showToast("Equipamentos padronizados somente neste site.");
   }
 
-  afterChange("Correção aplicada somente ao site "+selectedSite+".");
+  refreshAudit(currentSite);
 }
 
-function applyPortEdits(){
-  const group = findSelectedGroup();
-  if(!group || group.kind!=="port") return;
+/* =========================================================
+   FUNDIR PORTAS
+========================================================= */
 
-  const inputs = $("detail").querySelectorAll("[data-port-index]");
-  inputs.forEach(input=>{
-    const index = Number(input.dataset.portIndex);
-    const item = group.items[index];
-    if(item && input.value.trim()){
-      item.record.portaEquipamento = input.value.trim().toUpperCase();
-    }
+function mergeDuplicatePorts(index){
+  const result = auditCache.find(x=>x.site === currentSite);
+  if(!result) return;
+
+  const issue = result.issues[index];
+  if(!issue || issue.type !== "duplicate-port" || !issue.canMerge){
+    showToast("Esta ocorrência não pode ser fundida.");
+    return;
+  }
+
+  const confirmed = confirm(
+    "Confirma a fusão destas portas?\n\n" +
+    "Os registros são iguais em todos os campos auditados. " +
+    "Será mantido um registro e as cópias serão removidas.\n\n" +
+    "Somente o site " + currentSite + " será alterado."
+  );
+
+  if(!confirmed) return;
+
+  const grouped = new Map();
+
+  issue.rows.forEach(row=>{
+    const key = row.equipment;
+    if(!grouped.has(key)) grouped.set(key,[]);
+    grouped.get(key).push(row.index);
   });
 
-  afterChange("Portas atualizadas no site "+selectedSite+".");
+  grouped.forEach((indexes,equipment)=>{
+    const ports = getPortArray(workingData,currentSite,equipment);
+    if(!ports) return;
+
+    /*
+      Remove os índices repetidos em ordem decrescente,
+      mantendo exatamente um dos registros.
+    */
+    const uniqueIndexes = [...new Set(indexes)].sort((a,b)=>a-b);
+    const keepIndex = uniqueIndexes[0];
+    const removeIndexes = uniqueIndexes.slice(1).sort((a,b)=>b-a);
+
+    removeIndexes.forEach(index=>ports.splice(index,1));
+  });
+
+  showToast("Portas duplicadas fundidas com sucesso.");
+  refreshAudit(currentSite);
 }
 
-function applyMissing(){
-  const group = findSelectedGroup();
-  const value = $("missingValue")?.value.trim();
-  if(!group || group.items.length!==1 || !value) return;
-
-  const item = group.items[0];
-  const id = group.id;
-
-  if(id.startsWith("direction::")) item.record.direcao = value.toUpperCase();
-  else if(id.startsWith("dgo::") || id.startsWith("dgo-invalid::")) item.record.dgo = value.toUpperCase();
-  else if(id.startsWith("port::")) item.record.portaEquipamento = value.toUpperCase();
-  else if(id.startsWith("tx::")) item.record.tx = value;
-  else if(id.startsWith("rx::")) item.record.rx = value;
-  else if(id.startsWith("distancia::")) item.record.distancia = value;
-
-  afterChange("Campo preenchido no site "+selectedSite+".");
-}
-
-function afterChange(message){
-  changed = true;
-  groups = buildAudit(selectedSite);
-  selectedGroupId = null;
-  updateStats();
-  renderGroups();
-  $("undoBtn").disabled = false;
-  $("exportBtn").disabled = false;
-  $("copyBtn").disabled = false;
-  $("previewBtn").disabled = false;
-  setStatus(message);
-}
-
-function selectSite(site){
-  selectedSite = site;
-  if(!site || !workingData?.[site]) return;
-
-  groups = buildAudit(site);
-  selectedGroupId = groups[0]?.id || null;
-
-  updateStats();
-  renderGroups();
-
-  $("auditBtn").disabled = false;
-  $("exportBtn").disabled = false;
-  $("copyBtn").disabled = false;
-  $("previewBtn").disabled = false;
-
-  setStatus("Auditoria concluída para o site "+site+".");
-}
-
-function populateSites(){
-  const select = $("siteSelect");
-  const sites = getSiteNames();
-  select.innerHTML = '<option value="">Selecione um site</option>' +
-    sites.map(site=>`<option value="${escapeHTML(site)}">${escapeHTML(site)}</option>`).join("");
-  select.disabled = !sites.length;
-  $("auditBtn").disabled = !sites.length;
-
-  if(sites.length) selectSite(sites[0]);
-}
+/* =========================================================
+   CARREGAR E EXPORTAR JSON
+========================================================= */
 
 async function loadRemote(){
-  setStatus("Carregando inventário remoto...");
+  $("loadBtn").disabled = true;
+  $("loadBtn").textContent = "Carregando...";
+
   try{
-    const response = await fetch(JSON_URL+"?t="+Date.now(),{cache:"no-store"});
-    if(!response.ok) throw new Error("HTTP "+response.status);
-    const data = await response.json();
-    if(!data || typeof data!=="object" || Array.isArray(data)) {
-      throw new Error("Formato JSON inválido.");
+    const response = await fetch(JSON_URL + "?t=" + Date.now(),{
+      cache:"no-store"
+    });
+
+    if(!response.ok){
+      throw new Error("HTTP " + response.status);
     }
-    originalData = clone(data);
-    workingData = clone(data);
-    changed = false;
-    populateSites();
-    $("undoBtn").disabled = true;
-    setStatus("Inventário carregado com sucesso.");
+
+    const data = await response.json();
+    setData(data);
+    showToast("Inventário carregado.");
   }catch(error){
     console.error(error);
-    setStatus("Não foi possível carregar o JSON remoto: "+error.message,true);
+    showToast("Não foi possível carregar o JSON remoto. Use Abrir JSON.");
+  }finally{
+    $("loadBtn").disabled = false;
+    $("loadBtn").textContent = "Carregar inventário";
   }
+}
+
+function setData(data){
+  if(!data || typeof data !== "object" || Array.isArray(data)){
+    showToast("Formato de JSON inválido. Esperado um objeto de sites.");
+    return;
+  }
+
+  originalData = clone(data);
+  workingData = clone(data);
+  currentSite = "";
+
+  refreshAudit();
 }
 
 function exportJSON(){
   if(!workingData) return;
-  const blob = new Blob([JSON.stringify(workingData,null,2)],{type:"application/json"});
+
+  const blob = new Blob(
+    [JSON.stringify(workingData,null,2)],
+    {type:"application/json;charset=utf-8"}
+  );
+
   const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "dados-inventario-corrigido.json";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "dados-inventario-corrigido.json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
   URL.revokeObjectURL(url);
-  setStatus("JSON completo exportado. Os demais sites foram preservados.");
+
+  showToast("JSON corrigido exportado.");
 }
 
-async function copyJSON(){
-  if(!workingData) return;
-  const json = JSON.stringify(workingData,null,2);
-  try{
-    await navigator.clipboard.writeText(json);
-    setStatus("JSON completo copiado.");
-  }catch{
-    $("previewArea").classList.remove("hidden");
-    $("jsonPreview").value = json;
-    $("jsonPreview").select();
-    setStatus("Selecione e copie o JSON exibido.");
-  }
-}
-
-function updatePreview(){
-  if(!workingData) return;
-  $("previewArea").classList.remove("hidden");
-  $("jsonPreview").value = JSON.stringify(workingData,null,2);
-  setStatus("Visualização do JSON atualizada.");
-}
-
-function undoChanges(){
+function undoAll(){
   if(!originalData) return;
-  if(!confirm("Deseja desfazer todas as alterações feitas nesta sessão?")) return;
+
+  if(!confirm("Desfazer todas as alterações e voltar ao JSON original?")){
+    return;
+  }
+
   workingData = clone(originalData);
-  changed = false;
-  populateSites();
-  $("undoBtn").disabled = true;
-  setStatus("Alterações desfeitas. JSON original restaurado.");
+  currentSite = "";
+  refreshAudit();
+  showToast("Alterações desfeitas.");
 }
 
-function setTheme(theme){
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem("optical-theme",theme);
-  $("themeBtn").textContent = theme==="dark" ? "☀️ Tema claro" : "🌙 Tema escuro";
-}
+/* =========================================================
+   EVENTOS
+========================================================= */
 
-$("siteSelect").addEventListener("change",e=>selectSite(e.target.value));
-$("auditBtn").addEventListener("click",()=>selectSite(selectedSite));
 $("loadBtn").addEventListener("click",loadRemote);
-$("fileBtn").addEventListener("click",()=>$("fileInput").click());
 
-$("fileInput").addEventListener("change",async e=>{
-  const file = e.target.files[0];
+$("openFileBtn").addEventListener("click",()=>{
+  $("fileInput").click();
+});
+
+$("fileInput").addEventListener("change",async event=>{
+  const file = event.target.files?.[0];
   if(!file) return;
+
   try{
     const data = JSON.parse(await file.text());
-    if(!data || typeof data!=="object" || Array.isArray(data)) throw new Error("Formato inválido");
-    originalData = clone(data);
-    workingData = clone(data);
-    changed = false;
-    populateSites();
-    $("undoBtn").disabled = true;
-    setStatus("Arquivo local carregado: "+file.name);
+    setData(data);
+    showToast("JSON local carregado.");
   }catch(error){
-    setStatus("Erro ao abrir arquivo: "+error.message,true);
+    showToast("Não foi possível interpretar o arquivo JSON.");
   }
-  e.target.value="";
-});
 
-$("tabs").querySelectorAll(".tab").forEach(tab=>{
-  tab.addEventListener("click",()=>{
-    $("tabs").querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
-    tab.classList.add("active");
-    activeKind = tab.dataset.kind;
-    selectedGroupId = null;
-    renderGroups();
-  });
-});
-
-$("searchInput").addEventListener("input",()=>{
-  selectedGroupId = null;
-  renderGroups();
+  event.target.value = "";
 });
 
 $("exportBtn").addEventListener("click",exportJSON);
-$("copyBtn").addEventListener("click",copyJSON);
-$("previewBtn").addEventListener("click",updatePreview);
-$("undoBtn").addEventListener("click",undoChanges);
+$("undoBtn").addEventListener("click",undoAll);
 
-$("themeBtn").addEventListener("click",()=>{
-  const current = document.documentElement.dataset.theme;
-  setTheme(current==="dark"?"light":"dark");
+$("siteSelect").addEventListener("change",event=>{
+  currentSite = event.target.value;
+  renderCurrentSite();
 });
 
+$("siteChips").addEventListener("click",event=>{
+  const button = event.target.closest("[data-site]");
+  if(!button) return;
+
+  currentSite = button.dataset.site;
+  $("siteSelect").value = currentSite;
+  renderCurrentSite();
+});
+
+$("issuesContainer").addEventListener("click",event=>{
+  const applyButton = event.target.closest("[data-apply-variation]");
+  if(applyButton){
+    applyVariation(Number(applyButton.dataset.applyVariation));
+    return;
+  }
+
+  const mergeButton = event.target.closest("[data-merge-ports]");
+  if(mergeButton){
+    mergeDuplicatePorts(Number(mergeButton.dataset.mergePorts));
+  }
+});
+
+/* =========================================================
+   TEMA
+========================================================= */
+
+function applyTheme(theme){
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("optical-theme",theme);
+}
+
 const savedTheme = localStorage.getItem("optical-theme") || "dark";
-setTheme(savedTheme);
+applyTheme(savedTheme);
 
-loadRemote();
+$("themeBtn").addEventListener("click",()=>{
+  const next = document.documentElement.dataset.theme === "dark"
+    ? "light" : "dark";
+  applyTheme(next);
+});
 
-})();
+/* =========================================================
+   INICIALIZAÇÃO
+========================================================= */
+
+refreshAudit();
 </script>
 </body>
 </html>
