@@ -3,40 +3,24 @@
 <html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Optical Network | Auditoria do Inventário</title>
 
 <style>
-:root {
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  color-scheme: light;
-  --bg:#f1f4fa;
-  --card:#fff;
-  --soft:#f5f8fc;
-  --text:#172638;
-  --muted:#718096;
-  --border:#dce3ec;
-  --primary:#1769d2;
-  --primary-hover:#1055b0;
-  --danger:#c83e50;
-  --warning:#b77a12;
-  --success:#16845b;
-  --shadow:0 3px 14px rgba(20,40,70,.045);
+:root{
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color-scheme:light;
+  --bg:#f1f4fa;--card:#fff;--soft:#f5f8fc;
+  --text:#172638;--muted:#718096;--border:#dce3ec;
+  --primary:#1769d2;--danger:#c83e50;
+  --success:#16845b;--shadow:0 3px 14px rgba(20,40,70,.045)
 }
-[data-theme="dark"] {
+[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#101722;
-  --card:#192433;
-  --soft:#202e40;
-  --text:#e7edf5;
-  --muted:#9cabbc;
-  --border:#334357;
-  --primary:#438de8;
-  --primary-hover:#5ca0f2;
-  --danger:#f07886;
-  --warning:#e6b85e;
-  --success:#50c795;
-  --shadow:0 3px 14px rgba(0,0,0,.15);
+  --bg:#101722;--card:#192433;--soft:#202e40;
+  --text:#e7edf5;--muted:#9cabbc;--border:#334357;
+  --primary:#438de8;--danger:#f07886;
+  --success:#50c795;--shadow:0 3px 14px rgba(0,0,0,.15)
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-size:14px}
@@ -50,7 +34,7 @@ header{
 .brand h1{font-size:20px;margin:0 0 4px}
 .brand p{font-size:12px;color:var(--muted);margin:0}
 .header-actions{display:flex;gap:8px;flex-wrap:wrap}
-main{max-width:1500px;margin:auto;padding:22px}
+main{max-width:1600px;margin:auto;padding:22px}
 .panel,.card{
   background:var(--card);border:1px solid var(--border);
   border-radius:14px;box-shadow:var(--shadow)
@@ -64,20 +48,17 @@ main{max-width:1500px;margin:auto;padding:22px}
 input,select{
   background:var(--card);color:var(--text);
   border:1px solid var(--border);border-radius:8px;
-  padding:10px 11px;outline:none;min-width:0
+  padding:10px 11px;outline:none;min-width:0;width:100%
 }
 input:focus,select:focus{border-color:var(--primary)}
 .btn{
   border:0;border-radius:8px;padding:10px 14px;
-  background:var(--primary);color:white;font-weight:700;
-  transition:.15s
+  background:var(--primary);color:white;font-weight:700
 }
-.btn:hover{background:var(--primary-hover)}
+.btn:hover{filter:brightness(1.08)}
 .btn.secondary{background:var(--soft);color:var(--text);border:1px solid var(--border)}
 .btn.danger{background:var(--danger)}
-.btn.success{background:var(--success)}
 .btn.small{padding:7px 10px;font-size:12px}
-.btn:disabled{opacity:.45;cursor:not-allowed}
 .status{font-size:12px;color:var(--muted);margin-left:auto}
 .site-header{
   display:flex;justify-content:space-between;align-items:center;
@@ -89,91 +70,56 @@ input:focus,select:focus{border-color:var(--primary)}
 .chip{
   border:1px solid var(--border);background:var(--card);
   color:var(--text);border-radius:30px;padding:7px 12px;
-  font-size:12px;cursor:pointer
+  font-size:12px
 }
 .chip.active{background:var(--primary);border-color:var(--primary);color:white}
-.stats{
-  display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));
-  gap:12px;margin-bottom:22px
-}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:12px;margin-bottom:22px}
 .stat{padding:15px}
 .stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}
 .stat strong{font-size:23px}
-.section-title{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin:22px 0 12px
-}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px}
 .section-title h3{font-size:16px;margin:0}
-.category-nav{
-  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px
-}
+.category-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
 .category-btn{
-  display:flex;align-items:center;gap:8px;
-  border:1px solid var(--border);background:var(--card);
-  color:var(--text);padding:10px 13px;border-radius:9px;
-  font-weight:700;font-size:12px
+  display:flex;align-items:center;gap:8px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);padding:10px 13px;
+  border-radius:9px;font-weight:700;font-size:12px
 }
 .category-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
-.count{
-  border-radius:20px;padding:3px 7px;font-size:10px;
-  background:rgba(120,130,145,.15)
-}
+.count{border-radius:20px;padding:3px 7px;font-size:10px;background:rgba(120,130,145,.15)}
 .category-btn.active .count{background:rgba(255,255,255,.2)}
-.issue{
-  border:1px solid var(--border);background:var(--card);
-  border-radius:13px;margin-bottom:13px;overflow:hidden
-}
-.issue-head{
-  background:var(--soft);padding:13px 15px;
-  display:flex;justify-content:space-between;align-items:center;gap:10px
-}
-.issue-head strong{font-size:13px}
+.issue{border:1px solid var(--border);background:var(--card);border-radius:13px;margin-bottom:13px;overflow:hidden}
+.issue-head{background:var(--soft);padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .issue-body{padding:14px 15px}
-.issue-body p{color:var(--muted);font-size:12px;margin:0 0 13px}
-.pill{
-  border-radius:20px;padding:5px 9px;font-size:10px;
-  font-weight:700;background:rgba(200,62,80,.11);color:var(--danger)
-}
+.issue-body p{color:var(--muted);font-size:12px}
+.pill{border-radius:20px;padding:5px 9px;font-size:10px;font-weight:700;background:rgba(200,62,80,.11);color:var(--danger)}
 .table-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;min-width:780px}
-th{
-  text-align:left;text-transform:uppercase;font-size:10px;
-  color:var(--muted);padding:10px;border-bottom:1px solid var(--border)
-}
-td{padding:11px 10px;border-bottom:1px solid var(--border);font-size:12px}
+th{text-align:left;text-transform:uppercase;font-size:10px;color:var(--muted);padding:10px;border-bottom:1px solid var(--border)}
+td{padding:11px 10px;border-bottom:1px solid var(--border);font-size:12px;vertical-align:top}
 tr:last-child td{border-bottom:0}
-.empty{
-  padding:35px 15px;text-align:center;color:var(--muted);
-  background:var(--card);border:1px dashed var(--border);border-radius:12px
-}
-.editor{
-  background:var(--soft);border:1px solid var(--border);
-  border-radius:10px;padding:13px;margin-bottom:12px
-}
-.editor-row{display:flex;align-items:end;gap:9px;flex-wrap:wrap}
-.editor-row .field{flex:1;min-width:220px}
-.group-card{
-  border:1px solid var(--border);border-radius:10px;
-  padding:12px;margin-bottom:10px;background:var(--card)
-}
-.group-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.empty{padding:35px 15px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--border);border-radius:12px}
+.editor{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:15px;margin-bottom:13px}
+.editor-row{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.editor-row .field{flex:1;min-width:180px}
+.group-card{border:1px solid var(--border);border-radius:10px;padding:13px;margin-bottom:10px;background:var(--card)}
+.group-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}
 .group-title strong{font-size:13px;overflow-wrap:anywhere}
 .group-meta{font-size:11px;color:var(--muted)}
 .checkbox-line{display:flex;align-items:center;gap:8px;font-size:12px}
-.checkbox-line input{min-width:auto}
-.muted{color:var(--muted)}
-.notice{
-  background:rgba(23,105,210,.08);border:1px solid rgba(23,105,210,.2);
-  padding:11px 13px;border-radius:9px;font-size:12px;margin-bottom:13px
-}
+.checkbox-line input{min-width:auto;width:auto}
+.notice{background:rgba(23,105,210,.08);border:1px solid rgba(23,105,210,.2);padding:12px 13px;border-radius:9px;font-size:12px;margin-bottom:13px;line-height:1.6}
+.scope-switch{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.scope-btn{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:8px;padding:9px 13px;font-weight:700;font-size:12px}
+.scope-btn.active{background:var(--primary);border-color:var(--primary);color:white}
+.badge-site{display:inline-block;background:var(--soft);border:1px solid var(--border);border-radius:5px;padding:3px 6px;margin:2px;font-size:10px}
+.selection-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.search{max-width:360px}
 footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 @media(max-width:750px){
-  main{padding:13px}
-  header{padding:14px}
+  main{padding:13px}header{padding:14px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .toolbar{align-items:stretch}
-  .field{width:100%}
-  .status{width:100%;margin:0}
+  .toolbar{align-items:stretch}.field{width:100%}.status{width:100%;margin:0}
 }
 </style>
 </head>
@@ -182,7 +128,7 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 <header>
   <div class="brand">
     <h1>Optical Network | Auditoria do Inventário</h1>
-    <p>Identificação e correção de inconsistências no inventário óptico</p>
+    <p>Auditoria, padronização e correção do inventário óptico</p>
   </div>
   <div class="header-actions">
     <button class="btn secondary" id="themeBtn">Alternar tema</button>
@@ -194,13 +140,11 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 <main>
   <section class="panel toolbar">
     <div class="field">
-      <label>Selecionar site</label>
-      <select id="siteSelect">
-        <option value="">Carregando sites...</option>
-      </select>
+      <label>Site selecionado</label>
+      <select id="siteSelect"></select>
     </div>
     <div class="field">
-      <label>Carregar JSON local</label>
+      <label>Abrir JSON local</label>
       <input type="file" id="fileInput" accept=".json,application/json">
     </div>
     <button class="btn" id="reloadBtn">Recarregar JSON remoto</button>
@@ -212,33 +156,21 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
   <div class="site-header">
     <div>
       <h2 id="siteTitle">Selecione um site</h2>
-      <p id="siteSubtitle">A auditoria será exibida para o site selecionado.</p>
+      <p id="siteSubtitle">Auditoria do inventário.</p>
     </div>
     <span class="pill" id="siteProblemCount">0 portas com problemas</span>
   </div>
 
   <section class="stats">
-    <div class="card stat">
-      <small>Equipamentos</small>
-      <strong id="statEquip">0</strong>
-    </div>
-    <div class="card stat">
-      <small>Total de portas</small>
-      <strong id="statPorts">0</strong>
-    </div>
-    <div class="card stat">
-      <small>Portas com inconsistências</small>
-      <strong id="statProblems">0</strong>
-    </div>
-    <div class="card stat">
-      <small>Campos vazios</small>
-      <strong id="statMissing">0</strong>
-    </div>
+    <div class="card stat"><small>Equipamentos</small><strong id="statEquip">0</strong></div>
+    <div class="card stat"><small>Total de portas</small><strong id="statPorts">0</strong></div>
+    <div class="card stat"><small>Portas com inconsistências</small><strong id="statProblems">0</strong></div>
+    <div class="card stat"><small>Campos vazios</small><strong id="statMissing">0</strong></div>
   </section>
 
   <div class="section-title">
     <h3>Inconsistências encontradas</h3>
-    <span class="muted" style="font-size:11px">Somente o site selecionado</span>
+    <span class="muted" style="font-size:11px">Selecione uma categoria para visualizar</span>
   </div>
 
   <nav class="category-nav" id="categoryNav">
@@ -253,1058 +185,748 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 </main>
 
 <footer>
-  Optical Network • As alterações são realizadas localmente. Exporte o JSON para salvar o resultado.
+  Optical Network • As alterações são locais até a exportação do JSON.
 </footer>
 
 <script>
 "use strict";
 
-/* =========================================================
-   CONFIGURAÇÕES
-========================================================= */
+const JSON_URL="https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json";
 
-const JSON_URL =
-  "https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json";
+let database={};
+let originalDatabase={};
+let selectedSite="";
+let activeCategory="missing";
+let dgoScope="site";
+let dgoGroupsCache=[];
+let duplicateGroupsCache=[];
 
-let database = {};
-let originalDatabase = {};
-let selectedSite = "";
-let activeCategory = "missing";
-let dgoGroupsCache = [];
+const $=id=>document.getElementById(id);
 
-/* =========================================================
-   UTILITÁRIOS
-========================================================= */
-
-const $ = id => document.getElementById(id);
-
-function setStatus(message) {
-  $("status").textContent = message;
+function setStatus(message){$("status").textContent=message}
+function clone(value){return JSON.parse(JSON.stringify(value))}
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[c]);
 }
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+function normalize(value){
+  return String(value??"").trim().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ").toUpperCase();
 }
-
-function clone(value) {
-  return JSON.parse(JSON.stringify(value));
+function isEmpty(value){return value===null||value===undefined||String(value).trim()===""}
+function numericValue(value){
+  if(isEmpty(value))return null;
+  const n=Number(String(value).trim().replace(",","."));
+  return Number.isFinite(n)?n:null;
 }
-
-function normalize(value) {
-  return String(value ?? "")
-    .trim()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ")
-    .toUpperCase();
+function getEquipment(site){
+  const value=database[site];
+  return value&&typeof value==="object"?value:{};
 }
-
-function numericValue(value) {
-  if (value === null || value === undefined || String(value).trim() === "") {
-    return null;
-  }
-
-  const number = Number(String(value).trim().replace(",", "."));
-  return Number.isFinite(number) ? number : null;
-}
-
-function numericEqual(a, b) {
-  const na = numericValue(a);
-  const nb = numericValue(b);
-  return na !== null && nb !== null && na === nb;
-}
-
-function isEmpty(value) {
-  return value === null || value === undefined || String(value).trim() === "";
-}
-
-function getSites() {
-  return Object.keys(database).sort((a,b) => a.localeCompare(b));
-}
-
-function getEquipment(site) {
-  const value = database[site];
-  return value && typeof value === "object" ? value : {};
-}
-
-function getRecords(site) {
-  const result = [];
-
-  Object.entries(getEquipment(site)).forEach(([equipment, ports]) => {
-    if (!Array.isArray(ports)) return;
-
-    ports.forEach((record, index) => {
-      if (!record || typeof record !== "object") return;
-
-      result.push({
-        site,
-        equipment,
-        index,
-        record
-      });
+function getSites(){return Object.keys(database).sort((a,b)=>a.localeCompare(b))}
+function getRecords(site){
+  const result=[];
+  Object.entries(getEquipment(site)).forEach(([equipment,ports])=>{
+    if(!Array.isArray(ports))return;
+    ports.forEach((record,index)=>{
+      if(record&&typeof record==="object")result.push({site,equipment,index,record});
     });
   });
-
   return result;
 }
-
-function getField(record, field) {
-  return record?.[field];
+function getAllRecords(){
+  return getSites().flatMap(site=>getRecords(site));
+}
+function updateRecord(site,equipment,index,field,value){
+  if(database[site]?.[equipment]?.[index])
+    database[site][equipment][index][field]=value;
 }
 
-function updateRecord(site, equipment, index, field, value) {
-  if (!database[site]?.[equipment]?.[index]) return;
-  database[site][equipment][index][field] = value;
+/* DGO: formato esperado: prefixo | gabinete | FILA | BT */
+function parseDGO(value){
+  const original=String(value??"").trim();
+  if(!original)return null;
+
+  const parts=original.split("|").map(x=>x.trim());
+  if(parts.length<4)return null;
+
+  const prefix=parts[0];
+  const filaIndex=parts.findIndex(x=>/^FILA\s*/i.test(x));
+  const btIndex=parts.findIndex(x=>/^BT\s*/i.test(x));
+
+  if(!prefix||filaIndex<2||btIndex<=filaIndex)return null;
+
+  const cabinet=parts.slice(1,filaIndex).join(" | ").trim();
+  const fila=parts[filaIndex].replace(/^FILA\s*/i,"").trim();
+  const bt=parts[btIndex].replace(/^BT\s*/i,"").trim();
+
+  if(!cabinet||!fila||!bt)return null;
+  return {prefix,cabinet,fila,bt};
+}
+function buildDGO(parsed,values){
+  return [
+    parsed.prefix,
+    values.cabinet,
+    "FILA "+values.fila,
+    "BT "+values.bt
+  ].join(" | ");
 }
 
-/* =========================================================
-   LEITURA DO DGO
-========================================================= */
-
-function parseDGO(value) {
-  const original = String(value ?? "").trim();
-
-  if (!original) return null;
-
-  const parts = original.split("|").map(part => part.trim());
-
-  if (parts.length < 4) return null;
-
-  const prefix = parts[0];
-  const btIndex = parts.findIndex(part => /^BT\s*/i.test(part));
-  const filaIndex = parts.findIndex(part => /^FILA\s*/i.test(part));
-
-  if (btIndex < 0 || filaIndex < 0 || filaIndex <= 1 || btIndex <= filaIndex) {
-    return null;
-  }
-
-  const cabinet = parts.slice(1, filaIndex).join(" | ").trim();
-  const fila = parts[filaIndex].replace(/^FILA\s*/i, "").trim();
-  const bt = parts[btIndex].replace(/^BT\s*/i, "").trim();
-
-  if (!prefix || !cabinet || !fila || !bt) return null;
-
-  return {prefix, cabinet, fila, bt};
-}
-
-function buildDGO(parsed, cabinetText) {
-  const clean = String(cabinetText ?? "")
-    .trim()
-    .replace(/\s*\|\s*/g, " ")
-    .replace(/\s+/g, " ");
-
-  if (!clean) return null;
-
-  return `${parsed.prefix} | ${clean} | FILA ${parsed.fila} | BT ${parsed.bt}`;
-}
-
-/* =========================================================
-   AUDITORIA
-========================================================= */
-
-function getMissingFields(record) {
-  const fields = [
-    ["portaEquipamento", "Porta"],
-    ["direcao", "Direção"],
-    ["dgo", "DGO"],
-    ["tx", "TX"],
-    ["rx", "RX"]
+/* Auditoria de campos vazios: uma ocorrência por porta */
+function getMissingFields(record){
+  const fields=[
+    ["portaEquipamento","Porta"],
+    ["direcao","Direção"],
+    ["dgo","DGO"],
+    ["tx","TX"],
+    ["rx","RX"]
   ];
-
-  return fields
-    .filter(([key]) => isEmpty(record[key]))
-    .map(([, label]) => label);
+  return fields.filter(([key])=>isEmpty(record[key])).map(([,label])=>label);
 }
 
-function duplicateIdentity(item) {
-  const r = item.record;
-  const parsed = parseDGO(r.dgo);
+function duplicateIdentity(item){
+  const r=item.record;
+  const dgo=parseDGO(r.dgo);
+  if(!dgo||isEmpty(item.equipment)||isEmpty(r.portaEquipamento)||
+     isEmpty(r.direcao)||isEmpty(r.tx)||isEmpty(r.rx))return null;
 
-  // Sem identidade completa não é seguro declarar duplicidade.
-  if (
-    !parsed ||
-    isEmpty(item.equipment) ||
-    isEmpty(r.portaEquipamento) ||
-    isEmpty(r.direcao) ||
-    isEmpty(r.tx) ||
-    isEmpty(r.rx)
-  ) return null;
-
-  const tx = numericValue(r.tx);
-  const rx = numericValue(r.rx);
-
-  if (tx === null || rx === null) return null;
+  const tx=numericValue(r.tx),rx=numericValue(r.rx);
+  if(tx===null||rx===null)return null;
 
   return JSON.stringify([
-    normalize(item.site),
-    normalize(item.equipment),
-    normalize(parsed.prefix),
-    normalize(parsed.cabinet),
-    normalize(parsed.fila),
-    normalize(parsed.bt),
-    normalize(r.direcao),
-    normalize(r.portaEquipamento),
-    tx,
-    rx
+    normalize(item.site),normalize(item.equipment),
+    normalize(dgo.prefix),normalize(dgo.cabinet),
+    normalize(dgo.fila),normalize(dgo.bt),
+    normalize(r.direcao),normalize(r.portaEquipamento),tx,rx
   ]);
 }
-
-function getDuplicateGroups(records) {
-  const groups = new Map();
-
-  records.forEach(item => {
-    const key = duplicateIdentity(item);
-    if (!key) return;
-
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(item);
+function getDuplicateGroups(records){
+  const map=new Map();
+  records.forEach(item=>{
+    const key=duplicateIdentity(item);
+    if(!key)return;
+    if(!map.has(key))map.set(key,[]);
+    map.get(key).push(item);
   });
-
-  return [...groups.values()].filter(group => group.length > 1);
+  return [...map.values()].filter(group=>group.length>1);
+}
+function getVariationGroups(records,field){
+  const map=new Map();
+  records.forEach(item=>{
+    const value=String(item.record[field]??"").trim();
+    if(!value)return;
+    const key=normalize(value);
+    if(!map.has(key))map.set(key,new Map());
+    const variants=map.get(key);
+    if(!variants.has(value))variants.set(value,[]);
+    variants.get(value).push(item);
+  });
+  return [...map.values()].map(m=>[...m.entries()]).filter(g=>g.length>1);
 }
 
-function getDgoGroups(records) {
-  const groups = new Map();
+/* Agrupa descrições exatas. No alcance global, reúne todos os sites. */
+function getDgoGroups(scope){
+  const records=scope==="global"?getAllRecords():getRecords(selectedSite);
+  const map=new Map();
 
-  records.forEach(item => {
-    const value = String(item.record.dgo ?? "").trim();
-    const key = value || "__EMPTY__";
-
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(item);
+  records.forEach(item=>{
+    const value=String(item.record.dgo??"").trim();
+    const key=value||"__EMPTY__";
+    if(!map.has(key))map.set(key,[]);
+    map.get(key).push(item);
   });
 
-  return [...groups.entries()].map(([value, items]) => ({
-    value: value === "__EMPTY__" ? "" : value,
+  return [...map.entries()].map(([key,items])=>({
+    value:key==="__EMPTY__"?"":key,
     items,
-    parsed: value !== "__EMPTY__" ? parseDGO(value) : null
-  }));
+    parsed:key!=="__EMPTY__"?parseDGO(key):null
+  })).sort((a,b)=>a.value.localeCompare(b.value));
 }
 
-function getVariationGroups(records, field) {
-  const groups = new Map();
-
-  records.forEach(item => {
-    const value = String(item.record[field] ?? "").trim();
-    if (!value) return;
-
-    const key = normalize(value);
-    if (!groups.has(key)) groups.set(key, new Map());
-
-    const variations = groups.get(key);
-    if (!variations.has(value)) variations.set(value, []);
-    variations.get(value).push(item);
-  });
-
-  return [...groups.values()]
-    .map(variations => [...variations.entries()])
-    .filter(variations => variations.length > 1);
-}
-
-function auditSite(site) {
-  const records = getRecords(site);
-
-  // IMPORTANTE:
-  // Cada item representa uma porta, mesmo que vários campos estejam vazios.
-  const missingPorts = records
-    .map(item => ({
-      ...item,
-      missing: getMissingFields(item.record)
-    }))
-    .filter(item => item.missing.length > 0);
-
-  const missingFieldCount = missingPorts.reduce(
-    (sum, item) => sum + item.missing.length, 0
-  );
-
-  const duplicates = getDuplicateGroups(records);
-  const dgoGroups = getDgoGroups(records);
-  const equipmentGroups = getVariationGroups(
-    records.map(item => ({...item, record:{...item.record, equipmentName:item.equipment}})),
-    "equipmentName"
-  );
-  const directionGroups = getVariationGroups(records, "direcao");
+function auditSite(site){
+  const records=getRecords(site);
+  const missingPorts=records.map(item=>({
+    ...item,missing:getMissingFields(item.record)
+  })).filter(item=>item.missing.length>0);
 
   return {
     records,
     missingPorts,
-    missingFieldCount,
-    duplicates,
-    dgoGroups,
-    equipmentGroups,
-    directionGroups
+    missingFieldCount:missingPorts.reduce((n,item)=>n+item.missing.length,0),
+    duplicates:getDuplicateGroups(records),
+    equipmentGroups:getVariationGroups(
+      records.map(item=>({...item,record:{...item.record,equipmentName:item.equipment}})),
+      "equipmentName"
+    ),
+    directionGroups:getVariationGroups(records,"direcao")
   };
 }
 
-/* =========================================================
-   RESUMO E NAVEGAÇÃO
-========================================================= */
+/* Navegação e estatísticas */
+function renderSiteSelector(){
+  const sites=getSites();
+  $("siteSelect").innerHTML=sites.length
+    ?sites.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("")
+    :`<option value="">Nenhum site</option>`;
 
-function updateCategoryCounts(audit) {
-  $("countMissing").textContent = audit.missingPorts.length;
-  $("countDgo").textContent = audit.dgoGroups.length;
-  $("countEquipment").textContent = audit.equipmentGroups.length;
-  $("countDirections").textContent = audit.directionGroups.length;
-  $("countDuplicates").textContent = audit.duplicates.length;
-}
-
-function renderSiteSelector() {
-  const sites = getSites();
-
-  $("siteSelect").innerHTML = sites.length
-    ? sites.map(site =>
-        `<option value="${escapeHTML(site)}">${escapeHTML(site)}</option>`
-      ).join("")
-    : `<option value="">Nenhum site encontrado</option>`;
-
-  if (!sites.includes(selectedSite)) {
-    selectedSite = sites[0] || "";
-  }
-
-  $("siteSelect").value = selectedSite;
+  if(!sites.includes(selectedSite))selectedSite=sites[0]||"";
+  $("siteSelect").value=selectedSite;
   renderSiteChips();
 }
-
-function renderSiteChips() {
-  const sites = getSites();
-
-  $("siteChips").innerHTML = sites.map(site => `
-    <button class="chip ${site === selectedSite ? "active" : ""}"
-      data-site="${escapeHTML(site)}">
+function renderSiteChips(){
+  $("siteChips").innerHTML=getSites().map(site=>`
+    <button class="chip ${site===selectedSite?"active":""}" data-site="${escapeHTML(site)}">
       ${escapeHTML(site)}
-    </button>
-  `).join("");
+    </button>`).join("");
 
-  $("siteChips").querySelectorAll("[data-site]").forEach(button => {
-    button.addEventListener("click", () => selectSite(button.dataset.site));
+  $("siteChips").querySelectorAll("[data-site]").forEach(btn=>{
+    btn.addEventListener("click",()=>selectSite(btn.dataset.site));
   });
 }
-
-function selectSite(site) {
-  selectedSite = site;
-  $("siteSelect").value = site;
+function selectSite(site){
+  selectedSite=site;
+  $("siteSelect").value=site;
   renderSiteChips();
   renderCurrentSite();
 }
-
-function renderCurrentSite() {
-  if (!selectedSite || !database[selectedSite]) {
-    $("siteTitle").textContent = "Nenhum site selecionado";
-    $("siteSubtitle").textContent = "Carregue um JSON para iniciar.";
-    $("categoryContent").innerHTML = `<div class="empty">Nenhum dado disponível.</div>`;
+function renderCurrentSite(){
+  if(!selectedSite||!database[selectedSite]){
+    $("siteTitle").textContent="Nenhum site selecionado";
+    $("siteSubtitle").textContent="Carregue um JSON para iniciar.";
+    $("categoryContent").innerHTML=`<div class="empty">Nenhum dado disponível.</div>`;
     return;
   }
 
-  const audit = auditSite(selectedSite);
-  const equipmentCount = Object.keys(getEquipment(selectedSite)).length;
-  const problemCount = audit.missingPorts.length;
+  const audit=auditSite(selectedSite);
+  const equipmentCount=Object.keys(getEquipment(selectedSite)).length;
 
-  $("siteTitle").textContent = selectedSite;
-  $("siteSubtitle").textContent =
-    `${equipmentCount} equipamentos · ${audit.records.length} portas`;
+  $("siteTitle").textContent=selectedSite;
+  $("siteSubtitle").textContent=`${equipmentCount} equipamentos · ${audit.records.length} portas`;
+  $("siteProblemCount").textContent=`${audit.missingPorts.length} portas com problemas`;
+  $("statEquip").textContent=equipmentCount;
+  $("statPorts").textContent=audit.records.length;
+  $("statProblems").textContent=audit.missingPorts.length;
+  $("statMissing").textContent=audit.missingFieldCount;
 
-  $("siteProblemCount").textContent =
-    `${problemCount} portas com problemas`;
-
-  $("statEquip").textContent = equipmentCount;
-  $("statPorts").textContent = audit.records.length;
-  $("statProblems").textContent = problemCount;
-  $("statMissing").textContent = audit.missingFieldCount;
-
-  updateCategoryCounts(audit);
-  renderCategory();
-}
-
-/* =========================================================
-   RENDERIZAÇÃO DE CATEGORIAS
-========================================================= */
-
-function setActiveCategory(category) {
-  activeCategory = category;
-
-  document.querySelectorAll(".category-btn").forEach(button => {
-    button.classList.toggle(
-      "active",
-      button.dataset.category === category
-    );
-  });
+  $("countMissing").textContent=audit.missingPorts.length;
+  $("countDgo").textContent=getDgoGroups("site").length;
+  $("countEquipment").textContent=Object.keys(getEquipment(selectedSite)).length;
+  $("countDirections").textContent=audit.directionGroups.length;
+  $("countDuplicates").textContent=audit.duplicates.length;
 
   renderCategory();
 }
+function setActiveCategory(category){
+  activeCategory=category;
+  document.querySelectorAll(".category-btn").forEach(btn=>
+    btn.classList.toggle("active",btn.dataset.category===category)
+  );
+  renderCategory();
+}
+function renderCategory(){
+  if(!selectedSite)return;
+  const audit=auditSite(selectedSite);
+  const container=$("categoryContent");
 
-function renderCategory() {
-  if (!selectedSite) return;
-
-  const audit = auditSite(selectedSite);
-  const container = $("categoryContent");
-
-  if (activeCategory === "missing") {
-    container.innerHTML = renderMissing(audit);
-  } else if (activeCategory === "dgo") {
-    container.innerHTML = renderDGO(audit);
-  } else if (activeCategory === "equipment") {
-    container.innerHTML = renderEquipment(audit);
-  } else if (activeCategory === "directions") {
-    container.innerHTML = renderDirections(audit);
-  } else if (activeCategory === "duplicates") {
-    container.innerHTML = renderDuplicates(audit);
-  }
+  if(activeCategory==="missing")container.innerHTML=renderMissing(audit);
+  if(activeCategory==="dgo")container.innerHTML=renderDGO();
+  if(activeCategory==="equipment")container.innerHTML=renderEquipment();
+  if(activeCategory==="directions")container.innerHTML=renderDirections(audit);
+  if(activeCategory==="duplicates")container.innerHTML=renderDuplicates(audit);
 
   bindCategoryEvents();
 }
 
-/* =========================================================
-   CAMPOS VAZIOS
-========================================================= */
-
-function renderMissing(audit) {
-  if (!audit.missingPorts.length) {
-    return `<div class="empty">Nenhuma porta com campos vazios neste site.</div>`;
-  }
+/* Categoria campos vazios: a porta aparece uma única vez */
+function renderMissing(audit){
+  if(!audit.missingPorts.length)return `<div class="empty">Nenhuma porta com campos vazios neste site.</div>`;
 
   return `
     <div class="notice">
-      Cada porta é exibida somente uma vez. Os campos vazios da mesma porta
-      aparecem agrupados na coluna "Problemas encontrados".
+      Cada porta aparece somente uma vez, mesmo que tenha vários campos vazios.
       <strong>${audit.missingPorts.length} portas afetadas</strong> ·
       ${audit.missingFieldCount} campos vazios.
     </div>
-
     <div class="issue">
-      <div class="issue-head">
-        <strong>Portas com campos não preenchidos</strong>
-        <span class="pill">${audit.missingPorts.length} portas</span>
-      </div>
-      <div class="issue-body">
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Equipamento</th>
-                <th>Porta</th>
-                <th>Direção</th>
-                <th>DGO</th>
-                <th>TX</th>
-                <th>RX</th>
-                <th>Distância</th>
-                <th>Problemas encontrados</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${audit.missingPorts.map(item => {
-                const r = item.record;
-                return `
-                  <tr>
-                    <td>${escapeHTML(item.equipment)}</td>
-                    <td>${escapeHTML(r.portaEquipamento)}</td>
-                    <td>${escapeHTML(r.direcao)}</td>
-                    <td>${escapeHTML(r.dgo)}</td>
-                    <td>${escapeHTML(r.tx)}</td>
-                    <td>${escapeHTML(r.rx)}</td>
-                    <td>${escapeHTML(r.distancia)}</td>
-                    <td>
-                      <span class="pill">${escapeHTML(item.missing.join(", "))}</span>
-                    </td>
-                  </tr>
-                `;
-              }).join("")}
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  `;
+      <div class="issue-head"><strong>Portas com campos não preenchidos</strong><span class="pill">${audit.missingPorts.length} portas</span></div>
+      <div class="issue-body"><div class="table-wrap">
+        <table><thead><tr>
+          <th>Equipamento</th><th>Porta</th><th>Direção</th><th>DGO</th>
+          <th>TX</th><th>RX</th><th>Distância</th><th>Problemas encontrados</th>
+        </tr></thead><tbody>
+        ${audit.missingPorts.map(item=>`<tr>
+          <td>${escapeHTML(item.equipment)}</td>
+          <td>${escapeHTML(item.record.portaEquipamento)}</td>
+          <td>${escapeHTML(item.record.direcao)}</td>
+          <td>${escapeHTML(item.record.dgo)}</td>
+          <td>${escapeHTML(item.record.tx)}</td>
+          <td>${escapeHTML(item.record.rx)}</td>
+          <td>${escapeHTML(item.record.distancia)}</td>
+          <td><span class="pill">${escapeHTML(item.missing.join(", "))}</span></td>
+        </tr>`).join("")}
+        </tbody></table>
+      </div></div>
+    </div>`;
 }
 
-/* =========================================================
-   DGO
-========================================================= */
+/* DGO: seleção de alcance e seleção individual de descrições */
+function renderDGO(){
+  dgoGroupsCache=getDgoGroups(dgoScope);
 
-function renderDGO(audit) {
-  const groups = audit.dgoGroups;
-  dgoGroupsCache = groups;
-
-  if (!groups.length) {
-    return `<div class="empty">Nenhum registro de DGO encontrado.</div>`;
-  }
+  const global=dgoScope==="global";
+  const totalOccurrences=dgoGroupsCache.reduce((n,g)=>n+g.items.length,0);
 
   return `
     <div class="notice">
-      Selecione as descrições que deseja padronizar. A alteração será aplicada
-      somente aos registros selecionados dentro do site <strong>${escapeHTML(selectedSite)}</strong>.
-      Prefixo, FILA e BT serão preservados individualmente.
+      Escolha o alcance da alteração. No modo global, as descrições são reunidas
+      em todo o JSON, independentemente do site. Você escolhe exatamente quais
+      grupos de descrição serão alterados.
+    </div>
+
+    <div class="scope-switch">
+      <button class="scope-btn ${!global?"active":""}" data-scope="site">
+        Somente site selecionado: ${escapeHTML(selectedSite)}
+      </button>
+      <button class="scope-btn ${global?"active":""}" data-scope="global">
+        Todo o JSON (${getSites().length} sites)
+      </button>
+    </div>
+
+    <div class="notice">
+      <strong>${dgoGroupsCache.length}</strong> descrições diferentes ·
+      <strong>${totalOccurrences}</strong> ocorrências
+      ${global?"em todo o JSON":"no site "+escapeHTML(selectedSite)}.
+      Descrições iguais são agrupadas, mesmo que estejam em sites diferentes.
     </div>
 
     <div class="editor">
+      <strong>Componentes que serão modificados</strong>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin:13px 0">
+        <label class="checkbox-line"><input type="checkbox" id="changeCabinet" checked> Alterar gabinete</label>
+        <label class="checkbox-line"><input type="checkbox" id="changeFila"> Alterar FILA</label>
+        <label class="checkbox-line"><input type="checkbox" id="changeBT"> Alterar BT</label>
+      </div>
+
       <div class="editor-row">
         <div class="field">
-          <label>Descrição de gabinete que deseja aplicar</label>
-          <input id="dgoTarget" placeholder="Ex.: GABINETE APM30">
+          <label>Novo gabinete</label>
+          <input id="dgoCabinet" placeholder="Ex.: GABINETE APM30">
+        </div>
+        <div class="field">
+          <label>Nova FILA</label>
+          <input id="dgoFila" placeholder="Ex.: A ou UNICA">
+        </div>
+        <div class="field">
+          <label>Novo BT</label>
+          <input id="dgoBT" placeholder="Ex.: 01 ou UNICO">
         </div>
         <button class="btn" id="applyDgo">Aplicar aos selecionados</button>
       </div>
+
       <p class="muted" style="font-size:11px;margin:10px 0 0">
-        A descrição digitada substitui somente a parte do gabinete.
-        O número inicial, FILA e BT de cada registro permanecem.
+        O prefixo numérico de cada registro será preservado.
+        Marque somente os componentes que deseja substituir.
       </p>
     </div>
 
-    <div class="checkbox-line" style="margin:12px 0">
-      <input type="checkbox" id="selectAllDgo">
-      <label for="selectAllDgo">Selecionar todas as descrições válidas</label>
+    <div class="selection-bar">
+      <label class="checkbox-line">
+        <input type="checkbox" id="selectAllDgo">
+        Selecionar todas as descrições válidas exibidas
+      </label>
+      <input class="search" id="dgoSearch" placeholder="Pesquisar descrição ou site...">
     </div>
 
-    ${groups.map((group,index) => `
-      <div class="group-card">
+    <div id="dgoGroups">
+      ${renderDgoGroupCards(dgoGroupsCache)}
+    </div>
+  `;
+}
+
+function renderDgoGroupCards(groups){
+  if(!groups.length)return `<div class="empty">Nenhuma descrição de DGO encontrada.</div>`;
+
+  return groups.map((group,index)=>{
+    const sites=[...new Set(group.items.map(item=>item.site))].sort();
+    const valid=!!group.parsed;
+
+    return `
+      <div class="group-card dgo-group-card"
+        data-search="${escapeHTML((group.value+" "+sites.join(" ")).toLowerCase())}">
         <div class="group-title">
           <label class="checkbox-line">
-            <input type="checkbox" class="dgo-select"
-              data-index="${index}" ${group.parsed ? "" : "disabled"}>
+            <input type="checkbox" class="dgo-select" data-index="${index}" ${valid?"":"disabled"}>
           </label>
-          <strong>${group.value ? escapeHTML(group.value) : "(DGO não preenchido)"}</strong>
-          <span class="group-meta">${group.items.length} registro(s)</span>
-          ${group.parsed
-            ? `<span class="pill" style="background:rgba(22,132,91,.12);color:var(--success)">Formato válido</span>`
-            : `<span class="pill">Não editável automaticamente</span>`
-          }
+          <strong>${group.value?escapeHTML(group.value):"(DGO não preenchido)"}</strong>
+          <span class="group-meta">${group.items.length} ocorrência(s)</span>
+          ${valid
+            ?`<span class="pill" style="background:rgba(22,132,91,.12);color:var(--success)">Editável</span>`
+            :`<span class="pill">Formato inválido</span>`}
         </div>
-        ${!group.parsed ? `
-          <p class="muted" style="font-size:11px;margin:5px 0">
-            Não foi possível identificar com segurança o prefixo, FILA e BT.
-            Preencha ou corrija esse DGO manualmente na fonte.
-          </p>
-        ` : ""}
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Equipamento</th><th>Porta</th><th>Direção</th><th>TX</th><th>RX</th></tr>
-            </thead>
-            <tbody>
-              ${group.items.map(item => `
-                <tr>
-                  <td>${escapeHTML(item.equipment)}</td>
-                  <td>${escapeHTML(item.record.portaEquipamento)}</td>
-                  <td>${escapeHTML(item.record.direcao)}</td>
-                  <td>${escapeHTML(item.record.tx)}</td>
-                  <td>${escapeHTML(item.record.rx)}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
+
+        <div class="group-meta" style="margin-bottom:9px">
+          Sites encontrados:
+          ${sites.map(site=>`<span class="badge-site">${escapeHTML(site)}</span>`).join("")}
         </div>
-      </div>
-    `).join("")}
-  `;
-}
 
-/* =========================================================
-   EQUIPAMENTOS
-========================================================= */
+        ${valid?`
+          <div class="group-meta" style="margin-bottom:9px">
+            Gabinete: <strong>${escapeHTML(group.parsed.cabinet)}</strong> ·
+            FILA: <strong>${escapeHTML(group.parsed.fila)}</strong> ·
+            BT: <strong>${escapeHTML(group.parsed.bt)}</strong>
+          </div>`:""}
 
-function renderEquipment(audit) {
-  const equipment = Object.keys(getEquipment(selectedSite));
-
-  if (!equipment.length) {
-    return `<div class="empty">Nenhum equipamento encontrado.</div>`;
-  }
-
-  return `
-    <div class="notice">
-      Selecione um equipamento para renomeá-lo. Se o nome de destino já existir,
-      as portas serão reunidas sem descartar registros.
-    </div>
-    ${equipment.map((name,index) => `
-      <div class="group-card">
-        <div class="group-title">
-          <strong>${escapeHTML(name)}</strong>
-          <span class="group-meta">${getEquipment(selectedSite)[name].length} porta(s)</span>
-        </div>
-        <div class="editor-row">
-          <div class="field">
-            <label>Novo nome do equipamento</label>
-            <input class="equipment-target" data-source="${escapeHTML(name)}"
-              value="${escapeHTML(name)}">
-          </div>
-          <button class="btn small apply-equipment"
-            data-source="${escapeHTML(name)}">Aplicar</button>
-        </div>
-      </div>
-    `).join("")}
-  `;
-}
-
-/* =========================================================
-   DIREÇÕES
-========================================================= */
-
-function renderDirections(audit) {
-  const groups = audit.directionGroups;
-
-  if (!groups.length) {
-    return `<div class="empty">Nenhuma variação de grafia de direção encontrada.</div>`;
-  }
-
-  return `
-    <div class="notice">
-      As variações são agrupadas por grafia normalizada. A padronização
-      afetará somente as portas do site selecionado.
-    </div>
-    ${groups.map((group,index) => {
-      const variants = group.map(([value,items]) => ({
-        value, count:items.length
-      }));
-      const allItems = group.flatMap(([,items]) => items);
-
-      return `
-        <div class="group-card">
-          <div class="group-title">
-            <strong>Variações de direção</strong>
-            <span class="group-meta">${allItems.length} registro(s)</span>
-          </div>
-          <p class="muted" style="font-size:11px">
-            ${variants.map(v => `${escapeHTML(v.value)} (${v.count})`).join(" · ")}
-          </p>
-          <div class="editor-row">
-            <div class="field">
-              <label>Direção padrão</label>
-              <input class="direction-target" data-index="${index}"
-                value="${escapeHTML(variants[0].value)}">
-            </div>
-            <button class="btn small apply-direction" data-index="${index}">
-              Padronizar grupo
-            </button>
-          </div>
-        </div>
-      `;
-    }).join("")}
-  `;
-}
-
-/* =========================================================
-   DUPLICIDADES
-========================================================= */
-
-function renderDuplicates(audit) {
-  if (!audit.duplicates.length) {
-    return `<div class="empty">Nenhuma porta duplicada identificada com os critérios completos.</div>`;
-  }
-
-  return `
-    <div class="notice">
-      Uma duplicidade só é identificada quando todos os campos de identidade
-      coincidem: equipamento, componentes do DGO, direção, porta, TX e RX.
-      A distância não participa da comparação. Ao fundir, o primeiro registro
-      é mantido, inclusive sua distância.
-    </div>
-    ${audit.duplicates.map((group,index) => `
-      <div class="issue">
-        <div class="issue-head">
-          <strong>Grupo de duplicidade ${index + 1}</strong>
-          <span class="pill">${group.length} registros</span>
-        </div>
-        <div class="issue-body">
-          <div class="table-wrap">
+        <details>
+          <summary class="muted" style="cursor:pointer;font-size:11px">
+            Ver as ${group.items.length} ocorrências desta descrição
+          </summary>
+          <div class="table-wrap" style="margin-top:8px">
             <table>
-              <thead>
-                <tr>
-                  <th>Equipamento</th><th>Porta</th><th>Direção</th>
-                  <th>DGO</th><th>TX</th><th>RX</th><th>Distância</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Site</th><th>Equipamento</th><th>Porta</th><th>Direção</th></tr></thead>
               <tbody>
-                ${group.map(item => `
+                ${group.items.map(item=>`
                   <tr>
+                    <td>${escapeHTML(item.site)}</td>
                     <td>${escapeHTML(item.equipment)}</td>
                     <td>${escapeHTML(item.record.portaEquipamento)}</td>
                     <td>${escapeHTML(item.record.direcao)}</td>
-                    <td>${escapeHTML(item.record.dgo)}</td>
-                    <td>${escapeHTML(item.record.tx)}</td>
-                    <td>${escapeHTML(item.record.rx)}</td>
-                    <td>${escapeHTML(item.record.distancia)}</td>
-                  </tr>
-                `).join("")}
+                  </tr>`).join("")}
               </tbody>
             </table>
           </div>
-          <button class="btn danger small merge-duplicate"
-            data-index="${index}" style="margin-top:12px">
-            Fundir duplicatas
-          </button>
+        </details>
+      </div>`;
+  }).join("");
+}
+
+/* Equipamentos */
+function renderEquipment(){
+  const equipment=Object.keys(getEquipment(selectedSite));
+  if(!equipment.length)return `<div class="empty">Nenhum equipamento encontrado.</div>`;
+
+  return `<div class="notice">A padronização de equipamentos atua somente no site selecionado.</div>
+    ${equipment.map(name=>`
+      <div class="group-card">
+        <div class="group-title"><strong>${escapeHTML(name)}</strong>
+          <span class="group-meta">${getEquipment(selectedSite)[name].length} porta(s)</span></div>
+        <div class="editor-row">
+          <div class="field"><label>Novo nome</label>
+            <input class="equipment-target" data-source="${escapeHTML(name)}" value="${escapeHTML(name)}">
+          </div>
+          <button class="btn small apply-equipment" data-source="${escapeHTML(name)}">Aplicar</button>
         </div>
+      </div>`).join("")}`;
+}
+
+/* Direções */
+function renderDirections(audit){
+  if(!audit.directionGroups.length)return `<div class="empty">Nenhuma variação de direção encontrada.</div>`;
+
+  return audit.directionGroups.map((group,index)=>{
+    const all=group.flatMap(([,items])=>items);
+    return `<div class="group-card">
+      <div class="group-title"><strong>Variações de direção</strong>
+        <span class="group-meta">${all.length} registros</span></div>
+      <p class="muted" style="font-size:11px">
+        ${group.map(([v,items])=>`${escapeHTML(v)} (${items.length})`).join(" · ")}
+      </p>
+      <div class="editor-row">
+        <div class="field"><label>Direção padrão</label>
+          <input class="direction-target" data-index="${index}" value="${escapeHTML(group[0][0])}">
+        </div>
+        <button class="btn small apply-direction" data-index="${index}">Padronizar grupo</button>
       </div>
-    `).join("")}
-  `;
+    </div>`;
+  }).join("");
 }
 
-/* =========================================================
-   EVENTOS DAS CATEGORIAS
-========================================================= */
+/* Duplicidades */
+function renderDuplicates(audit){
+  duplicateGroupsCache=audit.duplicates;
+  if(!audit.duplicates.length)return `<div class="empty">Nenhuma porta duplicada identificada com os critérios completos.</div>`;
 
-function bindCategoryEvents() {
-  if (activeCategory === "dgo") {
-    const selectAll = $("selectAllDgo");
+  return `<div class="notice">
+    A duplicidade exige coincidência de site, equipamento, prefixo, gabinete,
+    FILA, BT, direção, porta, TX e RX. A distância não entra na comparação.
+    O primeiro registro será mantido.
+  </div>
+  ${audit.duplicates.map((group,index)=>`
+    <div class="issue">
+      <div class="issue-head"><strong>Grupo de duplicidade ${index+1}</strong>
+        <span class="pill">${group.length} registros</span></div>
+      <div class="issue-body"><div class="table-wrap">
+        <table><thead><tr><th>Equipamento</th><th>Porta</th><th>Direção</th><th>DGO</th><th>TX</th><th>RX</th><th>Distância</th></tr></thead>
+        <tbody>${group.map(item=>`<tr>
+          <td>${escapeHTML(item.equipment)}</td><td>${escapeHTML(item.record.portaEquipamento)}</td>
+          <td>${escapeHTML(item.record.direcao)}</td><td>${escapeHTML(item.record.dgo)}</td>
+          <td>${escapeHTML(item.record.tx)}</td><td>${escapeHTML(item.record.rx)}</td>
+          <td>${escapeHTML(item.record.distancia)}</td>
+        </tr>`).join("")}</tbody></table>
+      </div>
+      <button class="btn danger small merge-duplicate" data-index="${index}" style="margin-top:12px">Fundir duplicatas</button>
+      </div>
+    </div>`).join("")}`;
+}
 
-    selectAll?.addEventListener("change", () => {
-      document.querySelectorAll(".dgo-select:not(:disabled)").forEach(input => {
-        input.checked = selectAll.checked;
+/* Eventos das categorias */
+function bindCategoryEvents(){
+  if(activeCategory==="dgo"){
+    document.querySelectorAll("[data-scope]").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        dgoScope=btn.dataset.scope;
+        renderCategory();
       });
     });
 
-    $("applyDgo")?.addEventListener("click", applyDgoMass);
+    $("selectAllDgo")?.addEventListener("change",()=>{
+      document.querySelectorAll(".dgo-select:not(:disabled)").forEach(cb=>{
+        const card=cb.closest(".dgo-group-card");
+        if(card&&!card.hidden)cb.checked=$("selectAllDgo").checked;
+      });
+    });
+
+    $("dgoSearch")?.addEventListener("input",event=>{
+      const query=event.target.value.toLowerCase().trim();
+      document.querySelectorAll(".dgo-group-card").forEach(card=>{
+        card.hidden=!card.dataset.search.includes(query);
+      });
+    });
+
+    $("applyDgo")?.addEventListener("click",applyDgoMass);
   }
 
-  if (activeCategory === "equipment") {
-    document.querySelectorAll(".apply-equipment").forEach(button => {
-      button.addEventListener("click", () => {
-        applyEquipment(button.dataset.source);
-      });
-    });
+  if(activeCategory==="equipment"){
+    document.querySelectorAll(".apply-equipment").forEach(btn=>
+      btn.addEventListener("click",()=>applyEquipment(btn.dataset.source))
+    );
   }
 
-  if (activeCategory === "directions") {
-    document.querySelectorAll(".apply-direction").forEach(button => {
-      button.addEventListener("click", () => {
-        applyDirection(Number(button.dataset.index));
-      });
-    });
+  if(activeCategory==="directions"){
+    document.querySelectorAll(".apply-direction").forEach(btn=>
+      btn.addEventListener("click",()=>applyDirection(Number(btn.dataset.index)))
+    );
   }
 
-  if (activeCategory === "duplicates") {
-    document.querySelectorAll(".merge-duplicate").forEach(button => {
-      button.addEventListener("click", () => {
-        mergeDuplicateGroup(Number(button.dataset.index));
-      });
-    });
+  if(activeCategory==="duplicates"){
+    document.querySelectorAll(".merge-duplicate").forEach(btn=>
+      btn.addEventListener("click",()=>mergeDuplicateGroup(Number(btn.dataset.index)))
+    );
   }
 }
 
-/* =========================================================
-   APLICAR PADRONIZAÇÃO DE DGO
-========================================================= */
+/* ALTERAÇÃO DE DGO: site ou JSON inteiro */
+function applyDgoMass(){
+  const changeCabinet=$("changeCabinet").checked;
+  const changeFila=$("changeFila").checked;
+  const changeBT=$("changeBT").checked;
 
-function applyDgoMass() {
-  const target = $("dgoTarget").value.trim();
+  const cabinet=$("dgoCabinet").value.trim();
+  const fila=$("dgoFila").value.trim();
+  const bt=$("dgoBT").value.trim();
 
-  if (!target) {
-    alert("Digite a descrição de gabinete que deseja aplicar.");
+  if(!changeCabinet&&!changeFila&&!changeBT){
+    alert("Marque pelo menos um componente para alterar.");
+    return;
+  }
+  if(changeCabinet&&!cabinet){alert("Informe o novo gabinete.");return}
+  if(changeFila&&!fila){alert("Informe a nova FILA.");return}
+  if(changeBT&&!bt){alert("Informe o novo BT.");return}
+
+  const selectedIndexes=[...document.querySelectorAll(".dgo-select:checked")]
+    .map(cb=>Number(cb.dataset.index));
+
+  if(!selectedIndexes.length){
+    alert("Marque pelo menos uma descrição de DGO.");
     return;
   }
 
-  const selectedIndexes = [...document.querySelectorAll(".dgo-select:checked")]
-    .map(input => Number(input.dataset.index));
+  const selectedGroups=selectedIndexes.map(index=>dgoGroupsCache[index]).filter(Boolean);
+  const selectedOccurrences=selectedGroups.reduce((n,g)=>n+g.items.length,0);
+  const scopeText=dgoScope==="global"?"TODO O JSON":"somente o site "+selectedSite;
 
-  if (!selectedIndexes.length) {
-    alert("Selecione pelo menos uma descrição de DGO.");
-    return;
-  }
+  const confirmText=
+    `Confirma a alteração de ${selectedGroups.length} descrição(ões), `+
+    abrangendo ${selectedOccurrences} ocorrência(s), em ${scopeText}?\n\n`+
+    `Gabinete: ${changeCabinet?cabinet:"manter original"}\n`+
+    `FILA: ${changeFila?fila:"manter original"}\n`+
+    `BT: ${changeBT?bt:"manter original"}`;
 
-  let changed = 0;
-  let skipped = 0;
+  if(!confirm(confirmText))return;
 
-  selectedIndexes.forEach(groupIndex => {
-    const group = dgoGroupsCache[groupIndex];
-    if (!group?.parsed) {
-      skipped += group?.items.length || 0;
-      return;
-    }
+  let changed=0;
+  let skipped=0;
 
-    group.items.forEach(item => {
-      const parsed = parseDGO(item.record.dgo);
-      if (!parsed) {
-        skipped++;
-        return;
-      }
+  selectedGroups.forEach(group=>{
+    if(!group.parsed){skipped+=group.items.length;return}
 
-      const newDgo = buildDGO(parsed, target);
-      if (!newDgo) {
-        skipped++;
-        return;
-      }
+    group.items.forEach(item=>{
+      const parsed=parseDGO(item.record.dgo);
+      if(!parsed){skipped++;return}
 
-      updateRecord(
-        selectedSite,
-        item.equipment,
-        item.index,
-        "dgo",
-        newDgo
-      );
+      const newValue=buildDGO(parsed,{
+        cabinet:changeCabinet?cabinet:parsed.cabinet,
+        fila:changeFila?fila:parsed.fila,
+        bt:changeBT?bt:parsed.bt
+      });
 
+      updateRecord(item.site,item.equipment,item.index,"dgo",newValue);
       changed++;
     });
   });
 
+  setStatus(`${changed} registros de DGO alterados.`);
   renderCurrentSite();
-  setStatus(`${changed} registro(s) de DGO alterado(s).`);
 
   alert(
-    `${changed} registro(s) alterado(s).` +
-    (skipped ? ` ${skipped} registro(s) não puderam ser alterados.` : "")
+    `${changed} ocorrência(s) de DGO alterada(s) em ${scopeText}.`+
+    (skipped?`\n${skipped} ocorrência(s) não foram alteradas por formato inválido.`:"")
   );
 }
 
-/* =========================================================
-   APLICAR EQUIPAMENTO
-========================================================= */
+/* Equipamentos */
+function applyEquipment(source){
+  const input=[...document.querySelectorAll(".equipment-target")]
+    .find(el=>el.dataset.source===source);
+  const target=input?.value.trim();
+  if(!target){alert("Informe o nome de destino.");return}
+  if(target===source)return;
 
-function applyEquipment(source) {
-  const input = [...document.querySelectorAll(".equipment-target")]
-    .find(element => element.dataset.source === source);
+  const data=getEquipment(selectedSite);
+  if(!data[source])return;
 
-  const target = input?.value.trim();
+  if(!confirm(`Alterar "${source}" para "${target}" no site ${selectedSite}?`))return;
 
-  if (!target) {
-    alert("Informe o nome de destino.");
-    return;
-  }
+  if(data[target])data[target]=[...data[target],...data[source]];
+  else data[target]=data[source];
 
-  if (source === target) return;
-
-  const siteData = getEquipment(selectedSite);
-
-  if (!siteData[source]) return;
-
-  if (!confirm(
-    `Deseja alterar o equipamento "${source}" para "${target}" somente no site ${selectedSite}?`
-  )) return;
-
-  const sourcePorts = siteData[source];
-
-  if (siteData[target]) {
-    siteData[target] = [...siteData[target], ...sourcePorts];
-  } else {
-    siteData[target] = sourcePorts;
-  }
-
-  delete siteData[source];
-
+  delete data[source];
   renderCurrentSite();
   setStatus("Equipamento atualizado.");
 }
 
-/* =========================================================
-   APLICAR DIREÇÃO
-========================================================= */
+/* Direções */
+function applyDirection(index){
+  const input=document.querySelector(`.direction-target[data-index="${index}"]`);
+  const target=input?.value.trim();
+  if(!target){alert("Informe a direção padrão.");return}
 
-function applyDirection(groupIndex) {
-  const input = document.querySelector(
-    `.direction-target[data-index="${groupIndex}"]`
-  );
+  const group=auditSite(selectedSite).directionGroups[index];
+  if(!group)return;
 
-  const target = input?.value.trim();
+  const count=group.reduce((n,[,items])=>n+items.length,0);
+  if(!confirm(`Padronizar ${count} registros para "${target}" no site ${selectedSite}?`))return;
 
-  if (!target) {
-    alert("Informe a direção padrão.");
-    return;
-  }
-
-  const group = auditSite(selectedSite).directionGroups[groupIndex];
-  if (!group) return;
-
-  const oldValues = group.map(([value]) => value);
-
-  if (!confirm(
-    `Padronizar ${group.reduce((n,[,items]) => n + items.length,0)} registro(s) para "${target}" no site ${selectedSite}?`
-  )) return;
-
-  group.forEach(([,items]) => {
-    items.forEach(item => {
-      updateRecord(
-        selectedSite,
-        item.equipment,
-        item.index,
-        "direcao",
-        target.toUpperCase()
-      );
-    });
-  });
+  group.forEach(([,items])=>items.forEach(item=>{
+    updateRecord(selectedSite,item.equipment,item.index,"direcao",target.toUpperCase());
+  }));
 
   renderCurrentSite();
-  setStatus(`Direções padronizadas: ${oldValues.join(", ")}.`);
+  setStatus("Direções padronizadas.");
 }
 
-/* =========================================================
-   FUNDIR DUPLICATAS
-========================================================= */
+/* Fundir duplicatas, removendo índices em ordem decrescente */
+function mergeDuplicateGroup(index){
+  const group=auditSite(selectedSite).duplicates[index];
+  if(!group||group.length<2)return;
 
-function mergeDuplicateGroup(groupIndex) {
-  const group = auditSite(selectedSite).duplicates[groupIndex];
-  if (!group || group.length < 2) return;
+  if(!confirm(`Fundir ${group.length} registros? O primeiro será mantido.`))return;
 
-  if (!confirm(
-    `Confirma a fusão de ${group.length} registros duplicados?\n\nO primeiro registro será mantido e os demais serão excluídos.`
-  )) return;
-
-  // Agrupa os índices por equipamento e remove do maior para o menor.
-  const removals = new Map();
-
-  group.slice(1).forEach(item => {
-    if (!removals.has(item.equipment)) {
-      removals.set(item.equipment, []);
-    }
+  const removals=new Map();
+  group.slice(1).forEach(item=>{
+    if(!removals.has(item.equipment))removals.set(item.equipment,[]);
     removals.get(item.equipment).push(item.index);
   });
 
-  removals.forEach((indexes,equipment) => {
-    indexes.sort((a,b) => b-a).forEach(index => {
-      database[selectedSite][equipment].splice(index,1);
-    });
-
-    if (database[selectedSite][equipment].length === 0) {
-      delete database[selectedSite][equipment];
-    }
+  removals.forEach((indexes,equipment)=>{
+    indexes.sort((a,b)=>b-a).forEach(i=>database[selectedSite][equipment].splice(i,1));
+    if(database[selectedSite][equipment].length===0)delete database[selectedSite][equipment];
   });
 
   renderCurrentSite();
-  setStatus("Duplicatas removidas. O primeiro registro foi preservado.");
+  setStatus("Duplicatas removidas.");
 }
 
-/* =========================================================
-   CARREGAMENTO
-========================================================= */
-
-async function loadRemote() {
+/* Carregamento remoto e local */
+async function loadRemote(){
   setStatus("Carregando JSON remoto...");
+  try{
+    const response=await fetch(JSON_URL+"?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("HTTP "+response.status);
 
-  try {
-    const response = await fetch(JSON_URL + "?t=" + Date.now(), {
-      cache:"no-store"
-    });
+    const data=await response.json();
+    if(!data||typeof data!=="object"||Array.isArray(data))throw new Error("Estrutura JSON inválida.");
 
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
-    const data = await response.json();
-
-    if (!data || typeof data !== "object" || Array.isArray(data)) {
-      throw new Error("Estrutura JSON inválida.");
-    }
-
-    database = data;
-    originalDatabase = clone(data);
-
+    database=data;
+    originalDatabase=clone(data);
     renderSiteSelector();
     renderCurrentSite();
-
-    setStatus("JSON remoto carregado com sucesso.");
-  } catch (error) {
+    setStatus("JSON remoto carregado.");
+  }catch(error){
     console.error(error);
-    setStatus("Falha ao carregar JSON remoto. Você pode abrir um arquivo local.");
-    $("categoryContent").innerHTML = `
-      <div class="empty">
-        Não foi possível carregar o JSON remoto.<br>
-        Verifique a conexão ou selecione um arquivo JSON local.
-        <p>${escapeHTML(error.message)}</p>
-      </div>
-    `;
+    setStatus("Falha ao carregar JSON remoto.");
+    $("categoryContent").innerHTML=`<div class="empty">Não foi possível carregar o JSON remoto. Você pode abrir um arquivo local.<br>${escapeHTML(error.message)}</div>`;
   }
 }
 
-function loadLocalFile(file) {
-  if (!file) return;
+function loadLocalFile(file){
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=event=>{
+    try{
+      const data=JSON.parse(event.target.result);
+      if(!data||typeof data!=="object"||Array.isArray(data))throw new Error("Estrutura JSON inválida.");
 
-  const reader = new FileReader();
-
-  reader.onload = event => {
-    try {
-      const data = JSON.parse(event.target.result);
-
-      if (!data || typeof data !== "object" || Array.isArray(data)) {
-        throw new Error("Estrutura JSON inválida.");
-      }
-
-      database = data;
-      originalDatabase = clone(data);
-
+      database=data;
+      originalDatabase=clone(data);
       renderSiteSelector();
       renderCurrentSite();
-
-      setStatus("Arquivo local carregado: " + file.name);
-    } catch (error) {
-      alert("Erro ao ler o JSON: " + error.message);
-    }
+      setStatus("Arquivo local carregado: "+file.name);
+    }catch(error){alert("Erro ao ler JSON: "+error.message)}
   };
-
   reader.readAsText(file);
 }
 
-/* =========================================================
-   EXPORTAR E DESFAZER
-========================================================= */
-
-function exportJSON() {
-  const blob = new Blob(
-    [JSON.stringify(database, null, 2)],
-    {type:"application/json"}
-  );
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = "dados-auditados.json";
+/* Exportar e desfazer */
+function exportJSON(){
+  const blob=new Blob([JSON.stringify(database,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="dados-auditados.json";
   link.click();
-
   URL.revokeObjectURL(url);
   setStatus("JSON exportado.");
 }
-
-function undoAll() {
-  if (!confirm("Deseja desfazer todas as alterações realizadas desde o carregamento do JSON?")) {
-    return;
-  }
-
-  database = clone(originalDatabase);
+function undoAll(){
+  if(!confirm("Desfazer todas as alterações desde o carregamento do JSON?"))return;
+  database=clone(originalDatabase);
   renderSiteSelector();
   renderCurrentSite();
   setStatus("Alterações desfeitas.");
 }
 
-/* =========================================================
-   TEMA
-========================================================= */
-
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  localStorage.setItem("optical-theme", theme);
+/* Tema */
+function applyTheme(theme){
+  document.documentElement.dataset.theme=theme;
+  localStorage.setItem("optical-theme",theme);
+}
+function initTheme(){
+  applyTheme(localStorage.getItem("optical-theme")||"light");
 }
 
-function initTheme() {
-  const saved = localStorage.getItem("optical-theme") || "light";
-  applyTheme(saved);
-}
-
-/* =========================================================
-   INICIALIZAÇÃO
-========================================================= */
-
-$("siteSelect").addEventListener("change", event => {
-  selectSite(event.target.value);
+/* Inicialização */
+$("siteSelect").addEventListener("change",e=>selectSite(e.target.value));
+$("fileInput").addEventListener("change",e=>loadLocalFile(e.target.files[0]));
+$("reloadBtn").addEventListener("click",loadRemote);
+$("exportBtn").addEventListener("click",exportJSON);
+$("undoBtn").addEventListener("click",undoAll);
+$("themeBtn").addEventListener("click",()=>{
+  applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 });
 
-$("fileInput").addEventListener("change", event => {
-  loadLocalFile(event.target.files[0]);
-});
-
-$("reloadBtn").addEventListener("click", loadRemote);
-$("exportBtn").addEventListener("click", exportJSON);
-$("undoBtn").addEventListener("click", undoAll);
-
-$("themeBtn").addEventListener("click", () => {
-  const current = document.documentElement.dataset.theme;
-  applyTheme(current === "dark" ? "light" : "dark");
-});
-
-document.querySelectorAll(".category-btn").forEach(button => {
-  button.addEventListener("click", () => {
-    setActiveCategory(button.dataset.category);
-  });
+document.querySelectorAll(".category-btn").forEach(btn=>{
+  btn.addEventListener("click",()=>setActiveCategory(btn.dataset.category));
 });
 
 initTheme();
