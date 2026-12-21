@@ -5,132 +5,490 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Optical Network | Auditoria do Inventário</title>
+
 <style>
 :root{
   font-family:Inter,Segoe UI,Arial,sans-serif;
   color-scheme:dark;
-  --bg:#0b1220;--panel:#121d30;--panel2:#19263b;
-  --input:#0c1728;--border:#293a54;--text:#e8eef8;
-  --muted:#93a4bb;--blue:#1677e8;--blue2:#0d5fc4;
-  --green:#168653;--red:#c33c4b;--yellow:#bd861b;
+  --bg:#0b1220;
+  --panel:#121d30;
+  --panel2:#19263b;
+  --input:#0c1728;
+  --border:#293a54;
+  --text:#e8eef8;
+  --muted:#93a4bb;
+  --blue:#1677e8;
+  --green:#168653;
+  --red:#c33c4b;
+  --yellow:#bd861b;
 }
 [data-theme="light"]{
   color-scheme:light;
-  --bg:#f1f5fa;--panel:#fff;--panel2:#f5f8fc;
-  --input:#fff;--border:#dce4ef;--text:#182538;
-  --muted:#64748b;--blue:#1769d2;--blue2:#1055ad;
-  --green:#168653;--red:#c33c4b;--yellow:#bd861b;
+  --bg:#f1f5fa;
+  --panel:#fff;
+  --panel2:#f5f8fc;
+  --input:#fff;
+  --border:#dce4ef;
+  --text:#182538;
+  --muted:#64748b;
+  --blue:#1769d2;
+  --green:#168653;
+  --red:#c33c4b;
+  --yellow:#bd861b;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh
+}
 button,input,select{font:inherit}
 button{
-  cursor:pointer;border:1px solid var(--border);
-  background:var(--panel2);color:var(--text);
-  padding:10px 14px;border-radius:9px;font-weight:650;font-size:13px
+  cursor:pointer;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:9px;
+  font-weight:650;
+  font-size:13px
 }
 button:hover{filter:brightness(1.12)}
-button.primary{background:var(--blue);border-color:var(--blue);color:white}
-button.danger{background:var(--red);border-color:var(--red);color:white}
-button.success{background:var(--green);border-color:var(--green);color:white}
-button:disabled{opacity:.4;cursor:not-allowed}
+button.primary{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:white
+}
+button.danger{
+  background:var(--red);
+  border-color:var(--red);
+  color:white
+}
+button.success{
+  background:var(--green);
+  border-color:var(--green);
+  color:white
+}
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed
+}
 header{
   padding:22px clamp(16px,4vw,48px);
-  background:var(--panel);border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between;gap:15px
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px
 }
-.brand{display:flex;align-items:center;gap:13px}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:13px
+}
 .logo{
-  width:43px;height:43px;border-radius:12px;display:grid;
-  place-items:center;background:var(--blue);color:white;font-weight:900
+  width:43px;
+  height:43px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  background:var(--blue);
+  color:white;
+  font-weight:900
 }
 h1{font-size:20px;margin:0 0 4px}
 .subtitle{color:var(--muted);font-size:12px}
-.header-actions{display:flex;gap:8px;flex-wrap:wrap}
-main{max-width:1500px;margin:auto;padding:24px clamp(12px,3vw,35px) 60px}
+.header-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap
+}
+main{
+  max-width:1500px;
+  margin:auto;
+  padding:24px clamp(12px,3vw,35px) 60px
+}
 .panel{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:15px;padding:18px
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:18px
 }
 .toolbar{
-  display:grid;grid-template-columns:minmax(220px,1fr) auto auto;
-  gap:12px;align-items:end;margin-bottom:18px
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) auto auto;
+  gap:12px;
+  align-items:end;
+  margin-bottom:18px
 }
-.field{display:flex;flex-direction:column;gap:7px;min-width:0}
-label{font-size:12px;font-weight:700;color:var(--muted)}
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  min-width:0
+}
+label{
+  font-size:12px;
+  font-weight:700;
+  color:var(--muted)
+}
 input,select{
-  width:100%;min-width:0;padding:11px 12px;border-radius:9px;
-  border:1px solid var(--border);background:var(--input);color:var(--text)
+  width:100%;
+  min-width:0;
+  padding:11px 12px;
+  border-radius:9px;
+  border:1px solid var(--border);
+  background:var(--input);
+  color:var(--text)
 }
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
-.stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:15px}
-.stat strong{display:block;font-size:25px;margin-bottom:4px}
-.stat span{font-size:11px;color:var(--muted)}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  margin:18px 0
+}
+.stat{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:15px
+}
+.stat strong{
+  display:block;
+  font-size:25px;
+  margin-bottom:4px
+}
+.stat span{
+  font-size:11px;
+  color:var(--muted)
+}
 .section-title{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:12px;margin:25px 0 12px
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:25px 0 12px
 }
 .section-title h2{font-size:16px;margin:0}
 .muted{color:var(--muted)}
-.site-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.site-chip{
-  border:1px solid var(--red);background:rgba(195,60,75,.1);
-  color:var(--text);border-radius:9px;padding:9px 12px;
-  font-size:12px;font-weight:750
+.site-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px
 }
-.site-chip.active{background:var(--blue);border-color:var(--blue);color:white}
+.site-chip{
+  border:1px solid var(--red);
+  background:rgba(195,60,75,.1);
+  color:var(--text);
+  border-radius:9px;
+  padding:9px 12px;
+  font-size:12px;
+  font-weight:750
+}
+.site-chip.active{
+  background:var(--blue);
+  border-color:var(--blue);
+  color:white
+}
+.site-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:22px 0 15px
+}
+.site-heading h2{margin:0;font-size:21px}
+.tag{
+  display:inline-flex;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:800;
+  background:rgba(189,134,27,.15);
+  color:#e4b957;
+  border:1px solid rgba(189,134,27,.35)
+}
+.tag.red{
+  background:rgba(195,60,75,.12);
+  color:#f08b96;
+  border-color:rgba(195,60,75,.3)
+}
+.tag.green{
+  background:rgba(22,134,83,.12);
+  color:#57c995;
+  border-color:rgba(22,134,83,.3)
+}
+.notice{
+  padding:12px 14px;
+  border-radius:10px;
+  background:rgba(22,119,232,.1);
+  border:1px solid rgba(22,119,232,.25);
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+  margin-bottom:16px
+}
+.empty{
+  text-align:center;
+  padding:45px 15px;
+  color:var(--muted);
+  border:1px dashed var(--border);
+  border-radius:13px
+}
+.empty strong{
+  display:block;
+  color:var(--text);
+  font-size:16px;
+  margin-bottom:7px
+}
+.hidden{display:none!important}
+.toast{
+  position:fixed;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--panel2);
+  border:1px solid var(--border);
+  padding:12px 18px;
+  border-radius:10px;
+  z-index:20;
+  font-size:13px;
+  max-width:90%;
+  text-align:center
+}
+
+/* ABAS */
+.tabs{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:12px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  margin:18px 0
+}
+.tab-button{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 14px;
+  border-radius:9px;
+  background:var(--input);
+  color:var(--muted);
+  border:1px solid var(--border);
+  font-size:12px
+}
+.tab-button.active{
+  background:var(--blue);
+  color:white;
+  border-color:var(--blue)
+}
+.tab-count{
+  display:inline-grid;
+  place-items:center;
+  min-width:21px;
+  height:21px;
+  padding:0 5px;
+  border-radius:20px;
+  background:rgba(195,60,75,.2);
+  color:#f08b96;
+  font-size:10px;
+  font-weight:850
+}
+.tab-button.active .tab-count{
+  background:rgba(255,255,255,.2);
+  color:white
+}
+.tab-content{
+  min-height:120px
+}
+
+/* CARDS DE INCOERÊNCIA */
 .issue-card{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:13px;margin-bottom:13px;overflow:hidden
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  margin-bottom:13px;
+  overflow:hidden
 }
 .issue-head{
-  padding:14px 16px;display:flex;align-items:center;
-  justify-content:space-between;gap:12px;background:var(--panel2)
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  background:var(--panel2)
 }
 .issue-head h3{font-size:14px;margin:0}
 .issue-body{padding:15px}
-.tag{
-  display:inline-flex;padding:4px 8px;border-radius:20px;
-  font-size:10px;font-weight:800;background:rgba(189,134,27,.15);
-  color:#e4b957;border:1px solid rgba(189,134,27,.35)
+.variant-list{
+  display:grid;
+  gap:7px;
+  margin:12px 0
 }
-.tag.red{background:rgba(195,60,75,.12);color:#f08b96;border-color:rgba(195,60,75,.3)}
-.tag.green{background:rgba(22,134,83,.12);color:#57c995;border-color:rgba(22,134,83,.3)}
-.variant-list{display:grid;gap:7px;margin:12px 0}
 .variant{
-  padding:9px 11px;border-radius:8px;border:1px solid var(--border);
-  background:var(--input);font-size:12px;overflow-wrap:anywhere
+  padding:9px 11px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--input);
+  font-size:12px;
+  overflow-wrap:anywhere
 }
 .editor-row{
-  display:grid;grid-template-columns:minmax(0,1fr) auto;
-  gap:9px;align-items:end;margin-top:12px
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:9px;
+  align-items:end;
+  margin-top:12px
 }
-.records{overflow-x:auto;margin-top:12px}
-table{width:100%;border-collapse:collapse;min-width:850px;font-size:12px}
-th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border);vertical-align:top}
-th{color:var(--muted);font-size:10px;text-transform:uppercase}
+.records{
+  overflow-x:auto;
+  margin-top:12px
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:850px;
+  font-size:12px
+}
+th,td{
+  text-align:left;
+  padding:10px;
+  border-bottom:1px solid var(--border);
+  vertical-align:top
+}
+th{
+  color:var(--muted);
+  font-size:10px;
+  text-transform:uppercase
+}
 td{overflow-wrap:anywhere}
-.empty{
-  text-align:center;padding:45px 15px;color:var(--muted);
-  border:1px dashed var(--border);border-radius:13px
+
+/* DGO */
+.dgo-panel{
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--panel);
+  margin-bottom:18px;
+  overflow:hidden
 }
-.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:7px}
-.notice{
-  padding:12px 14px;border-radius:10px;background:rgba(22,119,232,.1);
-  border:1px solid rgba(22,119,232,.25);font-size:12px;
-  color:var(--muted);line-height:1.6;margin-bottom:16px
+.dgo-panel-head{
+  padding:17px;
+  background:var(--panel2);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px
 }
-.site-heading{
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:10px;margin:22px 0 12px
+.dgo-panel-head h3{margin:0;font-size:16px}
+.dgo-toolbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:13px 15px;
+  border-bottom:1px solid var(--border)
 }
-.site-heading h2{margin:0;font-size:21px}
-.hidden{display:none!important}
-.toast{
-  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
-  background:var(--panel2);border:1px solid var(--border);
-  padding:12px 18px;border-radius:10px;z-index:20;
-  font-size:13px;max-width:90%;text-align:center
+.dgo-select-all{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  color:var(--muted)
+}
+.dgo-select-all input,
+.dgo-check input{
+  width:17px;
+  height:17px;
+  accent-color:var(--blue)
+}
+.dgo-list{
+  padding:14px;
+  display:grid;
+  gap:9px
+}
+.dgo-item{
+  border:1px solid var(--border);
+  background:var(--input);
+  border-radius:11px;
+  padding:13px;
+  display:grid;
+  grid-template-columns:24px minmax(0,1fr) auto;
+  gap:12px;
+  align-items:start
+}
+.dgo-item.selected{
+  border-color:var(--blue);
+  background:rgba(22,119,232,.07)
+}
+.dgo-check{padding-top:2px}
+.dgo-name{
+  font-size:13px;
+  font-weight:750;
+  overflow-wrap:anywhere;
+  line-height:1.6
+}
+.dgo-meta{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px
+}
+.dgo-count{
+  font-size:11px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:5px 9px;
+  white-space:nowrap
+}
+.dgo-editor{
+  margin:0 14px 14px;
+  padding:16px;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  border-radius:12px
+}
+.dgo-editor h3{font-size:14px;margin:0 0 7px}
+.dgo-editor p{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.6
+}
+.dgo-editor-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px
+}
+.dgo-selection-info{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:10px
+}
+.dgo-empty{
+  padding:28px;
+  text-align:center;
+  color:var(--muted);
+  font-size:13px
+}
+.checkbox-inline{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  font-size:12px;
+  color:var(--muted)
+}
+.checkbox-inline input{
+  width:17px;
+  height:17px;
+  accent-color:var(--blue)
 }
 @media(max-width:760px){
   header{align-items:flex-start;flex-direction:column}
@@ -139,6 +497,7 @@ td{overflow-wrap:anywhere}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .editor-row{grid-template-columns:1fr}
   .editor-row button{width:100%}
+  .tab-button{flex:1;justify-content:center}
 }
 @media(max-width:420px){
   .toolbar{grid-template-columns:1fr}
@@ -146,9 +505,13 @@ td{overflow-wrap:anywhere}
   .stats{gap:8px}
   .stat{padding:12px}
   .stat strong{font-size:21px}
+  .dgo-item{grid-template-columns:22px minmax(0,1fr)}
+  .dgo-count{grid-column:2;justify-self:start}
+  .tab-button{flex:1 1 calc(50% - 8px)}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -156,9 +519,10 @@ td{overflow-wrap:anywhere}
     <div class="logo">ON</div>
     <div>
       <h1>Optical Network | Auditoria do Inventário</h1>
-      <div class="subtitle">Identificação de incoerências e padronização por site</div>
+      <div class="subtitle">Auditoria e padronização de informações por site</div>
     </div>
   </div>
+
   <div class="header-actions">
     <button id="themeBtn">☀ / ☾ Tema</button>
     <button id="openFileBtn">Abrir JSON</button>
@@ -168,10 +532,13 @@ td{overflow-wrap:anywhere}
 </header>
 
 <main>
+
   <div class="notice">
-    <b>Auditoria por site.</b> Somente sites com incoerências aparecem.
+    <b>Auditoria por site.</b>
+    Selecione um site e escolha qual categoria deseja visualizar.
+    Os problemas não ficam todos abertos ao mesmo tempo.
     As alterações em massa afetam exclusivamente o site selecionado.
-    Distância não é considerada incoerência nem critério de fusão.
+    A distância não é critério de duplicidade ou fusão.
   </div>
 
   <div class="toolbar panel">
@@ -186,10 +553,22 @@ td{overflow-wrap:anywhere}
   </div>
 
   <div class="stats">
-    <div class="stat"><strong id="statSites">0</strong><span>Sites com incoerências</span></div>
-    <div class="stat"><strong id="statEquip">0</strong><span>Equipamentos no site</span></div>
-    <div class="stat"><strong id="statPorts">0</strong><span>Portas no site</span></div>
-    <div class="stat"><strong id="statIssues">0</strong><span>Incoerências no site</span></div>
+    <div class="stat">
+      <strong id="statSites">0</strong>
+      <span>Sites com incoerências</span>
+    </div>
+    <div class="stat">
+      <strong id="statEquip">0</strong>
+      <span>Equipamentos no site</span>
+    </div>
+    <div class="stat">
+      <strong id="statPorts">0</strong>
+      <span>Portas no site</span>
+    </div>
+    <div class="stat">
+      <strong id="statIssues">0</strong>
+      <span>Incoerências no site</span>
+    </div>
   </div>
 
   <div id="sitePickerArea" class="panel">
@@ -203,6 +582,7 @@ td{overflow-wrap:anywhere}
   </div>
 
   <div id="siteContent" class="hidden">
+
     <div class="site-heading">
       <div>
         <h2 id="currentSiteTitle">Site</h2>
@@ -210,17 +590,42 @@ td{overflow-wrap:anywhere}
       </div>
       <span class="tag red" id="currentIssueCount">0 incoerências</span>
     </div>
-    <div class="section-title">
-      <h2>Incoerências encontradas</h2>
-      <span class="muted" style="font-size:11px">Somente o site selecionado</span>
-    </div>
-    <div id="issuesContainer"></div>
+
+    <!-- NAVEGAÇÃO DAS CATEGORIAS -->
+    <nav class="tabs" id="categoryTabs">
+
+      <button class="tab-button" data-tab="dgo">
+        DGO <span class="tab-count" id="countDgo">0</span>
+      </button>
+
+      <button class="tab-button" data-tab="equipment">
+        Equipamentos <span class="tab-count" id="countEquipment">0</span>
+      </button>
+
+      <button class="tab-button" data-tab="directions">
+        Direções <span class="tab-count" id="countDirections">0</span>
+      </button>
+
+      <button class="tab-button" data-tab="duplicates">
+        Portas duplicadas <span class="tab-count" id="countDuplicates">0</span>
+      </button>
+
+      <button class="tab-button" data-tab="missing">
+        Campos vazios <span class="tab-count" id="countMissing">0</span>
+      </button>
+
+    </nav>
+
+    <!-- SOMENTE UMA CATEGORIA É RENDERIZADA -->
+    <section id="tabContent" class="tab-content"></section>
+
   </div>
 
   <div id="noIssues" class="empty hidden">
     <strong>Nenhuma incoerência encontrada</strong>
     Todos os sites estão sem divergências detectáveis.
   </div>
+
 </main>
 
 <div id="toast" class="toast hidden"></div>
@@ -235,20 +640,28 @@ let workingData=null;
 let currentSite="";
 let auditCache=[];
 let toastTimer=null;
+let activeTab="dgo";
+let selectedDgoKeys=new Set();
 
 const $=id=>document.getElementById(id);
 const clone=v=>JSON.parse(JSON.stringify(v));
 
 function escapeHTML(value){
   return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   })[c]);
 }
 
 function normalizeText(v){
   return String(v??"").normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"").trim()
-    .replace(/\s+/g," ").toUpperCase();
+    .replace(/[\u0300-\u036f]/g,"")
+    .trim()
+    .replace(/\s+/g," ")
+    .toUpperCase();
 }
 
 function compactKey(v){
@@ -265,45 +678,45 @@ function equipmentKey(v){
   return compactKey(v);
 }
 
-/*
-  Extrai separadamente:
-  - Número inicial
-  - Gabinete
-  - Fila
-  - BT
-
-  Exemplo:
-  01 | GABINETE APM30 | FILA A | BT 01
-
-  prefix = 01
-  cabinet = GABINETE APM30
-  fila = A
-  bt = 01
-*/
 function parseDGO(value){
   const text=String(value??"").trim();
   const match=text.match(/^(\d+)\s*\|\s*(.*)$/);
 
   if(!match){
     return {
-      valid:false,prefix:"",description:text,
-      cabinet:"",fila:"",bt:"",parts:[]
+      valid:false,
+      prefix:"",
+      description:text,
+      cabinet:"",
+      fila:"",
+      bt:"",
+      filaOriginal:"",
+      btOriginal:"",
+      parts:[]
     };
   }
 
   const description=match[2].trim();
   const parts=description.split("|").map(v=>v.trim());
-
   const cabinet=parts[0]||"";
+
   let fila="";
   let bt="";
+  let filaOriginal="";
+  let btOriginal="";
 
   parts.forEach(part=>{
-    const filaMatch=part.match(/^FILA\s*(.*?)$/i);
-    if(filaMatch)fila=normalizeText(filaMatch[1]);
+    const fm=part.match(/^FILA\s*(.*?)$/i);
+    if(fm){
+      fila=normalizeText(fm[1]);
+      filaOriginal=part;
+    }
 
-    const btMatch=part.match(/^BT\s*(.*?)$/i);
-    if(btMatch)bt=normalizeText(btMatch[1]);
+    const bm=part.match(/^BT\s*(.*?)$/i);
+    if(bm){
+      bt=normalizeText(bm[1]);
+      btOriginal=part;
+    }
   });
 
   return {
@@ -313,11 +726,12 @@ function parseDGO(value){
     cabinet:normalizeText(cabinet),
     fila,
     bt,
+    filaOriginal,
+    btOriginal,
     parts
   };
 }
 
-/* Normaliza números de TX e RX */
 function numericValue(value){
   if(value===null||value===undefined||String(value).trim()==="")return null;
 
@@ -362,7 +776,9 @@ function allEquipment(data,site){
     if(Array.isArray(ports)){
       ports.forEach((port,index)=>{
         result.push({
-          site,equipment,index,
+          site,
+          equipment,
+          index,
           port:port&&typeof port==="object"?port:{}
         });
       });
@@ -376,7 +792,9 @@ function showToast(message){
   $("toast").textContent=message;
   $("toast").classList.remove("hidden");
   clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>$("toast").classList.add("hidden"),3000);
+  toastTimer=setTimeout(()=>{
+    $("toast").classList.add("hidden");
+  },3200);
 }
 
 /* =========================================================
@@ -402,8 +820,12 @@ function auditSite(data,site){
 
     /* EQUIPAMENTOS */
     const eKey=equipmentKey(equipment);
+
     if(eKey){
-      addGroup(equipmentGroups,eKey,{...row,variant:equipment});
+      addGroup(equipmentGroups,eKey,{
+        ...row,
+        variant:equipment
+      });
     }
 
     /* DIREÇÕES */
@@ -418,7 +840,8 @@ function auditSite(data,site){
       });
     }else{
       addGroup(directionGroups,directionKey(direction),{
-        ...row,variant:direction
+        ...row,
+        variant:direction
       });
     }
 
@@ -441,10 +864,6 @@ function auditSite(data,site){
         rows:[row]
       });
     }else{
-      /*
-        A chave inclui número inicial, gabinete, FILA e BT.
-        Nenhuma fila ou BT diferente será agrupada.
-      */
       const dgoKey=[
         parsed.prefix,
         parsed.cabinet,
@@ -489,13 +908,7 @@ function auditSite(data,site){
       });
     }
 
-    /*
-      DUPLICIDADE:
-      Site é o contexto atual.
-      Equipamento, número DGO, gabinete, fila, BT,
-      direção, porta, TX e RX precisam coincidir.
-      Distância não participa.
-    */
+    /* DUPLICIDADE */
     const tx=numericValue(port.tx);
     const rx=numericValue(port.rx);
     const porta=normalizeText(port.portaEquipamento);
@@ -522,7 +935,7 @@ function auditSite(data,site){
     }
   });
 
-  /* EQUIPAMENTOS COM GRAFIAS DIFERENTES */
+  /* VARIAÇÕES DE EQUIPAMENTO */
   equipmentGroups.forEach(group=>{
     const variants=[...new Set(group.map(x=>x.variant))];
 
@@ -531,12 +944,13 @@ function auditSite(data,site){
         type:"equipment-variation",
         title:"Equipamentos com grafias diferentes",
         description:"Foram encontradas chaves equivalentes dentro deste site.",
-        rows:group,variants
+        rows:group,
+        variants
       });
     }
   });
 
-  /* DIREÇÕES */
+  /* VARIAÇÕES DE DIREÇÃO */
   directionGroups.forEach(group=>{
     const variants=[...new Set(group.map(x=>x.variant))];
 
@@ -545,12 +959,13 @@ function auditSite(data,site){
         type:"direction-variation",
         title:"Direções com grafias diferentes",
         description:"Foram encontradas variações de escrita ou sufixos.",
-        rows:group,variants
+        rows:group,
+        variants
       });
     }
   });
 
-  /* DGO */
+  /* VARIAÇÕES DE DGO */
   dgoGroups.forEach(group=>{
     const variants=[...new Set(group.map(x=>x.variant))];
 
@@ -596,7 +1011,7 @@ function auditSite(data,site){
       type:"duplicate-port",
       title:"Portas potencialmente duplicadas",
       description:canMerge
-        ?"Todos os campos obrigatórios coincidem, incluindo gabinete, fila e BT. Distância será ignorada."
+        ?"Todos os campos obrigatórios coincidem. A distância será ignorada."
         :"Existem diferenças nos registros. A fusão está bloqueada.",
       rows:group,
       canMerge
@@ -618,8 +1033,281 @@ function auditAll(data){
 }
 
 /* =========================================================
-   EXIBIÇÃO
+   AGRUPAMENTO DOS DGOS DO SITE
 ========================================================= */
+
+function getDgoGroups(site){
+  const rows=allEquipment(workingData,site);
+  const groups=new Map();
+
+  rows.forEach(row=>{
+    const raw=String(row.port.dgo??"").trim();
+    const key=raw;
+
+    if(!groups.has(key)){
+      groups.set(key,{
+        key,
+        raw,
+        rows:[],
+        parsed:parseDGO(raw)
+      });
+    }
+
+    groups.get(key).rows.push(row);
+  });
+
+  return [...groups.values()].sort((a,b)=>{
+    return a.raw.localeCompare(b.raw,"pt-BR");
+  });
+}
+
+function renderDgoPanel(){
+  const groups=getDgoGroups(currentSite);
+
+  $("countDgo").textContent=groups.length;
+  $("dgoTotal").textContent=groups.length+" descrições";
+
+  const validKeys=new Set(groups.map(g=>g.key));
+  selectedDgoKeys=new Set(
+    [...selectedDgoKeys].filter(k=>validKeys.has(k))
+  );
+
+  if(!groups.length){
+    $("tabContent").innerHTML=`
+      <div class="empty">
+        <strong>Nenhum DGO encontrado</strong>
+        Não existem registros de DGO neste site.
+      </div>`;
+    return;
+  }
+
+  $("tabContent").innerHTML=`
+    <section class="dgo-panel">
+      <div class="dgo-panel-head">
+        <div>
+          <h3>Gerenciamento de DGO</h3>
+          <div class="muted" style="font-size:11px;margin-top:5px">
+            Site: ${escapeHTML(currentSite)} · Selecione as descrições que deseja alterar.
+          </div>
+        </div>
+        <span class="tag">${groups.length} descrições</span>
+      </div>
+
+      <div class="dgo-toolbar">
+        <label class="dgo-select-all">
+          <input type="checkbox" id="selectAllDgo"
+            ${groups.length&&groups.every(g=>selectedDgoKeys.has(g.key))?"checked":""}>
+          Selecionar todas as descrições
+        </label>
+        <span class="muted" style="font-size:11px">
+          ${groups.reduce((n,g)=>n+g.rows.length,0)} registros
+        </span>
+      </div>
+
+      <div class="dgo-list">
+        ${groups.map((group,index)=>`
+          <label class="dgo-item ${selectedDgoKeys.has(group.key)?"selected":""}">
+            <div class="dgo-check">
+              <input type="checkbox"
+                class="dgo-row-check"
+                data-dgo-index="${index}"
+                ${selectedDgoKeys.has(group.key)?"checked":""}>
+            </div>
+
+            <div>
+              <div class="dgo-name">
+                ${escapeHTML(group.raw||"(DGO vazio)")}
+              </div>
+              <div class="dgo-meta">
+                ${group.rows.length} porta(s) ·
+                ${new Set(group.rows.map(r=>r.equipment)).size} equipamento(s)
+                ${group.parsed.valid?"":" · Formato inválido"}
+              </div>
+            </div>
+
+            <span class="dgo-count">${group.rows.length} registros</span>
+          </label>
+        `).join("")}
+      </div>
+
+      <div class="dgo-editor">
+        <h3>Padronização em massa</h3>
+        <p>
+          Digite a descrição que deseja utilizar nos DGOs selecionados.
+          O número inicial, a FILA e o BT originais de cada registro serão preservados.
+          A alteração será limitada ao site ${escapeHTML(currentSite)}.
+        </p>
+
+        <div class="field">
+          <label for="dgoCanonical">DESCRIÇÃO PADRÃO</label>
+          <input id="dgoCanonical" placeholder="Ex.: GABINETE APM30">
+        </div>
+
+        <div class="dgo-selection-info" id="dgoSelectionInfo">
+          Nenhuma descrição selecionada.
+        </div>
+
+        <div class="dgo-editor-actions">
+          <button class="primary" id="applyDgoBulkBtn">
+            Aplicar aos selecionados
+          </button>
+          <button id="clearDgoSelectionBtn">
+            Limpar seleção
+          </button>
+        </div>
+      </div>
+    </section>
+  `;
+
+  updateDgoSelectionInfo(groups);
+}
+
+function updateDgoSelectionInfo(groups){
+  const selected=groups.filter(g=>selectedDgoKeys.has(g.key));
+  const portCount=selected.reduce((n,g)=>n+g.rows.length,0);
+
+  const info=$("dgoSelectionInfo");
+  if(!info)return;
+
+  info.textContent=selected.length
+    ?selected.length+" descrição(ões) selecionada(s), abrangendo "+portCount+" registro(s)."
+    :"Nenhuma descrição selecionada.";
+}
+
+function applyDgoBulk(){
+  const groups=getDgoGroups(currentSite);
+  const selected=groups.filter(g=>selectedDgoKeys.has(g.key));
+
+  if(!selected.length){
+    showToast("Selecione pelo menos uma descrição de DGO.");
+    return;
+  }
+
+  const value=$("dgoCanonical")?.value.trim();
+
+  if(!value){
+    showToast("Informe a descrição padrão.");
+    return;
+  }
+
+  let description=value;
+  const typed=parseDGO(value);
+
+  if(typed.valid){
+    description=typed.description;
+  }
+
+  let parts=description.split("|").map(v=>v.trim()).filter(Boolean);
+
+  /* Remove FILA e BT digitados: serão preservados por registro */
+  parts=parts.filter(part=>
+    !/^FILA\s*/i.test(part)&&
+    !/^BT\s*/i.test(part)
+  );
+
+  if(!parts.length){
+    showToast("Informe uma descrição válida para o DGO.");
+    return;
+  }
+
+  const preview=selected.reduce((n,g)=>n+g.rows.length,0);
+
+  if(!confirm(
+    "Confirma a padronização?\n\n"+
+    "Site: "+currentSite+"\n"+
+    "Descrições selecionadas: "+selected.length+"\n"+
+    "Registros afetados: "+preview+"\n\n"+
+    "O número inicial, FILA e BT serão preservados em cada registro."
+  ))return;
+
+  let changed=0;
+  let skipped=0;
+
+  selected.forEach(group=>{
+    group.rows.forEach(row=>{
+      const ports=getPortArray(workingData,currentSite,row.equipment);
+      const port=ports?.[row.index];
+
+      if(!port){
+        skipped++;
+        return;
+      }
+
+      const original=parseDGO(port.dgo);
+
+      /* Não inventa prefixo, FILA ou BT em DGO inválido */
+      if(!original.valid){
+        skipped++;
+        return;
+      }
+
+      const finalParts=[
+        ...parts,
+        original.filaOriginal||("FILA "+original.fila),
+        original.btOriginal||("BT "+original.bt)
+      ];
+
+      port.dgo=original.prefix+" | "+finalParts.join(" | ");
+      changed++;
+    });
+  });
+
+  selectedDgoKeys.clear();
+  refreshAudit(currentSite);
+
+  if(skipped){
+    showToast(changed+" registros alterados. "+skipped+" não foram alterados por formato inválido.");
+  }else{
+    showToast(changed+" registros de DGO padronizados neste site.");
+  }
+}
+
+/* =========================================================
+   ESTATÍSTICAS E NAVEGAÇÃO
+========================================================= */
+
+function countByType(result,type){
+  return result.issues.filter(i=>i.type===type).length;
+}
+
+function getCategoryCounts(result){
+  const issues=result.issues;
+
+  return {
+    dgo:getDgoGroups(currentSite).length,
+    equipment:issues.filter(i=>i.type==="equipment-variation").length,
+    directions:issues.filter(i=>i.type==="direction-variation").length,
+    duplicates:issues.filter(i=>i.type==="duplicate-port").length,
+    missing:issues.filter(i=>[
+      "missing-direction",
+      "missing-dgo",
+      "invalid-dgo",
+      "missing-port",
+      "missing-tx",
+      "missing-rx"
+    ].includes(i.type)).length
+  };
+}
+
+function updateTabCounts(result){
+  const counts=getCategoryCounts(result);
+
+  $("countDgo").textContent=counts.dgo;
+  $("countEquipment").textContent=counts.equipment;
+  $("countDirections").textContent=counts.directions;
+  $("countDuplicates").textContent=counts.duplicates;
+  $("countMissing").textContent=counts.missing;
+}
+
+function setActiveTab(tab){
+  activeTab=tab;
+
+  document.querySelectorAll(".tab-button").forEach(button=>{
+    button.classList.toggle("active",button.dataset.tab===tab);
+  });
+
+  renderActiveTab();
+}
 
 function refreshAudit(preferredSite){
   if(!workingData)return;
@@ -635,19 +1323,25 @@ function refreshAudit(preferredSite){
   if(!auditCache.length){
     select.innerHTML='<option value="">Nenhum site com incoerências</option>';
     select.disabled=true;
+
     $("sitePickerArea").classList.add("hidden");
     $("siteContent").classList.add("hidden");
     $("noIssues").classList.remove("hidden");
+
     $("statEquip").textContent="0";
     $("statPorts").textContent="0";
     $("statIssues").textContent="0";
+
     currentSite="";
     $("exportBtn").disabled=false;
+    $("undoBtn").disabled=false;
     return;
   }
 
   $("noIssues").classList.add("hidden");
   $("sitePickerArea").classList.remove("hidden");
+  $("siteContent").classList.remove("hidden");
+
   select.disabled=false;
 
   auditCache.forEach(result=>{
@@ -658,9 +1352,11 @@ function refreshAudit(preferredSite){
   });
 
   currentSite=auditCache.some(x=>x.site===preferredSite)
-    ?preferredSite:auditCache[0].site;
+    ?preferredSite
+    :auditCache[0].site;
 
   select.value=currentSite;
+
   renderSiteChips();
   renderCurrentSite();
 
@@ -677,11 +1373,43 @@ function renderSiteChips(){
   `).join("");
 }
 
+function renderCurrentSite(){
+  const result=auditCache.find(x=>x.site===currentSite);
+  if(!result)return;
+
+  const equipmentCount=Object.keys(workingData[currentSite]||{})
+    .filter(key=>Array.isArray(workingData[currentSite][key])).length;
+
+  $("siteContent").classList.remove("hidden");
+  $("currentSiteTitle").textContent=currentSite;
+
+  $("currentSiteInfo").textContent=
+    equipmentCount+" equipamentos · "+result.rows.length+" portas";
+
+  $("currentIssueCount").textContent=result.issues.length+" incoerências";
+  $("statEquip").textContent=equipmentCount;
+  $("statPorts").textContent=result.rows.length;
+  $("statIssues").textContent=result.issues.length;
+
+  updateTabCounts(result);
+  renderSiteChips();
+  renderActiveTab();
+}
+
+/* =========================================================
+   TABELAS E CARDS
+========================================================= */
+
 function renderRowsTable(rows){
   return `<div class="records"><table>
     <thead><tr>
-      <th>Equipamento</th><th>Porta</th><th>Direção</th>
-      <th>DGO</th><th>TX</th><th>RX</th><th>Distância</th>
+      <th>Equipamento</th>
+      <th>Porta</th>
+      <th>Direção</th>
+      <th>DGO</th>
+      <th>TX</th>
+      <th>RX</th>
+      <th>Distância</th>
     </tr></thead>
     <tbody>${rows.map(row=>`
       <tr>
@@ -701,13 +1429,6 @@ function renderVariationIssue(issue,index){
   let label="Novo padrão";
   let placeholder="Digite o valor padronizado";
   let initial=issue.variants[0]||"";
-  let hint="";
-
-  if(issue.type==="dgo-variation"){
-    label="Descrição definitiva do DGO";
-    placeholder="Ex.: GABINETE APM30 | FILA A | BT 01";
-    hint="A numeração inicial, a FILA e o BT de cada registro serão preservados. A descrição do gabinete será padronizada.";
-  }
 
   if(issue.type==="direction-variation"){
     label="Direção definitiva";
@@ -724,26 +1445,32 @@ function renderVariationIssue(issue,index){
       <h3>${escapeHTML(issue.title)}</h3>
       <span class="tag">${issue.rows.length} registros</span>
     </div>
+
     <div class="issue-body">
-      <p class="muted" style="font-size:12px">${escapeHTML(issue.description)}</p>
+      <p class="muted" style="font-size:12px">
+        ${escapeHTML(issue.description)}
+      </p>
 
       <div class="variant-list">
-        ${issue.variants.map(v=>`<div class="variant">${escapeHTML(v)}</div>`).join("")}
+        ${issue.variants.map(v=>`
+          <div class="variant">${escapeHTML(v)}</div>
+        `).join("")}
       </div>
 
       <div class="field">
         <label>${label}</label>
-        <input data-canonical="${index}" value="${escapeHTML(initial)}"
+        <input data-canonical="${index}"
+          value="${escapeHTML(initial)}"
           placeholder="${escapeHTML(placeholder)}">
       </div>
-
-      ${hint?`<p class="muted" style="font-size:11px">${escapeHTML(hint)}</p>`:""}
 
       <div class="editor-row">
         <div class="muted" style="font-size:11px">
           Correção restrita ao site <b>${escapeHTML(currentSite)}</b>.
         </div>
-        <button class="primary" data-apply-variation="${index}">Aplicar neste site</button>
+        <button class="primary" data-apply-variation="${index}">
+          Aplicar neste site
+        </button>
       </div>
 
       ${renderRowsTable(issue.rows)}
@@ -759,10 +1486,15 @@ function renderDuplicateIssue(issue,index){
   return `<article class="issue-card">
     <div class="issue-head">
       <h3>${escapeHTML(issue.title)}</h3>
-      <span class="tag ${issue.canMerge?"green":"red"}">${issue.rows.length} ocorrências</span>
+      <span class="tag ${issue.canMerge?"green":"red"}">
+        ${issue.rows.length} ocorrências
+      </span>
     </div>
+
     <div class="issue-body">
-      <p class="muted" style="font-size:12px">${escapeHTML(issue.description)}</p>
+      <p class="muted" style="font-size:12px">
+        ${escapeHTML(issue.description)}
+      </p>
 
       <div class="notice">
         Critérios obrigatórios: site, equipamento, número inicial do DGO,
@@ -786,56 +1518,94 @@ function renderMissingIssue(issue){
       <span class="tag red">${issue.rows.length} registros</span>
     </div>
     <div class="issue-body">
-      <p class="muted" style="font-size:12px">${escapeHTML(issue.description)}</p>
+      <p class="muted" style="font-size:12px">
+        ${escapeHTML(issue.description)}
+      </p>
       ${renderRowsTable(issue.rows)}
     </div>
   </article>`;
 }
 
-function renderCurrentSite(){
+/* =========================================================
+   RENDERIZAÇÃO INDIVIDUAL DAS ABAS
+========================================================= */
+
+function renderActiveTab(){
   const result=auditCache.find(x=>x.site===currentSite);
   if(!result)return;
 
-  $("siteContent").classList.remove("hidden");
-  $("currentSiteTitle").textContent=currentSite;
+  if(activeTab==="dgo"){
+    renderDgoPanel();
+    return;
+  }
 
-  const equipmentCount=Object.keys(workingData[currentSite]||{})
-    .filter(key=>Array.isArray(workingData[currentSite][key])).length;
+  let selected=[];
 
-  $("currentSiteInfo").textContent=
-    equipmentCount+" equipamentos · "+result.rows.length+" portas";
+  if(activeTab==="equipment"){
+    selected=result.issues.filter(i=>i.type==="equipment-variation");
+  }
 
-  $("currentIssueCount").textContent=result.issues.length+" incoerências";
-  $("statEquip").textContent=equipmentCount;
-  $("statPorts").textContent=result.rows.length;
-  $("statIssues").textContent=result.issues.length;
+  if(activeTab==="directions"){
+    selected=result.issues.filter(i=>i.type==="direction-variation");
+  }
 
-  $("issuesContainer").innerHTML=result.issues.map((issue,index)=>{
-    if([
-      "direction-variation",
-      "equipment-variation",
-      "dgo-variation"
-    ].includes(issue.type)){
-      return renderVariationIssue(issue,index);
+  if(activeTab==="duplicates"){
+    selected=result.issues.filter(i=>i.type==="duplicate-port");
+  }
+
+  if(activeTab==="missing"){
+    selected=result.issues.filter(i=>[
+      "missing-direction",
+      "missing-dgo",
+      "invalid-dgo",
+      "missing-port",
+      "missing-tx",
+      "missing-rx"
+    ].includes(i.type));
+  }
+
+  if(!selected.length){
+    const labels={
+      equipment:"Equipamentos",
+      directions:"Direções",
+      duplicates:"Portas duplicadas",
+      missing:"Campos não preenchidos"
+    };
+
+    $("tabContent").innerHTML=`
+      <div class="empty">
+        <strong>Nenhuma incoerência nesta categoria</strong>
+        Não foram encontrados problemas em ${labels[activeTab]} neste site.
+      </div>`;
+    return;
+  }
+
+  $("tabContent").innerHTML=selected.map(issue=>{
+    const originalIndex=result.issues.indexOf(issue);
+
+    if(
+      issue.type==="equipment-variation"||
+      issue.type==="direction-variation"
+    ){
+      return renderVariationIssue(issue,originalIndex);
     }
 
     if(issue.type==="duplicate-port"){
-      return renderDuplicateIssue(issue,index);
+      return renderDuplicateIssue(issue,originalIndex);
     }
 
     return renderMissingIssue(issue);
   }).join("");
-
-  renderSiteChips();
 }
 
 /* =========================================================
-   CORREÇÕES EM MASSA
+   CORREÇÕES DE EQUIPAMENTO E DIREÇÃO
 ========================================================= */
 
 function applyVariation(index){
   const result=auditCache.find(x=>x.site===currentSite);
   const issue=result?.issues[index];
+
   if(!issue)return;
 
   const input=document.querySelector(`[data-canonical="${index}"]`);
@@ -849,53 +1619,13 @@ function applyVariation(index){
   if(issue.type==="direction-variation"){
     issue.rows.forEach(row=>{
       const ports=getPortArray(workingData,currentSite,row.equipment);
+
       if(ports?.[row.index]){
         ports[row.index].direcao=value.toUpperCase();
       }
     });
 
     showToast("Direções padronizadas neste site.");
-  }
-
-  if(issue.type==="dgo-variation"){
-    issue.rows.forEach(row=>{
-      const ports=getPortArray(workingData,currentSite,row.equipment);
-      if(!ports?.[row.index])return;
-
-      const original=parseDGO(ports[row.index].dgo);
-      if(!original.valid)return;
-
-      /*
-        Preserva número inicial, FILA e BT originais.
-        A entrada do usuário serve como modelo de descrição.
-      */
-      let description=value;
-      const typed=parseDGO(value);
-
-      if(typed.valid){
-        description=typed.description;
-      }
-
-      let parts=description.split("|").map(v=>v.trim());
-
-      /* Remove os segmentos FILA e BT digitados */
-      parts=parts.filter(part=>
-        !/^FILA\s*/i.test(part)&&
-        !/^BT\s*/i.test(part)
-      );
-
-      /* Mantém o gabinete e outros segmentos da descrição */
-      const finalParts=[
-        ...parts,
-        "FILA "+original.fila,
-        "BT "+original.bt
-      ];
-
-      ports[row.index].dgo=
-        original.prefix+" | "+finalParts.join(" | ");
-    });
-
-    showToast("DGO padronizado. Número, FILA e BT preservados.");
   }
 
   if(issue.type==="equipment-variation"){
@@ -933,7 +1663,7 @@ function applyVariation(index){
 }
 
 /* =========================================================
-   FUNDIR PORTAS
+   FUSÃO DE PORTAS
 ========================================================= */
 
 function mergeDuplicatePorts(index){
@@ -977,7 +1707,7 @@ function mergeDuplicatePorts(index){
 }
 
 /* =========================================================
-   CARREGAMENTO E EXPORTAÇÃO
+   CARREGAMENTO, EXPORTAÇÃO E DESFAZER
 ========================================================= */
 
 function setData(data){
@@ -989,6 +1719,9 @@ function setData(data){
   originalData=clone(data);
   workingData=clone(data);
   currentSite="";
+  activeTab="dgo";
+  selectedDgoKeys.clear();
+
   refreshAudit();
 }
 
@@ -1001,7 +1734,9 @@ async function loadRemote(){
       cache:"no-store"
     });
 
-    if(!response.ok)throw new Error("HTTP "+response.status);
+    if(!response.ok){
+      throw new Error("HTTP "+response.status);
+    }
 
     setData(await response.json());
     showToast("Inventário carregado.");
@@ -1045,13 +1780,22 @@ function undoAll(){
 
   workingData=clone(originalData);
   currentSite="";
+  activeTab="dgo";
+  selectedDgoKeys.clear();
+
   refreshAudit();
   showToast("Alterações desfeitas.");
 }
 
-/* EVENTOS */
+/* =========================================================
+   EVENTOS
+========================================================= */
+
 $("loadBtn").addEventListener("click",loadRemote);
-$("openFileBtn").addEventListener("click",()=>$("fileInput").click());
+
+$("openFileBtn").addEventListener("click",()=>{
+  $("fileInput").click();
+});
 
 $("fileInput").addEventListener("change",async event=>{
   const file=event.target.files?.[0];
@@ -1072,6 +1816,7 @@ $("undoBtn").addEventListener("click",undoAll);
 
 $("siteSelect").addEventListener("change",event=>{
   currentSite=event.target.value;
+  selectedDgoKeys.clear();
   renderCurrentSite();
 });
 
@@ -1080,11 +1825,60 @@ $("siteChips").addEventListener("click",event=>{
   if(!button)return;
 
   currentSite=button.dataset.site;
+  selectedDgoKeys.clear();
   $("siteSelect").value=currentSite;
   renderCurrentSite();
 });
 
-$("issuesContainer").addEventListener("click",event=>{
+$("categoryTabs").addEventListener("click",event=>{
+  const button=event.target.closest("[data-tab]");
+  if(!button)return;
+
+  setActiveTab(button.dataset.tab);
+});
+
+$("tabContent").addEventListener("change",event=>{
+  if(event.target.id==="selectAllDgo"){
+    const groups=getDgoGroups(currentSite);
+
+    if(event.target.checked){
+      groups.forEach(g=>selectedDgoKeys.add(g.key));
+    }else{
+      selectedDgoKeys.clear();
+    }
+
+    renderDgoPanel();
+    return;
+  }
+
+  if(event.target.classList.contains("dgo-row-check")){
+    const index=Number(event.target.dataset.dgoIndex);
+    const group=getDgoGroups(currentSite)[index];
+
+    if(!group)return;
+
+    if(event.target.checked){
+      selectedDgoKeys.add(group.key);
+    }else{
+      selectedDgoKeys.delete(group.key);
+    }
+
+    renderDgoPanel();
+  }
+});
+
+$("tabContent").addEventListener("click",event=>{
+  if(event.target.id==="applyDgoBulkBtn"){
+    applyDgoBulk();
+    return;
+  }
+
+  if(event.target.id==="clearDgoSelectionBtn"){
+    selectedDgoKeys.clear();
+    renderDgoPanel();
+    return;
+  }
+
   const apply=event.target.closest("[data-apply-variation]");
 
   if(apply){
@@ -1099,7 +1893,10 @@ $("issuesContainer").addEventListener("click",event=>{
   }
 });
 
-/* TEMA */
+/* =========================================================
+   TEMA
+========================================================= */
+
 function applyTheme(theme){
   document.documentElement.dataset.theme=theme;
   localStorage.setItem("optical-theme",theme);
@@ -1109,12 +1906,15 @@ applyTheme(localStorage.getItem("optical-theme")||"dark");
 
 $("themeBtn").addEventListener("click",()=>{
   applyTheme(
-    document.documentElement.dataset.theme==="dark"?"light":"dark"
+    document.documentElement.dataset.theme==="dark"
+      ?"light"
+      :"dark"
   );
 });
 
 /* INICIALIZAÇÃO */
 refreshAudit();
+
 </script>
 </body>
 </html>
