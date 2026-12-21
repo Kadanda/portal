@@ -7550,7 +7550,7 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "SRC",
-        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 1,
         "rx": 2,
         "distancia": ""
