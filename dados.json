@@ -7558,7 +7558,7 @@
       {
         "portaEquipamento": "0/2/1",
         "direcao": "SPP",
-        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
         "tx": 3,
         "rx": 4,
         "distancia": ""
