@@ -6218,6 +6218,14 @@
         "tx": 7,
         "rx": 8,
         "distancia": 7975
+      },
+      {
+        "portaEquipamento": "0/0/0/19",
+        "direcao": "CZS",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": 15,
+        "rx": 16,
+        "distancia": 4557
       }
     ],
     "M-BR-PB-JPA-CZS-GWS-01": [
