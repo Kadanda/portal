@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -9,19 +8,6 @@
 <style>
 :root{
   font-family:Inter,"Segoe UI",Arial,sans-serif;
-  color-scheme:dark;
-  --bg:#0b1220;
-  --card:#142137;
-  --soft:#1a2b45;
-  --text:#edf4ff;
-  --muted:#91a2ba;
-  --border:#293b55;
-  --primary:#4388ff;
-  --danger:#f07886;
-  --success:#50c795;
-  --shadow:0 12px 35px #0003;
-}
-[data-theme="light"]{
   color-scheme:light;
   --bg:#f2f5fa;
   --card:#ffffff;
@@ -29,10 +15,25 @@
   --text:#17243a;
   --muted:#718096;
   --border:#e0e7f0;
-  --primary:#2563eb;
+  --primary:#539bf5;
+  --primary-soft:color-mix(in srgb,var(--primary) 14%,var(--soft));
   --danger:#c83e50;
   --success:#07865f;
   --shadow:0 10px 30px #192d4b12;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#22272e;
+  --card:#2d333b;
+  --soft:#373e47;
+  --text:#adbac7;
+  --muted:#768390;
+  --border:#444c56;
+  --primary:#539bf5;
+  --primary-soft:color-mix(in srgb,var(--primary) 17%,var(--soft));
+  --danger:#f07886;
+  --success:#50c795;
+  --shadow:0 12px 35px #0004;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-size:14px}
@@ -46,7 +47,7 @@ header{
 .brand h1{font-size:20px;margin:0 0 4px}
 .brand p{font-size:12px;color:var(--muted);margin:0}
 .header-actions{display:flex;gap:8px;flex-wrap:wrap}
-main{max-width: 1280px;margin: 20px auto}
+main{max-width:1280px;margin:20px auto}
 .panel,.card{
   background:var(--card);border:1px solid var(--border);
   border-radius:14px;box-shadow:var(--shadow)
@@ -120,8 +121,8 @@ tr:last-child td{border-bottom:0}
 .checkbox-line{display:flex;align-items:center;gap:8px;font-size:12px}
 .checkbox-line input{min-width:auto;width:auto}
 .notice{
-  background:rgba(67,136,255,.08);
-  border:1px solid rgba(67,136,255,.2);
+  background:var(--primary-soft);
+  border:1px solid color-mix(in srgb,var(--primary) 35%,var(--border));
   padding:12px 13px;border-radius:9px;font-size:12px;
   margin-bottom:13px;line-height:1.6
 }
@@ -185,7 +186,6 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 </head>
 
 <body>
-
 <main>
   <section class="panel toolbar">
     <div class="field">
@@ -239,7 +239,22 @@ footer{padding:20px;text-align:center;color:var(--muted);font-size:11px}
 
   <div id="categoryContent"></div>
 </main>
-<div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Pré-visualização</h3><button class="btn secondary small" id="modalClose" type="button">Fechar</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot"><button class="btn secondary" id="modalCancel" type="button">Cancelar</button><button class="btn" id="modalConfirm" type="button">Confirmar alterações</button></div></div></div><div class="toast" id="toast" role="status"></div>
+
+<div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modalTitle">Pré-visualização</h3>
+      <button class="btn secondary small" id="modalClose" type="button">Fechar</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot">
+      <button class="btn secondary" id="modalCancel" type="button">Cancelar</button>
+      <button class="btn" id="modalConfirm" type="button">Confirmar alterações</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
 <footer>Optical Network • Alterações enviadas ao GitHub pelo Cloudflare Worker.</footer>
 
 <script>
@@ -428,7 +443,12 @@ function selectSite(site){
   renderCurrentSite();
 }
 function renderCurrentSite(){
-  if(!getSites().length){$("siteTitle").textContent="Nenhum site disponível";$("siteSubtitle").textContent="Carregue um JSON para iniciar.";$("categoryContent").innerHTML=`<div class="empty">Nenhum dado disponível.</div>`;return;}
+  if(!getSites().length){
+    $("siteTitle").textContent="Nenhum site disponível";
+    $("siteSubtitle").textContent="Carregue um JSON para iniciar.";
+    $("categoryContent").innerHTML=`<div class="empty">Nenhum dado disponível.</div>`;
+    return;
+  }
   const audit=currentAudit(),records=currentRecords();
   const uniqueEquipment=new Set(records.map(x=>x.site+"|"+x.equipment)).size;
   $("siteTitle").textContent=auditScope==="global"?"Todo o JSON":selectedSite;
@@ -439,7 +459,8 @@ function renderCurrentSite(){
   $("countMissing").textContent=audit.missingPorts.length;$("countDgo").textContent=getDgoGroups().length;
   $("countEquipment").textContent=uniqueEquipment;$("countDirections").textContent=audit.directionGroups.length;
   $("countDuplicates").textContent=audit.duplicates.length;
-  $("siteField").style.display=auditScope==="global"?"none":"";$("siteChips").style.display=auditScope==="global"?"none":"";
+  $("siteField").style.display=auditScope==="global"?"none":"";
+  $("siteChips").style.display=auditScope==="global"?"none":"";
   renderCategory();
 }
 function setActiveCategory(category){
@@ -461,7 +482,7 @@ function renderCategory(){
   bindCategoryEvents();
 }
 
-/* Campos vazios: uma linha por porta */
+/* Campos vazios */
 function renderMissing(audit){
   if(!audit.missingPorts.length)return `<div class="empty">Nenhuma porta com campos vazios neste site.</div>`;
   return `
@@ -492,7 +513,7 @@ function renderMissing(audit){
     </div>`;
 }
 
-/* DGO: selecionar variações existentes e escolher uma como padrão */
+/* DGO */
 function renderDGO(){
   dgoGroupsCache=getDgoGroups(auditScope);
   const total=dgoGroupsCache.reduce((n,g)=>n+g.items.length,0);
@@ -540,7 +561,7 @@ function renderDgoGroupCards(groups){
   }).join("");
 }
 
-/* Equipamentos: mostrar somente grupos de nomes semelhantes */
+/* Equipamentos */
 let similarEquipmentGroupsCache=[];
 function equipmentSimilarity(a,b){
   const originalA=String(a??"").trim().toUpperCase();
@@ -561,7 +582,9 @@ function equipmentSimilarity(a,b){
   for(let i=1;i<=x.length;i++){
     let diagonal=prev[0];prev[0]=i;
     for(let j=1;j<=y.length;j++){
-      const old=prev[j];prev[j]=Math.min(prev[j]+1,prev[j-1]+1,diagonal+(x[i-1]===y[j-1]?0:1));diagonal=old;
+      const old=prev[j];
+      prev[j]=Math.min(prev[j]+1,prev[j-1]+1,diagonal+(x[i-1]===y[j-1]?0:1));
+      diagonal=old;
     }
   }
   return 1-prev[y.length]/Math.max(x.length,y.length);
@@ -578,7 +601,10 @@ function getSimilarEquipmentGroups(){
     for(let i=0;i<names.length;i++){
       if(seen.has(i)||!links[i].size)continue;
       const stack=[i],indices=[];seen.add(i);
-      while(stack.length){const k=stack.pop();indices.push(k);links[k].forEach(n=>{if(!seen.has(n)){seen.add(n);stack.push(n);}});}
+      while(stack.length){
+        const k=stack.pop();indices.push(k);
+        links[k].forEach(n=>{if(!seen.has(n)){seen.add(n);stack.push(n);}});
+      }
       if(indices.length>1)groups.push({site,names:indices.map(k=>names[k]).sort((a,b)=>a.localeCompare(b))});
     }
   });
@@ -643,12 +669,31 @@ function renderDuplicates(audit){
     </div>`).join("")}`;
 }
 
-/* Diálogos internos personalizados */
+/* Diálogos */
 let modalResolver=null;
-function showToast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(showToast.timer);showToast.timer=setTimeout(()=>el.classList.remove("show"),3500);}
-function showModal(title,body,label="Confirmar"){ $("modalTitle").textContent=title;$("modalBody").innerHTML=body;$("modalConfirm").textContent=label;$("appModal").classList.add("open");return new Promise(resolve=>modalResolver=resolve); }
-function closeModal(value){$("appModal").classList.remove("open");if(modalResolver){const r=modalResolver;modalResolver=null;r(value);}}
-$("modalClose").addEventListener("click",()=>closeModal(false));$("modalCancel").addEventListener("click",()=>closeModal(false));$("modalConfirm").addEventListener("click",()=>closeModal(true));$("appModal").addEventListener("click",e=>{if(e.target===$("appModal"))closeModal(false)});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("appModal").classList.contains("open"))closeModal(false)});
+function showToast(message){
+  const el=$("toast");el.textContent=message;el.classList.add("show");
+  clearTimeout(showToast.timer);
+  showToast.timer=setTimeout(()=>el.classList.remove("show"),3500);
+}
+function showModal(title,body,label="Confirmar"){
+  $("modalTitle").textContent=title;
+  $("modalBody").innerHTML=body;
+  $("modalConfirm").textContent=label;
+  $("appModal").classList.add("open");
+  return new Promise(resolve=>modalResolver=resolve);
+}
+function closeModal(value){
+  $("appModal").classList.remove("open");
+  if(modalResolver){const r=modalResolver;modalResolver=null;r(value);}
+}
+$("modalClose").addEventListener("click",()=>closeModal(false));
+$("modalCancel").addEventListener("click",()=>closeModal(false));
+$("modalConfirm").addEventListener("click",()=>closeModal(true));
+$("appModal").addEventListener("click",e=>{if(e.target===$("appModal"))closeModal(false)});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&$("appModal").classList.contains("open"))closeModal(false);
+});
 
 /* Eventos */
 function bindCategoryEvents(){
@@ -780,11 +825,18 @@ async function applyDgoMass(){
     const mode=modeSelect?.value||"keep";
     const editing=mode==="edit";
     const mass=mode==="mass";
-    document.querySelectorAll(".dgo-fila-edit,.dgo-bt-edit").forEach(input=>{input.disabled=!editing;input.style.opacity=editing?"1":".55";});
+    document.querySelectorAll(".dgo-fila-edit,.dgo-bt-edit").forEach(input=>{
+      input.disabled=!editing;input.style.opacity=editing?"1":".55";
+    });
     const massFields=$("dgoMassFields");
     if(massFields)massFields.hidden=!mass;
-    [$("dgoMassFila"),$("dgoMassBt")].forEach(input=>{if(input){input.disabled=!mass;input.style.opacity=mass?"1":".55";}});
-    changes.forEach((c,i)=>{const out=$("dgoResult"+i);if(out)out.textContent=compose(i)||"(DGO vazio)";});
+    [$("dgoMassFila"),$("dgoMassBt")].forEach(input=>{
+      if(input){input.disabled=!mass;input.style.opacity=mass?"1":".55";}
+    });
+    changes.forEach((c,i)=>{
+      const out=$("dgoResult"+i);
+      if(out)out.textContent=compose(i)||"(DGO vazio)";
+    });
   };
   modeSelect?.addEventListener("change",refreshPreview);
   document.querySelectorAll(".dgo-row-edit,.dgo-fila-edit,.dgo-bt-edit,#dgoMassFila,#dgoMassBt").forEach(input=>input.addEventListener("input",refreshPreview));
@@ -794,8 +846,11 @@ async function applyDgoMass(){
   const validChanges=changes.filter(c=>String(c.after).trim());
   if(!validChanges.length){showToast("Nenhum DGO válido foi informado.");return;}
   validChanges.forEach(c=>updateRecord(c.item.site,c.item.equipment,c.item.index,"dgo",c.after));
-  setStatus(`${validChanges.length} registros de DGO substituídos.`);renderCurrentSite();showToast(`${validChanges.length} ocorrência(s) atualizada(s).`);
+  setStatus(`${validChanges.length} registros de DGO substituídos.`);
+  renderCurrentSite();
+  showToast(`${validChanges.length} ocorrência(s) atualizada(s).`);
 }
+
 /* Fusão manual explícita de equipamentos */
 function initManualEquipmentMerge(){
  const site=$("manualMergeSite")?.value;
@@ -819,8 +874,11 @@ async function manualMergeEquipment(site,source,target){
  <details><summary style="cursor:pointer">Ver portas que serão transferidas (${sourceRecords.length})</summary><div class="table-wrap"><table><thead><tr><th>Porta</th><th>Direção</th><th>DGO</th><th>TX</th><th>RX</th></tr></thead><tbody>${sourceRecords.map(r=>`<tr><td>${escapeHTML(r.portaEquipamento)}</td><td>${escapeHTML(r.direcao)}</td><td>${escapeHTML(r.dgo)}</td><td>${escapeHTML(r.tx)}</td><td>${escapeHTML(r.rx)}</td></tr>`).join("")}</tbody></table></div></details>`;
  if(!await showModal("Prévia da fusão manual de equipamentos",body,"Confirmar fusão"))return;
  if(!Array.isArray(data[source])||!Array.isArray(data[target])){showToast("Os equipamentos mudaram; atualize a prévia.");return;}
- data[target]=[...data[target],...data[source]];delete data[source];
- renderCurrentSite();setStatus(`Equipamento ${source} unido a ${target}.`);showToast("Fusão de equipamentos concluída.");
+ data[target]=[...data[target],...data[source]];
+ delete data[source];
+ renderCurrentSite();
+ setStatus(`Equipamento ${source} unido a ${target}.`);
+ showToast("Fusão de equipamentos concluída.");
 }
 
 /* Padronização de nomes semelhantes */
@@ -836,30 +894,68 @@ async function applySimilarEquipmentGroup(index){
  const body=`<div class="notice">Site: <strong>${escapeHTML(group.site)}</strong><br>Destino: <strong>${escapeHTML(standard)}</strong><br>${sources.length} equipamento(s) serão unidos, totalizando ${targetCount+transferCount} porta(s). Nenhuma porta será descartada.</div><div class="table-wrap"><table><thead><tr><th>Ação</th><th>Nome atual</th><th>Portas</th></tr></thead><tbody>${rows}</tbody></table></div>`;
  if(!await showModal("Prévia da padronização de equipamentos",body,"Confirmar padronização"))return;
  sources.forEach(name=>{data[standard].push(...data[name]);delete data[name];});
- renderCurrentSite();setStatus("Grupo de equipamentos padronizado.");showToast(`${sources.length} nome(s) unidos em ${standard}.`);
+ renderCurrentSite();
+ setStatus("Grupo de equipamentos padronizado.");
+ showToast(`${sources.length} nome(s) unidos em ${standard}.`);
 }
 
 /* Equipamentos */
 async function applyEquipment(site,source){
- const input=[...document.querySelectorAll(".equipment-target")].find(el=>el.dataset.source===source&&el.dataset.site===site);const target=input?.value.trim();
- if(!target){showToast("Informe o nome de destino.");return;}if(target===source)return;const data=getEquipment(site);if(!data[source])return;
- const n=data[source].length,existing=data[target]?.length||0;const body=`<div class="group-card"><small>ATUAL</small><h3>${escapeHTML(source)}</h3>${n} porta(s)</div><div class="group-card"><small>RESULTADO</small><h3>${escapeHTML(target)}</h3>${n+existing} porta(s) após a união${existing?` (${existing} já existentes + ${n} transferidas)`:""}</div><div class="notice">Confira o resultado antes de confirmar. Nenhuma porta será descartada.</div>`;
+ const input=[...document.querySelectorAll(".equipment-target")].find(el=>el.dataset.source===source&&el.dataset.site===site);
+ const target=input?.value.trim();
+ if(!target){showToast("Informe o nome de destino.");return;}
+ if(target===source)return;
+ const data=getEquipment(site);
+ if(!data[source])return;
+ const n=data[source].length,existing=data[target]?.length||0;
+ const body=`<div class="group-card"><small>ATUAL</small><h3>${escapeHTML(source)}</h3>${n} porta(s)</div><div class="group-card"><small>RESULTADO</small><h3>${escapeHTML(target)}</h3>${n+existing} porta(s) após a união${existing?` (${existing} já existentes + ${n} transferidas)`:""}</div><div class="notice">Confira o resultado antes de confirmar. Nenhuma porta será descartada.</div>`;
  if(!await showModal("Prévia da alteração de equipamento",body,"Confirmar alteração"))return;
- if(data[target])data[target]=[...data[target],...data[source]];else data[target]=data[source];delete data[source];renderCurrentSite();setStatus("Equipamento atualizado.");showToast("Equipamento atualizado.");
+ if(data[target])data[target]=[...data[target],...data[source]];
+ else data[target]=data[source];
+ delete data[source];
+ renderCurrentSite();
+ setStatus("Equipamento atualizado.");
+ showToast("Equipamento atualizado.");
 }
 
 /* Direções */
 async function applyDirection(index){
- const input=document.querySelector(`.direction-target[data-index="${index}"]`);const target=input?.value.trim();if(!target){showToast("Informe a direção padrão.");return;}
- const group=currentAudit().directionGroups[index];if(!group)return;const changes=group.flatMap(([before,items])=>items.map(item=>({item,before,after:target.toUpperCase()}))).filter(c=>c.before!==c.after);if(!changes.length){showToast("Nenhuma alteração necessária.");return;}
- const rows=changes.map(c=>`<tr><td>${escapeHTML(c.item.site)}</td><td>${escapeHTML(c.item.equipment)}</td><td>${escapeHTML(c.item.record.portaEquipamento)}</td><td>${escapeHTML(c.before)}</td><td><strong>${escapeHTML(c.after)}</strong></td></tr>`).join("");const body=`<div class="notice">${changes.length} registro(s) serão alterados em ${escapeHTML(currentScopeLabel())}.</div><div class="table-wrap"><table><thead><tr><th>Site</th><th>Equipamento</th><th>Porta</th><th>Atual</th><th>Novo</th></tr></thead><tbody>${rows}</tbody></table></div>`;
- if(!await showModal("Prévia da padronização de direção",body,"Confirmar padronização"))return;changes.forEach(c=>updateRecord(c.item.site,c.item.equipment,c.item.index,"direcao",c.after));renderCurrentSite();setStatus("Direções padronizadas.");showToast("Direções padronizadas.");
+ const input=document.querySelector(`.direction-target[data-index="${index}"]`);
+ const target=input?.value.trim();
+ if(!target){showToast("Informe a direção padrão.");return;}
+ const group=currentAudit().directionGroups[index];if(!group)return;
+ const changes=group.flatMap(([before,items])=>items.map(item=>({item,before,after:target.toUpperCase()}))).filter(c=>c.before!==c.after);
+ if(!changes.length){showToast("Nenhuma alteração necessária.");return;}
+ const rows=changes.map(c=>`<tr><td>${escapeHTML(c.item.site)}</td><td>${escapeHTML(c.item.equipment)}</td><td>${escapeHTML(c.item.record.portaEquipamento)}</td><td>${escapeHTML(c.before)}</td><td><strong>${escapeHTML(c.after)}</strong></td></tr>`).join("");
+ const body=`<div class="notice">${changes.length} registro(s) serão alterados em ${escapeHTML(currentScopeLabel())}.</div><div class="table-wrap"><table><thead><tr><th>Site</th><th>Equipamento</th><th>Porta</th><th>Atual</th><th>Novo</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ if(!await showModal("Prévia da padronização de direção",body,"Confirmar padronização"))return;
+ changes.forEach(c=>updateRecord(c.item.site,c.item.equipment,c.item.index,"direcao",c.after));
+ renderCurrentSite();
+ setStatus("Direções padronizadas.");
+ showToast("Direções padronizadas.");
 }
 
 /* Fundir duplicatas */
 async function mergeDuplicateGroup(index){
- const group=currentAudit().duplicates[index];if(!group||group.length<2)return;const rows=group.map((item,i)=>`<tr><td>${i===0?"MANTER":"REMOVER"}</td><td>${escapeHTML(item.equipment)}</td><td>${escapeHTML(item.record.portaEquipamento)}</td><td>${escapeHTML(item.record.dgo)}</td><td>${escapeHTML(item.record.tx)}</td><td>${escapeHTML(item.record.rx)}</td></tr>`).join("");const body=`<div class="notice">O primeiro registro será mantido, inclusive sua distância. Os demais serão removidos.</div><div class="table-wrap"><table><thead><tr><th>Ação</th><th>Equipamento</th><th>Porta</th><th>DGO</th><th>TX</th><th>RX</th></tr></thead><tbody>${rows}</tbody></table></div>`;
- if(!await showModal("Prévia da fusão de duplicatas",body,"Confirmar fusão"))return;const removals=new Map();group.slice(1).forEach(item=>{const key=item.site+"|||"+item.equipment;if(!removals.has(key))removals.set(key,[]);removals.get(key).push(item.index);});removals.forEach((indexes,key)=>{const [site,equipment]=key.split("|||");indexes.sort((a,b)=>b-a).forEach(i=>database[site][equipment].splice(i,1));if(database[site][equipment].length===0)delete database[site][equipment];});renderCurrentSite();setStatus("Duplicatas removidas.");showToast("Fusão concluída.");
+ const group=currentAudit().duplicates[index];
+ if(!group||group.length<2)return;
+ const rows=group.map((item,i)=>`<tr><td>${i===0?"MANTER":"REMOVER"}</td><td>${escapeHTML(item.equipment)}</td><td>${escapeHTML(item.record.portaEquipamento)}</td><td>${escapeHTML(item.record.dgo)}</td><td>${escapeHTML(item.record.tx)}</td><td>${escapeHTML(item.record.rx)}</td></tr>`).join("");
+ const body=`<div class="notice">O primeiro registro será mantido, inclusive sua distância. Os demais serão removidos.</div><div class="table-wrap"><table><thead><tr><th>Ação</th><th>Equipamento</th><th>Porta</th><th>DGO</th><th>TX</th><th>RX</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+ if(!await showModal("Prévia da fusão de duplicatas",body,"Confirmar fusão"))return;
+ const removals=new Map();
+ group.slice(1).forEach(item=>{
+   const key=item.site+"|||"+item.equipment;
+   if(!removals.has(key))removals.set(key,[]);
+   removals.get(key).push(item.index);
+ });
+ removals.forEach((indexes,key)=>{
+   const [site,equipment]=key.split("|||");
+   indexes.sort((a,b)=>b-a).forEach(i=>database[site][equipment].splice(i,1));
+   if(database[site][equipment].length===0)delete database[site][equipment];
+ });
+ renderCurrentSite();
+ setStatus("Duplicatas removidas.");
+ showToast("Fusão concluída.");
 }
 
 /* Carregamento remoto */
@@ -991,35 +1087,67 @@ async function undoAll(){
   database=clone(originalDatabase);
   renderSiteSelector();
   renderCurrentSite();
-  setStatus("Alterações desfeitas.");showToast("Alterações desfeitas.");
+  setStatus("Alterações desfeitas.");
+  showToast("Alterações desfeitas.");
 }
 
-/* Tema: somente index.html controla optical-theme. Esta página apenas acompanha. */
-function applyThemeFromIndex(theme){
+/* TEMA E COR PRINCIPAL — CONTROLADOS PELO INDEX */
+const THEME_KEY="optical-theme";
+const COLOR_KEY="optical-primary-color";
+const DEFAULT_COLOR="#539bf5";
+
+function isValidHexColor(color){
+  return typeof color==="string" && /^#[0-9a-fA-F]{6}$/.test(color);
+}
+function applyTheme(theme){
   if(theme!=="light"&&theme!=="dark")return;
   document.documentElement.dataset.theme=theme;
   document.documentElement.style.colorScheme=theme;
 }
+function applyPrimaryColor(color){
+  if(!isValidHexColor(color))return;
+  document.documentElement.style.setProperty("--primary",color);
+  document.documentElement.style.setProperty(
+    "--primary-soft",
+    `color-mix(in srgb, ${color} 16%, var(--soft))`
+  );
+}
 function initTheme(){
   let savedTheme="dark";
+  let savedColor=DEFAULT_COLOR;
   try{
-    savedTheme=localStorage.getItem("optical-theme")||"dark";
-  }catch{}
-  applyThemeFromIndex(savedTheme);
+    savedTheme=localStorage.getItem(THEME_KEY)||"dark";
+    const color=localStorage.getItem(COLOR_KEY);
+    if(isValidHexColor(color))savedColor=color;
+  }catch(error){}
+  applyTheme(savedTheme);
+  applyPrimaryColor(savedColor);
 
   window.addEventListener("storage",event=>{
-    if(event.key==="optical-theme")applyThemeFromIndex(event.newValue||"dark");
+    if(event.key===THEME_KEY)applyTheme(event.newValue||"dark");
+    if(event.key===COLOR_KEY){
+      applyPrimaryColor(isValidHexColor(event.newValue)?event.newValue:DEFAULT_COLOR);
+    }
   });
+
   window.addEventListener("message",event=>{
     if(event.origin!=="https://kadanda.github.io")return;
-    if(event.data?.type!=="optical-theme")return;
-    applyThemeFromIndex(event.data.theme);
+    if(event.data?.type==="optical-theme"){
+      applyTheme(event.data.theme);
+      if(isValidHexColor(event.data.primaryColor))applyPrimaryColor(event.data.primaryColor);
+    }
+    if(event.data?.type==="optical-primary-color"){
+      applyPrimaryColor(event.data.color);
+    }
   });
 }
 
 /* Inicialização */
 $("siteSelect").addEventListener("change",e=>selectSite(e.target.value));
-$("scopeSelect").addEventListener("change",e=>{auditScope=e.target.value;renderCurrentSite();});
+$("scopeSelect").addEventListener("change",e=>{
+  auditScope=e.target.value;
+  renderCurrentSite();
+});
 $("fileInput").addEventListener("change",e=>loadLocalFile(e.target.files[0]));
 $("reloadBtn").addEventListener("click",loadRemote);
 $("exportBtn").addEventListener("click",exportJSON);
