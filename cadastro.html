@@ -1,94 +1,1225 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1220">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
 <title>Optical Manager | Gerenciar Equipamentos e Portas</title>
+
 <style>
-:root{font-family:Inter,system-ui,Arial,sans-serif;color-scheme:dark;--bg:#0b1220;--card:#142137;--card2:#192941;--text:#edf4ff;--muted:#91a2ba;--line:#2a3c56;--input:#0c1729;--ib:#354a67;--primary:#3478f6;--green:#079b72;--gs:#183b32;--red:#e87985;--rs:#401f29;--blue:#142e52;--preview:#080f1c;--pt:#b9d6ff;--status:#101d30;--thead:#101c2e;--shadow:0 14px 38px rgba(0,0,0,.22)}
-:root[data-theme="light"]{color-scheme:light;--bg:#f2f5fa;--card:#fff;--card2:#f7f9fc;--text:#17243a;--muted:#718096;--line:#dce4ef;--input:#fff;--ib:#cbd6e5;--primary:#2563eb;--green:#078465;--gs:#e8f7f1;--red:#b42332;--rs:#fff0f0;--blue:#eaf2ff;--preview:#101c30;--pt:#c5dcff;--status:#f5f8fc;--thead:#f3f6fb;--shadow:0 12px 32px rgba(25,45,75,.08)}
-*{box-sizing:border-box}body{margin:0;padding:24px 16px;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at top left,rgba(48,103,174,.13),transparent 42%),var(--bg)}.container{max-width:1450px;margin:auto}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:var(--shadow);min-width:0;margin-bottom:17px}.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.heading h1{font-size:17px;margin:0}.muted{color:var(--muted);font-size:11px}.section-title{display:flex;align-items:center;gap:9px;margin:0 0 15px;font-size:14px;font-weight:850}.num{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--blue);color:var(--primary);font-size:11px}.divider{height:1px;background:var(--line);margin:19px 0}.selection-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{min-width:0;margin-bottom:12px}label{display:block;font-size:10px;font-weight:800;color:var(--muted);margin-bottom:7px;letter-spacing:.45px}input,select{width:100%;min-height:41px;padding:10px 12px;background:var(--input);border:1px solid var(--ib);border-radius:8px;color:var(--text);outline:none;font:inherit;font-size:12px}input:not([type=number]):not([type=password]){text-transform:uppercase}input[type=number]{text-transform:none}input:focus,select:focus,button:focus-visible{border-color:var(--primary);outline:3px solid rgba(52,120,246,.16)}.hidden{display:none!important}.btn{border:0;border-radius:8px;padding:10px 13px;font-size:10px;font-weight:850;letter-spacing:.2px;cursor:pointer}.btn:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--primary);color:white}.green{background:var(--green);color:white}.neutral{background:var(--card2);color:var(--text);border:1px solid var(--line)}.danger{background:var(--rs);color:var(--red);border:1px solid var(--line)}.small{padding:7px 10px}.table-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:17px 0 10px}.table-title h2{font-size:13px;margin:0}.count{font-size:10px;color:var(--muted)}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}table{width:100%;border-collapse:collapse;min-width:940px;background:var(--card)}thead{background:var(--thead)}th{padding:12px 11px;text-align:left;font-size:9px;letter-spacing:.45px;color:var(--muted);white-space:nowrap}td{padding:12px 11px;border-top:1px solid var(--line);font-size:11px;vertical-align:middle}tbody tr:hover{background:var(--card2)}.port{font-weight:850;font-size:12px}.pill{display:inline-block;padding:5px 8px;border-radius:6px;background:var(--gs);color:#668400;font-size:9px;font-weight:900;white-space:nowrap}.actions{white-space:nowrap}.actions .btn{margin-right:4px}.empty{padding:27px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed var(--line);border-radius:10px}.edit-row td{background:var(--card2)}.edit-grid{display:grid;grid-template-columns:repeat(6,minmax(100px,1fr));gap:8px}.edit-grid label,.port-grid label{font-size:9px}.edit-grid input,.port-grid input{min-width:0;padding:8px;font-size:11px}.port-card{border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0;background:var(--card2)}.port-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.port-card-head strong{font-size:11px}.port-grid{display:grid;grid-template-columns:1fr 1.2fr 1.7fr .7fr .7fr .9fr;gap:8px}.port-grid .field{margin:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.status{margin-top:13px;padding:12px;border-radius:9px;background:var(--status);border:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.status.success{color:#20b987}.status.error{color:var(--red)}.keyrow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}.json{margin:0;padding:14px;max-height:340px;overflow:auto;white-space:pre;background:var(--preview);border:1px solid var(--line);border-radius:9px;color:var(--pt);font:11px/1.7 Consolas,monospace}.modal-backdrop{position:fixed;inset:0;z-index:50;background:rgba(3,9,18,.78);display:none;align-items:center;justify-content:center;padding:16px}.modal-backdrop.open{display:flex}.modal{width:min(1250px,100%);max-height:94vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 25px 80px rgba(0,0,0,.45);padding:20px}.modal-head{display:flex;justify-content:space-between;gap:15px}.modal-head h2{font-size:17px;margin:0 0 5px}.summary{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.chip{padding:8px 10px;background:var(--card2);border:1px solid var(--line);border-radius:8px;font-size:10px}.modal .table-wrap{max-height:42vh;overflow:auto}.modal thead{position:sticky;top:0}.modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:15px}.close{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;width:34px;height:34px;font-size:18px;cursor:pointer}.progress{height:7px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:12px}.progress span{display:block;height:100%;width:0;background:var(--green)}footer{text-align:center;color:var(--muted);font-size:9px;letter-spacing:1px;margin-top:22px}
-@media(max-width:1000px){.port-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.edit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:600px){body{padding:12px 8px}.card{padding:14px}.selection-grid{grid-template-columns:1fr}.port-grid{grid-template-columns:1fr 1fr}.edit-grid{grid-template-columns:1fr 1fr}.modal{padding:13px}.modal-backdrop{padding:7px}.keyrow{grid-template-columns:1fr}}
-</style></head>
-<body><main class="container">
+:root{
+  font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;
+  color-scheme:dark;
+  --bg:#0b1220;
+  --card:#142137;
+  --card2:#1a2b45;
+  --text:#edf4ff;
+  --muted:#91a2ba;
+  --line:#293b55;
+  --input:#101b2e;
+  --ib:#293b55;
+  --primary:#4388ff;
+  --green:#16b981;
+  --gs:#123d35;
+  --red:#ef6b78;
+  --rs:#401f29;
+  --blue:#18345a;
+  --preview:#080f1c;
+  --pt:#b9d6ff;
+  --status:#101b2e;
+  --thead:#101b2e;
+  --shadow:0 12px 35px #0003;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f2f5fa;
+  --card:#fff;
+  --card2:#f2f6fc;
+  --text:#17243a;
+  --muted:#718096;
+  --line:#e0e7f0;
+  --input:#fff;
+  --ib:#e0e7f0;
+  --primary:#2563eb;
+  --green:#07865f;
+  --gs:#e4f7ef;
+  --red:#b42332;
+  --rs:#fff0f0;
+  --blue:#eaf2ff;
+  --preview:#101c30;
+  --pt:#c5dcff;
+  --status:#f2f6fc;
+  --thead:#f2f6fc;
+  --shadow:0 10px 30px #192d4b12;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  padding:24px 16px;
+  min-height:100vh;
+  color:var(--text);
+  background:var(--bg);
+}
+.container{max-width:1450px;margin:auto}
+.card{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:21px;
+  box-shadow:var(--shadow);
+  min-width:0;
+  margin-bottom:17px;
+}
+.heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:17px
+}
+.heading h1{font-size:17px;margin:0;font-weight:900}
+.muted{color:var(--muted);font-size:11px}
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0 0 15px;
+  font-size:14px;
+  font-weight:850
+}
+.num{
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:27px;
+  border-radius:8px;
+  background:var(--blue);
+  color:var(--primary);
+  font-size:11px
+}
+.divider{height:1px;background:var(--line);margin:19px 0}
+.selection-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{min-width:0;margin-bottom:12px}
+label{
+  display:block;
+  font-size:10px;
+  font-weight:800;
+  color:var(--muted);
+  margin-bottom:7px;
+  letter-spacing:.45px
+}
+input,select{
+  width:100%;
+  min-height:41px;
+  padding:10px 12px;
+  background:var(--input);
+  border:1px solid var(--ib);
+  border-radius:8px;
+  color:var(--text);
+  outline:none;
+  font:inherit;
+  font-size:12px;
+  transition:border-color .2s,box-shadow .2s
+}
+input:not([type=number]):not([type=password]){text-transform:uppercase}
+input[type=number]{text-transform:none}
+input:focus,select:focus{
+  border-color:var(--primary);
+  outline:none;
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)
+}
+button:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--primary) 35%,transparent);
+  outline-offset:2px
+}
+.hidden{display:none!important}
+.btn{
+  border:0;
+  border-radius:8px;
+  padding:10px 13px;
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.2px;
+  cursor:pointer;
+  transition:filter .2s,transform .2s,border-color .2s
+}
+.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn:active:not(:disabled){transform:scale(.98)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--primary);color:white}
+.green{background:var(--green);color:white}
+.neutral{
+  background:var(--card2);
+  color:var(--text);
+  border:1px solid var(--line)
+}
+.danger{
+  background:var(--rs);
+  color:var(--red);
+  border:1px solid var(--line)
+}
+.small{padding:7px 10px}
+.table-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:17px 0 10px
+}
+.table-title h2{font-size:13px;margin:0;font-weight:850}
+.count{font-size:10px;color:var(--muted)}
+.table-wrap{
+  overflow:auto;
+  border:1px solid var(--line);
+  border-radius:11px
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  min-width:940px;
+  background:var(--card)
+}
+thead{background:var(--thead)}
+th{
+  padding:12px 11px;
+  text-align:left;
+  font-size:9px;
+  letter-spacing:.45px;
+  color:var(--muted);
+  white-space:nowrap
+}
+td{
+  padding:12px 11px;
+  border-top:1px solid var(--line);
+  font-size:11px;
+  vertical-align:middle
+}
+tbody tr:hover{background:var(--card2)}
+.port{font-weight:850;font-size:12px}
+.pill{
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:6px;
+  background:var(--gs);
+  color:var(--green);
+  font-size:9px;
+  font-weight:900;
+  white-space:nowrap
+}
+.actions{white-space:nowrap}
+.actions .btn{margin-right:4px}
+.empty{
+  padding:27px;
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  border:1px dashed var(--line);
+  border-radius:10px
+}
+.edit-row td{background:var(--card2)}
+.edit-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(100px,1fr));
+  gap:8px
+}
+.edit-grid label,.port-grid label{font-size:9px}
+.edit-grid input,.port-grid input{
+  min-width:0;
+  padding:8px;
+  font-size:11px
+}
+.port-card{
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:13px;
+  margin:10px 0;
+  background:var(--card2)
+}
+.port-card-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px
+}
+.port-card-head strong{font-size:11px}
+.port-grid{
+  display:grid;
+  grid-template-columns:1fr 1.2fr 1.7fr .7fr .7fr .9fr;
+  gap:8px
+}
+.port-grid .field{margin:0}
+.toolbar{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px
+}
+.status{
+  margin-top:13px;
+  padding:12px;
+  border-radius:9px;
+  background:var(--status);
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.55;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere
+}
+.status.success{color:var(--green)}
+.status.error{color:var(--red)}
+.keyrow{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  align-items:end
+}
+.json{
+  margin:0;
+  padding:14px;
+  max-height:340px;
+  overflow:auto;
+  white-space:pre;
+  background:var(--preview);
+  border:1px solid var(--line);
+  border-radius:9px;
+  color:var(--pt);
+  font:11px/1.7 Consolas,monospace
+}
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:rgba(3,9,18,.78);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:16px
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:min(1250px,100%);
+  max-height:94vh;
+  overflow:auto;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 25px 80px rgba(0,0,0,.45);
+  padding:20px
+}
+.modal-head{display:flex;justify-content:space-between;gap:15px}
+.modal-head h2{font-size:17px;margin:0 0 5px}
+.summary{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+.chip{
+  padding:8px 10px;
+  background:var(--card2);
+  border:1px solid var(--line);
+  border-radius:8px;
+  font-size:10px
+}
+.modal .table-wrap{max-height:42vh;overflow:auto}
+.modal thead{position:sticky;top:0}
+.modal-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:15px
+}
+.close{
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--muted);
+  border-radius:8px;
+  width:34px;
+  height:34px;
+  font-size:18px;
+  cursor:pointer
+}
+.close:hover{background:var(--card2);color:var(--text)}
+.progress{
+  height:7px;
+  background:var(--card2);
+  border-radius:9px;
+  overflow:hidden;
+  margin-top:12px
+}
+.progress span{
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--green);
+  transition:width .25s
+}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1px;
+  margin-top:22px
+}
+@media(max-width:1000px){
+  .port-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .edit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  body{padding:12px 8px}
+  .card{padding:14px}
+  .heading{align-items:flex-start}
+  .heading h1{font-size:15px;line-height:1.4}
+  .selection-grid{grid-template-columns:1fr}
+  .port-grid{grid-template-columns:1fr 1fr}
+  .edit-grid{grid-template-columns:1fr 1fr}
+  .modal{padding:13px}
+  .modal-backdrop{padding:7px}
+  .keyrow{grid-template-columns:1fr}
+  .keyrow .btn{width:100%}
+}
+@media(max-width:380px){
+  body{padding:10px 7px}
+  .card{padding:12px}
+  .heading h1{font-size:14px}
+  .port-grid{grid-template-columns:1fr}
+  .edit-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
 <section class="card">
- <div class="heading"><h1>Optical Manager | Gerenciar equipamentos e portas</h1><span class="muted">Inventário GitHub</span></div>
+ <div class="heading">
+  <h1>Optical Manager | Gerenciar equipamentos e portas</h1>
+  <span class="muted">Inventário GitHub</span>
+ </div>
+
  <h2 class="section-title"><span class="num">01</span> Selecionar ou criar local</h2>
+
  <div class="selection-grid">
-  <div class="field"><label for="siteSelect">SITE</label><select id="siteSelect"><option value="">Carregando sites...</option></select></div>
-  <div class="field"><label for="equipSelect">EQUIPAMENTO</label><select id="equipSelect" disabled><option value="">Selecione um site</option></select></div>
+  <div class="field">
+   <label for="siteSelect">SITE</label>
+   <select id="siteSelect"><option value="">Carregando sites...</option></select>
+  </div>
+  <div class="field">
+   <label for="equipSelect">EQUIPAMENTO</label>
+   <select id="equipSelect" disabled><option value="">Selecione um site</option></select>
+  </div>
  </div>
+
  <div class="selection-grid">
-  <div class="field hidden" id="newSiteWrap"><label for="newSite">NOVO SITE</label><input id="newSite" maxlength="80" placeholder="EX.: YEX"></div>
-  <div class="field hidden" id="newEquipWrap"><label for="newEquip">NOVO EQUIPAMENTO</label><input id="newEquip" maxlength="80" placeholder="EX.: I-BR-PB-JPA-YEX-HL4-01"></div>
+  <div class="field hidden" id="newSiteWrap">
+   <label for="newSite">NOVO SITE</label>
+   <input id="newSite" maxlength="80" placeholder="EX.: YEX">
+  </div>
+  <div class="field hidden" id="newEquipWrap">
+   <label for="newEquip">NOVO EQUIPAMENTO</label>
+   <input id="newEquip" maxlength="80" placeholder="EX.: I-BR-PB-JPA-YEX-HL4-01">
+  </div>
  </div>
- <div class="toolbar"><button class="btn neutral" id="reload" type="button">↻ ATUALIZAR INVENTÁRIO</button></div>
+
+ <div class="toolbar">
+  <button class="btn neutral" id="reload" type="button">↻ ATUALIZAR INVENTÁRIO</button>
+ </div>
  <div id="status" class="status" role="status" aria-live="polite">Carregando inventário do GitHub...</div>
 </section>
+
 <section class="card" id="existingSection">
- <div class="table-title"><h2>Portas cadastradas</h2><span class="count" id="existingCount">Selecione um site e equipamento</span></div>
+ <div class="table-title">
+  <h2>Portas cadastradas</h2>
+  <span class="count" id="existingCount">Selecione um site e equipamento</span>
+ </div>
  <div id="existingTable" class="empty">As portas cadastradas serão exibidas aqui após selecionar o site e o equipamento.</div>
 </section>
+
 <section class="card" id="addSection">
  <h2 class="section-title"><span class="num">02</span> Adicionar portas</h2>
  <p class="muted">Adicione uma ou várias portas ao equipamento selecionado. Para um equipamento novo, escolha “＋ Novo equipamento”.</p>
+
  <div id="newPorts"></div>
- <div class="toolbar"><button class="btn neutral" id="addPort" type="button">＋ ADICIONAR OUTRA PORTA</button><button class="btn neutral" id="duplicatePort" type="button">⧉ DUPLICAR ÚLTIMA PORTA</button></div>
+
+ <div class="toolbar">
+  <button class="btn neutral" id="addPort" type="button">＋ ADICIONAR OUTRA PORTA</button>
+  <button class="btn neutral" id="duplicatePort" type="button">⧉ DUPLICAR ÚLTIMA PORTA</button>
+ </div>
+
  <div class="divider"></div>
+
  <h2 class="section-title"><span class="num">03</span> Autorização e revisão</h2>
- <div class="keyrow"><div class="field"><label for="key">CÓDIGO DE ACESSO DO WORKER</label><input id="key" type="password" autocomplete="off" placeholder="Código definido no Worker"></div><button class="btn primary" id="reviewAdd" type="button">REVISAR NOVAS PORTAS</button></div>
+
+ <div class="keyrow">
+  <div class="field">
+   <label for="key">CÓDIGO DE ACESSO DO WORKER</label>
+   <input id="key" type="password" autocomplete="off" placeholder="Código definido no Worker">
+  </div>
+  <button class="btn primary" id="reviewAdd" type="button">REVISAR NOVAS PORTAS</button>
+ </div>
+
  <p class="muted">O código é enviado somente na requisição ao Worker e não é armazenado pela página.</p>
 </section>
-<section class="card"><div class="table-title"><h2>Prévia do JSON</h2><span class="count">Atualizada conforme os dados</span></div><pre class="json" id="jsonPreview">{}</pre><div class="toolbar"><button class="btn neutral" id="copyJson" type="button">COPIAR JSON</button></div></section>
+
+<section class="card">
+ <div class="table-title">
+  <h2>Prévia do JSON</h2>
+  <span class="count">Atualizada conforme os dados</span>
+ </div>
+ <pre class="json" id="jsonPreview">{}</pre>
+ <div class="toolbar">
+  <button class="btn neutral" id="copyJson" type="button">COPIAR JSON</button>
+ </div>
+</section>
+
 <footer>OPTICAL MANAGER · GERENCIAMENTO DO INVENTÁRIO ÓPTICO</footer>
 </main>
-<div class="modal-backdrop" id="confirmModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal-head"><div><h2 id="modalTitle">Revisar alterações</h2><p class="muted">Confira todos os dados antes de gravar no GitHub.</p></div><button class="close" id="closeModal" type="button">×</button></div>
- <div class="summary" id="summary"></div><div class="table-wrap"><table><thead><tr><th>PORTA</th><th>DIREÇÃO</th><th>DGO / LOCALIZAÇÃO</th><th>TX</th><th>RX</th><th>DISTÂNCIA</th><th>STATUS</th></tr></thead><tbody id="confirmRows"></tbody></table></div>
- <div class="toolbar"><button class="btn neutral" id="toggleJson" type="button">＋ VER JSON COMPLETO</button></div><pre class="json hidden" id="confirmJson"></pre>
- <div class="progress hidden" id="progressWrap"><span id="progressBar"></span></div><div class="status hidden" id="confirmStatus" role="status" aria-live="polite"></div>
- <div class="modal-actions"><button class="btn neutral" id="back" type="button">VOLTAR</button><button class="btn primary" id="confirmSave" type="button">CONFIRMAR E GRAVAR NO GITHUB</button></div>
-</div></div>
+
+<div class="modal-backdrop" id="confirmModal" aria-hidden="true">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-head">
+   <div>
+    <h2 id="modalTitle">Revisar alterações</h2>
+    <p class="muted">Confira todos os dados antes de gravar no GitHub.</p>
+   </div>
+   <button class="close" id="closeModal" type="button">×</button>
+  </div>
+
+  <div class="summary" id="summary"></div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>PORTA</th><th>DIREÇÃO</th><th>DGO / LOCALIZAÇÃO</th>
+      <th>TX</th><th>RX</th><th>DISTÂNCIA</th><th>STATUS</th>
+     </tr>
+    </thead>
+    <tbody id="confirmRows"></tbody>
+   </table>
+  </div>
+
+  <div class="toolbar">
+   <button class="btn neutral" id="toggleJson" type="button">＋ VER JSON COMPLETO</button>
+  </div>
+
+  <pre class="json hidden" id="confirmJson"></pre>
+
+  <div class="progress hidden" id="progressWrap">
+   <span id="progressBar"></span>
+  </div>
+
+  <div class="status hidden" id="confirmStatus" role="status" aria-live="polite"></div>
+
+  <div class="modal-actions">
+   <button class="btn neutral" id="back" type="button">VOLTAR</button>
+   <button class="btn primary" id="confirmSave" type="button">CONFIRMAR E GRAVAR NO GITHUB</button>
+  </div>
+ </div>
+</div>
+
 <script>
-(()=>{'use strict';
+(()=>{
+'use strict';
+
 const API_URL='https://cadastro-json.somosmugiwara.workers.dev';
 const INVENTARIO_URL='https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json';
-const $=id=>document.getElementById(id);let inventario={},selectedSite='',selectedEquip='',editingIndex=null,busy=false;
+
+const $=id=>document.getElementById(id);
+
+let inventario={},selectedSite='',selectedEquip='',editingIndex=null,busy=false;
+
 const blank=()=>({porta:'',direcao:'',dgo:'',tx:'',rx:'',distancia:''});
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function message(t,type=''){ $('status').textContent=t;$('status').className='status'+(type?' '+type:'') }
-function options(el,items,first){el.replaceChildren(new Option(first,''));items.forEach(v=>el.add(new Option(v,v)))}
-function chosenSite(){return $('siteSelect').value==='__NEW__'?String($('newSite').value||'').trim().toUpperCase():$('siteSelect').value}
-function chosenEquip(){return $('equipSelect').value==='__NEW__'?String($('newEquip').value||'').trim().toUpperCase():$('equipSelect').value}
-function isNewSite(){return $('siteSelect').value==='__NEW__'}function isNewEquip(){return $('equipSelect').value==='__NEW__'}
-function showNewFields(){ $('newSiteWrap').classList.toggle('hidden',!isNewSite());$('newEquipWrap').classList.toggle('hidden',!isNewEquip());$('equipSelect').disabled=!$('siteSelect').value; }
-function siteChanged(){selectedSite=chosenSite();selectedEquip='';editingIndex=null;const s=$('siteSelect').value;const names=s&&s!=='__NEW__'&&inventario[s]?Object.keys(inventario[s]).sort():[];options($('equipSelect'),[...names,'__NEW__'],'Selecione ou crie um equipamento');$('equipSelect').options[$('equipSelect').options.length-1].text='＋ NOVO EQUIPAMENTO';$('equipSelect').value='';$('newSite').value='';$('newEquip').value='';showNewFields();renderExisting();refreshJson()}
-function equipChanged(){selectedSite=chosenSite();selectedEquip=chosenEquip();editingIndex=null;$('newEquip').value='';showNewFields();renderExisting();refreshJson()}
-async function loadInventory(){message('Consultando dados.json no GitHub...');try{const r=await fetch(INVENTARIO_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!d||typeof d!=='object'||Array.isArray(d))throw Error('Formato de inventário inválido.');inventario=d;const sites=Object.keys(d).sort();options($('siteSelect'),[...sites,'__NEW__'],'Selecione ou crie um site');$('siteSelect').options[$('siteSelect').options.length-1].text='＋ NOVO SITE';$('equipSelect').disabled=true;message(`Inventário carregado: ${sites.length} site(s).`,'success');renderExisting();refreshJson()}catch(e){message('Não foi possível carregar o inventário: '+e.message,'error')}}
-function statusComplete(r){return ['portaEquipamento','direcao','dgo','tx','rx','distancia'].every(k=>r[k]!==undefined&&r[k]!==null&&String(r[k]).trim()!=='')}
-function renderExisting(){const s=chosenSite(),e=chosenEquip(),list=inventario?.[s]?.[e];if(!s||!e||isNewSite()||isNewEquip()){ $('existingCount').textContent='Selecione um site e equipamento';$('existingTable').className='empty';$('existingTable').textContent='Selecione um site e equipamento para visualizar as portas cadastradas.';return}if(!Array.isArray(list)||!list.length){$('existingCount').textContent='0 portas cadastradas';$('existingTable').className='empty';$('existingTable').textContent='Este equipamento ainda não possui portas cadastradas. Use a seção “Adicionar portas” abaixo.';return}$('existingCount').textContent=list.length+' porta(s) cadastrada(s)';$('existingTable').className='table-wrap';$('existingTable').innerHTML=`<table><thead><tr><th>PORTA</th><th>DIREÇÃO</th><th>DGO / LOCALIZAÇÃO</th><th>TX</th><th>RX</th><th>DISTÂNCIA</th><th>STATUS</th><th>AÇÃO</th></tr></thead><tbody>${list.map((r,i)=>{const complete=statusComplete(r);return `<tr><td class="port">${esc(r.portaEquipamento)}</td><td>${esc(r.direcao)}</td><td>${esc(r.dgo)}</td><td>${esc(r.tx)}</td><td>${esc(r.rx)}</td><td>${r.distancia===''||r.distancia==null?'—':esc(r.distancia)}</td><td><span class="pill" style="${complete?'':'background:var(--rs);color:var(--red)'}">${complete?'COMPLETA':'INCOMPLETA'}</span></td><td class="actions"><button class="btn green small" data-edit="${i}" type="button">✎ EDITAR</button></td></tr>${editingIndex===i?editRow(r,i):''}`}).join('')}</tbody></table>`;$('existingTable').querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{editingIndex=Number(b.dataset.edit);renderExisting()}));$('existingTable').querySelectorAll('[data-save-edit]').forEach(b=>b.addEventListener('click',()=>reviewEdit(Number(b.dataset.saveEdit))));$('existingTable').querySelectorAll('[data-cancel-edit]').forEach(b=>b.addEventListener('click',()=>{editingIndex=null;renderExisting()}))}
-function editRow(r,i){return `<tr class="edit-row"><td colspan="8"><div class="edit-grid">${field('editPorta','PORTA',r.portaEquipamento)}${field('editDirecao','DIREÇÃO',r.direcao)}${field('editDgo','DGO / LOCALIZAÇÃO',r.dgo)}${field('editTx','TX',r.tx,'number')}${field('editRx','RX',r.rx,'number')}${field('editDist','DISTÂNCIA',r.distancia,'number')}</div><div class="toolbar"><button class="btn primary small" data-save-edit="${i}" type="button">REVISAR E SALVAR EDIÇÃO</button><button class="btn neutral small" data-cancel-edit="${i}" type="button">CANCELAR</button></div></td></tr>`}
-function field(id,label,value,type='text'){return `<div class="field"><label>${label}</label><input id="${id}" type="${type}" min="0" step="any" value="${esc(value)}"></div>`}
-function readEdit(){const get=id=>$(id).value;const tx=Number(get('editTx')),rx=Number(get('editRx')),dist=get('editDist')===''?'':Number(get('editDist'));if(!get('editPorta').trim()||!get('editDirecao').trim()||!get('editDgo').trim())throw Error('Preencha porta, direção e DGO.');if(get('editTx')===''||get('editRx')===''||!Number.isSafeInteger(tx)||tx<0||!Number.isSafeInteger(rx)||rx<0)throw Error('TX e RX devem ser inteiros não negativos.');if(dist!==''&&(!Number.isFinite(dist)||dist<0))throw Error('Distância inválida.');return {portaEquipamento:get('editPorta').trim(),direcao:get('editDirecao').trim().toUpperCase(),dgo:get('editDgo').trim().toUpperCase(),tx,rx,distancia:dist}}
-function portCard(p={},i){return `<div class="port-card" data-port-card><div class="port-card-head"><strong>PORTA NOVA ${i+1}</strong><button type="button" class="btn danger small" data-remove>REMOVER</button></div><div class="port-grid">${portInput('porta','PORTA',p.porta)}${portInput('direcao','DIREÇÃO',p.direcao)}${portInput('dgo','DGO / LOCALIZAÇÃO',p.dgo)}${portInput('tx','TX',p.tx,'number')}${portInput('rx','RX',p.rx,'number')}${portInput('distancia','DISTÂNCIA',p.distancia,'number')}</div></div>`}
-function portInput(name,label,value,type='text'){return `<div class="field"><label>${label}</label><input data-field="${name}" type="${type}" ${type==='number'?'min="0" step="any"':''} value="${esc(value)}" placeholder="${label}"></div>`}
-function addPort(p=blank()){const box=document.createElement('div');box.innerHTML=portCard(p,$('newPorts').children.length);const node=box.firstElementChild;node.querySelector('[data-remove]').addEventListener('click',()=>{node.remove();renumber();refreshJson()});node.querySelectorAll('input').forEach(x=>x.addEventListener('input',refreshJson));$('newPorts').append(node);renumber();refreshJson()}
-function renumber(){$('newPorts').querySelectorAll('.port-card').forEach((n,i)=>n.querySelector('strong').textContent='PORTA NOVA '+(i+1))}
-function readNewPorts(){return [...$('newPorts').querySelectorAll('.port-card')].map((card,i)=>{const o={};card.querySelectorAll('[data-field]').forEach(x=>o[x.dataset.field]=x.value.trim());if(!Object.values(o).some(v=>v!==''))return null;if(!o.porta||!o.direcao||!o.dgo||o.tx===''||o.rx==='')throw Error(`Preencha todos os campos obrigatórios da porta nova ${i+1}.`);o.portaEquipamento=o.porta;o.direcao=o.direcao.toUpperCase();o.dgo=o.dgo.toUpperCase();o.tx=Number(o.tx);o.rx=Number(o.rx);o.distancia=o.distancia===''?'':Number(o.distancia);delete o.porta;if(!Number.isSafeInteger(o.tx)||o.tx<0||!Number.isSafeInteger(o.rx)||o.rx<0)throw Error(`TX e RX da porta ${i+1} devem ser inteiros não negativos.`);if(o.distancia!==''&&(!Number.isFinite(o.distancia)||o.distancia<0))throw Error(`Distância da porta ${i+1} inválida.`);return o}).filter(Boolean)}
-function jsonFor(site,equip,rows){const base=JSON.parse(JSON.stringify(inventario||{}));if(!base[site]||typeof base[site]!=='object')base[site]={};if(!Array.isArray(base[site][equip]))base[site][equip]=[];base[site][equip].push(...rows);return base}
-function jsonForEdit(site,equip,index,row){const base=JSON.parse(JSON.stringify(inventario||{}));if(!Array.isArray(base?.[site]?.[equip]))throw Error('Não foi possível montar o JSON da edição.');base[site][equip][index]=row;return base}
-function refreshJson(){try{const s=chosenSite(),e=chosenEquip();if(!s||!e){$('jsonPreview').textContent=JSON.stringify(inventario,null,2);return}const rows=readNewPorts();$('jsonPreview').textContent=JSON.stringify(jsonFor(s,e,rows),null,2)}catch(e){$('jsonPreview').textContent='Prévia parcial: '+e.message}}
-function tableRows(rows){return rows.map(r=>`<tr><td class="port">${esc(r.portaEquipamento)}</td><td>${esc(r.direcao)}</td><td>${esc(r.dgo)}</td><td>${esc(r.tx)}</td><td>${esc(r.rx)}</td><td>${r.distancia===''?'—':esc(r.distancia)}</td><td><span class="pill">COMPLETA</span></td></tr>`).join('')}
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+function message(t,type=''){
+ $('status').textContent=t;
+ $('status').className='status'+(type?' '+type:'');
+}
+
+function options(el,items,first){
+ el.replaceChildren(new Option(first,''));
+ items.forEach(v=>el.add(new Option(v,v)));
+}
+
+function chosenSite(){
+ return $('siteSelect').value==='__NEW__'
+  ?String($('newSite').value||'').trim().toUpperCase()
+  :$('siteSelect').value;
+}
+
+function chosenEquip(){
+ return $('equipSelect').value==='__NEW__'
+  ?String($('newEquip').value||'').trim().toUpperCase()
+  :$('equipSelect').value;
+}
+
+function isNewSite(){return $('siteSelect').value==='__NEW__'}
+function isNewEquip(){return $('equipSelect').value==='__NEW__'}
+
+function showNewFields(){
+ $('newSiteWrap').classList.toggle('hidden',!isNewSite());
+ $('newEquipWrap').classList.toggle('hidden',!isNewEquip());
+ $('equipSelect').disabled=!$('siteSelect').value;
+}
+
+function siteChanged(){
+ selectedSite=chosenSite();
+ selectedEquip='';
+ editingIndex=null;
+
+ const s=$('siteSelect').value;
+ const names=s&&s!=='__NEW__'&&inventario[s]
+  ?Object.keys(inventario[s]).sort()
+  :[];
+
+ options($('equipSelect'),[...names,'__NEW__'],'Selecione ou crie um equipamento');
+
+ $('equipSelect').options[$('equipSelect').options.length-1].text='＋ NOVO EQUIPAMENTO';
+ $('equipSelect').value='';
+ $('newSite').value='';
+ $('newEquip').value='';
+
+ showNewFields();
+ renderExisting();
+ refreshJson();
+}
+
+function equipChanged(){
+ selectedSite=chosenSite();
+ selectedEquip=chosenEquip();
+ editingIndex=null;
+ $('newEquip').value='';
+ showNewFields();
+ renderExisting();
+ refreshJson();
+}
+
+async function loadInventory(){
+ message('Consultando dados.json no GitHub...');
+
+ try{
+  const r=await fetch(INVENTARIO_URL+'?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+
+  const d=await r.json();
+
+  if(!d||typeof d!=='object'||Array.isArray(d)){
+   throw Error('Formato de inventário inválido.');
+  }
+
+  inventario=d;
+
+  const sites=Object.keys(d).sort();
+
+  options($('siteSelect'),[...sites,'__NEW__'],'Selecione ou crie um site');
+  $('siteSelect').options[$('siteSelect').options.length-1].text='＋ NOVO SITE';
+
+  $('equipSelect').disabled=true;
+
+  message(`Inventário carregado: ${sites.length} site(s).`,'success');
+
+  renderExisting();
+  refreshJson();
+
+ }catch(e){
+  message('Não foi possível carregar o inventário: '+e.message,'error');
+ }
+}
+
+function statusComplete(r){
+ return ['portaEquipamento','direcao','dgo','tx','rx','distancia'].every(k=>
+  r[k]!==undefined&&r[k]!==null&&String(r[k]).trim()!==''
+ );
+}
+
+function renderExisting(){
+ const s=chosenSite(),e=chosenEquip(),list=inventario?.[s]?.[e];
+
+ if(!s||!e||isNewSite()||isNewEquip()){
+  $('existingCount').textContent='Selecione um site e equipamento';
+  $('existingTable').className='empty';
+  $('existingTable').textContent='Selecione um site e equipamento para visualizar as portas cadastradas.';
+  return;
+ }
+
+ if(!Array.isArray(list)||!list.length){
+  $('existingCount').textContent='0 portas cadastradas';
+  $('existingTable').className='empty';
+  $('existingTable').textContent='Este equipamento ainda não possui portas cadastradas. Use a seção “Adicionar portas” abaixo.';
+  return;
+ }
+
+ $('existingCount').textContent=list.length+' porta(s) cadastrada(s)';
+ $('existingTable').className='table-wrap';
+
+ $('existingTable').innerHTML=`
+ <table>
+ <thead>
+ <tr>
+ <th>PORTA</th><th>DIREÇÃO</th><th>DGO / LOCALIZAÇÃO</th>
+ <th>TX</th><th>RX</th><th>DISTÂNCIA</th><th>STATUS</th><th>AÇÃO</th>
+ </tr>
+ </thead>
+ <tbody>
+ ${list.map((r,i)=>{
+  const complete=statusComplete(r);
+  return `
+  <tr>
+   <td class="port">${esc(r.portaEquipamento)}</td>
+   <td>${esc(r.direcao)}</td>
+   <td>${esc(r.dgo)}</td>
+   <td>${esc(r.tx)}</td>
+   <td>${esc(r.rx)}</td>
+   <td>${r.distancia===''||r.distancia==null?'—':esc(r.distancia)}</td>
+   <td>
+    <span class="pill" style="${complete?'':'background:var(--rs);color:var(--red)'}">
+     ${complete?'COMPLETA':'INCOMPLETA'}
+    </span>
+   </td>
+   <td class="actions">
+    <button class="btn green small" data-edit="${i}" type="button">✎ EDITAR</button>
+   </td>
+  </tr>
+  ${editingIndex===i?editRow(r,i):''}`;
+ }).join('')}
+ </tbody>
+ </table>`;
+
+ $('existingTable').querySelectorAll('[data-edit]').forEach(b=>
+  b.addEventListener('click',()=>{
+   editingIndex=Number(b.dataset.edit);
+   renderExisting();
+  })
+ );
+
+ $('existingTable').querySelectorAll('[data-save-edit]').forEach(b=>
+  b.addEventListener('click',()=>reviewEdit(Number(b.dataset.saveEdit)))
+ );
+
+ $('existingTable').querySelectorAll('[data-cancel-edit]').forEach(b=>
+  b.addEventListener('click',()=>{
+   editingIndex=null;
+   renderExisting();
+  })
+ );
+}
+
+function editRow(r,i){
+ return `
+ <tr class="edit-row">
+ <td colspan="8">
+  <div class="edit-grid">
+   ${field('editPorta','PORTA',r.portaEquipamento)}
+   ${field('editDirecao','DIREÇÃO',r.direcao)}
+   ${field('editDgo','DGO / LOCALIZAÇÃO',r.dgo)}
+   ${field('editTx','TX',r.tx,'number')}
+   ${field('editRx','RX',r.rx,'number')}
+   ${field('editDist','DISTÂNCIA',r.distancia,'number')}
+  </div>
+  <div class="toolbar">
+   <button class="btn primary small" data-save-edit="${i}" type="button">REVISAR E SALVAR EDIÇÃO</button>
+   <button class="btn neutral small" data-cancel-edit="${i}" type="button">CANCELAR</button>
+  </div>
+ </td>
+ </tr>`;
+}
+
+function field(id,label,value,type='text'){
+ return `<div class="field"><label>${label}</label><input id="${id}" type="${type}" min="0" step="any" value="${esc(value)}"></div>`;
+}
+
+function readEdit(){
+ const get=id=>$(id).value;
+ const tx=Number(get('editTx'));
+ const rx=Number(get('editRx'));
+ const dist=get('editDist')===''?'':Number(get('editDist'));
+
+ if(!get('editPorta').trim()||!get('editDirecao').trim()||!get('editDgo').trim()){
+  throw Error('Preencha porta, direção e DGO.');
+ }
+
+ if(get('editTx')===''||get('editRx')===''||!Number.isSafeInteger(tx)||tx<0||!Number.isSafeInteger(rx)||rx<0){
+  throw Error('TX e RX devem ser inteiros não negativos.');
+ }
+
+ if(dist!==''&&(!Number.isFinite(dist)||dist<0)){
+  throw Error('Distância inválida.');
+ }
+
+ return {
+  portaEquipamento:get('editPorta').trim(),
+  direcao:get('editDirecao').trim().toUpperCase(),
+  dgo:get('editDgo').trim().toUpperCase(),
+  tx,rx,distancia:dist
+ };
+}
+
+function portCard(p={},i){
+ return `
+ <div class="port-card" data-port-card>
+  <div class="port-card-head">
+   <strong>PORTA NOVA ${i+1}</strong>
+   <button type="button" class="btn danger small" data-remove>REMOVER</button>
+  </div>
+  <div class="port-grid">
+   ${portInput('porta','PORTA',p.porta)}
+   ${portInput('direcao','DIREÇÃO',p.direcao)}
+   ${portInput('dgo','DGO / LOCALIZAÇÃO',p.dgo)}
+   ${portInput('tx','TX',p.tx,'number')}
+   ${portInput('rx','RX',p.rx,'number')}
+   ${portInput('distancia','DISTÂNCIA',p.distancia,'number')}
+  </div>
+ </div>`;
+}
+
+function portInput(name,label,value,type='text'){
+ return `
+ <div class="field">
+  <label>${label}</label>
+  <input data-field="${name}" type="${type}" ${type==='number'?'min="0" step="any"':''} value="${esc(value)}" placeholder="${label}">
+ </div>`;
+}
+
+function addPort(p=blank()){
+ const box=document.createElement('div');
+ box.innerHTML=portCard(p,$('newPorts').children.length);
+
+ const node=box.firstElementChild;
+
+ node.querySelector('[data-remove]').addEventListener('click',()=>{
+  node.remove();
+  renumber();
+  refreshJson();
+ });
+
+ node.querySelectorAll('input').forEach(x=>
+  x.addEventListener('input',refreshJson)
+ );
+
+ $('newPorts').append(node);
+ renumber();
+ refreshJson();
+}
+
+function renumber(){
+ $('newPorts').querySelectorAll('.port-card').forEach((n,i)=>
+  n.querySelector('strong').textContent='PORTA NOVA '+(i+1)
+ );
+}
+
+function readNewPorts(){
+ return [...$('newPorts').querySelectorAll('.port-card')].map((card,i)=>{
+  const o={};
+
+  card.querySelectorAll('[data-field]').forEach(x=>
+   o[x.dataset.field]=x.value.trim()
+  );
+
+  if(!Object.values(o).some(v=>v!==''))return null;
+
+  if(!o.porta||!o.direcao||!o.dgo||o.tx===''||o.rx===''){
+   throw Error(`Preencha todos os campos obrigatórios da porta nova ${i+1}.`);
+  }
+
+  o.portaEquipamento=o.porta;
+  o.direcao=o.direcao.toUpperCase();
+  o.dgo=o.dgo.toUpperCase();
+  o.tx=Number(o.tx);
+  o.rx=Number(o.rx);
+  o.distancia=o.distancia===''?'':Number(o.distancia);
+
+  delete o.porta;
+
+  if(!Number.isSafeInteger(o.tx)||o.tx<0||!Number.isSafeInteger(o.rx)||o.rx<0){
+   throw Error(`TX e RX da porta ${i+1} devem ser inteiros não negativos.`);
+  }
+
+  if(o.distancia!==''&&(!Number.isFinite(o.distancia)||o.distancia<0)){
+   throw Error(`Distância da porta ${i+1} inválida.`);
+  }
+
+  return o;
+ }).filter(Boolean);
+}
+
+function jsonFor(site,equip,rows){
+ const base=JSON.parse(JSON.stringify(inventario||{}));
+
+ if(!base[site]||typeof base[site]!=='object')base[site]={};
+ if(!Array.isArray(base[site][equip]))base[site][equip]=[];
+
+ base[site][equip].push(...rows);
+
+ return base;
+}
+
+function jsonForEdit(site,equip,index,row){
+ const base=JSON.parse(JSON.stringify(inventario||{}));
+
+ if(!Array.isArray(base?.[site]?.[equip])){
+  throw Error('Não foi possível montar o JSON da edição.');
+ }
+
+ base[site][equip][index]=row;
+
+ return base;
+}
+
+function refreshJson(){
+ try{
+  const s=chosenSite(),e=chosenEquip();
+
+  if(!s||!e){
+   $('jsonPreview').textContent=JSON.stringify(inventario,null,2);
+   return;
+  }
+
+  const rows=readNewPorts();
+  $('jsonPreview').textContent=JSON.stringify(jsonFor(s,e,rows),null,2);
+
+ }catch(e){
+  $('jsonPreview').textContent='Prévia parcial: '+e.message;
+ }
+}
+
+function tableRows(rows){
+ return rows.map(r=>`
+ <tr>
+  <td class="port">${esc(r.portaEquipamento)}</td>
+  <td>${esc(r.direcao)}</td>
+  <td>${esc(r.dgo)}</td>
+  <td>${esc(r.tx)}</td>
+  <td>${esc(r.rx)}</td>
+  <td>${r.distancia===''?'—':esc(r.distancia)}</td>
+  <td><span class="pill">COMPLETA</span></td>
+ </tr>`).join('');
+}
+
 let pending=null;
-function openModal(kind,rows,idx=null){const site=chosenSite(),equip=chosenEquip();if(!site||!equip)throw Error('Selecione um site e equipamento ou crie novos.');if(!$('key').value)throw Error('Informe o código de acesso do Worker.');pending={kind,site,equip,rows,idx};$('summary').innerHTML=`<span class="chip">SITE: <b>${esc(site)}</b></span><span class="chip">EQUIPAMENTO: <b>${esc(equip)}</b></span><span class="chip">${kind==='edit'?'EDIÇÃO':'NOVAS PORTAS'}: <b>${rows.length}</b></span>`;$('confirmRows').innerHTML=tableRows(rows);$('confirmJson').textContent=JSON.stringify(kind==='edit'?jsonForEdit(site,equip,idx,rows[0]):jsonFor(site,equip,rows),null,2);$('confirmJson').classList.add('hidden');$('toggleJson').textContent='＋ VER JSON COMPLETO';$('confirmStatus').classList.add('hidden');$('progressWrap').classList.add('hidden');$('progressBar').style.width='0%';$('confirmSave').disabled=false;$('confirmSave').textContent=kind==='edit'?'CONFIRMAR E ATUALIZAR':'CONFIRMAR E GRAVAR NO GITHUB';$('confirmModal').classList.add('open');$('confirmModal').setAttribute('aria-hidden','false')}
-function reviewEdit(i){try{const r=readEdit();openModal('edit',[r],i)}catch(e){message(e.message,'error')}}
-function reviewAdd(){try{const s=chosenSite(),e=chosenEquip();if(!s||!e)throw Error('Selecione um site e equipamento ou escolha as opções de novo site/equipamento e informe os nomes.');const rows=readNewPorts();if(!rows.length)throw Error('Adicione pelo menos uma porta para cadastrar.');const old=inventario?.[s]?.[e]||[];const keys=new Set(old.map(r=>(String(r.portaEquipamento||'').toUpperCase()+'|'+String(r.direcao||'').toUpperCase())));for(const r of rows){const k=r.portaEquipamento.toUpperCase()+'|'+r.direcao.toUpperCase();if(keys.has(k))throw Error(`A porta ${r.portaEquipamento} / ${r.direcao} já existe neste equipamento.`);keys.add(k)}openModal('add',rows)}catch(e){message(e.message,'error')}}
-function modalMsg(t,error=false){$('confirmStatus').textContent=t;$('confirmStatus').className='status'+(error?' error':' success');$('confirmStatus').classList.remove('hidden')}
-function closeModal(){if(busy)return;$('confirmModal').classList.remove('open');$('confirmModal').setAttribute('aria-hidden','true')}
-async function request(method,payload){const r=await fetch(API_URL+'/registro',{method,headers:{'Content-Type':'application/json','X-Cadastro-Key':$('key').value},body:JSON.stringify(payload)});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error((j.erro||j.message||'Worker recusou a operação')+(j.detalhe?' | '+j.detalhe:'')+' | HTTP '+r.status);return j}
-async function save(){if(busy||!pending)return;busy=true;$('confirmSave').disabled=true;$('back').disabled=true;$('closeModal').disabled=true;$('progressWrap').classList.remove('hidden');try{if(pending.kind==='edit'){const old=inventario[pending.site][pending.equip][pending.idx],p=pending.rows[0];await request('PUT',{site:pending.site,equipamento:pending.equip,portaAntiga:old.portaEquipamento,direcaoAntiga:old.direcao,indice:pending.idx,portaEquipamento:p.portaEquipamento,direcao:p.direcao,dgo:p.dgo,tx:p.tx,rx:p.rx,distancia:p.distancia});$('progressBar').style.width='100%';modalMsg('✓ Porta atualizada no GitHub.')}else{for(let i=0;i<pending.rows.length;i++){const p=pending.rows[i];await request('POST',{site:pending.site,equipamento:pending.equip,portaEquipamento:p.portaEquipamento,direcao:p.direcao,dgo:p.dgo,tx:p.tx,rx:p.rx,distancia:p.distancia});$('progressBar').style.width=((i+1)/pending.rows.length*100)+'%';modalMsg(`Gravando portas: ${i+1} de ${pending.rows.length}...`) }modalMsg(`✓ Cadastro concluído. ${pending.rows.length} porta(s) gravada(s) no GitHub.`)}await loadInventory();$('siteSelect').value=pending.site;siteChanged();if([...$('equipSelect').options].some(o=>o.value===pending.equip))$('equipSelect').value=pending.equip;equipChanged();if(pending.kind==='add'){$('newPorts').replaceChildren();addPort()}else editingIndex=null;refreshJson();message('✓ Operação concluída. Inventário atualizado.','success');$('confirmSave').textContent='CONCLUÍDO';$('confirmSave').disabled=true;$('back').disabled=false;$('closeModal').disabled=false}catch(e){modalMsg('Falha ao salvar: '+e.message,true);message('Falha ao salvar: '+e.message,'error');$('confirmSave').disabled=false;$('confirmSave').textContent='TENTAR NOVAMENTE';$('back').disabled=false;$('closeModal').disabled=false}finally{busy=false}}
-$('siteSelect').addEventListener('change',siteChanged);$('equipSelect').addEventListener('change',equipChanged);$('newSite').addEventListener('input',()=>{selectedSite=chosenSite();$('equipSelect').disabled=!selectedSite;options($('equipSelect'),['__NEW__'],'Selecione ou crie um equipamento');$('equipSelect').options[1].text='＋ NOVO EQUIPAMENTO';$('equipSelect').value='__NEW__';showNewFields();renderExisting();refreshJson()});$('newEquip').addEventListener('input',()=>{selectedEquip=chosenEquip();refreshJson()});$('reload').addEventListener('click',loadInventory);$('addPort').addEventListener('click',()=>addPort());$('duplicatePort').addEventListener('click',()=>{const cards=[...$('newPorts').querySelectorAll('.port-card')],last=cards[cards.length-1];if(!last){addPort();return}const p={};last.querySelectorAll('[data-field]').forEach(x=>p[x.dataset.field]=x.value);addPort(p)});$('reviewAdd').addEventListener('click',reviewAdd);$('confirmSave').addEventListener('click',save);$('closeModal').addEventListener('click',closeModal);$('back').addEventListener('click',closeModal);$('toggleJson').addEventListener('click',()=>{$('confirmJson').classList.toggle('hidden');$('toggleJson').textContent=$('confirmJson').classList.contains('hidden')?'＋ VER JSON COMPLETO':'− OCULTAR JSON'});$('confirmModal').addEventListener('click',e=>{if(e.target===$('confirmModal'))closeModal()});$('copyJson').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('jsonPreview').textContent);message('JSON copiado.','success')}catch{message('Não foi possível copiar automaticamente. Selecione o JSON e copie manualmente.','error')}});
-// Sincronização de tema com o index.html
-const THEME_KEY='optical-theme';function applyTheme(t){if(['light','dark'].includes(t)){document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t}}let theme=null;try{theme=localStorage.getItem(THEME_KEY)}catch{}applyTheme(theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));window.addEventListener('message',e=>{if(e.origin==='https://kadanda.github.io'&&e.data?.type==='optical-theme')applyTheme(e.data.theme)});window.addEventListener('storage',e=>{if(e.key===THEME_KEY&&e.newValue)applyTheme(e.newValue)});
-addPort();loadInventory();
+
+function openModal(kind,rows,idx=null){
+ const site=chosenSite(),equip=chosenEquip();
+
+ if(!site||!equip)throw Error('Selecione um site e equipamento ou crie novos.');
+ if(!$('key').value)throw Error('Informe o código de acesso do Worker.');
+
+ pending={kind,site,equip,rows,idx};
+
+ $('summary').innerHTML=`
+ <span class="chip">SITE: <b>${esc(site)}</b></span>
+ <span class="chip">EQUIPAMENTO: <b>${esc(equip)}</b></span>
+ <span class="chip">${kind==='edit'?'EDIÇÃO':'NOVAS PORTAS'}: <b>${rows.length}</b></span>`;
+
+ $('confirmRows').innerHTML=tableRows(rows);
+
+ $('confirmJson').textContent=JSON.stringify(
+  kind==='edit'
+   ?jsonForEdit(site,equip,idx,rows[0])
+   :jsonFor(site,equip,rows),
+  null,2
+ );
+
+ $('confirmJson').classList.add('hidden');
+ $('toggleJson').textContent='＋ VER JSON COMPLETO';
+ $('confirmStatus').classList.add('hidden');
+ $('progressWrap').classList.add('hidden');
+ $('progressBar').style.width='0%';
+ $('confirmSave').disabled=false;
+ $('confirmSave').textContent=kind==='edit'
+  ?'CONFIRMAR E ATUALIZAR'
+  :'CONFIRMAR E GRAVAR NO GITHUB';
+
+ $('confirmModal').classList.add('open');
+ $('confirmModal').setAttribute('aria-hidden','false');
+}
+
+function reviewEdit(i){
+ try{
+  const r=readEdit();
+  openModal('edit',[r],i);
+ }catch(e){
+  message(e.message,'error');
+ }
+}
+
+function reviewAdd(){
+ try{
+  const s=chosenSite(),e=chosenEquip();
+
+  if(!s||!e){
+   throw Error('Selecione um site e equipamento ou escolha as opções de novo site/equipamento e informe os nomes.');
+  }
+
+  const rows=readNewPorts();
+
+  if(!rows.length)throw Error('Adicione pelo menos uma porta para cadastrar.');
+
+  const old=inventario?.[s]?.[e]||[];
+
+  const keys=new Set(old.map(r=>
+   String(r.portaEquipamento||'').toUpperCase()+'|'+String(r.direcao||'').toUpperCase()
+  ));
+
+  for(const r of rows){
+   const k=r.portaEquipamento.toUpperCase()+'|'+r.direcao.toUpperCase();
+
+   if(keys.has(k)){
+    throw Error(`A porta ${r.portaEquipamento} / ${r.direcao} já existe neste equipamento.`);
+   }
+
+   keys.add(k);
+  }
+
+  openModal('add',rows);
+
+ }catch(e){
+  message(e.message,'error');
+ }
+}
+
+function modalMsg(t,error=false){
+ $('confirmStatus').textContent=t;
+ $('confirmStatus').className='status'+(error?' error':' success');
+ $('confirmStatus').classList.remove('hidden');
+}
+
+function closeModal(){
+ if(busy)return;
+
+ $('confirmModal').classList.remove('open');
+ $('confirmModal').setAttribute('aria-hidden','true');
+}
+
+async function request(method,payload){
+ const r=await fetch(API_URL+'/registro',{
+  method,
+  headers:{
+   'Content-Type':'application/json',
+   'X-Cadastro-Key':$('key').value
+  },
+  body:JSON.stringify(payload)
+ });
+
+ const j=await r.json().catch(()=>({}));
+
+ if(!r.ok){
+  throw Error(
+   (j.erro||j.message||'Worker recusou a operação')+
+   (j.detalhe?' | '+j.detalhe:'')+
+   ' | HTTP '+r.status
+  );
+ }
+
+ return j;
+}
+
+async function save(){
+ if(busy||!pending)return;
+
+ busy=true;
+
+ $('confirmSave').disabled=true;
+ $('back').disabled=true;
+ $('closeModal').disabled=true;
+ $('progressWrap').classList.remove('hidden');
+
+ try{
+
+  if(pending.kind==='edit'){
+
+   const old=inventario[pending.site][pending.equip][pending.idx];
+   const p=pending.rows[0];
+
+   await request('PUT',{
+    site:pending.site,
+    equipamento:pending.equip,
+    portaAntiga:old.portaEquipamento,
+    direcaoAntiga:old.direcao,
+    indice:pending.idx,
+    portaEquipamento:p.portaEquipamento,
+    direcao:p.direcao,
+    dgo:p.dgo,
+    tx:p.tx,
+    rx:p.rx,
+    distancia:p.distancia
+   });
+
+   $('progressBar').style.width='100%';
+   modalMsg('✓ Porta atualizada no GitHub.');
+
+  }else{
+
+   for(let i=0;i<pending.rows.length;i++){
+
+    const p=pending.rows[i];
+
+    await request('POST',{
+     site:pending.site,
+     equipamento:pending.equip,
+     portaEquipamento:p.portaEquipamento,
+     direcao:p.direcao,
+     dgo:p.dgo,
+     tx:p.tx,
+     rx:p.rx,
+     distancia:p.distancia
+    });
+
+    $('progressBar').style.width=((i+1)/pending.rows.length*100)+'%';
+
+    modalMsg(`Gravando portas: ${i+1} de ${pending.rows.length}...`);
+   }
+
+   modalMsg(`✓ Cadastro concluído. ${pending.rows.length} porta(s) gravada(s) no GitHub.`);
+  }
+
+  await loadInventory();
+
+  $('siteSelect').value=pending.site;
+  siteChanged();
+
+  if([...$('equipSelect').options].some(o=>o.value===pending.equip)){
+   $('equipSelect').value=pending.equip;
+  }
+
+  equipChanged();
+
+  if(pending.kind==='add'){
+   $('newPorts').replaceChildren();
+   addPort();
+  }else{
+   editingIndex=null;
+  }
+
+  refreshJson();
+
+  message('✓ Operação concluída. Inventário atualizado.','success');
+
+  $('confirmSave').textContent='CONCLUÍDO';
+  $('confirmSave').disabled=true;
+  $('back').disabled=false;
+  $('closeModal').disabled=false;
+
+ }catch(e){
+
+  modalMsg('Falha ao salvar: '+e.message,true);
+  message('Falha ao salvar: '+e.message,'error');
+
+  $('confirmSave').disabled=false;
+  $('confirmSave').textContent='TENTAR NOVAMENTE';
+  $('back').disabled=false;
+  $('closeModal').disabled=false;
+
+ }finally{
+  busy=false;
+ }
+}
+
+$('siteSelect').addEventListener('change',siteChanged);
+$('equipSelect').addEventListener('change',equipChanged);
+
+$('newSite').addEventListener('input',()=>{
+ selectedSite=chosenSite();
+ $('equipSelect').disabled=!selectedSite;
+
+ options($('equipSelect'),['__NEW__'],'Selecione ou crie um equipamento');
+ $('equipSelect').options[1].text='＋ NOVO EQUIPAMENTO';
+ $('equipSelect').value='__NEW__';
+
+ showNewFields();
+ renderExisting();
+ refreshJson();
+});
+
+$('newEquip').addEventListener('input',()=>{
+ selectedEquip=chosenEquip();
+ refreshJson();
+});
+
+$('reload').addEventListener('click',loadInventory);
+$('addPort').addEventListener('click',()=>addPort());
+
+$('duplicatePort').addEventListener('click',()=>{
+ const cards=[...$('newPorts').querySelectorAll('.port-card')];
+ const last=cards[cards.length-1];
+
+ if(!last){
+  addPort();
+  return;
+ }
+
+ const p={};
+
+ last.querySelectorAll('[data-field]').forEach(x=>{
+  p[x.dataset.field]=x.value;
+ });
+
+ addPort(p);
+});
+
+$('reviewAdd').addEventListener('click',reviewAdd);
+$('confirmSave').addEventListener('click',save);
+$('closeModal').addEventListener('click',closeModal);
+$('back').addEventListener('click',closeModal);
+
+$('toggleJson').addEventListener('click',()=>{
+ $('confirmJson').classList.toggle('hidden');
+
+ $('toggleJson').textContent=$('confirmJson').classList.contains('hidden')
+  ?'＋ VER JSON COMPLETO'
+  :'− OCULTAR JSON';
+});
+
+$('confirmModal').addEventListener('click',e=>{
+ if(e.target===$('confirmModal'))closeModal();
+});
+
+$('copyJson').addEventListener('click',async()=>{
+ try{
+  await navigator.clipboard.writeText($('jsonPreview').textContent);
+  message('JSON copiado.','success');
+ }catch{
+  message('Não foi possível copiar automaticamente. Selecione o JSON e copie manualmente.','error');
+ }
+});
+
+/* Sincronização de tema com o index.html */
+const THEME_KEY='optical-theme';
+
+function applyTheme(t){
+ if(['light','dark'].includes(t)){
+  document.documentElement.dataset.theme=t;
+  document.documentElement.style.colorScheme=t;
+ }
+}
+
+let theme=null;
+
+try{
+ theme=localStorage.getItem(THEME_KEY);
+}catch{}
+
+applyTheme(
+ theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')
+);
+
+window.addEventListener('message',e=>{
+ if(e.origin==='https://kadanda.github.io'&&e.data?.type==='optical-theme'){
+  applyTheme(e.data.theme);
+ }
+});
+
+window.addEventListener('storage',e=>{
+ if(e.key===THEME_KEY&&e.newValue){
+  applyTheme(e.newValue);
+ }
+});
+
+addPort();
+loadInventory();
+
 })();
-</script></body></html>
+</script>
+</body>
+</html>
