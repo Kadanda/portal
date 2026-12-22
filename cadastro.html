@@ -157,7 +157,7 @@ button:focus-visible{
   transition:filter .2s,transform .2s,border-color .2s
 }
 
-.btn:hover:not(:disabled){filter:brightness(1.08)}
+.btn:hover:not(:disabled){filter:brightness(.9)}
 .btn:active:not(:disabled){transform:scale(.98)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
@@ -289,7 +289,6 @@ tbody tr:hover{background:var(--card2)}
 }
 
 .status{
-  margin-top:13px;
   padding:12px;
   background:var(--status);
   border:1px solid var(--line);
@@ -300,7 +299,6 @@ tbody tr:hover{background:var(--card2)}
   overflow-wrap:anywhere
 }
 
-.status.success{color:var(--green)}
 .status.error{color:var(--red)}
 
 .keyrow{
