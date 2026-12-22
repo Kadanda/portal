@@ -2244,14 +2244,6 @@
         "tx": 9,
         "rx": 10,
         "distancia": 10657.64
-      },
-      {
-        "portaEquipamento": "02",
-        "direcao": "CASA",
-        "dgo": "TESTE",
-        "tx": 1,
-        "rx": 2,
-        "distancia": 100
       }
     ]
   },
