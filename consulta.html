@@ -93,7 +93,6 @@ main{
 .stat{
   background:var(--card);
   padding:19px;
-  border-radius:15px;
   box-shadow:var(--shadow);
   border:1px solid var(--line);
   min-width:0;
@@ -129,7 +128,6 @@ main{
   align-items:center;
   background:var(--card);
   padding:17px;
-  border-radius:15px;
   border:1px solid var(--line);
   box-shadow:var(--shadow);
   margin-bottom:20px;
@@ -147,7 +145,6 @@ input[type="number"]{
   width:100%;
   padding:12px 14px;
   border:1px solid var(--input-border);
-  border-radius:9px;
   font-size:13px;
   outline:none;
   background:var(--input);
@@ -168,7 +165,6 @@ input:focus{
 button{
   border:0;
   cursor:pointer;
-  border-radius:9px;
   padding:11px 15px;
   font-weight:750;
   font-size:12px;
@@ -230,7 +226,6 @@ color-mix(in srgb, var(--primary) 82%, black);
   padding:10px;
   background:var(--card-soft);
   border:1px solid var(--line);
-  border-radius:10px;
   margin-bottom:14px;
 }
 
@@ -241,7 +236,6 @@ color-mix(in srgb, var(--primary) 82%, black);
   min-width:0;
   padding:9px;
   border:1px solid var(--line);
-  border-radius:8px;
   background:var(--card);
   font-size:12px;
   overflow-wrap:anywhere;
@@ -258,7 +252,6 @@ color-mix(in srgb, var(--primary) 82%, black);
 .merge-status{
   display:none;
   padding:10px 12px;
-  border-radius:9px;
   font-size:12px;
   line-height:1.5;
   margin-top:12px;
@@ -281,26 +274,25 @@ color-mix(in srgb, var(--primary) 82%, black);
   margin:14px 0;
   padding:14px;
   border:1px solid var(--line);
-  border-radius:12px;
   background:var(--card-soft);
 }
 .merge-preview-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:10px}
 .merge-preview-head strong{font-size:13px}
 .merge-preview-head span{font-size:11px;color:var(--muted)}
 .merge-preview-list{display:grid;gap:9px;max-height:290px;overflow:auto}
-.merge-preview-site{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.merge-preview-site{border:1px solid var(--line);background:var(--card);overflow:hidden}
 .merge-preview-site summary{cursor:pointer;padding:10px 12px;font-size:12px;font-weight:750;display:flex;justify-content:space-between;gap:10px}
 .merge-preview-site summary small{font-weight:500;color:var(--muted)}
 .merge-preview-equip{padding:9px 12px;border-top:1px solid var(--line)}
 .merge-preview-equip strong{font-size:11px;overflow-wrap:anywhere}
 .merge-preview-ports{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.merge-preview-port{font-size:10px;padding:4px 7px;border-radius:6px;background:var(--card-soft);border:1px solid var(--line);color:var(--text)}
+.merge-preview-port{font-size:10px;padding:4px 7px;background:var(--card-soft);border:1px solid var(--line);color:var(--text)}
 .merge-empty{font-size:12px;color:var(--muted);padding:10px}
-.merge-confirm{display:none;margin-top:14px;padding:14px;border-radius:12px;border:1px solid #a66b19;background:var(--card-soft)}
+.merge-confirm{display:none;margin-top:14px;padding:14px;border:1px solid #a66b19;background:var(--card-soft)}
 .merge-confirm.show{display:block}
 .merge-confirm strong{display:block;margin-bottom:6px;font-size:13px}
 .merge-confirm p{margin:0 0 12px}
-.merge-result{display:none;margin-top:12px;padding:14px;border-radius:12px;background:var(--ok-bg);color:var(--ok-text);font-size:12px;line-height:1.6}
+.merge-result{display:none;margin-top:12px;padding:14px;background:var(--ok-bg);color:var(--ok-text);font-size:12px;line-height:1.6}
 .merge-result.show{display:block}
 .merge-result strong{font-size:14px}
 .merge-actions-secondary{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
@@ -316,7 +308,7 @@ color-mix(in srgb, var(--primary) 82%, black);
 .merge-preview-equip strong{font-size:12px}
 .merge-preview-port{font-size:11px;padding:5px 8px}
 .merge-json-tools{display:flex;justify-content:flex-end;margin-top:12px}
-.merge-json-panel{display:none;margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.merge-json-panel{display:none;margin-top:12px;border:1px solid var(--line);overflow:hidden;background:var(--card)}
 .merge-json-panel.show{display:block}
 .merge-json-panel pre{margin:0;padding:14px;max-height:360px;overflow:auto;white-space:pre;font:11px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--text)}
 .merge-json-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:var(--card-soft);border-bottom:1px solid var(--line);font-size:12px;font-weight:750}
@@ -362,7 +354,6 @@ color-mix(in srgb, var(--primary) 82%, black);
 .dot{
   width:10px;
   height:10px;
-  border-radius:50%;
 }
 
 /* CARTÕES DE SITES */
@@ -376,7 +367,6 @@ color-mix(in srgb, var(--primary) 82%, black);
 .site-card{
   background:var(--card);
   border:1px solid var(--line);
-  border-radius:16px;
   padding:19px;
   cursor:pointer;
   box-shadow:var(--shadow);
@@ -429,13 +419,11 @@ color-mix(in srgb, var(--primary) 82%, black);
 .progress{
   height:8px;
   background:var(--progress-bg);
-  border-radius:20px;
   overflow:hidden;
 }
 
 .progress-bar{
   height:100%;
-  border-radius:20px;
   background:var(--site-color);
   transition:width .3s;
 }
@@ -457,7 +445,6 @@ color-mix(in srgb, var(--primary) 82%, black);
   background:var(--card);
   padding:20px;
   border:1px solid var(--line);
-  border-radius:15px;
   box-shadow:var(--shadow);
   display:flex;
   justify-content:space-between;
@@ -499,12 +486,10 @@ color-mix(in srgb, var(--primary) 82%, black);
 
 .site-tabs::-webkit-scrollbar-track{
   background:var(--progress-bg);
-  border-radius:10px;
 }
 
 .site-tabs::-webkit-scrollbar-thumb{
   background:#2563eb;
-  border-radius:10px;
 }
 
 .site-tab{
@@ -514,7 +499,6 @@ color-mix(in srgb, var(--primary) 82%, black);
   gap:10px;
   padding:11px 15px;
   border:1px solid var(--line);
-  border-radius:10px;
   background:var(--card);
   color:var(--muted);
   font-size:12px;
@@ -549,7 +533,6 @@ color-mix(in srgb, var(--primary) 82%, black);
   min-width:23px;
   height:21px;
   padding:0 6px;
-  border-radius:20px;
   background:var(--primary);
   color:white;
   font-size:10px;
@@ -566,7 +549,6 @@ color-mix(in srgb, var(--primary) 82%, black);
 .equipment-group{
   background:var(--card);
   border:1px solid var(--line);
-  border-radius:15px;
   margin-bottom:18px;
   box-shadow:var(--shadow);
   overflow:hidden;
@@ -597,7 +579,6 @@ color-mix(in srgb, var(--primary) 82%, black);
   width:9px;
   height:9px;
   flex-shrink:0;
-  border-radius:3px;
   background:var(--primary);
 }
 
@@ -612,20 +593,20 @@ color-mix(in srgb, var(--primary) 82%, black);
 .btn-move:hover{background:color-mix(in srgb,var(--primary) 82%,black);filter:none}
 .equipment-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .move-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
-.move-summary-card{background:var(--card-soft);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.move-summary-card{background:var(--card-soft);border:1px solid var(--line);padding:12px;min-width:0}
 .move-summary-card small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
 .move-summary-card strong{display:block;font-size:13px;overflow-wrap:anywhere}
-.move-preview{border:1px solid var(--line);border-radius:11px;background:var(--card-soft);padding:13px;margin:14px 0}
+.move-preview{border:1px solid var(--line);background:var(--card-soft);padding:13px;margin:14px 0}
 .move-preview-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;font-size:12px;font-weight:800}
 .move-preview-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:260px;overflow:auto}
-.move-port{padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:11px;min-width:0;overflow-wrap:anywhere}
+.move-port{padding:9px 10px;border:1px solid var(--line);background:var(--card);font-size:11px;min-width:0;overflow-wrap:anywhere}
 .move-port strong{display:block;margin-bottom:4px}
 .move-port span{color:var(--muted)}
-.move-status{display:none;padding:11px 13px;border-radius:9px;margin-top:13px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.move-status{display:none;padding:11px 13px;margin-top:13px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .move-status.error{display:block;background:var(--danger-bg);color:var(--danger-text)}
 .move-status.success{display:block;background:var(--ok-bg);color:var(--ok-text)}
 .move-status.info{display:block;background:var(--primary-soft);color:var(--text)}
-.move-confirm{display:none;margin-top:14px;padding:13px;border:1px solid #a66b19;border-radius:10px;background:var(--card-soft)}
+.move-confirm{display:none;margin-top:14px;padding:13px;border:1px solid #a66b19;background:var(--card-soft)}
 .move-confirm.show{display:block}
 .move-confirm p{margin:6px 0 12px}
 @media(max-width:600px){.move-summary{grid-template-columns:1fr}.move-preview-list{grid-template-columns:1fr}.equipment-tools{width:100%;justify-content:space-between}.equipment-header{align-items:flex-start}}
@@ -670,7 +651,6 @@ tr:hover td{background:var(--table-hover)}
 .badge{
   display:inline-block;
   padding:5px 8px;
-  border-radius:6px;
   font-size:10px;
   font-weight:850;
   white-space:nowrap;
@@ -720,7 +700,6 @@ tr:hover td{background:var(--table-hover)}
   font-size:13px;
   background:var(--card);
   border:1px dashed var(--line);
-  border-radius:13px;
 }
 
 /* MODAIS */
@@ -746,7 +725,6 @@ tr:hover td{background:var(--table-hover)}
   background:var(--modal-bg);
   color:var(--text);
   border:1px solid var(--line);
-  border-radius:16px;
   padding:24px;
   box-shadow:0 20px 60px rgba(0,0,0,.3);
   animation:modalEntrada .18s ease-out;
@@ -772,7 +750,6 @@ tr:hover td{background:var(--table-hover)}
 .exclusao-detalhes{
   background:var(--card-soft);
   border:1px solid var(--line);
-  border-radius:10px;
   padding:13px;
   margin-bottom:18px;
   display:grid;
@@ -822,7 +799,6 @@ tr:hover td{background:var(--table-hover)}
   background:var(--card);
   border:1px solid var(--line);
   padding:30px;
-  border-radius:14px;
   text-align:center;
   color:var(--muted);
   grid-column:1/-1;
@@ -1119,7 +1095,7 @@ tr:hover td{background:var(--table-hover)}
         <div class="form-field">
           <label for="siteDestinoFusao">2. Site que permanecerá como destino</label>
           <select id="siteDestinoFusao" onchange="atualizarJsonFusao()"
-            style="width:100%;padding:12px 14px;border:1px solid var(--input-border);border-radius:9px;background:var(--input);color:var(--text);font:inherit;">
+            style="width:100%;padding:12px 14px;border:1px solid var(--input-border);background:var(--input);color:var(--text);font:inherit;">
             <option value="">Selecione primeiro os sites</option>
           </select>
         </div>
@@ -1182,7 +1158,7 @@ tr:hover td{background:var(--table-hover)}
     </div>
     <div class="form-field">
       <label for="moveDestino">Site de destino</label>
-      <select id="moveDestino" onchange="atualizarPreviewMovimentacao()" style="width:100%;padding:12px 14px;border:1px solid var(--input-border);border-radius:9px;background:var(--input);color:var(--text);font:inherit"></select>
+      <select id="moveDestino" onchange="atualizarPreviewMovimentacao()" style="width:100%;padding:12px 14px;border:1px solid var(--input-border);background:var(--input);color:var(--text);font:inherit"></select>
     </div>
     <div class="move-preview">
       <div class="move-preview-head"><span>Prévia das portas que serão movidas</span><span id="moveDestinoResumo" style="color:var(--muted);font-weight:500"></span></div>
