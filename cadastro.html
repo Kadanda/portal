@@ -1,47 +1,24 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#22272e">
 <title>Optical Manager | Gerenciar Equipamentos e Portas</title>
 
 <style>
 :root{
   font-family:Inter,"Segoe UI",system-ui,Arial,sans-serif;
-  color-scheme:dark;
-  --bg:#0b1220;
-  --card:#142137;
-  --card2:#1a2b45;
-  --text:#edf4ff;
-  --muted:#91a2ba;
-  --line:#293b55;
-  --input:#101b2e;
-  --ib:#293b55;
-  --primary:#4388ff;
-  --green:#16b981;
-  --gs:#123d35;
-  --red:#ef6b78;
-  --rs:#401f29;
-  --blue:#18345a;
-  --preview:#080f1c;
-  --pt:#b9d6ff;
-  --status:#101b2e;
-  --thead:#101b2e;
-  --shadow:0 12px 35px #0003;
-}
-:root[data-theme="light"]{
   color-scheme:light;
   --bg:#f2f5fa;
-  --card:#fff;
+  --card:#ffffff;
   --card2:#f2f6fc;
   --text:#17243a;
   --muted:#718096;
   --line:#e0e7f0;
-  --input:#fff;
+  --input:#ffffff;
   --ib:#e0e7f0;
-  --primary:#2563eb;
+  --primary:#539bf5;
   --green:#07865f;
   --gs:#e4f7ef;
   --red:#b42332;
@@ -53,7 +30,32 @@
   --thead:#f2f6fc;
   --shadow:0 10px 30px #192d4b12;
 }
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#22272e;
+  --card:#2d333b;
+  --card2:#373e47;
+  --text:#adbac7;
+  --muted:#768390;
+  --line:#444c56;
+  --input:#22272e;
+  --ib:#444c56;
+  --primary:#539bf5;
+  --green:#57ab5a;
+  --gs:#1c3b32;
+  --red:#e5534b;
+  --rs:#49252b;
+  --blue:#373e47;
+  --preview:#22272e;
+  --pt:#adbac7;
+  --status:#373e47;
+  --thead:#373e47;
+  --shadow:0 12px 35px #0004;
+}
+
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
 body{
   margin:0;
   padding:0;
@@ -61,7 +63,9 @@ body{
   color:var(--text);
   background:var(--bg);
 }
-.container{max-width: 1280px;margin: 20px auto}
+
+.container{max-width:1280px;margin:20px auto}
+
 .card{
   background:var(--card);
   border:1px solid var(--line);
@@ -71,6 +75,7 @@ body{
   min-width:0;
   margin-bottom:17px;
 }
+
 .heading{
   display:flex;
   align-items:center;
@@ -78,8 +83,10 @@ body{
   gap:12px;
   margin-bottom:17px
 }
+
 .heading h1{font-size:17px;margin:0;font-weight:900}
 .muted{color:var(--muted);font-size:11px}
+
 .section-title{
   display:flex;
   align-items:center;
@@ -88,6 +95,7 @@ body{
   font-size:14px;
   font-weight:850
 }
+
 .num{
   display:grid;
   place-items:center;
@@ -98,9 +106,11 @@ body{
   color:var(--primary);
   font-size:11px
 }
+
 .divider{height:1px;background:var(--line);margin:19px 0}
 .selection-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .field{min-width:0;margin-bottom:12px}
+
 label{
   display:block;
   font-size:10px;
@@ -109,6 +119,7 @@ label{
   margin-bottom:7px;
   letter-spacing:.45px
 }
+
 input,select{
   width:100%;
   min-height:41px;
@@ -122,18 +133,23 @@ input,select{
   font-size:12px;
   transition:border-color .2s,box-shadow .2s
 }
+
 input:not([type=number]):not([type=password]){text-transform:uppercase}
 input[type=number]{text-transform:none}
+
 input:focus,select:focus{
   border-color:var(--primary);
   outline:none;
   box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)
 }
+
 button:focus-visible{
   outline:3px solid color-mix(in srgb,var(--primary) 35%,transparent);
   outline-offset:2px
 }
+
 .hidden{display:none!important}
+
 .btn{
   border:0;
   border-radius:8px;
@@ -144,22 +160,28 @@ button:focus-visible{
   cursor:pointer;
   transition:filter .2s,transform .2s,border-color .2s
 }
+
 .btn:hover:not(:disabled){filter:brightness(1.08)}
 .btn:active:not(:disabled){transform:scale(.98)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+
 .primary{background:var(--primary);color:white}
 .green{background:var(--green);color:white}
+
 .neutral{
   background:var(--card2);
   color:var(--text);
   border:1px solid var(--line)
 }
+
 .danger{
   background:var(--rs);
   color:var(--red);
   border:1px solid var(--line)
 }
+
 .small{padding:7px 10px}
+
 .table-title{
   display:flex;
   align-items:center;
@@ -167,20 +189,25 @@ button:focus-visible{
   gap:10px;
   margin:17px 0 10px
 }
+
 .table-title h2{font-size:13px;margin:0;font-weight:850}
 .count{font-size:10px;color:var(--muted)}
+
 .table-wrap{
   overflow:auto;
   border:1px solid var(--line);
   border-radius:11px
 }
+
 table{
   width:100%;
   border-collapse:collapse;
   min-width:940px;
   background:var(--card)
 }
+
 thead{background:var(--thead)}
+
 th{
   padding:12px 11px;
   text-align:left;
@@ -189,14 +216,17 @@ th{
   color:var(--muted);
   white-space:nowrap
 }
+
 td{
   padding:12px 11px;
   border-top:1px solid var(--line);
   font-size:11px;
   vertical-align:middle
 }
+
 tbody tr:hover{background:var(--card2)}
 .port{font-weight:850;font-size:12px}
+
 .pill{
   display:inline-block;
   padding:5px 8px;
@@ -207,8 +237,10 @@ tbody tr:hover{background:var(--card2)}
   font-weight:900;
   white-space:nowrap
 }
+
 .actions{white-space:nowrap}
 .actions .btn{margin-right:4px}
+
 .empty{
   padding:27px;
   text-align:center;
@@ -217,18 +249,18 @@ tbody tr:hover{background:var(--card2)}
   border:1px dashed var(--line);
   border-radius:10px
 }
+
 .edit-row td{background:var(--card2)}
+
 .edit-grid{
   display:grid;
   grid-template-columns:repeat(6,minmax(100px,1fr));
   gap:8px
 }
+
 .edit-grid label,.port-grid label{font-size:9px}
-.edit-grid input,.port-grid input{
-  min-width:0;
-  padding:8px;
-  font-size:11px
-}
+.edit-grid input,.port-grid input{min-width:0;padding:8px;font-size:11px}
+
 .port-card{
   border:1px solid var(--line);
   border-radius:11px;
@@ -236,25 +268,31 @@ tbody tr:hover{background:var(--card2)}
   margin:10px 0;
   background:var(--card2)
 }
+
 .port-card-head{
   display:flex;
   justify-content:space-between;
   align-items:center;
   margin-bottom:10px
 }
+
 .port-card-head strong{font-size:11px}
+
 .port-grid{
   display:grid;
   grid-template-columns:1fr 1.2fr 1.7fr .7fr .7fr .9fr;
   gap:8px
 }
+
 .port-grid .field{margin:0}
+
 .toolbar{
   display:flex;
   gap:8px;
   flex-wrap:wrap;
   margin-top:10px
 }
+
 .status{
   margin-top:13px;
   padding:12px;
@@ -267,14 +305,17 @@ tbody tr:hover{background:var(--card2)}
   white-space:pre-wrap;
   overflow-wrap:anywhere
 }
+
 .status.success{color:var(--green)}
 .status.error{color:var(--red)}
+
 .keyrow{
   display:grid;
   grid-template-columns:1fr auto;
   gap:10px;
   align-items:end
 }
+
 .json{
   margin:0;
   padding:14px;
@@ -287,6 +328,7 @@ tbody tr:hover{background:var(--card2)}
   color:var(--pt);
   font:11px/1.7 Consolas,monospace
 }
+
 .modal-backdrop{
   position:fixed;
   inset:0;
@@ -297,7 +339,9 @@ tbody tr:hover{background:var(--card2)}
   justify-content:center;
   padding:16px
 }
+
 .modal-backdrop.open{display:flex}
+
 .modal{
   width:min(1250px,100%);
   max-height:94vh;
@@ -308,9 +352,12 @@ tbody tr:hover{background:var(--card2)}
   box-shadow:0 25px 80px rgba(0,0,0,.45);
   padding:20px
 }
+
 .modal-head{display:flex;justify-content:space-between;gap:15px}
 .modal-head h2{font-size:17px;margin:0 0 5px}
+
 .summary{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}
+
 .chip{
   padding:8px 10px;
   background:var(--card2);
@@ -318,8 +365,10 @@ tbody tr:hover{background:var(--card2)}
   border-radius:8px;
   font-size:10px
 }
+
 .modal .table-wrap{max-height:42vh;overflow:auto}
 .modal thead{position:sticky;top:0}
+
 .modal-actions{
   display:flex;
   justify-content:flex-end;
@@ -327,6 +376,7 @@ tbody tr:hover{background:var(--card2)}
   flex-wrap:wrap;
   margin-top:15px
 }
+
 .close{
   background:transparent;
   border:1px solid var(--line);
@@ -337,7 +387,9 @@ tbody tr:hover{background:var(--card2)}
   font-size:18px;
   cursor:pointer
 }
+
 .close:hover{background:var(--card2);color:var(--text)}
+
 .progress{
   height:7px;
   background:var(--card2);
@@ -345,6 +397,7 @@ tbody tr:hover{background:var(--card2)}
   overflow:hidden;
   margin-top:12px
 }
+
 .progress span{
   display:block;
   height:100%;
@@ -352,6 +405,7 @@ tbody tr:hover{background:var(--card2)}
   background:var(--green);
   transition:width .25s
 }
+
 footer{
   text-align:center;
   color:var(--muted);
@@ -359,10 +413,12 @@ footer{
   letter-spacing:1px;
   margin-top:22px
 }
+
 @media(max-width:1000px){
   .port-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .edit-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
 @media(max-width:600px){
   body{padding:12px 8px}
   .card{padding:14px}
@@ -376,6 +432,7 @@ footer{
   .keyrow{grid-template-columns:1fr}
   .keyrow .btn{width:100%}
 }
+
 @media(max-width:380px){
   body{padding:10px 7px}
   .card{padding:12px}
@@ -1184,35 +1241,73 @@ $('copyJson').addEventListener('click',async()=>{
  }
 });
 
-/* Sincronização de tema com o index.html */
-const THEME_KEY='optical-theme';
+/* TEMA E COR PRINCIPAL — SINCRONIZAÇÃO COM O INDEX */
 
-function applyTheme(t){
- if(['light','dark'].includes(t)){
-  document.documentElement.dataset.theme=t;
-  document.documentElement.style.colorScheme=t;
- }
+const THEME_KEY='optical-theme';
+const COLOR_KEY='optical-primary-color';
+const DEFAULT_COLOR='#539bf5';
+
+function validColor(color){
+ return typeof color==='string'&&/^#[0-9a-fA-F]{6}$/.test(color);
 }
 
-let theme=null;
+function applyTheme(theme){
+ if(!['light','dark'].includes(theme))return;
 
-try{
- theme=localStorage.getItem(THEME_KEY);
-}catch{}
+ document.documentElement.dataset.theme=theme;
+ document.documentElement.style.colorScheme=theme;
+}
 
-applyTheme(
- theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')
-);
+function applyPrimaryColor(color){
+ if(!validColor(color))return;
+
+ document.documentElement.style.setProperty('--primary',color);
+}
+
+function initialTheme(){
+ try{
+  const saved=localStorage.getItem(THEME_KEY);
+  if(saved&&['light','dark'].includes(saved))return saved;
+ }catch(e){}
+
+ return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+}
+
+function initialColor(){
+ try{
+  const saved=localStorage.getItem(COLOR_KEY);
+  if(validColor(saved))return saved;
+ }catch(e){}
+
+ return DEFAULT_COLOR;
+}
+
+applyTheme(initialTheme());
+applyPrimaryColor(initialColor());
 
 window.addEventListener('message',e=>{
- if(e.origin==='https://kadanda.github.io'&&e.data?.type==='optical-theme'){
+ if(e.origin!=='https://kadanda.github.io')return;
+
+ if(e.data?.type==='optical-theme'){
   applyTheme(e.data.theme);
+
+  if(validColor(e.data.primaryColor)){
+   applyPrimaryColor(e.data.primaryColor);
+  }
+ }
+
+ if(e.data?.type==='optical-primary-color'){
+  applyPrimaryColor(e.data.color);
  }
 });
 
 window.addEventListener('storage',e=>{
  if(e.key===THEME_KEY&&e.newValue){
   applyTheme(e.newValue);
+ }
+
+ if(e.key===COLOR_KEY&&e.newValue){
+  applyPrimaryColor(e.newValue);
  }
 });
 
