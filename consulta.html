@@ -1842,6 +1842,8 @@ function solicitarExclusao(event,site,equip,indice) {
   registroExcluir = {
     site,
     equipamento:equip,
+    equip,
+    indice:Number(indice),
     portaEquipamento:item.portaEquipamento,
     direcao:item.direcao
   };
@@ -1889,16 +1891,27 @@ async function confirmarExclusao() {
       body:JSON.stringify({
         site:registroExcluir.site,
         equipamento:registroExcluir.equipamento,
+        equip:registroExcluir.equipamento,
+        indice:registroExcluir.indice,
         portaEquipamento:registroExcluir.portaEquipamento,
+        porta:registroExcluir.portaEquipamento,
         direcao:registroExcluir.direcao
       })
     });
-    const resultado = await resposta.json().catch(() => ({}));
-    if (!resposta.ok || resultado.ok === false) {
-      throw new Error(resultado.erro || resultado.error || resultado.message || `Falha na exclusão. HTTP ${resposta.status}`);
+
+    const respostaTexto = await resposta.text();
+    let resultado = {};
+    try {
+      resultado = respostaTexto ? JSON.parse(respostaTexto) : {};
+    } catch (_) {
+      resultado = {mensagem:respostaTexto};
     }
 
-    mostrarStatusExclusao(resultado.mensagem || "Registro excluído. Atualizando inventário...","success");
+    if (!resposta.ok || resultado.ok === false || resultado.success === false) {
+      throw new Error(resultado.erro || resultado.error || resultado.message || resultado.mensagem || `Falha na exclusão. HTTP ${resposta.status}`);
+    }
+
+    mostrarStatusExclusao(resultado.mensagem || resultado.message || "Registro excluído. Atualizando inventário...","success");
     document.getElementById("chaveAutorizacao").value = "";
     registroExcluir = null;
     exclusaoEmAndamento = false;
