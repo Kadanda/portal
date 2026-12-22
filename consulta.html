@@ -1027,6 +1027,8 @@ tr:hover td{background:var(--table-hover)}
       placeholder="Digite a senha de autorização"
       autocomplete="off">
 
+    <div class="merge-status" id="statusExclusao" role="status" aria-live="polite"></div>
+
     <div class="modal-actions">
       <button class="btn-light" onclick="fecharModal()">Cancelar</button>
       <button class="btn-danger" onclick="confirmarExclusao()">Excluir registro</button>
@@ -1085,6 +1087,8 @@ tr:hover td{background:var(--table-hover)}
       </div>
 
     </div>
+
+    <div class="merge-status" id="statusEdicao" role="status" aria-live="polite"></div>
 
     <div class="modal-actions">
       <button class="btn-light" onclick="fecharEdicao()">Cancelar</button>
@@ -1210,7 +1214,7 @@ tr:hover td{background:var(--table-hover)}
 
 <script>
 const URL_DADOS =
-  "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
+  "https://raw.githubusercontent.com/Kadanda/portal/main/dados.json";
 
 const URL_WORKER =
   "https://cadastro-json.somosmugiwara.workers.dev/registro";
@@ -1814,102 +1818,99 @@ function renderizarEquipamentos() {
     : '<div class="empty">Nenhum registro encontrado.</div>';
 }
 
+/* MENSAGENS INTERNAS DE EXCLUSÃO E EDIÇÃO */
+
+function mostrarStatusExclusao(mensagem, tipo = "error") {
+  const el = document.getElementById("statusExclusao");
+  el.className = "merge-status " + tipo;
+  el.textContent = mensagem;
+}
+
+function mostrarStatusEdicao(mensagem, tipo = "error") {
+  const el = document.getElementById("statusEdicao");
+  el.className = "merge-status " + tipo;
+  el.textContent = mensagem;
+}
+
 /* EXCLUSÃO */
 
 function solicitarExclusao(event,site,equip,indice) {
   event.stopPropagation();
-
   const item = dados[site]?.[equip]?.[indice];
-
-  if (!item) {
-    alert("Registro não encontrado.");
-    return;
-  }
+  if (!item) return;
 
   registroExcluir = {
     site,
-    equip,
-    indice,
+    equipamento:equip,
     portaEquipamento:item.portaEquipamento,
     direcao:item.direcao
   };
 
   document.getElementById("excluirSite").textContent = site;
   document.getElementById("excluirEquipamento").textContent = equip;
-  document.getElementById("excluirPorta").textContent =
-    item.portaEquipamento || "Não informada";
-  document.getElementById("excluirDirecao").textContent =
-    item.direcao || "Não informada";
-
+  document.getElementById("excluirPorta").textContent = item.portaEquipamento || "Não informada";
+  document.getElementById("excluirDirecao").textContent = item.direcao || "Não informada";
   document.getElementById("chaveAutorizacao").value = "";
+  document.getElementById("statusExclusao").className = "merge-status";
+  document.getElementById("statusExclusao").textContent = "";
   document.getElementById("modalAutorizacao").style.display = "flex";
 
-  setTimeout(() => {
-    document.getElementById("chaveAutorizacao").focus();
-  },100);
+  setTimeout(() => document.getElementById("chaveAutorizacao").focus(),100);
 }
 
 function fecharModal() {
   if (exclusaoEmAndamento) return;
-
   document.getElementById("modalAutorizacao").style.display = "none";
   document.getElementById("chaveAutorizacao").value = "";
-
+  document.getElementById("statusExclusao").className = "merge-status";
+  document.getElementById("statusExclusao").textContent = "";
   registroExcluir = null;
 }
 
 async function confirmarExclusao() {
-  const chave = document.getElementById("chaveAutorizacao")
-    .value.trim();
-
+  const chave = document.getElementById("chaveAutorizacao").value.trim();
   if (!chave) {
-    alert("Informe a senha de autorização.");
+    mostrarStatusExclusao("Informe a senha de autorização.","error");
     document.getElementById("chaveAutorizacao").focus();
     return;
   }
-
   if (!registroExcluir || exclusaoEmAndamento) return;
 
   exclusaoEmAndamento = true;
-
-  const botao = document.querySelector(
-    "#modalAutorizacao .btn-danger"
-  );
-
+  const botao = document.querySelector("#modalAutorizacao .btn-danger");
   botao.disabled = true;
   botao.textContent = "Excluindo...";
+  mostrarStatusExclusao("Enviando solicitação de exclusão...","success");
 
   try {
     const resposta = await fetch(URL_WORKER,{
       method:"DELETE",
-      headers:{
-        "Content-Type":"application/json",
-        "X-Cadastro-Key":chave
-      },
-      body:JSON.stringify(registroExcluir)
+      headers:{"Content-Type":"application/json","X-Cadastro-Key":chave},
+      body:JSON.stringify({
+        site:registroExcluir.site,
+        equipamento:registroExcluir.equipamento,
+        portaEquipamento:registroExcluir.portaEquipamento,
+        direcao:registroExcluir.direcao
+      })
     });
-
     const resultado = await resposta.json().catch(() => ({}));
-
-    if (!resposta.ok) {
-      throw new Error(
-        resultado.error ||
-        resultado.message ||
-        "Não foi possível excluir o registro."
-      );
+    if (!resposta.ok || resultado.ok === false) {
+      throw new Error(resultado.erro || resultado.error || resultado.message || `Falha na exclusão. HTTP ${resposta.status}`);
     }
 
-    document.getElementById("modalAutorizacao").style.display = "none";
+    mostrarStatusExclusao(resultado.mensagem || "Registro excluído. Atualizando inventário...","success");
     document.getElementById("chaveAutorizacao").value = "";
     registroExcluir = null;
-
-    alert("Registro excluído com sucesso.");
-
+    exclusaoEmAndamento = false;
     await carregarDados();
 
+    setTimeout(() => {
+      document.getElementById("modalAutorizacao").style.display = "none";
+      document.getElementById("statusExclusao").className = "merge-status";
+      document.getElementById("statusExclusao").textContent = "";
+    },900);
   } catch(erro) {
-    alert("Erro ao excluir: " + erro.message);
-
+    mostrarStatusExclusao("Erro ao excluir: " + erro.message,"error");
   } finally {
     exclusaoEmAndamento = false;
     botao.disabled = false;
@@ -1921,150 +1922,107 @@ async function confirmarExclusao() {
 
 function solicitarEdicao(event,site,equip,indice) {
   event.stopPropagation();
-
   const item = dados[site]?.[equip]?.[indice];
-
-  if (!item) {
-    alert("Registro não encontrado.");
-    return;
-  }
+  if (!item) return;
 
   registroEditar = {site,equip,indice};
-
-  document.getElementById("editPorta").value =
-    item.portaEquipamento ?? "";
-
-  document.getElementById("editDirecao").value =
-    item.direcao ?? "";
-
-  document.getElementById("editDgo").value =
-    item.dgo ?? "";
-
-  document.getElementById("editTx").value =
-    item.tx ?? "";
-
-  document.getElementById("editRx").value =
-    item.rx ?? "";
-
-  document.getElementById("editDistancia").value =
-    item.distancia ?? "";
-
+  document.getElementById("editPorta").value = item.portaEquipamento ?? "";
+  document.getElementById("editDirecao").value = item.direcao ?? "";
+  document.getElementById("editDgo").value = item.dgo ?? "";
+  document.getElementById("editTx").value = item.tx ?? "";
+  document.getElementById("editRx").value = item.rx ?? "";
+  document.getElementById("editDistancia").value = item.distancia ?? "";
   document.getElementById("editSenha").value = "";
-
+  document.getElementById("statusEdicao").className = "merge-status";
+  document.getElementById("statusEdicao").textContent = "";
   document.getElementById("modalEdicao").style.display = "flex";
-
-  setTimeout(() => {
-    document.getElementById("editPorta").focus();
-  },100);
+  setTimeout(() => document.getElementById("editPorta").focus(),100);
 }
 
 function fecharEdicao() {
   if (edicaoEmAndamento) return;
-
   document.getElementById("modalEdicao").style.display = "none";
   document.getElementById("editSenha").value = "";
-
+  document.getElementById("statusEdicao").className = "merge-status";
+  document.getElementById("statusEdicao").textContent = "";
   registroEditar = null;
 }
 
 function obterCampoNumerico(id) {
   const valor = document.getElementById(id).value.trim();
-
   if (valor === "") return "";
-
   const numero = Number(valor);
-
-  if (!Number.isFinite(numero)) {
-    throw new Error("Informe um número válido nos campos TX, RX e Distância.");
-  }
-
+  if (!Number.isFinite(numero)) throw new Error("Informe um número válido nos campos TX, RX e Distância.");
   return numero;
 }
 
 async function salvarEdicao() {
   if (!registroEditar || edicaoEmAndamento) return;
-
-  const chave = document.getElementById("editSenha")
-    .value.trim();
-
+  const chave = document.getElementById("editSenha").value.trim();
   if (!chave) {
-    alert("Informe a senha de autorização.");
+    mostrarStatusEdicao("Informe a senha de autorização.","error");
     document.getElementById("editSenha").focus();
     return;
   }
 
   let registro;
-
   try {
     registro = {
-      portaEquipamento:
-        document.getElementById("editPorta").value.trim(),
-
-      direcao:
-        document.getElementById("editDirecao").value.trim(),
-
-      dgo:
-        document.getElementById("editDgo").value.trim(),
-
+      portaEquipamento:document.getElementById("editPorta").value.trim(),
+      direcao:document.getElementById("editDirecao").value.trim(),
+      dgo:document.getElementById("editDgo").value.trim(),
       tx:obterCampoNumerico("editTx"),
       rx:obterCampoNumerico("editRx"),
       distancia:obterCampoNumerico("editDistancia")
     };
-
   } catch(erro) {
-    alert(erro.message);
+    mostrarStatusEdicao(erro.message,"error");
+    return;
+  }
+
+  const registroAtual = dados[registroEditar.site]?.[registroEditar.equip]?.[registroEditar.indice];
+  if (!registroAtual) {
+    mostrarStatusEdicao("O registro original não foi encontrado no inventário. Recarregue a página e tente novamente.","error");
     return;
   }
 
   const payload = {
-    ...registroEditar,
-    registro
+    site:registroEditar.site,
+    equipamento:registroEditar.equip,
+    portaAntiga:registroAtual.portaEquipamento,
+    direcaoAntiga:registroAtual.direcao,
+    ...registro
   };
-
   edicaoEmAndamento = true;
-
   const botao = document.getElementById("btnSalvarEdicao");
-
   botao.disabled = true;
   botao.textContent = "Salvando...";
 
   try {
     const resposta = await fetch(URL_WORKER,{
       method:"PUT",
-
-      headers:{
-        "Content-Type":"application/json",
-        "X-Cadastro-Key":chave
-      },
-
+      headers:{"Content-Type":"application/json","X-Cadastro-Key":chave},
       body:JSON.stringify(payload)
     });
-
     const resultado = await resposta.json().catch(() => ({}));
-
-    if (!resposta.ok) {
-      throw new Error(
-        resultado.error ||
-        resultado.message ||
-        "Não foi possível atualizar o registro."
-      );
+    if (!resposta.ok || resultado.ok === false) {
+      throw new Error(resultado.erro || resultado.error || resultado.message || `Não foi possível atualizar o registro. HTTP ${resposta.status}`);
     }
 
-    document.getElementById("modalEdicao").style.display = "none";
+    mostrarStatusEdicao(resultado.mensagem || "Registro atualizado. Atualizando inventário...","success");
     document.getElementById("editSenha").value = "";
-
     registroEditar = null;
-
-    alert("Registro atualizado com sucesso.");
-
+    edicaoEmAndamento = false;
     await carregarDados();
-
+    setTimeout(() => {
+      document.getElementById("modalEdicao").style.display = "none";
+      document.getElementById("statusEdicao").className = "merge-status";
+      document.getElementById("statusEdicao").textContent = "";
+    },900);
   } catch(erro) {
-    alert("Erro ao editar: " + erro.message);
-
+    mostrarStatusEdicao("Erro ao editar: " + erro.message,"error");
   } finally {
     edicaoEmAndamento = false;
-
     botao.disabled = false;
     botao.textContent = "Salvar alterações";
   }
