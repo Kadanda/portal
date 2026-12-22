@@ -2254,6 +2254,14 @@
         "tx": 0,
         "rx": 1,
         "distancia": 100
+      },
+      {
+        "portaEquipamento": "01",
+        "direcao": "CASA",
+        "dgo": "TESTE",
+        "tx": 0,
+        "rx": 1,
+        "distancia": 100
       }
     ]
   },
