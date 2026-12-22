@@ -182,7 +182,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 .btn-primary{
   color:white;
-  background:var(--green);
+  background:var(--primary);
 }
 
 /* BOTÃO ATUALIZAR AZUL */
@@ -522,11 +522,11 @@ button:disabled{opacity:.6;cursor:not-allowed}
   box-shadow:var(--shadow);
 }
 
-.site-tab:hover{
-  background:#eff6ff;
-  border-color:#2563eb;
-  color:#2563eb;
-  filter:none;
+.site-tab:hover {
+    background: #eff6ff;
+    border-color: color-mix(in srgb, var(--primary) 30%, transparent);
+    color: var(--primary);
+    filter: none;
 }
 
 .site-tab.active{
@@ -549,7 +549,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   padding:0 6px;
   border-radius:20px;
   background:var(--primary);
-  color:#2563eb;
+  color:white;
   font-size:10px;
   font-weight:850;
 }
