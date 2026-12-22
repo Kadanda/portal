@@ -10,40 +10,41 @@
   font-family:Inter,Segoe UI,Arial,sans-serif;
   color-scheme:dark;
 
-  /* PALETA OFICIAL — TEMA ESCURO */
-  --bg:#0b1220;
-  --panel:#142137;
-  --panel2:#1a2b45;
-  --input:#101b2e;
-  --line:#293b55;
-  --text:#edf4ff;
-  --muted:#91a2ba;
-  --blue:#4388ff;
-  --blue-soft:#18345a;
+  /* GITHUB DARK SOFT */
+  --bg:#22272e;
+  --panel:#2d333b;
+  --panel2:#373e47;
+  --input:#22272e;
+  --line:#444c56;
+  --text:#adbac7;
+  --muted:#768390;
+
+  /* COR PRIMÁRIA PERSONALIZÁVEL */
+  --blue:#539bf5;
+  --blue-soft:color-mix(in srgb,var(--blue) 16%,var(--panel));
 
   /* CORES SEMÂNTICAS */
-  --green:#16b981;
-  --green-soft:#123d35;
+  --green:#57ab5a;
+  --green-soft:#263b2c;
 
   --shadow:0 12px 35px #0003;
-  --position:#101b2e;
+  --position:#22272e;
 }
 
 :root[data-theme="light"]{
   color-scheme:light;
 
-  /* PALETA OFICIAL — TEMA CLARO */
   --bg:#f2f5fa;
   --panel:#ffffff;
   --panel2:#f2f6fc;
   --input:#ffffff;
-  --line:#e0e7f0;
+  --line:#d8dee8;
   --text:#17243a;
   --muted:#718096;
-  --blue:#2563eb;
-  --blue-soft:#eaf2ff;
 
-  /* CORES SEMÂNTICAS */
+  --blue:#0969da;
+  --blue-soft:color-mix(in srgb,var(--blue) 12%,white);
+
   --green:#07865f;
   --green-soft:#e4f7ef;
 
@@ -65,6 +66,7 @@ body{
 .container{
   max-width:1280px;
   margin:20px auto;
+  padding:0 12px;
 }
 
 .panel{
@@ -276,13 +278,12 @@ footer{
 }
 
 @media(max-width:850px){
-  body{padding:18px 14px}
   .endpoints{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr 1fr}
 }
 
 @media(max-width:520px){
-  body{padding:12px 9px}
+  .container{padding:0}
   .grid,.endpoint .grid{grid-template-columns:1fr}
   .wide{grid-column:auto}
   .panel{padding:16px}
@@ -555,64 +556,115 @@ footer{
 <script>
 'use strict';
 
-/* TEMA CONTROLADO PELO INDEX */
-const THEME_KEY='optical-theme';
+/* =========================================
+   TEMA E COR CONTROLADOS PELO INDEX
+========================================= */
+
+const THEME_KEY = 'optical-theme';
+const COLOR_KEY = 'optical-primary-color';
+const DEFAULT_COLOR = '#539bf5';
+
+function validarCor(cor){
+  return /^#[0-9a-fA-F]{6}$/.test(String(cor || ''));
+}
 
 function aplicarTema(theme){
-  if(!['light','dark'].includes(theme))return;
-  document.documentElement.dataset.theme=theme;
-  document.documentElement.style.colorScheme=theme;
+  if(!['light','dark'].includes(theme)) return;
+
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+}
+
+function aplicarCorPrimaria(cor){
+  if(!validarCor(cor)) return;
+
+  document.documentElement.style.setProperty('--blue',cor);
+
+  document.documentElement.style.setProperty(
+    '--blue-soft',
+    `color-mix(in srgb,${cor} 16%,var(--panel))`
+  );
 }
 
 function temaInicial(){
-  let salvo=null;
-
   try{
-    salvo=localStorage.getItem(THEME_KEY);
+    const salvo = localStorage.getItem(THEME_KEY);
+
+    if(salvo === 'light' || salvo === 'dark'){
+      return salvo;
+    }
   }catch(e){}
 
-  if(salvo==='light'||salvo==='dark')return salvo;
-
   return matchMedia('(prefers-color-scheme: dark)').matches
-    ?'dark'
-    :'light';
+    ? 'dark'
+    : 'light';
+}
+
+function corInicial(){
+  try{
+    const salva = localStorage.getItem(COLOR_KEY);
+
+    if(validarCor(salva)) return salva;
+  }catch(e){}
+
+  return DEFAULT_COLOR;
 }
 
 aplicarTema(temaInicial());
+aplicarCorPrimaria(corInicial());
 
 window.addEventListener('message',event=>{
-  if(event.origin!=='https://kadanda.github.io')return;
+  if(event.origin !== 'https://kadanda.github.io') return;
 
-  if(event.data?.type==='optical-theme'){
+  if(event.data?.type === 'optical-theme'){
     aplicarTema(event.data.theme);
+
+    if(validarCor(event.data.primaryColor)){
+      aplicarCorPrimaria(event.data.primaryColor);
+    }
+  }
+
+  if(event.data?.type === 'optical-primary-color'){
+    aplicarCorPrimaria(event.data.color);
   }
 });
 
 window.addEventListener('storage',event=>{
-  if(event.key===THEME_KEY&&event.newValue){
+  if(event.key === THEME_KEY && event.newValue){
     aplicarTema(event.newValue);
+  }
+
+  if(event.key === COLOR_KEY && validarCor(event.newValue)){
+    aplicarCorPrimaria(event.newValue);
   }
 });
 
-/* DADOS E INTEGRAÇÕES ORIGINAIS */
+/* =========================================
+   DADOS E INTEGRAÇÕES
+========================================= */
 
-const URL_INVENTARIO='https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json';
-const URL_TECNICOS='https://raw.githubusercontent.com/Kadanda/portal/main/tecnicos.json';
+const URL_INVENTARIO =
+  'https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json';
 
-let inventario={},tecnicos=[];
-let obsEditadaManualmente=false;
+const URL_TECNICOS =
+  'https://raw.githubusercontent.com/Kadanda/portal/main/tecnicos.json';
 
-const $=id=>document.getElementById(id);
-const valor=id=>String($(id).value||'').trim();
+let inventario = {};
+let tecnicos = [];
+let obsEditadaManualmente = false;
 
-const FRASE_FINAL_OBS='Realizada medições em ambos os lados, evidências em anexo.';
+const $ = id => document.getElementById(id);
+const valor = id => String($(id).value || '').trim();
+
+const FRASE_FINAL_OBS =
+  'Realizada medições em ambos os lados, evidências em anexo.';
 
 function setStatus(msg,erro=false){
   console[erro?'warn':'log'](msg);
 }
 
 function normalizar(v){
-  return String(v??'')
+  return String(v ?? '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g,'')
     .trim()
@@ -629,17 +681,17 @@ function opcoes(el,itens,placeholder){
 
 async function carregarInventario(){
   try{
-    let res=await fetch(URL_INVENTARIO+'?t='+Date.now());
+    const res = await fetch(URL_INVENTARIO+'?t='+Date.now());
 
-    if(!res.ok)throw Error('HTTP '+res.status);
+    if(!res.ok) throw Error('HTTP '+res.status);
 
-    let dados=await res.json();
+    const dados = await res.json();
 
-    if(!dados||typeof dados!=='object'||Array.isArray(dados)){
+    if(!dados || typeof dados !== 'object' || Array.isArray(dados)){
       throw Error('Formato inválido');
     }
 
-    inventario=dados;
+    inventario = dados;
 
     ['A','B'].forEach(s=>{
       opcoes($('site'+s),Object.keys(dados),'Selecione o site');
@@ -658,15 +710,15 @@ async function carregarInventario(){
 
 async function carregarTecnicos(){
   try{
-    let res=await fetch(URL_TECNICOS+'?t='+Date.now());
+    const res = await fetch(URL_TECNICOS+'?t='+Date.now());
 
-    if(!res.ok)throw Error('HTTP '+res.status);
+    if(!res.ok) throw Error('HTTP '+res.status);
 
-    let d=await res.json();
+    const d = await res.json();
 
-    tecnicos=Array.isArray(d)?d:d.contatos;
+    tecnicos = Array.isArray(d) ? d : d.contatos;
 
-    if(!Array.isArray(tecnicos))throw Error('Formato inválido');
+    if(!Array.isArray(tecnicos)) throw Error('Formato inválido');
 
     opcoes($('tecnico'),[],'Selecione o técnico');
 
@@ -683,46 +735,48 @@ async function carregarTecnicos(){
 }
 
 function registroAtual(s){
-  let site=valor('site'+s);
-  let eq=valor('equip'+s);
-  let index=valor('porta'+s);
+  const site = valor('site'+s);
+  const eq = valor('equip'+s);
+  const index = valor('porta'+s);
 
-  let lista=inventario?.[site]?.[eq];
+  const lista = inventario?.[site]?.[eq];
 
-  if(!site||!eq||index===''||!Array.isArray(lista))return null;
+  if(!site || !eq || index === '' || !Array.isArray(lista)){
+    return null;
+  }
 
-  let n=Number(index);
+  const n = Number(index);
 
-  return Number.isInteger(n)&&n>=0&&n<lista.length
-    ?lista[n]
-    :null;
+  return Number.isInteger(n) && n >= 0 && n < lista.length
+    ? lista[n]
+    : null;
 }
 
 function atualizarRota(){
-  let a=valor('siteA');
-  let b=valor('siteB');
+  const a = valor('siteA');
+  const b = valor('siteB');
 
-  $('rota').value=a&&b?a+' <--> '+b:'';
+  $('rota').value = a && b ? a+' <--> '+b : '';
 }
 
 function atualizarEquipamentos(s){
-  let site=valor('site'+s);
+  const site = valor('site'+s);
 
-  let eq=site&&inventario[site]
-    ?Object.keys(inventario[site])
-    :[];
+  const eq = site && inventario[site]
+    ? Object.keys(inventario[site])
+    : [];
 
   opcoes($('equip'+s),eq,'Selecione o equipamento');
 
-  $('equip'+s).disabled=!eq.length;
+  $('equip'+s).disabled = !eq.length;
 
   atualizarPortas(s);
   atualizarRota();
 }
 
 function atualizarPortas(s){
-  let lista=inventario?.[valor('site'+s)]?.[valor('equip'+s)];
-  let select=$('porta'+s);
+  const lista = inventario?.[valor('site'+s)]?.[valor('equip'+s)];
+  const select = $('porta'+s);
 
   select.replaceChildren(new Option('Selecione a porta',''));
 
@@ -730,69 +784,69 @@ function atualizarPortas(s){
     lista.forEach((r,i)=>{
       select.add(
         new Option(
-          String(r.portaEquipamento||'(sem porta)')+
+          String(r.portaEquipamento || '(sem porta)')+
           ' · '+
-          String(r.direcao||'?'),
+          String(r.direcao || '?'),
           String(i)
         )
       );
     });
   }
 
-  select.disabled=!Array.isArray(lista)||!lista.length;
+  select.disabled = !Array.isArray(lista) || !lista.length;
 
   atualizarDetalhes(s);
 }
 
 function formatarPosicao(r){
-  return r?`${r.tx??'?'}|${r.rx??'?'}`:'Aguardando seleção...';
+  return r ? `${r.tx ?? '?'}|${r.rx ?? '?'}` : 'Aguardando seleção...';
 }
 
 function distanciaValida(v){
-  if(v===null||v===undefined||v==='')return null;
+  if(v === null || v === undefined || v === '') return null;
 
-  let texto=String(v).trim().replace(',','.');
+  const texto = String(v).trim().replace(',','.');
 
-  if(!texto)return null;
+  if(!texto) return null;
 
-  let n=Number(texto);
+  const n = Number(texto);
 
-  return Number.isFinite(n)&&n>=0?n:null;
+  return Number.isFinite(n) && n >= 0 ? n : null;
 }
 
 function atualizarDistancia(){
-  let regA=registroAtual('A');
-  let regB=registroAtual('B');
+  const regA = registroAtual('A');
+  const regB = registroAtual('B');
 
-  let a=distanciaValida(regA?.distancia);
-  let b=distanciaValida(regB?.distancia);
+  const a = distanciaValida(regA?.distancia);
+  const b = distanciaValida(regB?.distancia);
 
-  let dist=a??b;
+  const dist = a ?? b;
 
-  $('distEnlace').value=dist===null?'':String(dist);
+  $('distEnlace').value = dist === null ? '' : String(dist);
 
-  $('avisoDistancia').textContent=dist===null
-    ?'Distância não cadastrada para a rota escolhida. Você pode informar manualmente.'
-    :'Distância preenchida automaticamente pela '+(a!==null?'Ponta A':'Ponta B')+'. É possível editar o valor.';
+  $('avisoDistancia').textContent = dist === null
+    ? 'Distância não cadastrada para a rota escolhida. Você pode informar manualmente.'
+    : 'Distância preenchida automaticamente pela '+(a !== null ? 'Ponta A' : 'Ponta B')+'. É possível editar o valor.';
 }
 
 function atualizarDetalhes(s){
-  let r=registroAtual(s);
+  const r = registroAtual(s);
 
-  $('direcao'+s).value=r?.direcao??'';
-  $('dgo'+s).value=r?.dgo??'';
-  $('pos'+s).textContent=formatarPosicao(r);
+  $('direcao'+s).value = r?.direcao ?? '';
+  $('dgo'+s).value = r?.dgo ?? '';
+  $('pos'+s).textContent = formatarPosicao(r);
 
   atualizarDistancia();
   gerarMensagem();
 }
 
 function limparPontaB(){
-  $('siteB').value='';
+  $('siteB').value = '';
 
   atualizarEquipamentos('B');
 
-  $('avisoPontaB').textContent=
+  $('avisoPontaB').textContent =
     'Aguardando seleção da porta na Ponta A.';
 
   atualizarDistancia();
@@ -801,69 +855,69 @@ function limparPontaB(){
 }
 
 function preencherPontaB(){
-  let aviso=$('avisoPontaB');
-  let a=valor('siteA');
-  let regA=registroAtual('A');
+  const aviso = $('avisoPontaB');
+  const a = valor('siteA');
+  const regA = registroAtual('A');
 
-  if(!a||!regA){
-    aviso.textContent='Selecione site, equipamento e porta da Ponta A.';
+  if(!a || !regA){
+    aviso.textContent = 'Selecione site, equipamento e porta da Ponta A.';
     atualizarDistancia();
     gerarMensagem();
     return;
   }
 
-  let destino=Object.keys(inventario).find(
-    k=>normalizar(k)===normalizar(regA.direcao)
+  const destino = Object.keys(inventario).find(
+    k => normalizar(k) === normalizar(regA.direcao)
   );
 
   if(!destino){
-    aviso.textContent='O site de destino não existe no inventário.';
+    aviso.textContent = 'O site de destino não existe no inventário.';
     atualizarDistancia();
     gerarMensagem();
     return;
   }
 
-  let matches=[];
+  const matches = [];
 
-  Object.entries(inventario[destino]||{}).forEach(([equip,lista])=>{
+  Object.entries(inventario[destino] || {}).forEach(([equip,lista])=>{
     if(Array.isArray(lista)){
       lista.forEach((r,index)=>{
-        if(normalizar(r.direcao)===normalizar(a)){
+        if(normalizar(r.direcao) === normalizar(a)){
           matches.push({equip,index,reg:r});
         }
       });
     }
   });
 
-  $('siteB').value=destino;
+  $('siteB').value = destino;
 
   atualizarEquipamentos('B');
 
-  if(matches.length===1){
-    let m=matches[0];
+  if(matches.length === 1){
+    const m = matches[0];
 
-    $('equipB').value=m.equip;
+    $('equipB').value = m.equip;
 
     atualizarPortas('B');
 
-    $('portaB').value=String(m.index);
+    $('portaB').value = String(m.index);
 
     atualizarDetalhes('B');
 
-    aviso.textContent=
+    aviso.textContent =
       '✓ PONTA B PREENCHIDA: '+
       destino+' / '+
       m.equip+' / '+
-      (m.reg.portaEquipamento||'sem porta');
+      (m.reg.portaEquipamento || 'sem porta');
 
-  }else if(matches.length>1){
-    aviso.textContent=
+  }else if(matches.length > 1){
+    aviso.textContent =
       'Foram encontradas '+matches.length+
       ' portas que retornam para '+a+
       '. Escolha equipamento e porta manualmente.';
 
   }else{
-    aviso.textContent=
+    aviso.textContent =
       'Site '+destino+
       ' localizado, mas nenhuma porta aponta de volta para '+a+'.';
   }
@@ -874,76 +928,76 @@ function preencherPontaB(){
 }
 
 function atualizarDataHora(){
-  let d=new Date();
+  const d = new Date();
 
-  $('data').value=d.toLocaleDateString('pt-BR');
+  $('data').value = d.toLocaleDateString('pt-BR');
 
-  $('hora').value=d.toLocaleTimeString(
+  $('hora').value = d.toLocaleTimeString(
     'pt-BR',
     {hour12:false}
   );
 }
 
 function tecnicoSelecionado(){
-  let i=valor('tecnico');
+  const i = valor('tecnico');
 
-  return i===''?null:tecnicos[Number(i)]||null;
+  return i === '' ? null : tecnicos[Number(i)] || null;
 }
 
 function potencia(id){
-  let v=valor(id);
+  const v = valor(id);
 
-  if(!v)return 'Não informado';
+  if(!v) return 'Não informado';
 
-  let n=Number(v);
+  const n = Number(v);
 
   return Number.isFinite(n)
-    ?(n>=0?'+':'')+n.toFixed(2)+' dBm'
-    :'Não informado';
+    ? (n >= 0 ? '+' : '')+n.toFixed(2)+' dBm'
+    : 'Não informado';
+}
+
+function formatarRX(id){
+  const v = valor(id);
+
+  if(v === '') return 'Não informado';
+
+  const n = Number(v);
+
+  return Number.isFinite(n)
+    ? (n >= 0 ? '+' : '')+n.toFixed(2)+' dBm'
+    : 'Não informado';
 }
 
 /* CLASSIFICAÇÃO AUTOMÁTICA DA ROTA */
 
-function formatarRX(id){
-  let v=valor(id);
-
-  if(v==='')return 'Não informado';
-
-  let n=Number(v);
-
-  return Number.isFinite(n)
-    ?(n>=0?'+':'')+n.toFixed(2)+' dBm'
-    :'Não informado';
-}
-
 function classificarOcorrencia(){
-  let rxA=valor('valorRxA');
-  let rxB=valor('valorRxB');
+  const rxA = valor('valorRxA');
+  const rxB = valor('valorRxB');
 
-  if(rxA===''||rxB===''){
+  if(rxA === '' || rxB === ''){
     return 'Aguardando medições das duas pontas. Informe as potências RX dos sites A e B para classificar a rota.';
   }
 
-  let a=Number(rxA);
-  let b=Number(rxB);
+  const a = Number(rxA);
+  const b = Number(rxB);
 
-  if(!Number.isFinite(a)||!Number.isFinite(b)){
+  if(!Number.isFinite(a) || !Number.isFinite(b)){
     return 'Aguardando medições válidas das duas pontas.';
   }
 
-  let siteA=valor('siteA')||'Site A';
-  let siteB=valor('siteB')||'Site B';
+  const siteA = valor('siteA') || 'Site A';
+  const siteB = valor('siteB') || 'Site B';
 
-  let pa=formatarRX('valorRxA');
-  let pb=formatarRX('valorRxB');
+  const pa = formatarRX('valorRxA');
+  const pb = formatarRX('valorRxB');
 
-  let lossA=a<=-55;
-  let lossB=b<=-55;
+  const lossA = a <= -55;
+  const lossB = b <= -55;
 
-  let atenuaA=a<=-11;
-  let atenuaB=b<=-11;
+  const atenuaA = a <= -11;
+  const atenuaB = b <= -11;
 
-  if(lossA&&lossB){
+  if(lossA && lossB){
     return `Loss nas duas pontas. ${siteA} com RX de ${pa} e ${siteB} com RX de ${pb}, caracterizando rompimento total da rota.`;
   }
 
@@ -955,7 +1009,7 @@ function classificarOcorrencia(){
     return `Loss na recepção do ${siteB}. Potência RX registrada de ${pb} na Ponta B, caracterizando perda de sinal nessa ponta. Na Ponta A (${siteA}), potência RX de ${pa}. Rompimento parcial na rota. Necessária verificação do trecho e do sentido de transmissão/recepção associado à Ponta B.`;
   }
 
-  if(atenuaA&&atenuaB){
+  if(atenuaA && atenuaB){
     return `Rota atenuada na recepção de ambas as pontas. ${siteA} com RX de ${pa} e ${siteB} com RX de ${pb}. Ambas as medições estão abaixo do limite de -11 dBm, indicando degradação óptica nos dois sentidos de recepção.`;
   }
 
@@ -971,23 +1025,23 @@ function classificarOcorrencia(){
 }
 
 function atualizarObservacaoAutomatica(){
-  if(obsEditadaManualmente)return;
+  if(obsEditadaManualmente) return;
 
-  $('obs').value=
+  $('obs').value =
     classificarOcorrencia()+
     ' '+
     FRASE_FINAL_OBS;
 }
 
 function textoPonta(s){
-  let r=registroAtual(s);
+  const r = registroAtual(s);
 
   return [
     '===================================',
-    '(PONTA '+s+'): '+(valor('site'+s)||'Não informado'),
-    'EQUIPAMENTO: '+(valor('equip'+s)||'Não informado'),
-    'PORTA: '+(r?.portaEquipamento||'Não informado'),
-    'DGO: '+(r?.dgo||'Não informado'),
+    '(PONTA '+s+'): '+(valor('site'+s) || 'Não informado'),
+    'EQUIPAMENTO: '+(valor('equip'+s) || 'Não informado'),
+    'PORTA: '+(r?.portaEquipamento || 'Não informado'),
+    'DGO: '+(r?.dgo || 'Não informado'),
     'POSIÇÃO: '+formatarPosicao(r),
     'POTÊNCIA DE TX: '+potencia('valorTx'+s),
     'POTÊNCIA DE RX: '+potencia('valorRx'+s)
@@ -997,11 +1051,11 @@ function textoPonta(s){
 function gerarMensagem(){
   atualizarObservacaoAutomatica();
 
-  let t=tecnicoSelecionado();
+  const t = tecnicoSelecionado();
 
-  $('mensagem').value=[
+  $('mensagem').value = [
     '====== CARIMBO REDE EXTERNA ======',
-    'ROTA: '+(valor('rota')||'Não informada'),
+    'ROTA: '+(valor('rota') || 'Não informada'),
     'TA: '+valor('ta'),
     'REDE: '+valor('rede'),
     'TIPO DE REDE: '+valor('tipoRede'),
@@ -1015,8 +1069,8 @@ function gerarMensagem(){
     'DISTÂNCIA DA FALHA (m): '+valor('distFalha'),
     'ACESSO AO SITE: '+valor('acesso'),
     '===================================',
-    'TÉCNICO: '+(t?.nome||''),
-    'CONTATO: '+(t?.telefone||''),
+    'TÉCNICO: '+(t?.nome || ''),
+    'CONTATO: '+(t?.telefone || ''),
     'DATA: '+valor('data'),
     'HORA: '+valor('hora'),
     'CORDÃO ÓPTICO TESTADO?: '+valor('cordao'),
@@ -1027,7 +1081,6 @@ function gerarMensagem(){
 async function copiarMensagem(){
   try{
     await navigator.clipboard.writeText($('mensagem').value);
-
     alert('Mensagem copiada com sucesso!');
 
   }catch(e){
@@ -1044,12 +1097,12 @@ async function copiarMensagem(){
 }
 
 function compartilharWhatsApp(){
-  let texto=$('mensagem').value.split('\n').map(l=>{
-    let m=l.match(/^(\s*)([^:\n]+:)(.*)$/);
+  const texto = $('mensagem').value.split('\n').map(l=>{
+    const m = l.match(/^(\s*)([^:\n]+:)(.*)$/);
 
     return m
-      ?`${m[1]}*${m[2].trim()}*${m[3]}`
-      :l;
+      ? `${m[1]}*${m[2].trim()}*${m[3]}`
+      : l;
 
   }).join('\n');
 
@@ -1060,7 +1113,9 @@ function compartilharWhatsApp(){
   );
 }
 
-/* EVENTOS */
+/* =========================================
+   EVENTOS
+========================================= */
 
 $('siteA').addEventListener('change',()=>{
   atualizarEquipamentos('A');
@@ -1081,7 +1136,8 @@ $('portaA').addEventListener('change',()=>{
 $('siteB').addEventListener('change',()=>{
   atualizarEquipamentos('B');
 
-  $('avisoPontaB').textContent='Ponta B alterada manualmente.';
+  $('avisoPontaB').textContent =
+    'Ponta B alterada manualmente.';
 
   atualizarRota();
   atualizarDistancia();
@@ -1091,32 +1147,36 @@ $('siteB').addEventListener('change',()=>{
 $('equipB').addEventListener('change',()=>{
   atualizarPortas('B');
 
-  $('avisoPontaB').textContent='Ponta B alterada manualmente.';
+  $('avisoPontaB').textContent =
+    'Ponta B alterada manualmente.';
 });
 
 $('portaB').addEventListener('change',()=>{
   atualizarDetalhes('B');
 
-  $('avisoPontaB').textContent='Ponta B alterada manualmente.';
+  $('avisoPontaB').textContent =
+    'Ponta B alterada manualmente.';
 });
 
 $('tecnico').addEventListener('change',()=>{
-  let t=tecnicoSelecionado();
+  const t = tecnicoSelecionado();
 
-  $('contato').value=t?.telefone??'';
+  $('contato').value = t?.telefone ?? '';
 
   gerarMensagem();
 });
 
 /* EDIÇÃO MANUAL DA OBSERVAÇÃO */
+
 $('obs').addEventListener('input',()=>{
-  obsEditadaManualmente=true;
+  obsEditadaManualmente = true;
   gerarMensagem();
 });
 
 /* ATUALIZAÇÃO DOS DEMAIS CAMPOS */
+
 document.querySelectorAll('input,select,textarea').forEach(el=>{
-  if(el.id!=='mensagem'&&el.id!=='obs'){
+  if(el.id !== 'mensagem' && el.id !== 'obs'){
     el.addEventListener('input',gerarMensagem);
     el.addEventListener('change',gerarMensagem);
   }
@@ -1125,6 +1185,8 @@ document.querySelectorAll('input,select,textarea').forEach(el=>{
 $('gerar').addEventListener('click',gerarMensagem);
 $('copiar').addEventListener('click',copiarMensagem);
 $('whatsapp').addEventListener('click',compartilharWhatsApp);
+
+/* INICIALIZAÇÃO */
 
 async function iniciar(){
   atualizarDataHora();
