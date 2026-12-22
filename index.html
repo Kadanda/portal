@@ -79,69 +79,49 @@ button{font:inherit;cursor:pointer}
 .nav-icon{width:23px;text-align:center;font-size:19px;flex-shrink:0}
 .sidebar-bottom{margin-top:auto;padding:18px 9px 0;border-top:1px solid var(--line)}
 .system-status{display:flex;flex-direction:column;gap:15px}
-.status-item{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;line-height:1.4}
-.status-indicator{width:9px;height:9px;flex-shrink:0;border-radius:50%;background:#94a3b8}
-.online{background:#22c55e;box-shadow:0 0 9px #22c55e70}
-.offline{background:#ef4444;box-shadow:0 0 9px #ef444470}
-.loading{background:#eab308;box-shadow:0 0 9px #eab30870}
-.status-label{display:block;font-weight:750;color:var(--text)}
-.status-detail{display:block;margin-top:2px;color:var(--muted);font-size:10px}
 
-.deploy-alert{
+/* INDICADORES DE STATUS */
+.status-item{
   display:flex;
   align-items:center;
   gap:9px;
-  width:100%;
-  padding:10px 11px;
-  border:1px solid var(--line);
-  border-radius:10px;
-  background:var(--card);
+  color:var(--muted);
   font-size:11px;
-  font-weight:800;
-  line-height:1.4;
-  transition:.2s
+  line-height:1.4
 }
-.deploy-dot{
+.status-indicator{
   width:9px;
   height:9px;
   flex-shrink:0;
-  border-radius:50%
+  border-radius:50%;
+  background:#94a3b8
 }
-.deploy-alert.loading{
-  color:#eab308;
-  background:#eab30815;
-  border-color:#eab30855
-}
-.deploy-alert.loading .deploy-dot{
-  background:#eab308;
-  box-shadow:0 0 9px #eab30890
-}
-.deploy-alert.success{
-  color:#22c55e;
-  background:#22c55e15;
-  border-color:#22c55e55
-}
-.deploy-alert.success .deploy-dot{
+.online{
   background:#22c55e;
-  box-shadow:0 0 9px #22c55e90
+  box-shadow:0 0 9px #22c55e70
 }
-.deploy-alert.error{
-  color:#ef4444;
-  background:#ef444415;
-  border-color:#ef444455
-}
-.deploy-alert.error .deploy-dot{
+.offline{
   background:#ef4444;
-  box-shadow:0 0 9px #ef444490
+  box-shadow:0 0 9px #ef444470
 }
-.deploy-alert.unavailable{
-  color:var(--muted);
-  background:var(--hover);
-  border-color:var(--line)
+.loading{
+  background:#eab308;
+  box-shadow:0 0 9px #eab30870
 }
-.deploy-alert.unavailable .deploy-dot{
+.unavailable{
   background:#94a3b8;
   box-shadow:none
+}
+.status-label{
+  display:block;
+  font-weight:750;
+  color:var(--text)
+}
+.status-detail{
+  display:block;
+  margin-top:2px;
+  color:var(--muted);
+  font-size:10px
 }
 
 .version{
@@ -312,11 +292,16 @@ button{font:inherit;cursor:pointer}
   <div class="sidebar-bottom">
     <div class="system-status">
 
-      <div class="deploy-alert loading" id="deployAlert" role="status" aria-live="polite" title="Monitoramento do GitHub Actions">
-        <span class="deploy-dot"></span>
-        <span id="deployText">Verificando publicação...</span>
+      <!-- STATUS DA PUBLICAÇÃO -->
+      <div class="status-item" id="deployAlert" role="status" aria-live="polite">
+        <span class="status-indicator loading" id="deployDot"></span>
+        <div>
+          <span class="status-label" id="deployText">Verificando publicação...</span>
+          <span class="status-detail" id="deployDetail">Monitoramento do GitHub Actions</span>
+        </div>
       </div>
 
+      <!-- STATUS DA CONEXÃO -->
       <div class="status-item">
         <span class="status-indicator loading" id="connectionDot"></span>
         <div>
@@ -325,6 +310,7 @@ button{font:inherit;cursor:pointer}
         </div>
       </div>
 
+      <!-- STATUS DO INVENTÁRIO -->
       <div class="status-item">
         <span class="status-indicator loading" id="inventoryDot"></span>
         <div>
@@ -764,7 +750,7 @@ window.addEventListener("online",()=>{
 
 window.addEventListener("offline",()=>{
   verificarConexao();
-  atualizarDeploy("unavailable","Sem conexão");
+  atualizarDeploy("unavailable","Sem conexão","Aguardando conexão com a internet");
 });
 
 /* =========================================================
@@ -779,26 +765,35 @@ const DEPLOY_API=
 let deployVerificando=false;
 let ultimaConsultaDeploy=0;
 
-/* Intervalo mínimo entre consultas manuais e automáticas */
 const INTERVALO_DEPLOY=5*60*1000;
 
+/*
+  Atualiza o indicador visual da publicação.
+  success     = verde
+  loading     = amarelo
+  error       = vermelho
+  unavailable = cinza
+*/
+
 function atualizarDeploy(tipo,mensagem,detalhe=""){
-  const alerta=document.getElementById("deployAlert");
+
+  const dot=document.getElementById("deployDot");
   const texto=document.getElementById("deployText");
+  const descricao=document.getElementById("deployDetail");
 
-  if(!alerta||!texto)return;
+  if(!dot||!texto||!descricao)return;
 
-  alerta.classList.remove(
-    "success",
-    "error",
-    "loading",
-    "unavailable"
-  );
+  const estados={
+    success:"online",
+    loading:"loading",
+    error:"offline",
+    unavailable:"unavailable"
+  };
 
-  alerta.classList.add(tipo);
+  dot.className="status-indicator "+(estados[tipo]||"unavailable");
+
   texto.textContent=mensagem;
-
-  alerta.title=detalhe||mensagem;
+  descricao.textContent=detalhe||"Monitoramento do GitHub Actions";
 }
 
 function ehWorkflowPages(run){
@@ -836,29 +831,29 @@ async function obterMensagemErro(resposta){
       }
 
       return horario
-        ?"Limite da API atingido (HTTP 403). Tente novamente após "+horario+"."
-        :"Limite de requisições da API atingido (HTTP 403).";
+        ?"Limite da API atingido. Tente novamente após "+horario+"."
+        :"Limite de requisições da API atingido.";
     }
 
     return mensagem
-      ?"Acesso negado pela API do GitHub (HTTP 403): "+mensagem
-      :"Acesso negado pela API do GitHub (HTTP 403).";
+      ?"Acesso negado pela API do GitHub: "+mensagem
+      :"Acesso negado pela API do GitHub.";
   }
 
   if(resposta.status===404){
-    return "Repositório ou endpoint não encontrado (HTTP 404).";
+    return "Repositório ou endpoint não encontrado.";
   }
 
   if(resposta.status===429){
-    return "Muitas consultas à API (HTTP 429). Aguarde alguns minutos.";
+    return "Muitas consultas à API. Aguarde alguns minutos.";
   }
 
   if(resposta.status>=500){
-    return "Instabilidade nos servidores do GitHub (HTTP "+resposta.status+").";
+    return "Instabilidade nos servidores do GitHub.";
   }
 
   return mensagem
-    ?"Erro na API do GitHub (HTTP "+resposta.status+"): "+mensagem
+    ?"Erro na API do GitHub: "+mensagem
     :"Erro na API do GitHub (HTTP "+resposta.status+").";
 }
 
@@ -866,7 +861,11 @@ async function verificarDeploy(forcar=false){
   if(deployVerificando)return;
 
   if(!navigator.onLine){
-    atualizarDeploy("unavailable","Sem conexão");
+    atualizarDeploy(
+      "unavailable",
+      "Sem conexão",
+      "Aguardando conexão com a internet"
+    );
     return;
   }
 
@@ -879,7 +878,11 @@ async function verificarDeploy(forcar=false){
   deployVerificando=true;
   ultimaConsultaDeploy=agora;
 
-  atualizarDeploy("loading","Verificando publicação...");
+  atualizarDeploy(
+    "loading",
+    "Verificando atualização...",
+    "Consultando GitHub Actions"
+  );
 
   try{
     const resposta=await fetch(
@@ -902,7 +905,7 @@ async function verificarDeploy(forcar=false){
     const resultado=await resposta.json();
 
     if(!Array.isArray(resultado.workflow_runs)){
-      throw Error("A API respondeu, mas não retornou a lista de execuções.");
+      throw Error("A API não retornou a lista de execuções.");
     }
 
     const publicacoes=resultado.workflow_runs
@@ -914,16 +917,15 @@ async function verificarDeploy(forcar=false){
     if(!publicacoes.length){
       atualizarDeploy(
         "unavailable",
-        "Publicação não identificada",
-        "A consulta funcionou, mas nenhum workflow do GitHub Pages foi encontrado. Verifique o nome e o caminho do workflow."
+        "Status indisponível",
+        "Nenhuma publicação do GitHub Pages foi encontrada."
       );
       return;
     }
 
     /*
-      A versão muda somente quando uma execução do Pages
-      termina com sucesso. Uma execução com falha não altera
-      a versão já publicada.
+      Atualiza a versão somente quando uma execução
+      do GitHub Pages termina com sucesso.
     */
 
     const ultimaBemSucedida=publicacoes.find(run=>{
@@ -947,8 +949,8 @@ async function verificarDeploy(forcar=false){
     if(ultima.status!=="completed"){
       atualizarDeploy(
         "loading",
-        "Publicação em andamento",
-        "Workflow: "+(ultima.name||"GitHub Pages")+" · Execução #"+ultima.run_number
+        "Em atualização",
+        "Publicação em andamento · Execução #"+ultima.run_number
       );
       return;
     }
@@ -956,8 +958,8 @@ async function verificarDeploy(forcar=false){
     if(ultima.conclusion==="success"){
       atualizarDeploy(
         "success",
-        "Publicado com sucesso",
-        "Última publicação concluída com sucesso · Execução #"+ultima.run_number
+        "Atualizado",
+        "Última publicação concluída com sucesso"
       );
       return;
     }
@@ -970,8 +972,8 @@ async function verificarDeploy(forcar=false){
     ].includes(ultima.conclusion)){
       atualizarDeploy(
         "error",
-        "Falha na publicação",
-        "A última execução do GitHub Pages terminou com: "+ultima.conclusion+". Execução #"+ultima.run_number
+        "Falha na atualização",
+        "Execução #"+ultima.run_number+" · "+ultima.conclusion
       );
       return;
     }
@@ -980,7 +982,7 @@ async function verificarDeploy(forcar=false){
       atualizarDeploy(
         "unavailable",
         "Publicação cancelada",
-        "A última execução do GitHub Pages foi cancelada. Execução #"+ultima.run_number
+        "A última execução do GitHub Pages foi cancelada."
       );
       return;
     }
@@ -1000,7 +1002,7 @@ async function verificarDeploy(forcar=false){
 
     atualizarDeploy(
       "unavailable",
-      mensagem,
+      "Status indisponível",
       mensagem
     );
 
