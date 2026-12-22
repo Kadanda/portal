@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vivo NE | Editor de Lugares</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<style>
+:root{
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+  --bg:#0b1220;
+  --panel:#111c2e;
+  --soft:#17243a;
+  --line:#293950;
+  --text:#edf3fb;
+  --muted:#9aabc0;
+  --blue:#168ee4;
+  --green:#25b879;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+header{
+  padding:22px 28px;
+  border-bottom:1px solid var(--line);
+  background:#0e192a
+}
+h1{font-size:22px;margin:0 0 6px}
+header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:1800px;margin:auto;padding:20px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+button{
+  border:1px solid var(--line);
+  background:var(--soft);
+  color:var(--text);
+  padding:10px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600
+}
+button.primary{background:#0878ca;border-color:var(--blue)}
+button:disabled{opacity:.4;cursor:not-allowed}
+input,select,textarea{
+  background:#0b1626;
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px;
+  width:100%;
+  font:inherit
+}
+input[type=file]{max-width:330px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(120px,1fr));
+  gap:10px;
+  margin:14px 0
+}
+.stat{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:13px
+}
+.stat b{display:block;font-size:21px}
+.stat span{font-size:12px;color:var(--muted)}
+.layout{
+  display:grid;
+  grid-template-columns:minmax(300px,.95fr) minmax(350px,1.05fr);
+  gap:14px
+}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  min-width:0
+}
+.panelhead{
+  padding:14px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center
+}
+.panelhead h2{font-size:15px;margin:0}
+.filters{
+  padding:12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px
+}
+.filters input{grid-column:1/-1}
+.list{max-height:66vh;overflow:auto}
+.item{
+  padding:11px 13px;
+  border-bottom:1px solid #223149;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center
+}
+.item:hover,.item.active{background:#1c3450}
+.item strong{font-size:13px;display:block;overflow-wrap:anywhere}
+.item small{color:var(--muted);font-size:11px}
+.item a{color:#73c4ff;font-size:12px;white-space:nowrap}
+.editor{padding:16px}
+.editor h2{margin:0 0 4px;font-size:18px}
+.hint{color:var(--muted);font-size:12px;margin:0 0 16px}
+.field{margin:13px 0}
+.field label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px
+}
+.field textarea{
+  min-height:125px;
+  resize:vertical;
+  font-family:Consolas,monospace;
+  font-size:12px
+}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.maplink{
+  display:inline-block;
+  color:#75c8ff;
+  margin-top:5px;
+  font-size:13px
+}
+.status{
+  padding:10px 12px;
+  border-radius:8px;
+  background:#122b25;
+  color:#8de2bb;
+  font-size:13px;
+  margin:12px 0
+}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.pagination{
+  padding:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--muted);
+  font-size:12px
+}
+.badge{
+  font-size:10px;
+  padding:4px 7px;
+  border-radius:20px;
+  background:#203a55;
+  color:#9bd4ff
+}
+.note{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+  margin-top:12px
+}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  .list{max-height:42vh}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:450px){
+  main{padding:12px}
+  header{padding:18px}
+  .filters{grid-template-columns:1fr}
+  .filters input{grid-column:auto}
+  .toolbar>*{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Vivo NE | Editor de Lugares</h1>
+  <p>Organize, consulte e edite os registros do arquivo KML/KMZ por estado.</p>
+</header>
+
+<main>
+
+<div class="toolbar">
+  <input id="file" type="file" accept=".kmz,.kml">
+  <button id="exportKmz" class="primary" disabled>Salvar KMZ</button>
+  <button id="exportKml" disabled>Baixar KML</button>
+  <button id="reset" disabled>Descartar alterações</button>
+</div>
+
+<div id="status" class="status">
+  Selecione o arquivo KMZ ou KML para começar.
+</div>
+
+<section class="stats">
+  <div class="stat">
+    <b id="total">0</b>
+    <span>Lugares no arquivo</span>
+  </div>
+  <div class="stat">
+    <b id="states">0</b>
+    <span>Estados identificados</span>
+  </div>
+  <div class="stat">
+    <b id="shown">0</b>
+    <span>Registros na lista</span>
+  </div>
+  <div class="stat">
+    <b id="changed">0</b>
+    <span>Registros editados</span>
+  </div>
+</section>
+
+<div class="layout">
+
+<section class="panel">
+
+  <div class="panelhead">
+    <h2>Lugares por estado</h2>
+    <span class="badge" id="stateCount">0 estados</span>
+  </div>
+
+  <div class="filters">
+    <select id="state">
+      <option value="">Todos os estados</option>
+    </select>
+
+    <select id="kind">
+      <option value="">Todos os tipos</option>
+      <option value="Point">Pontos</option>
+      <option value="Polygon">Polígonos</option>
+      <option value="LineString">Linhas</option>
+    </select>
+
+    <input id="search" placeholder="Pesquisar nome do lugar...">
+  </div>
+
+  <div class="list" id="list">
+    <div class="empty">Carregue um arquivo para visualizar os lugares.</div>
+  </div>
+
+  <div class="pagination">
+    <span id="pageInfo">Página 0</span>
+    <div>
+      <button id="prev" disabled>Anterior</button>
+      <button id="next" disabled>Próxima</button>
+    </div>
+  </div>
+
+</section>
+
+<section class="panel">
+
+  <div class="panelhead">
+    <h2>Editar lugar selecionado</h2>
+    <span class="badge" id="selectedState">Nenhum</span>
+  </div>
+
+  <div class="editor" id="editor">
+    <div class="empty">
+      Selecione um registro na lista para ver e editar seus dados.
+    </div>
+  </div>
+
+</section>
+
+</div>
+
+<p class="note">
+  A identificação do estado utiliza os dois primeiros caracteres
+  do nome do lugar. Exemplo: PB_MOE será classificado como PB.
+  O Google Maps utiliza as coordenadas geográficas do registro.
+</p>
+
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let zip = null;
+let kmlName = "doc.kml";
+let xml = null;
+let placemarks = [];
+let selected = null;
+let page = 0;
+const pageSize = 100;
+let originalText = "";
+let changed = new Set();
+
+const ns = "http://www.opengis.net/kml/2.2";
+
+function setStatus(msg){
+  $("status").textContent = msg;
+}
+
+function textOf(el,tag){
+  return el.getElementsByTagNameNS(ns,tag)[0]?.textContent || "";
+}
+
+function stateOf(name){
+  return (name || "").trim().slice(0,2).toUpperCase();
+}
+
+function geometryType(pm){
+  for(const t of ["Point","Polygon","LineString","MultiGeometry","Track"]){
+    if(pm.getElementsByTagNameNS(ns,t).length) return t;
+  }
+  return "Outro";
+}
+
+function coordElements(pm){
+  return [...pm.getElementsByTagNameNS(ns,"coordinates")];
+}
+
+function firstCoord(pm){
+  const s = coordElements(pm)[0]?.textContent.trim() || "";
+  const m = s.match(/-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?(?:\s*,\s*-?\d+(?:\.\d+)?)?/);
+
+  if(!m) return null;
+
+  const a = m[0].split(",").map(Number);
+
+  return {
+    lon:a[0],
+    lat:a[1]
+  };
+}
+
+function mapsUrl(pm){
+  const c = firstCoord(pm);
+
+  return c
+    ? `https://www.google.com/maps?q=${c.lat},${c.lon}`
+    : "";
+}
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[c]));
+}
+
+function rebuild(){
+
+  placemarks = [
+    ...xml.getElementsByTagNameNS(ns,"Placemark")
+  ].map((pm,i)=>({
+    pm,
+    i,
+    name:textOf(pm,"name"),
+    state:stateOf(textOf(pm,"name")),
+    type:geometryType(pm)
+  }));
+
+  const counts = {};
+
+  placemarks.forEach(p=>{
+    counts[p.state] = (counts[p.state] || 0) + 1;
+  });
+
+  $("state").innerHTML =
+    '<option value="">Todos os estados</option>' +
+    Object.keys(counts)
+      .filter(Boolean)
+      .sort()
+      .map(s=>`
+        <option value="${s}">
+          ${s} — ${counts[s].toLocaleString("pt-BR")}
+        </option>
+      `).join("");
+
+  $("total").textContent =
+    placemarks.length.toLocaleString("pt-BR");
+
+  $("states").textContent =
+    Object.keys(counts).filter(Boolean).length;
+
+  $("stateCount").textContent =
+    Object.keys(counts).filter(Boolean).length + " estados";
+
+  renderList();
+  updateStats();
+}
+
+function filtered(){
+
+  const s = $("state").value;
+  const k = $("kind").value;
+  const q = $("search").value.trim().toLowerCase();
+
+  return placemarks.filter(p=>
+    (!s || p.state === s) &&
+    (!k || p.type === k) &&
+    (!q || p.name.toLowerCase().includes(q))
+  );
+}
+
+function renderList(){
+
+  const arr = filtered();
+  const pages = Math.max(1,Math.ceil(arr.length/pageSize));
+
+  page = Math.min(page,pages-1);
+
+  const part = arr.slice(
+    page*pageSize,
+    (page+1)*pageSize
+  );
+
+  $("shown").textContent =
+    arr.length.toLocaleString("pt-BR");
+
+  $("pageInfo").textContent =
+    `Página ${page+1} de ${pages} · ${arr.length.toLocaleString("pt-BR")} resultados`;
+
+  $("prev").disabled = page === 0;
+  $("next").disabled = page >= pages-1;
+
+  $("list").innerHTML = part.length
+    ? part.map(p=>{
+        const url = mapsUrl(p.pm);
+
+        return `
+          <div class="item ${selected===p.i?"active":""}" data-i="${p.i}">
+            <div>
+              <strong>${esc(p.name || "(sem nome)")}</strong>
+              <small>${p.state || "Sem UF"} · ${p.type}</small>
+            </div>
+
+            ${url
+              ? `<a href="${url}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google Maps ↗</a>`
+              : ""
+            }
+          </div>
+        `;
+      }).join("")
+    : '<div class="empty">Nenhum lugar encontrado.</div>';
+}
+
+function updateStats(){
+  $("changed").textContent =
+    changed.size.toLocaleString("pt-BR");
+}
+
+function selectRecord(i){
+
+  selected = i;
+
+  const p = placemarks.find(x=>x.i===i);
+
+  if(!p) return;
+
+  const pm = p.pm;
+
+  const coords = coordElements(pm)
+    .map(e=>e.textContent)
+    .join("\n\n");
+
+  const url = mapsUrl(pm);
+
+  $("selectedState").textContent =
+    p.state || "Sem UF";
+
+  $("editor").innerHTML = `
+
+    <h2>${esc(p.name || "(sem nome)")}</h2>
+
+    <p class="hint">
+      Registro ${i+1} de ${placemarks.length.toLocaleString("pt-BR")}
+      · ${p.type}
+      · Estado: ${p.state || "não identificado"}
+    </p>
+
+    <div class="field">
+      <label>Nome do lugar</label>
+      <input id="editName"
+        value="${esc(p.name)}"
+        placeholder="Ex.: PB_MOE">
+    </div>
+
+    <div class="field">
+      <label>Coordenadas KML (longitude,latitude,altitude)</label>
+      <textarea id="editCoords" spellcheck="false">${esc(coords)}</textarea>
+    </div>
+
+    ${url
+      ? `<a class="maplink" href="${url}" target="_blank" rel="noopener">
+          Abrir localização no Google Maps ↗
+        </a>`
+      : `<p class="hint">Este registro não possui coordenadas reconhecíveis.</p>`
+    }
+
+    <div class="actions">
+      <button class="primary" id="apply">Aplicar edição</button>
+      <button id="openMap" ${url?"":"disabled"}>Abrir Google Maps</button>
+    </div>
+
+    <p class="note">
+      Em polígonos e linhas, preserve todos os vértices.
+      A edição das coordenadas substitui os valores dos elementos existentes.
+    </p>
+  `;
+
+  $("apply").onclick = applyEdit;
+
+  $("openMap").onclick = ()=>{
+    const u = mapsUrl(pm);
+    if(u) window.open(u,"_blank","noopener");
+  };
+
+  renderList();
+}
+
+function applyEdit(){
+
+  const p = placemarks.find(x=>x.i===selected);
+
+  if(!p) return;
+
+  const newName = $("editName").value.trim();
+  const raw = $("editCoords").value.trim();
+  const els = coordElements(p.pm);
+
+  if(!newName){
+    setStatus("O nome não pode ficar vazio.");
+    return;
+  }
+
+  if(raw && els.length){
+
+    const chunks = raw.split(/\n\s*\n/);
+
+    if(chunks.length !== els.length){
+      setStatus(
+        `Este registro possui ${els.length} bloco(s) de coordenadas. Separe os blocos por uma linha em branco.`
+      );
+      return;
+    }
+
+    for(let i=0;i<els.length;i++){
+
+      const vals = chunks[i].trim()
+        .split(/\s+/)
+        .filter(Boolean);
+
+      if(vals.some(v=>
+        !/^[-+]?\d+(?:\.\d+)?(?:,[-+]?\d+(?:\.\d+)?){1,2}$/.test(v)
+      )){
+        setStatus(
+          "Formato inválido. Use longitude,latitude ou longitude,latitude,altitude."
+        );
+        return;
+      }
+    }
+
+    els.forEach((e,i)=>{
+      e.textContent = chunks[i].trim();
+    });
+
+  }else if(raw && !els.length){
+
+    setStatus("Este lugar não possui coordenadas para editar.");
+    return;
+  }
+
+  let nameEl = p.pm.getElementsByTagNameNS(ns,"name")[0];
+
+  if(nameEl){
+    nameEl.textContent = newName;
+  }else{
+    nameEl = xml.createElementNS(ns,"name");
+    p.pm.insertBefore(nameEl,p.pm.firstChild);
+    nameEl.textContent = newName;
+  }
+
+  changed.add(selected);
+
+  const keep = selected;
+
+  rebuild();
+  selectRecord(keep);
+
+  setStatus(
+    "Edição aplicada. Use Salvar KMZ ou Baixar KML para exportar."
+  );
+}
+
+async function loadFile(file){
+
+  try{
+
+    setStatus("Lendo arquivo...");
+
+    zip = null;
+
+    const buf = await file.arrayBuffer();
+    const lower = file.name.toLowerCase();
+
+    let txt = "";
+
+    if(lower.endsWith(".kmz")){
+
+      zip = await JSZip.loadAsync(buf);
+
+      const names = Object.keys(zip.files)
+        .filter(n=>
+          n.toLowerCase().endsWith(".kml") &&
+          !zip.files[n].dir
+        );
+
+      if(!names.length){
+        throw Error("O KMZ não contém arquivo KML.");
+      }
+
+      kmlName = names.includes("doc.kml")
+        ? "doc.kml"
+        : names[0];
+
+      txt = await zip.file(kmlName).async("text");
+
+    }else{
+
+      txt = new TextDecoder().decode(buf);
+      kmlName = file.name.replace(/\.kml$/i,"")+".kml";
+    }
+
+    const parsed = new DOMParser()
+      .parseFromString(txt,"application/xml");
+
+    if(parsed.querySelector("parsererror")){
+      throw Error("Não foi possível interpretar o XML/KML.");
+    }
+
+    xml = parsed;
+    originalText = txt;
+
+    changed.clear();
+    selected = null;
+    page = 0;
+
+    $("exportKmz").disabled = false;
+    $("exportKml").disabled = false;
+    $("reset").disabled = false;
+
+    rebuild();
+
+    $("editor").innerHTML = `
+      <div class="empty">
+        Arquivo carregado. Escolha um lugar na lista para editar.
+      </div>
+    `;
+
+    setStatus(
+      `Arquivo ${file.name} carregado. ${placemarks.length.toLocaleString("pt-BR")} registros encontrados.`
+    );
+
+  }catch(e){
+
+    setStatus("Erro ao abrir arquivo: "+e.message);
+  }
+}
+
+function serialize(){
+  return new XMLSerializer().serializeToString(xml);
+}
+
+async function saveKmz(){
+
+  try{
+
+    const out = zip || new JSZip();
+
+    out.file(kmlName,serialize());
+
+    const blob = await out.generateAsync({
+      type:"blob",
+      compression:"DEFLATE",
+      compressionOptions:{level:6}
+    });
+
+    download(blob,baseName()+"-editado.kmz");
+
+    setStatus("KMZ exportado com sucesso.");
+
+  }catch(e){
+
+    setStatus("Erro ao gerar KMZ: "+e.message);
+  }
+}
+
+function saveKml(){
+
+  const blob = new Blob(
+    [serialize()],
+    {type:"application/vnd.google-earth.kml+xml;charset=utf-8"}
+  );
+
+  download(blob,baseName()+"-editado.kml");
+
+  setStatus("KML exportado com sucesso.");
+}
+
+function baseName(){
+
+  return ($("file").files[0]?.name || "lugares")
+    .replace(/\.(kmz|kml)$/i,"");
+}
+
+function download(blob,name){
+
+  const a = document.createElement("a");
+  const u = URL.createObjectURL(blob);
+
+  a.href = u;
+  a.download = name;
+  a.click();
+
+  setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+
+// CARREGAR ARQUIVO
+$("file").addEventListener("change",e=>{
+  if(e.target.files[0]){
+    loadFile(e.target.files[0]);
+  }
+});
+
+// EXPORTAR
+$("exportKmz").onclick = saveKmz;
+$("exportKml").onclick = saveKml;
+
+// DESCARTAR ALTERAÇÕES
+$("reset").onclick = ()=>{
+
+  if(!originalText) return;
+
+  xml = new DOMParser()
+    .parseFromString(originalText,"application/xml");
+
+  changed.clear();
+  selected = null;
+  page = 0;
+
+  rebuild();
+
+  $("editor").innerHTML = `
+    <div class="empty">
+      Alterações descartadas. Selecione um lugar.
+    </div>
+  `;
+
+  setStatus("Conteúdo original restaurado em memória.");
+};
+
+// FILTROS
+["state","kind","search"].forEach(id=>{
+
+  $(id).addEventListener(
+    id==="search"?"input":"change",
+    ()=>{
+      page=0;
+      renderList();
+    }
+  );
+});
+
+// PAGINAÇÃO
+$("prev").onclick = ()=>{
+  page--;
+  renderList();
+};
+
+$("next").onclick = ()=>{
+  page++;
+  renderList();
+};
+
+// SELECIONAR LUGAR
+$("list").addEventListener("click",e=>{
+
+  const item = e.target.closest(".item");
+
+  if(item){
+    selectRecord(Number(item.dataset.i));
+  }
+});
+</script>
+
+</body>
+</html>
