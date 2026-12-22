@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -759,7 +760,7 @@ window.addEventListener("offline",()=>{
 const GITHUB_REPO="Kadanda/portal";
 
 const DEPLOY_API=
-  https://api.github.com/repos/${GITHUB_REPO}/actions/runs?per_page=100&sort=created&direction=desc;
+  `https://api.github.com/repos/${GITHUB_REPO}/actions/runs?per_page=100&sort=created&direction=desc`;
 
 let deployVerificando=false;
 let ultimaConsultaDeploy=0;
