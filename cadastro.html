@@ -51,7 +51,7 @@
 <script>
 (()=>{'use strict';
 const API_URL='https://cadastro-json.somosmugiwara.workers.dev';
-const INVENTARIO_URL='https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json';
+const INVENTARIO_URL='https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json';
 const $=id=>document.getElementById(id);let inventario={},selectedSite='',selectedEquip='',editingIndex=null,busy=false;
 const blank=()=>({porta:'',direcao:'',dgo:'',tx:'',rx:'',distancia:''});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
