@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
@@ -16,15 +15,12 @@
   --text:#17243a;
   --muted:#718096;
   --line:#e0e7f0;
-  --primary:#2563eb;
-  --primary-soft:#eaf2ff;
-
-  /* Cores de preenchimento dos sites preservadas */
+  --primary:#539bf5;
+  --primary-soft:color-mix(in srgb,var(--primary) 14%,var(--card-soft));
   --red:#750101;
   --yellow:#755101;
   --green:#5e7501;
   --blue:#013a75;
-
   --input:#ffffff;
   --input-border:#e0e7f0;
   --table-hover:#f2f6fc;
@@ -39,38 +35,34 @@
   --modal-bg:#ffffff;
   --shadow:0 10px 30px #192d4b12;
 }
-
 :root[data-theme="dark"] {
   color-scheme:dark;
-  --bg:#0b1220;
-  --card:#142137;
-  --card-soft:#1a2b45;
-  --navy:#101b2e;
-  --text:#edf4ff;
-  --muted:#91a2ba;
-  --line:#293b55;
-  --primary:#4388ff;
-  --primary-soft:#18345a;
-
-  /* Cores de preenchimento dos sites preservadas */
+  --bg:#22272e;
+  --card:#2d333b;
+  --card-soft:#373e47;
+  --navy:#22272e;
+  --text:#adbac7;
+  --muted:#768390;
+  --line:#444c56;
+  --primary:#539bf5;
+  --primary-soft:color-mix(in srgb,var(--primary) 17%,var(--card-soft));
   --red:#750101;
   --yellow:#755101;
   --green:#5e7501;
   --blue:#013a75;
-
-  --input:#101b2e;
-  --input-border:#293b55;
-  --table-hover:#1a2b45;
-  --incomplete-bg:#301d29;
+  --input:#22272e;
+  --input-border:#444c56;
+  --table-hover:#373e47;
+  --incomplete-bg:#402c32;
   --empty-bg:#49252b;
   --empty-text:#ffaaaa;
   --ok-bg:#123d35;
   --ok-text:#c0e9d8;
   --danger-bg:#49252b;
   --danger-text:#ffaaaa;
-  --progress-bg:#26364d;
-  --modal-bg:#142137;
-  --shadow:0 12px 35px #0003;
+  --progress-bg:#444c56;
+  --modal-bg:#2d333b;
+  --shadow:0 12px 35px #0004;
 }
 
 *{box-sizing:border-box}
@@ -84,8 +76,9 @@ body{
 }
 
 main{
-  max-width:1280px;
-  margin:20px auto
+  max-width:1500px;
+  margin:28px auto;
+  padding:0 5%;
 }
 
 /* INDICADORES */
@@ -169,7 +162,7 @@ input::placeholder{
 
 input:focus{
   border-color:var(--primary);
-  box-shadow:0 0 0 3px rgba(67,136,255,.12);
+  box-shadow:0 0 0 3px rgba(94,117,1,.12);
 }
 
 button{
@@ -189,18 +182,18 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 .btn-primary{
   color:white;
-  background:var(--primary);
+  background:var(--green);
 }
 
 /* BOTÃO ATUALIZAR AZUL */
 
 .btn-update{
   color:white;
-  background:var(--primary);
+  background:#2563eb;
 }
 
 .btn-update:hover{
-  background:#1d4ed8;
+  background:color-mix(in srgb,var(--primary) 82%,black);
   filter:none;
 }
 
@@ -217,11 +210,11 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 .btn-merge{
   color:white;
-  background:#013a75;
+  background:var(--primary);
 }
 
 .btn-merge:hover{
-  background:#024b96;
+  background:color-mix(in srgb,var(--primary) 82%,black);
   filter:none;
 }
 
@@ -326,6 +319,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .merge-json-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:var(--card-soft);border-bottom:1px solid var(--line);font-size:12px;font-weight:750}
 @media(max-width:760px){.merge-layout{grid-template-columns:1fr}.merge-right .merge-preview{min-height:0}.merge-preview-list{max-height:340px}.merge-sites-list{grid-template-columns:1fr}}
 @media(max-width:420px){.merge-sites-list{grid-template-columns:1fr}}
+
 
 .filter{
   display:flex;
@@ -493,7 +487,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   padding:5px 2px 14px;
   margin-bottom:13px;
   scrollbar-width:thin;
-  scrollbar-color:var(--primary) transparent;
+  scrollbar-color:#2563eb transparent;
   scroll-behavior:smooth;
   -webkit-overflow-scrolling:touch;
 }
@@ -506,7 +500,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 }
 
 .site-tabs::-webkit-scrollbar-thumb{
-  background:var(--primary);
+  background:#2563eb;
   border-radius:10px;
 }
 
@@ -528,21 +522,21 @@ button:disabled{opacity:.6;cursor:not-allowed}
 }
 
 .site-tab:hover{
-  background:var(--primary-soft);
-  border-color:var(--primary);
-  color:var(--primary);
+  background:#eff6ff;
+  border-color:#2563eb;
+  color:#2563eb;
   filter:none;
 }
 
 .site-tab.active{
-  background:var(--primary);
+  background:#2563eb;
   color:white;
-  border-color:var(--primary);
+  border-color:#2563eb;
   box-shadow:0 4px 12px rgba(37,99,235,.2);
 }
 
 .site-tab.active:hover{
-  background:var(--primary);
+  background:#2563eb;
   color:white;
 }
 
@@ -554,8 +548,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
   height:21px;
   padding:0 6px;
   border-radius:20px;
-  background:var(--primary-soft);
-  color:var(--primary);
+  background:#eff6ff;
+  color:#2563eb;
   font-size:10px;
   font-weight:850;
 }
@@ -610,9 +604,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
   font-size:11px;
 }
 
+
 /* MOVIMENTAÇÃO DE EQUIPAMENTOS */
 .btn-move{color:#fff;background:var(--primary);padding:8px 11px;font-size:11px}
-.btn-move:hover{background:#1d4ed8;filter:none}
+.btn-move:hover{background:color-mix(in srgb,var(--primary) 82%,black);filter:none}
 .equipment-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .move-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
 .move-summary-card{background:var(--card-soft);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
@@ -642,7 +637,7 @@ table{
 }
 
 th{
-  background:var(--card-soft);
+  background:var(--card);
   color:var(--muted);
   font-size:10px;
   text-transform:uppercase;
@@ -1030,8 +1025,6 @@ tr:hover td{background:var(--table-hover)}
       placeholder="Digite a senha de autorização"
       autocomplete="off">
 
-    <div class="merge-status" id="statusExclusao" role="status" aria-live="polite"></div>
-
     <div class="modal-actions">
       <button class="btn-light" onclick="fecharModal()">Cancelar</button>
       <button class="btn-danger" onclick="confirmarExclusao()">Excluir registro</button>
@@ -1090,8 +1083,6 @@ tr:hover td{background:var(--table-hover)}
       </div>
 
     </div>
-
-    <div class="merge-status" id="statusEdicao" role="status" aria-live="polite"></div>
 
     <div class="modal-actions">
       <button class="btn-light" onclick="fecharEdicao()">Cancelar</button>
@@ -1217,7 +1208,7 @@ tr:hover td{background:var(--table-hover)}
 
 <script>
 const URL_DADOS =
-  "https://raw.githubusercontent.com/Kadanda/portal/refs/heads/main/dados.json";
+  "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
 
 const URL_WORKER =
   "https://cadastro-json.somosmugiwara.workers.dev/registro";
@@ -1234,44 +1225,53 @@ let fusaoEmAndamento = false;
 let equipamentoMover = null;
 let movimentacaoEmAndamento = false;
 
-/* TEMA */
-
+/* TEMA E COR PRINCIPAL */
 const THEME_KEY = "optical-theme";
+const COLOR_KEY = "optical-primary-color";
+const COR_PADRAO = "#539bf5";
 
+function corHexValida(cor) {
+  return typeof cor === "string" && /^#[0-9a-fA-F]{6}$/.test(cor);
+}
 function aplicarTema(theme) {
   if (!["light","dark"].includes(theme)) return;
-
   document.documentElement.dataset.theme = theme;
   document.documentElement.style.colorScheme = theme;
 }
-
+function aplicarCorPrimaria(cor) {
+  if (!corHexValida(cor)) return;
+  document.documentElement.style.setProperty("--primary",cor);
+  document.documentElement.style.setProperty("--primary-soft",
+    `color-mix(in srgb, ${cor} 16%, var(--card-soft))`);
+}
 function temaInicial() {
   let salvo = null;
-
-  try {
-    salvo = localStorage.getItem(THEME_KEY);
-  } catch(e) {}
-
-  return salvo ||
-    (window.matchMedia("(prefers-color-scheme: dark)").matches
-      ? "dark"
-      : "light");
+  try { salvo = localStorage.getItem(THEME_KEY); } catch(e) {}
+  return salvo || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
 }
-
+function corInicial() {
+  try {
+    const salva = localStorage.getItem(COLOR_KEY);
+    if (corHexValida(salva)) return salva;
+  } catch(e) {}
+  return COR_PADRAO;
+}
 aplicarTema(temaInicial());
+aplicarCorPrimaria(corInicial());
 
 window.addEventListener("message",event => {
   if (event.origin !== "https://kadanda.github.io") return;
-
   if (event.data?.type === "optical-theme") {
     aplicarTema(event.data.theme);
+    if (corHexValida(event.data.primaryColor)) aplicarCorPrimaria(event.data.primaryColor);
+  }
+  if (event.data?.type === "optical-primary-color") {
+    aplicarCorPrimaria(event.data.color);
   }
 });
-
 window.addEventListener("storage",event => {
-  if (event.key === THEME_KEY && event.newValue) {
-    aplicarTema(event.newValue);
-  }
+  if (event.key === THEME_KEY && event.newValue) aplicarTema(event.newValue);
+  if (event.key === COLOR_KEY && event.newValue) aplicarCorPrimaria(event.newValue);
 });
 
 /* FUNÇÕES PRINCIPAIS */
@@ -1821,112 +1821,102 @@ function renderizarEquipamentos() {
     : '<div class="empty">Nenhum registro encontrado.</div>';
 }
 
-/* MENSAGENS INTERNAS DE EXCLUSÃO E EDIÇÃO */
-
-function mostrarStatusExclusao(mensagem, tipo = "error") {
-  const el = document.getElementById("statusExclusao");
-  el.className = "merge-status " + tipo;
-  el.textContent = mensagem;
-}
-
-function mostrarStatusEdicao(mensagem, tipo = "error") {
-  const el = document.getElementById("statusEdicao");
-  el.className = "merge-status " + tipo;
-  el.textContent = mensagem;
-}
-
 /* EXCLUSÃO */
 
 function solicitarExclusao(event,site,equip,indice) {
   event.stopPropagation();
+
   const item = dados[site]?.[equip]?.[indice];
-  if (!item) return;
+
+  if (!item) {
+    alert("Registro não encontrado.");
+    return;
+  }
 
   registroExcluir = {
     site,
-    equipamento:equip,
     equip,
-    indice:Number(indice),
+    indice,
     portaEquipamento:item.portaEquipamento,
     direcao:item.direcao
   };
 
   document.getElementById("excluirSite").textContent = site;
   document.getElementById("excluirEquipamento").textContent = equip;
-  document.getElementById("excluirPorta").textContent = item.portaEquipamento || "Não informada";
-  document.getElementById("excluirDirecao").textContent = item.direcao || "Não informada";
+  document.getElementById("excluirPorta").textContent =
+    item.portaEquipamento || "Não informada";
+  document.getElementById("excluirDirecao").textContent =
+    item.direcao || "Não informada";
+
   document.getElementById("chaveAutorizacao").value = "";
-  document.getElementById("statusExclusao").className = "merge-status";
-  document.getElementById("statusExclusao").textContent = "";
   document.getElementById("modalAutorizacao").style.display = "flex";
 
-  setTimeout(() => document.getElementById("chaveAutorizacao").focus(),100);
+  setTimeout(() => {
+    document.getElementById("chaveAutorizacao").focus();
+  },100);
 }
 
 function fecharModal() {
   if (exclusaoEmAndamento) return;
+
   document.getElementById("modalAutorizacao").style.display = "none";
   document.getElementById("chaveAutorizacao").value = "";
-  document.getElementById("statusExclusao").className = "merge-status";
-  document.getElementById("statusExclusao").textContent = "";
+
   registroExcluir = null;
 }
 
 async function confirmarExclusao() {
-  const chave = document.getElementById("chaveAutorizacao").value.trim();
+  const chave = document.getElementById("chaveAutorizacao")
+    .value.trim();
+
   if (!chave) {
-    mostrarStatusExclusao("Informe a senha de autorização.","error");
+    alert("Informe a senha de autorização.");
     document.getElementById("chaveAutorizacao").focus();
     return;
   }
+
   if (!registroExcluir || exclusaoEmAndamento) return;
 
   exclusaoEmAndamento = true;
-  const botao = document.querySelector("#modalAutorizacao .btn-danger");
+
+  const botao = document.querySelector(
+    "#modalAutorizacao .btn-danger"
+  );
+
   botao.disabled = true;
   botao.textContent = "Excluindo...";
-  mostrarStatusExclusao("Enviando solicitação de exclusão...","success");
 
   try {
     const resposta = await fetch(URL_WORKER,{
       method:"DELETE",
-      headers:{"Content-Type":"application/json","X-Cadastro-Key":chave},
-      body:JSON.stringify({
-        site:registroExcluir.site,
-        equipamento:registroExcluir.equipamento,
-        equip:registroExcluir.equipamento,
-        indice:registroExcluir.indice,
-        portaEquipamento:registroExcluir.portaEquipamento,
-        porta:registroExcluir.portaEquipamento,
-        direcao:registroExcluir.direcao
-      })
+      headers:{
+        "Content-Type":"application/json",
+        "X-Cadastro-Key":chave
+      },
+      body:JSON.stringify(registroExcluir)
     });
 
-    const respostaTexto = await resposta.text();
-    let resultado = {};
-    try {
-      resultado = respostaTexto ? JSON.parse(respostaTexto) : {};
-    } catch (_) {
-      resultado = {mensagem:respostaTexto};
+    const resultado = await resposta.json().catch(() => ({}));
+
+    if (!resposta.ok) {
+      throw new Error(
+        resultado.error ||
+        resultado.message ||
+        "Não foi possível excluir o registro."
+      );
     }
 
-    if (!resposta.ok || resultado.ok === false || resultado.success === false) {
-      throw new Error(resultado.erro || resultado.error || resultado.message || resultado.mensagem || `Falha na exclusão. HTTP ${resposta.status}`);
-    }
-
-    mostrarStatusExclusao(resultado.mensagem || resultado.message || "Registro excluído. Atualizando inventário...","success");
+    document.getElementById("modalAutorizacao").style.display = "none";
     document.getElementById("chaveAutorizacao").value = "";
     registroExcluir = null;
-    exclusaoEmAndamento = false;
+
+    alert("Registro excluído com sucesso.");
+
     await carregarDados();
 
-    setTimeout(() => {
-      document.getElementById("modalAutorizacao").style.display = "none";
-      document.getElementById("statusExclusao").className = "merge-status";
-      document.getElementById("statusExclusao").textContent = "";
-    },900);
   } catch(erro) {
-    mostrarStatusExclusao("Erro ao excluir: " + erro.message,"error");
+    alert("Erro ao excluir: " + erro.message);
+
   } finally {
     exclusaoEmAndamento = false;
     botao.disabled = false;
@@ -1938,107 +1928,150 @@ async function confirmarExclusao() {
 
 function solicitarEdicao(event,site,equip,indice) {
   event.stopPropagation();
+
   const item = dados[site]?.[equip]?.[indice];
-  if (!item) return;
+
+  if (!item) {
+    alert("Registro não encontrado.");
+    return;
+  }
 
   registroEditar = {site,equip,indice};
-  document.getElementById("editPorta").value = item.portaEquipamento ?? "";
-  document.getElementById("editDirecao").value = item.direcao ?? "";
-  document.getElementById("editDgo").value = item.dgo ?? "";
-  document.getElementById("editTx").value = item.tx ?? "";
-  document.getElementById("editRx").value = item.rx ?? "";
-  document.getElementById("editDistancia").value = item.distancia ?? "";
+
+  document.getElementById("editPorta").value =
+    item.portaEquipamento ?? "";
+
+  document.getElementById("editDirecao").value =
+    item.direcao ?? "";
+
+  document.getElementById("editDgo").value =
+    item.dgo ?? "";
+
+  document.getElementById("editTx").value =
+    item.tx ?? "";
+
+  document.getElementById("editRx").value =
+    item.rx ?? "";
+
+  document.getElementById("editDistancia").value =
+    item.distancia ?? "";
+
   document.getElementById("editSenha").value = "";
-  document.getElementById("statusEdicao").className = "merge-status";
-  document.getElementById("statusEdicao").textContent = "";
+
   document.getElementById("modalEdicao").style.display = "flex";
-  setTimeout(() => document.getElementById("editPorta").focus(),100);
+
+  setTimeout(() => {
+    document.getElementById("editPorta").focus();
+  },100);
 }
 
 function fecharEdicao() {
   if (edicaoEmAndamento) return;
+
   document.getElementById("modalEdicao").style.display = "none";
   document.getElementById("editSenha").value = "";
-  document.getElementById("statusEdicao").className = "merge-status";
-  document.getElementById("statusEdicao").textContent = "";
+
   registroEditar = null;
 }
 
 function obterCampoNumerico(id) {
   const valor = document.getElementById(id).value.trim();
+
   if (valor === "") return "";
+
   const numero = Number(valor);
-  if (!Number.isFinite(numero)) throw new Error("Informe um número válido nos campos TX, RX e Distância.");
+
+  if (!Number.isFinite(numero)) {
+    throw new Error("Informe um número válido nos campos TX, RX e Distância.");
+  }
+
   return numero;
 }
 
 async function salvarEdicao() {
   if (!registroEditar || edicaoEmAndamento) return;
-  const chave = document.getElementById("editSenha").value.trim();
+
+  const chave = document.getElementById("editSenha")
+    .value.trim();
+
   if (!chave) {
-    mostrarStatusEdicao("Informe a senha de autorização.","error");
+    alert("Informe a senha de autorização.");
     document.getElementById("editSenha").focus();
     return;
   }
 
   let registro;
+
   try {
     registro = {
-      portaEquipamento:document.getElementById("editPorta").value.trim(),
-      direcao:document.getElementById("editDirecao").value.trim(),
-      dgo:document.getElementById("editDgo").value.trim(),
+      portaEquipamento:
+        document.getElementById("editPorta").value.trim(),
+
+      direcao:
+        document.getElementById("editDirecao").value.trim(),
+
+      dgo:
+        document.getElementById("editDgo").value.trim(),
+
       tx:obterCampoNumerico("editTx"),
       rx:obterCampoNumerico("editRx"),
       distancia:obterCampoNumerico("editDistancia")
     };
-  } catch(erro) {
-    mostrarStatusEdicao(erro.message,"error");
-    return;
-  }
 
-  const registroAtual = dados[registroEditar.site]?.[registroEditar.equip]?.[registroEditar.indice];
-  if (!registroAtual) {
-    mostrarStatusEdicao("O registro original não foi encontrado no inventário. Recarregue a página e tente novamente.","error");
+  } catch(erro) {
+    alert(erro.message);
     return;
   }
 
   const payload = {
-    site:registroEditar.site,
-    equipamento:registroEditar.equip,
-    portaAntiga:registroAtual.portaEquipamento,
-    direcaoAntiga:registroAtual.direcao,
-    ...registro
+    ...registroEditar,
+    registro
   };
+
   edicaoEmAndamento = true;
+
   const botao = document.getElementById("btnSalvarEdicao");
+
   botao.disabled = true;
   botao.textContent = "Salvando...";
 
   try {
     const resposta = await fetch(URL_WORKER,{
       method:"PUT",
-      headers:{"Content-Type":"application/json","X-Cadastro-Key":chave},
+
+      headers:{
+        "Content-Type":"application/json",
+        "X-Cadastro-Key":chave
+      },
+
       body:JSON.stringify(payload)
     });
+
     const resultado = await resposta.json().catch(() => ({}));
-    if (!resposta.ok || resultado.ok === false) {
-      throw new Error(resultado.erro || resultado.error || resultado.message || `Não foi possível atualizar o registro. HTTP ${resposta.status}`);
+
+    if (!resposta.ok) {
+      throw new Error(
+        resultado.error ||
+        resultado.message ||
+        "Não foi possível atualizar o registro."
+      );
     }
 
-    mostrarStatusEdicao(resultado.mensagem || "Registro atualizado. Atualizando inventário...","success");
+    document.getElementById("modalEdicao").style.display = "none";
     document.getElementById("editSenha").value = "";
+
     registroEditar = null;
-    edicaoEmAndamento = false;
+
+    alert("Registro atualizado com sucesso.");
+
     await carregarDados();
-    setTimeout(() => {
-      document.getElementById("modalEdicao").style.display = "none";
-      document.getElementById("statusEdicao").className = "merge-status";
-      document.getElementById("statusEdicao").textContent = "";
-    },900);
+
   } catch(erro) {
-    mostrarStatusEdicao("Erro ao editar: " + erro.message,"error");
+    alert("Erro ao editar: " + erro.message);
+
   } finally {
     edicaoEmAndamento = false;
+
     botao.disabled = false;
     botao.textContent = "Salvar alterações";
   }
