@@ -356,6 +356,7 @@ button{font:inherit;cursor:pointer}
     <button class="nav-item" data-page="consulta" onclick="navigate('consulta')"><span class="nav-icon">⌕</span>Consulta de Informações</button>
     <button class="nav-item" data-page="cadastro" onclick="navigate('cadastro')"><span class="nav-icon">＋</span>Cadastro de Informações</button>
     <button class="nav-item" data-page="padronizacao" onclick="navigate('padronizacao')"><span class="nav-icon">⚙</span>Padronização</button>
+     <button class="nav-item" data-page="carimbo" onclick="navigate('carimbo')"><span class="nav-icon">▤</span>Cadastro por Carimbo</button>
   </nav>
 
   <div class="sidebar-bottom">
@@ -463,6 +464,13 @@ button{font:inherit;cursor:pointer}
         <p>Identifique variações e padronize descrições de DGO e informações do inventário óptico.</p>
         <span class="module-arrow">→</span>
       </button>
+
+      <button class="module-card" onclick="navigate('carimbo')">
+        <div class="module-icon">▤</div>
+        <h3>Cadastro por Carimbo</h3>
+        <p>Cadastre informações das pontas A e B a partir do carimbo da rede externa.</p>
+        <span class="module-arrow">→</span>
+      </button>
     </div>
 
     <div class="section-heading"><h2>Ambiente integrado</h2></div>
@@ -496,6 +504,10 @@ button{font:inherit;cursor:pointer}
 
 <section class="module-view" id="padronizacaoView">
   <iframe class="module-frame" id="padronizacaoFrame" title="Padronização do inventário" data-src="https://kadanda.github.io/portal/padronizacao.html"></iframe>
+</section>
+
+<section class="module-view" id="carimboView">
+  <iframe class="module-frame" id="carimboFrame" title="Cadastro por Carimbo" data-src="https://kadanda.github.io/portal/carimbo.html"></iframe>
 </section>
 
 </main>
@@ -536,6 +548,12 @@ const paginas={
     subtitle:"Auditoria e padronização das informações ópticas",
     frame:"padronizacaoFrame",
     view:"padronizacaoView"
+  },
+  carimbo:{
+    title:"Cadastro por Carimbo",
+    subtitle:"Cadastro de enlaces a partir do carimbo da rede externa",
+    frame:"carimboFrame",
+    view:"carimboView"
   }
 };
 
