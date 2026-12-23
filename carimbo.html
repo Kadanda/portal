@@ -652,7 +652,6 @@ function extrairPosicoes(linhas) {
   return { tx, rx };
 }
 
-/* DGO: NÚMERO + COMPLEMENTO DA POSIÇÃO */
 
 function extrairDGO(linhas) {
   const numero = campoPorAlias(linhas, [
@@ -667,18 +666,10 @@ function extrairDGO(linhas) {
     "POSICAO DGO"
   ]);
 
-  /*
-    Retira do complemento somente a parte das fibras FO.
-    Exemplo:
-    APM30 | FILA. ÚNICA | BASTIDOR. ÚNICO | FO. 13/14
-
-    Resultado:
-    APM30 | FILA. ÚNICA | BASTIDOR. ÚNICO
-  */
-
+  // Remove a identificação das fibras, seja FO. ou POS.
   const complemento = String(posicao || "")
-    .replace(/\s*\|\s*FO\.?\s*[\d\s/.-]+\s*$/i, "")
-    .replace(/\s+FO\.?\s*[\d\s/.-]+\s*$/i, "")
+    .replace(/\s*\|\s*(?:FO|POS)\.?\s*[\d\s/.-]+\s*$/i, "")
+    .replace(/\s+(?:FO|POS)\.?\s*[\d\s/.-]+\s*$/i, "")
     .trim()
     .replace(/^\|+|\|+$/g, "")
     .trim();
@@ -690,8 +681,10 @@ function extrairDGO(linhas) {
   }
 
   if (numeroLimpo) return numeroLimpo.toUpperCase();
+
   return complemento.toUpperCase();
 }
+
 
 /* INTERPRETAÇÃO DA PONTA */
 
