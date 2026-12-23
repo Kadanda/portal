@@ -3562,10 +3562,10 @@
       {
         "portaEquipamento": "0/4/0",
         "direcao": "XBC",
-        "dgo": "01",
+        "dgo": "01 | APM30 | FILA. ÚNICA | BASTIDOR. ÚNICO",
         "tx": 13,
         "rx": 14,
-        "distancia": 8271
+        "distancia": ""
       }
     ],
     "I-BR-PB-JPA-OMR-HL5G-01": [
