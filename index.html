@@ -355,6 +355,7 @@ button{font:inherit;cursor:pointer}
     <button class="nav-item" data-page="enlace" onclick="navigate('enlace')"><span class="nav-icon">⌁</span>Registro de Ocorrência</button>
     <button class="nav-item" data-page="consulta" onclick="navigate('consulta')"><span class="nav-icon">⌕</span>Consulta de Informações</button>
     <button class="nav-item" data-page="cadastro" onclick="navigate('cadastro')"><span class="nav-icon">＋</span>Cadastro de Informações</button>
+    <button class="nav-item" data-page="carimbo" onclick="navigate('carimbo')"><span class="nav-icon">▤</span>Cadastro por Carimbo</button>
     <button class="nav-item" data-page="padronizacao" onclick="navigate('padronizacao')"><span class="nav-icon">⚙</span>Padronização</button>
   </nav>
 
@@ -427,7 +428,7 @@ button{font:inherit;cursor:pointer}
     <div class="welcome">
       <div class="welcome-label">OPTICAL NETWORK · CENTRAL DE OPERAÇÕES</div>
       <h2>Bem-vindo ao Portal de Atividades</h2>
-      <p>Acesse os módulos de registro, consulta, cadastro e padronização do inventário da rede óptica em um único ambiente integrado.</p>
+      <p>Acesse os módulos de registro, consulta, cadastro por formulário, leitura de carimbos e padronização do inventário da rede óptica em um único ambiente integrado.</p>
     </div>
 
     <div class="section-heading">
@@ -454,6 +455,13 @@ button{font:inherit;cursor:pointer}
         <div class="module-icon">＋</div>
         <h3>Cadastro de Informações</h3>
         <p>Cadastre novos registros ou edite informações existentes diretamente no inventário.</p>
+        <span class="module-arrow">→</span>
+      </button>
+
+      <button class="module-card" onclick="navigate('carimbo')">
+        <div class="module-icon">▤</div>
+        <h3>Cadastro por Carimbo</h3>
+        <p>Leia carimbos da rede externa e facilite o cadastro das informações ópticas das pontas A e B no inventário.</p>
         <span class="module-arrow">→</span>
       </button>
 
@@ -494,6 +502,10 @@ button{font:inherit;cursor:pointer}
   <iframe class="module-frame" id="cadastroFrame" title="Cadastro de informações" data-src="https://kadanda.github.io/portal/cadastro.html"></iframe>
 </section>
 
+<section class="module-view" id="carimboView">
+  <iframe class="module-frame" id="carimboFrame" title="Cadastro por carimbo" data-src="https://kadanda.github.io/portal/carimbo.html"></iframe>
+</section>
+
 <section class="module-view" id="padronizacaoView">
   <iframe class="module-frame" id="padronizacaoFrame" title="Padronização do inventário" data-src="https://kadanda.github.io/portal/padronizacao.html"></iframe>
 </section>
@@ -530,6 +542,12 @@ const paginas={
     subtitle:"Cadastro e edição do inventário óptico",
     frame:"cadastroFrame",
     view:"cadastroView"
+  },
+  carimbo:{
+    title:"Cadastro por Carimbo",
+    subtitle:"Leitura e cadastro de informações a partir de carimbos da rede óptica",
+    frame:"carimboFrame",
+    view:"carimboView"
   },
   padronizacao:{
     title:"Padronização do Inventário",
@@ -998,164 +1016,3 @@ async function verificarDeploy(forcar=false){
     );
     return;
   }
-
-  const agora=Date.now();
-
-  if(!forcar&&agora-ultimaConsultaDeploy<INTERVALO_DEPLOY){
-    return;
-  }
-
-  deployVerificando=true;
-  ultimaConsultaDeploy=agora;
-
-  atualizarDeploy(
-    "loading",
-    "Verificando atualização...",
-    "Consultando GitHub Actions"
-  );
-
-  try{
-    const resposta=await fetch(
-      DEPLOY_API+"&t="+Date.now(),
-      {
-        method:"GET",
-        cache:"no-store",
-        headers:{
-          "Accept":"application/vnd.github+json",
-          "X-GitHub-Api-Version":"2022-11-28"
-        }
-      }
-    );
-
-    if(!resposta.ok){
-      const mensagem=await obterMensagemErro(resposta);
-      throw Error(mensagem);
-    }
-
-    const resultado=await resposta.json();
-
-    if(!Array.isArray(resultado.workflow_runs)){
-      throw Error("A API não retornou a lista de execuções.");
-    }
-
-    const publicacoes=resultado.workflow_runs
-      .filter(ehWorkflowPages)
-      .sort((a,b)=>{
-        return new Date(b.created_at)-new Date(a.created_at);
-      });
-
-    if(!publicacoes.length){
-      atualizarDeploy(
-        "unavailable",
-        "Status indisponível",
-        "Nenhuma publicação do GitHub Pages foi encontrada."
-      );
-      return;
-    }
-
-    const ultimaBemSucedida=publicacoes.find(run=>{
-      return (
-        run.status==="completed" &&
-        run.conclusion==="success" &&
-        Number(run.run_number)>0
-      );
-    });
-
-    if(ultimaBemSucedida){
-      atualizarVersao(ultimaBemSucedida.run_number);
-    }
-
-    const ultima=publicacoes[0];
-
-    if(ultima.status!=="completed"){
-      atualizarDeploy(
-        "loading",
-        "Em atualização",
-        "Publicação em andamento · Execução #"+ultima.run_number
-      );
-      return;
-    }
-
-    if(ultima.conclusion==="success"){
-      atualizarDeploy(
-        "success",
-        "Atualizado",
-        "Última publicação concluída com sucesso"
-      );
-      return;
-    }
-
-    if([
-      "failure",
-      "timed_out",
-      "startup_failure",
-      "action_required"
-    ].includes(ultima.conclusion)){
-      atualizarDeploy(
-        "error",
-        "Falha na atualização",
-        "Execução #"+ultima.run_number+" · "+ultima.conclusion
-      );
-      return;
-    }
-
-    if(ultima.conclusion==="cancelled"){
-      atualizarDeploy(
-        "unavailable",
-        "Publicação cancelada",
-        "A última execução do GitHub Pages foi cancelada."
-      );
-      return;
-    }
-
-    atualizarDeploy(
-      "unavailable",
-      "Status indisponível",
-      "Conclusão retornada pelo GitHub: "+(ultima.conclusion||"não informada")
-    );
-
-  }catch(erro){
-    console.error("Erro ao verificar publicação:",erro);
-
-    const mensagem=erro&&erro.message
-      ?erro.message
-      :"Falha de comunicação com a API do GitHub.";
-
-    atualizarDeploy(
-      "unavailable",
-      "Status indisponível",
-      mensagem
-    );
-
-  }finally{
-    deployVerificando=false;
-  }
-}
-
-/* =========================================================
-   INICIALIZAÇÃO
-========================================================= */
-
-document.getElementById("portalVersion").textContent=VERSAO_INICIAL;
-
-/* Carrega as preferências salvas */
-aplicarCorPrimaria(corInicial());
-aplicarTema(temaInicial());
-
-const requested=new URLSearchParams(location.search).get("pagina");
-
-navigate(
-  requested&&paginas[requested]
-    ?requested
-    :"inicio"
-);
-
-verificarConexao();
-verificarDeploy();
-
-setInterval(verificarConexao,60000);
-setInterval(()=>verificarDeploy(),5*60*1000);
-
-</script>
-</body>
-</html>
