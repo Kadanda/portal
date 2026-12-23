@@ -6016,7 +6016,7 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "XBC",
-        "dgo": "01 | GABINETE ELTEK | FILA B | BT 01",
+        "dgo": "01 | GABINETE TX/RF | FILA. B | BASTIDOR. 01",
         "tx": 1,
         "rx": 2,
         "distancia": ""
