@@ -701,6 +701,18 @@ tr:hover td{background:var(--table-hover)}
   border:1px dashed var(--line);
 }
 
+/* NOTIFICAÇÕES INTERNAS (SEM ALERT()) */
+.notificacao{position:fixed;right:20px;top:20px;z-index:300;max-width:min(440px,calc(100vw - 40px));padding:13px 16px;border:1px solid var(--line);background:var(--card);color:var(--text);box-shadow:var(--shadow);font-size:13px;line-height:1.5;display:none;overflow-wrap:anywhere}
+.notificacao.show{display:block}
+.notificacao.success{border-left:4px solid #07865f}
+.notificacao.error{border-left:4px solid #c43d4b}
+.notificacao.info{border-left:4px solid var(--primary)}
+.edit-status{display:none;margin-top:14px;padding:11px 13px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.edit-status.show{display:block}
+.edit-status.error{background:var(--danger-bg);color:var(--danger-text)}
+.edit-status.success{background:var(--ok-bg);color:var(--ok-text)}
+.edit-status.info{background:var(--primary-soft);color:var(--text)}
+
 /* MODAIS */
 
 .modal{
@@ -1061,6 +1073,8 @@ tr:hover td{background:var(--table-hover)}
 
     </div>
 
+    <div class="edit-status" id="editStatus" aria-live="polite"></div>
+
     <div class="modal-actions">
       <button class="btn-light" onclick="fecharEdicao()">Cancelar</button>
       <button class="btn-primary" id="btnSalvarEdicao" onclick="salvarEdicao()">
@@ -1250,6 +1264,29 @@ window.addEventListener("storage",event => {
   if (event.key === THEME_KEY && event.newValue) aplicarTema(event.newValue);
   if (event.key === COLOR_KEY && event.newValue) aplicarCorPrimaria(event.newValue);
 });
+
+/* AVISOS SEM ALERTAS NATIVOS DO NAVEGADOR */
+let temporizadorNotificacao = null;
+function mostrarNotificacao(mensagem,tipo="info") {
+  const el = document.getElementById("notificacao");
+  if (!el) return;
+  el.textContent = mensagem;
+  el.className = "notificacao show " + tipo;
+  clearTimeout(temporizadorNotificacao);
+  temporizadorNotificacao = setTimeout(() => el.className = "notificacao",5000);
+}
+function mostrarStatusEdicao(mensagem,tipo="info") {
+  const el = document.getElementById("editStatus");
+  if (!el) return;
+  el.textContent = mensagem;
+  el.className = "edit-status show " + tipo;
+}
+function limparStatusEdicao() {
+  const el = document.getElementById("editStatus");
+  if (!el) return;
+  el.textContent = "";
+  el.className = "edit-status";
+}
 
 /* FUNÇÕES PRINCIPAIS */
 
@@ -1806,7 +1843,7 @@ function solicitarExclusao(event,site,equip,indice) {
   const item = dados[site]?.[equip]?.[indice];
 
   if (!item) {
-    alert("Registro não encontrado.");
+    mostrarNotificacao("Registro não encontrado.","error");
     return;
   }
 
@@ -1847,7 +1884,7 @@ async function confirmarExclusao() {
     .value.trim();
 
   if (!chave) {
-    alert("Informe a senha de autorização.");
+    mostrarNotificacao("Informe a senha de autorização.","error");
     document.getElementById("chaveAutorizacao").focus();
     return;
   }
@@ -1887,12 +1924,12 @@ async function confirmarExclusao() {
     document.getElementById("chaveAutorizacao").value = "";
     registroExcluir = null;
 
-    alert("Registro excluído com sucesso.");
+    mostrarNotificacao("Registro excluído com sucesso.","success");
 
     await carregarDados();
 
   } catch(erro) {
-    alert("Erro ao excluir: " + erro.message);
+    mostrarNotificacao("Erro ao excluir: " + erro.message,"error");
 
   } finally {
     exclusaoEmAndamento = false;
@@ -1909,11 +1946,16 @@ function solicitarEdicao(event,site,equip,indice) {
   const item = dados[site]?.[equip]?.[indice];
 
   if (!item) {
-    alert("Registro não encontrado.");
+    mostrarNotificacao("Registro não encontrado.","error");
     return;
   }
 
-  registroEditar = {site,equip,indice};
+  registroEditar = {
+    site,equip,indice,
+    portaOriginal:item.portaEquipamento ?? "",
+    direcaoOriginal:item.direcao ?? ""
+  };
+  limparStatusEdicao();
 
   document.getElementById("editPorta").value =
     item.portaEquipamento ?? "";
@@ -1947,6 +1989,7 @@ function fecharEdicao() {
 
   document.getElementById("modalEdicao").style.display = "none";
   document.getElementById("editSenha").value = "";
+  limparStatusEdicao();
 
   registroEditar = null;
 }
@@ -1968,87 +2011,81 @@ function obterCampoNumerico(id) {
 async function salvarEdicao() {
   if (!registroEditar || edicaoEmAndamento) return;
 
-  const chave = document.getElementById("editSenha")
-    .value.trim();
-
+  const chave = document.getElementById("editSenha").value.trim();
   if (!chave) {
-    alert("Informe a senha de autorização.");
+    mostrarStatusEdicao("Informe a senha de autorização.","error");
     document.getElementById("editSenha").focus();
     return;
   }
 
   let registro;
-
   try {
     registro = {
-      portaEquipamento:
-        document.getElementById("editPorta").value.trim(),
-
-      direcao:
-        document.getElementById("editDirecao").value.trim(),
-
-      dgo:
-        document.getElementById("editDgo").value.trim(),
-
+      portaEquipamento:document.getElementById("editPorta").value.trim(),
+      direcao:document.getElementById("editDirecao").value.trim(),
+      dgo:document.getElementById("editDgo").value.trim(),
       tx:obterCampoNumerico("editTx"),
       rx:obterCampoNumerico("editRx"),
       distancia:obterCampoNumerico("editDistancia")
     };
-
+    if (!registro.portaEquipamento) throw new Error("Informe a porta do equipamento.");
+    if (!registro.direcao) throw new Error("Informe a direção da porta.");
   } catch(erro) {
-    alert(erro.message);
+    mostrarStatusEdicao(erro.message,"error");
     return;
   }
 
+  // Envia os identificadores atuais e os campos antigos para localizar a porta,
+  // mesmo quando o usuário altera o número da porta ou a direção.
   const payload = {
     ...registroEditar,
+    equipamento:registroEditar.equip,
+    portaEquipamento:registroEditar.portaOriginal,
+    direcao:registroEditar.direcaoOriginal,
     registro
   };
 
   edicaoEmAndamento = true;
-
   const botao = document.getElementById("btnSalvarEdicao");
-
   botao.disabled = true;
   botao.textContent = "Salvando...";
+  mostrarStatusEdicao("Enviando alterações para o servidor...","info");
 
   try {
     const resposta = await fetch(URL_WORKER,{
       method:"PUT",
-
       headers:{
         "Content-Type":"application/json",
         "X-Cadastro-Key":chave
       },
-
       body:JSON.stringify(payload)
     });
 
-    const resultado = await resposta.json().catch(() => ({}));
+    const textoResposta = await resposta.text();
+    let resultado = {};
+    try { resultado = textoResposta ? JSON.parse(textoResposta) : {}; }
+    catch { resultado = {message:textoResposta}; }
 
-    if (!resposta.ok) {
-      throw new Error(
-        resultado.error ||
-        resultado.message ||
-        "Não foi possível atualizar o registro."
-      );
+    if (!resposta.ok || resultado.ok === false || resultado.sucesso === false) {
+      throw new Error(resultado.error || resultado.erro || resultado.message ||
+        `O servidor respondeu com HTTP ${resposta.status}.`);
     }
 
-    document.getElementById("modalEdicao").style.display = "none";
+    mostrarStatusEdicao("Registro atualizado com sucesso. Atualizando a consulta...","success");
     document.getElementById("editSenha").value = "";
-
     registroEditar = null;
-
-    alert("Registro atualizado com sucesso.");
-
+    edicaoEmAndamento = false;
     await carregarDados();
+    setTimeout(() => {
+      document.getElementById("modalEdicao").style.display = "none";
+      limparStatusEdicao();
+    },650);
 
   } catch(erro) {
-    alert("Erro ao editar: " + erro.message);
-
+    mostrarStatusEdicao("Falha ao editar: " + (erro.message || "Erro desconhecido.") +
+      " Verifique a autorização e a configuração da operação PUT no Worker.","error");
   } finally {
     edicaoEmAndamento = false;
-
     botao.disabled = false;
     botao.textContent = "Salvar alterações";
   }
