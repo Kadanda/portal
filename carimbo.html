@@ -423,7 +423,10 @@ function preencher(id, value) {
 }
 
 function normalizar(texto) {
-  return String(texto || "").replace(/\u00a0/g, " ").trim();
+  return String(texto || "")
+    .replace(/\u00a0/g, " ")
+    .replace(/\r/g, "")
+    .trim();
 }
 
 function semAcentos(texto) {
@@ -435,7 +438,8 @@ function semAcentos(texto) {
 
 function chaveNormalizada(texto) {
   return semAcentos(texto)
-    .replace(/[*?()]/g, " ")
+    .replace(/\*/g, "")
+    .replace(/[?()]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -488,34 +492,67 @@ function separarCarimbos(texto) {
   return blocos;
 }
 
-/* LEITURA DE CAMPOS */
+/* LEITURA DE CAMPOS
+   Aceita campos com asteriscos do WhatsApp:
+   *ROTA:* SRB <> JPA
+   *(PONTA A):* SRB
+   *EQUIPAMENTO:* ...
+   *POSIÇÃO:* ...
+   Também aceita ROTA = SRB <> JPA e campos sem asteriscos.
+*/
 
 function separarCampo(linha) {
-  let texto = normalizar(linha)
-    .replace(/^\*+/, "")
-    .replace(/\*+$/, "")
-    .trim();
+  let texto = normalizar(linha);
 
-  const posColon = texto.indexOf(":");
-  const posIgual = texto.indexOf("=");
+  if (!texto) return null;
 
-  let pos = -1;
+  texto = texto.replace(/^\s*\*+/, "").trim();
 
-  if (posColon >= 0 && posIgual >= 0) {
-    pos = Math.min(posColon, posIgual);
-  } else {
-    pos = Math.max(posColon, posIgual);
+  const delimitador = texto.search(/[:=]/);
+
+  if (delimitador >= 0) {
+    const chave = texto
+      .slice(0, delimitador)
+      .replace(/\*/g, "")
+      .trim();
+
+    const valorCampo = texto
+      .slice(delimitador + 1)
+      .replace(/^\s*[\s:*]+/, "")
+      .replace(/\s*\*+\s*$/, "")
+      .trim();
+
+    if (!chave) return null;
+
+    return {
+      chave,
+      valor: valorCampo
+    };
   }
 
-  if (pos < 0) return null;
+  const semDelimitador = texto.match(
+    /^\s*(.*?)\s*\*+\s+(.+)$/
+  );
 
-  return {
-    chave: texto.slice(0, pos).trim(),
-    valor: texto.slice(pos + 1)
-      .replace(/^[\s:=]+/, "")
-      .replace(/[\s*]+$/, "")
-      .trim()
-  };
+  if (semDelimitador) {
+    return {
+      chave: semDelimitador[1].replace(/\*/g, "").trim(),
+      valor: semDelimitador[2].replace(/^\*+|\*+$/g, "").trim()
+    };
+  }
+
+  const separadoPorEspaco = texto.match(
+    /^([A-ZÀ-Ü0-9_ ?()./-]+?)\s{2,}(.+)$/i
+  );
+
+  if (separadoPorEspaco) {
+    return {
+      chave: separadoPorEspaco[1].replace(/\*/g, "").trim(),
+      valor: separadoPorEspaco[2].replace(/\*/g, "").trim()
+    };
+  }
+
+  return null;
 }
 
 function campoPorAlias(linhas, aliases) {
@@ -539,18 +576,23 @@ function identificarMarcadores(linhas) {
   const resultado = { A: -1, B: -1 };
 
   linhas.forEach((linha, index) => {
-    const texto = semAcentos(linha).replace(/^\*+/, "").trim();
+    const campo = separarCampo(linha);
+    if (!campo) return;
+
+    const chave = chaveNormalizada(campo.chave)
+      .replace(/\s+/g, " ")
+      .trim();
 
     if (
       resultado.A < 0 &&
-      /^\(?\s*PONTA\s+A\s*\)?\s*[:=]/.test(texto)
+      /^PONTA A$/.test(chave)
     ) {
       resultado.A = index;
     }
 
     if (
       resultado.B < 0 &&
-      /^\(?\s*PONTA\s+B\s*\)?\s*[:=]/.test(texto)
+      /^PONTA B$/.test(chave)
     ) {
       resultado.B = index;
     }
@@ -562,7 +604,12 @@ function identificarMarcadores(linhas) {
 function siteDoMarcador(linha) {
   const campo = separarCampo(linha);
   if (!campo) return "";
-  return campo.valor.replace(/[<>]/g, "").trim().toUpperCase();
+
+  return campo.valor
+    .replace(/[<>]/g, "")
+    .replace(/\*/g, "")
+    .trim()
+    .toUpperCase();
 }
 
 /* POSIÇÕES FÍSICAS DAS FIBRAS */
@@ -576,6 +623,7 @@ function extrairPosicoes(linhas) {
 
     const ehPosicao = [
       "POSICAO",
+      "POS",
       "POSICAO DO DGO",
       "POSICAO DGO",
       "FIBRAS",
@@ -584,16 +632,37 @@ function extrairPosicoes(linhas) {
 
     if (!ehPosicao) continue;
 
-    const texto = campo.valor;
+    // Retira os asteriscos internos antes de procurar os números.
+    // Exemplo: *GABINETE:* OMIBRA| *FL:* A| *BT:* 02| *POS:* 13/14
+    const texto = String(campo.valor || "").replace(/\*/g, "");
 
-    const match = texto.match(
-      /(?:FO\.?\s*)?(\d+)\s*[|/]\s*(?:FO\.?\s*)?(\d+)/i
+    // Procura especificamente o par após POS:
+    let match = texto.match(
+      /\bPOS\.?\s*[:=]?\s*(\d+)\s*[/|]\s*(\d+)/i
     );
 
-    if (match) {
-      return { tx: match[1], rx: match[2] };
+    // Também aceita FO: 13/14 ou FO.13/14.
+    if (!match) {
+      match = texto.match(
+        /\bFO\.?\s*[:=]?\s*(\d+)\s*[/|]\s*(\d+)/i
+      );
     }
 
+    // Compatibilidade com formatos terminados em 13/14 ou 3/4.
+    if (!match) {
+      match = texto.match(
+        /(\d+)\s*[/|]\s*(\d+)\s*$/
+      );
+    }
+
+    if (match) {
+      return {
+        tx: match[1],
+        rx: match[2]
+      };
+    }
+
+    // Formato com FO.03 e FO.04 separados.
     const fibras = [...texto.matchAll(/\bFO\.?\s*(\d+)\b/gi)];
 
     if (fibras.length >= 2) {
@@ -602,8 +671,21 @@ function extrairPosicoes(linhas) {
         rx: fibras[1][1]
       };
     }
+
+    const tx = texto.match(/\bTX\s*[:=]?\s*(\d+)/i);
+    const rx = texto.match(/\bRX\s*[:=]?\s*(\d+)/i);
+
+    if (tx || rx) {
+      return {
+        tx: tx ? tx[1] : "",
+        rx: rx ? rx[1] : ""
+      };
+    }
   }
 
+  // Compatibilidade com carimbos antigos:
+  // POTÊNCIA DE TX FO.04 = -02.75 dBm
+  // POTÊNCIA DE RX FO.03 = LOS
   let tx = "";
   let rx = "";
 
@@ -611,9 +693,23 @@ function extrairPosicoes(linhas) {
     const campo = separarCampo(linha);
     if (!campo) continue;
 
-    const chave = chaveNormalizada(campo.chave);
+    const chaveSemAcentos = semAcentos(campo.chave);
 
-    if (/POTENCIA|DBM|LOSS|ATENUACAO|LIMIAR/.test(chave)) continue;
+    if (/POTENCIA/.test(chaveSemAcentos)) {
+      const fibra = campo.chave.match(/\bFO\.?\s*(\d+)\b/i);
+
+      if (fibra && /\bTX\b/i.test(chaveSemAcentos)) {
+        tx = fibra[1];
+      }
+
+      if (fibra && /\bRX\b/i.test(chaveSemAcentos)) {
+        rx = fibra[1];
+      }
+
+      continue;
+    }
+
+    const chave = chaveNormalizada(campo.chave);
 
     if (/^(TX|POSICAO TX|FIBRA TX)$/.test(chave)) {
       tx = (campo.valor.match(/\d+/) || [""])[0];
@@ -627,7 +723,12 @@ function extrairPosicoes(linhas) {
   return { tx, rx };
 }
 
-/* DGO: REMOVE O FINAL FO. OU POS. */
+/* DGO
+   Junta o número do DGO com o complemento físico.
+   Remove os asteriscos dos campos internos.
+   Remove POS: 13/14 do complemento, pois essa informação
+   pertence às posições TX e RX.
+*/
 
 function extrairDGO(linhas) {
   const numero = campoPorAlias(linhas, [
@@ -636,31 +737,73 @@ function extrairDGO(linhas) {
   ]);
 
   const posicao = campoPorAlias(linhas, [
+    "POSIÇÃO",
+    "POSICAO",
     "POSIÇÃO DO DGO",
     "POSICAO DO DGO",
     "POSIÇÃO DGO",
     "POSICAO DGO"
   ]);
 
-  const complemento = String(posicao || "")
-    .replace(/\s*\|\s*(?:FO|POS)\.?\s*[\d\s/.-]+\s*$/i, "")
-    .replace(/\s+(?:FO|POS)\.?\s*[\d\s/.-]+\s*$/i, "")
-    .trim()
-    .replace(/^\|+|\|+$/g, "")
+  let complemento = String(posicao || "")
+    .replace(/\*/g, "")
     .trim();
 
-  const numeroLimpo = String(numero || "").trim();
+  // Retira POS: 13/14 ou FO: 13/14 no final do complemento.
+  complemento = complemento
+    .replace(
+      /\s*\|\s*(?:POS|FO)\.?\s*[:=]?\s*[\d\s/.-]+\s*$/i,
+      ""
+    )
+    .replace(
+      /\s+(?:POS|FO)\.?\s*[:=]?\s*[\d\s/.-]+\s*$/i,
+      ""
+    )
+    .trim();
+
+  // Normaliza cada parte, preservando os nomes e valores.
+  complemento = complemento
+    .split("|")
+    .map(parte => parte.trim())
+    .filter(Boolean)
+    .map(parte => {
+      const separador = parte.indexOf(":");
+
+      if (separador < 0) {
+        return parte.replace(/\*/g, "").trim().toUpperCase();
+      }
+
+      const chave = parte
+        .slice(0, separador)
+        .replace(/\*/g, "")
+        .trim()
+        .toUpperCase();
+
+      const valorParte = parte
+        .slice(separador + 1)
+        .replace(/\*/g, "")
+        .trim()
+        .toUpperCase();
+
+      return chave + ": " + valorParte;
+    })
+    .join(" | ");
+
+  const numeroLimpo = String(numero || "")
+    .replace(/\*/g, "")
+    .trim()
+    .toUpperCase();
 
   if (numeroLimpo && complemento) {
-    return (numeroLimpo + " | " + complemento).toUpperCase();
+    return numeroLimpo + " | " + complemento;
   }
 
-  if (numeroLimpo) return numeroLimpo.toUpperCase();
+  if (numeroLimpo) return numeroLimpo;
 
-  return complemento.toUpperCase();
+  return complemento;
 }
 
-/* DISTÂNCIAS */
+/* DISTÂNCIA DO ENLACE */
 
 function extrairDistanciaEnlace(linhas) {
   for (const linha of linhas) {
@@ -680,11 +823,11 @@ function extrairDistanciaEnlace(linhas) {
 
     const numero = Number(match[0].replace(",", "."));
 
-    if (/\bM\b|METRO/i.test(campo.chave)) {
+    if (/\bM\b|METRO/.test(chave)) {
       return (numero / 1000).toFixed(3);
     }
 
-    if (/\bKM\b|QUILOMET/i.test(campo.chave)) {
+    if (/\bKM\b|QUILOMET/.test(chave)) {
       return numero.toFixed(3);
     }
 
@@ -704,7 +847,9 @@ function extrairDistanciaFalha(linhas) {
     if (
       chave.includes("DISTANCIA DA FALHA") ||
       chave.includes("DISTANCIA ATE A FALHA")
-    ) return campo.valor;
+    ) {
+      return campo.valor;
+    }
   }
 
   return "";
@@ -725,7 +870,7 @@ function interpretarPonta(linhas, site) {
       "EQUPAMNETO",
       "NE",
       "ELEMENTO DE REDE"
-    ]).toUpperCase(),
+    ]).replace(/\*/g, "").trim().toUpperCase(),
 
     portaEquipamento: campoPorAlias(linhas, [
       "PORTA",
@@ -735,7 +880,7 @@ function interpretarPonta(linhas, site) {
       "INTERFACE",
       "INTERFACES",
       "INTERFACE DO EQUIPAMENTO"
-    ]).toUpperCase(),
+    ]).replace(/\*/g, "").trim().toUpperCase(),
 
     direcao: "",
     dgo: extrairDGO(linhas),
@@ -850,6 +995,7 @@ function interpretarBloco(texto, numeroCarimbo) {
   pontaB.direcao = siteA;
 
   const distancia = extrairDistanciaEnlace(linhas);
+
   pontaA.distancia = distancia;
   pontaB.distancia = distancia;
 
@@ -974,7 +1120,6 @@ function salvarEdicao() {
     return;
   }
 
-  /* Não permite que duas entradas do lote tenham a mesma porta. */
   const identificacaoNova = [
     novaPonta.site,
     novaPonta.equipamento,
@@ -1004,11 +1149,9 @@ function salvarEdicao() {
     return;
   }
 
-  /* Atualiza somente a porta selecionada. */
   item.ponta = novaPonta;
 
   atualizarResumo();
-
   fecharEditor();
 
   mostrarStatus(
@@ -1084,7 +1227,6 @@ function atualizarResumo() {
 
     tr.appendChild(tdSituacao);
 
-    /* Botão de edição específico para esta porta. */
     const tdAcao = document.createElement("td");
     const botaoEditar = document.createElement("button");
 
@@ -1193,7 +1335,6 @@ function interpretarCarimbos() {
     );
   }
 
-  /* Mantém os metadados do primeiro carimbo nos campos internos. */
   if (metadados.length) {
     const m = metadados[0];
 
@@ -1356,7 +1497,6 @@ async function salvarTodosRegistros() {
     return;
   }
 
-  /* Evita repetir a mesma porta no próprio lote. */
   const identificacoes = new Set();
   const duplicadas = [];
 
