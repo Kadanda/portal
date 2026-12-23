@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -19,7 +20,7 @@
   --text:#adbac7;
   --muted:#768390;
 
-  /* COR PRIMÁRIA PERSONALIZÁVEL */
+  /* COR PRIMÁRIA */
   --blue:#539bf5;
   --blue-soft:color-mix(in srgb,var(--blue) 16%,var(--panel));
 
@@ -127,6 +128,7 @@ input,select,textarea{
   font-size:13px;
   outline:none;
   transition:border-color .15s,box-shadow .15s,background .2s;
+  border-radius:0;
 }
 
 input:focus,
@@ -389,12 +391,16 @@ footer{
 
         <div class="field">
           <label for="valorTxA">POTÊNCIA TX (dBm)</label>
-          <input id="valorTxA" type="number" step="0.01" placeholder="+01.54">
+          <input id="valorTxA" type="text" inputmode="text"
+                 autocomplete="off" spellcheck="false"
+                 placeholder="+01.54">
         </div>
 
         <div class="field">
           <label for="valorRxA">POTÊNCIA RX (dBm)</label>
-          <input id="valorRxA" type="number" step="0.01" placeholder="-55.00">
+          <input id="valorRxA" type="text" inputmode="text"
+                 autocomplete="off" spellcheck="false"
+                 placeholder="-55.00">
         </div>
       </div>
     </div>
@@ -439,12 +445,16 @@ footer{
 
         <div class="field">
           <label for="valorTxB">POTÊNCIA TX (dBm)</label>
-          <input id="valorTxB" type="number" step="0.01" placeholder="+00.86">
+          <input id="valorTxB" type="text" inputmode="text"
+                 autocomplete="off" spellcheck="false"
+                 placeholder="+00.86">
         </div>
 
         <div class="field">
           <label for="valorRxB">POTÊNCIA RX (dBm)</label>
-          <input id="valorRxB" type="number" step="0.01" placeholder="-55.00">
+          <input id="valorRxB" type="text" inputmode="text"
+                 autocomplete="off" spellcheck="false"
+                 placeholder="-55.00">
         </div>
       </div>
     </div>
@@ -937,31 +947,40 @@ function tecnicoSelecionado(){
   return i === '' ? null : tecnicos[Number(i)] || null;
 }
 
-function potencia(id){
-  const v = valor(id);
+/* =========================================
+   POTÊNCIA TX / RX
+   ACEITA +, -, PONTO E VÍRGULA
+========================================= */
 
-  if(!v) return 'Não informado';
+function normalizarPotencia(id){
+  const v = valor(id).replace(',', '.');
+
+  if(v === '') return null;
+
+  if(!/^[+-]?\d+(\.\d+)?$/.test(v)){
+    return null;
+  }
 
   const n = Number(v);
 
-  return Number.isFinite(n)
-    ? (n >= 0 ? '+' : '')+n.toFixed(2)+' dBm'
-    : 'Não informado';
+  return Number.isFinite(n) ? n : null;
+}
+
+function potencia(id){
+  const n = normalizarPotencia(id);
+
+  if(n === null) return 'Não informado';
+
+  return (n >= 0 ? '+' : '')+n.toFixed(2)+' dBm';
 }
 
 function formatarRX(id){
-  const v = valor(id);
-
-  if(v === '') return 'Não informado';
-
-  const n = Number(v);
-
-  return Number.isFinite(n)
-    ? (n >= 0 ? '+' : '')+n.toFixed(2)+' dBm'
-    : 'Não informado';
+  return potencia(id);
 }
 
-/* CLASSIFICAÇÃO AUTOMÁTICA DA ROTA */
+/* =========================================
+   CLASSIFICAÇÃO AUTOMÁTICA DA ROTA
+========================================= */
 
 function classificarOcorrencia(){
   const rxA = valor('valorRxA');
@@ -971,10 +990,10 @@ function classificarOcorrencia(){
     return 'Aguardando medições das duas pontas. Informe as potências RX dos sites A e B para classificar a rota.';
   }
 
-  const a = Number(rxA);
-  const b = Number(rxB);
+  const a = normalizarPotencia('valorRxA');
+  const b = normalizarPotencia('valorRxB');
 
-  if(!Number.isFinite(a) || !Number.isFinite(b)){
+  if(a === null || b === null){
     return 'Aguardando medições válidas das duas pontas.';
   }
 
@@ -1070,6 +1089,10 @@ function gerarMensagem(){
     'FOTOS EM ANEXO?: '+valor('fotos')
   ].join('\n');
 }
+
+/* =========================================
+   COPIAR MENSAGEM
+========================================= */
 
 async function copiarMensagem(){
   try{
@@ -1179,7 +1202,9 @@ $('gerar').addEventListener('click',gerarMensagem);
 $('copiar').addEventListener('click',copiarMensagem);
 $('whatsapp').addEventListener('click',compartilharWhatsApp);
 
-/* INICIALIZAÇÃO */
+/* =========================================
+   INICIALIZAÇÃO
+========================================= */
 
 async function iniciar(){
   atualizarDataHora();
@@ -1193,6 +1218,7 @@ async function iniciar(){
 }
 
 iniciar();
+
 </script>
 </body>
 </html>
