@@ -2970,10 +2970,10 @@
       {
         "portaEquipamento": "0/6/3",
         "direcao": "MLT",
-        "dgo": "02 | GABINETE OMIBRA | FILA A | BT 02",
+        "dgo": "02 | GABINETE VIVIAN | FILA. A | BASTIDOR. 02",
         "tx": 9,
         "rx": 10,
-        "distancia": 28500
+        "distancia": ""
       }
     ],
     "I-BR-PB-JPA-ALA-HL5D-02": [
