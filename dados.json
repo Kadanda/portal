@@ -7688,5 +7688,17 @@
         "distancia": ""
       }
     ]
+  },
+  "PSX": {
+    "I-BR-PB-JPA-PSX-HL5G-01": [
+      {
+        "portaEquipamento": "0/2/0",
+        "direcao": "OMR",
+        "dgo": "01 | APM30 | FILA. ÚNICA | BASTIDOR. ÚNICO",
+        "tx": 7,
+        "rx": 8,
+        "distancia": ""
+      }
+    ]
   }
 }
