@@ -339,7 +339,8 @@ hr {
     <div id="parserStatus" class="status hidden"></div>
   </section>
 
-  <section class="card">
+  <!-- Informações do enlace mantidas no DOM, mas ocultas -->
+  <section class="card hidden">
     <div class="card-title">
       <h2>Informações do enlace</h2>
     </div>
@@ -543,14 +544,10 @@ hr {
   <section class="card">
     <h2>Salvar no inventário</h2>
 
-    <div class="linha duas">
+    <div class="linha">
       <div class="campo">
         <label>Chave de autorização</label>
         <input id="cadastroKey" type="password" autocomplete="off">
-      </div>
-      <div class="campo">
-        <label>Endpoint do Worker</label>
-        <input id="workerUrl" value="https://cadastro-json.somosmugiwara.workers.dev/registro">
       </div>
     </div>
 
@@ -697,10 +694,7 @@ function validarPorta(valorPorta) {
   if (!permitido.test(porta)) return false;
   if (!/\d/.test(porta)) return false;
 
-  // Não permite separadores nas extremidades.
   if (/^[/:._-]|[/:._-]$/.test(porta)) return false;
-
-  // Não permite separadores repetidos.
   if (/[/:._-]{2,}/.test(porta)) return false;
 
   return true;
@@ -825,7 +819,6 @@ function extrairPosicoes(linhas) {
 
     const texto = campo.valor;
 
-    // Exemplos: 11|12, 11/12, FO. 1/2.
     let match = texto.match(
       /(?:FO\.?\s*)?(\d+)\s*[|/]\s*(?:FO\.?\s*)?(\d+)/i
     );
@@ -844,7 +837,6 @@ function extrairPosicoes(linhas) {
     }
   }
 
-  // Alternativa para campos individuais TX e RX.
   let tx = "";
   let rx = "";
 
@@ -1308,13 +1300,12 @@ function localizarRegistro(dados, ponta) {
 
 async function requisicaoWorker(metodo, payload) {
   const key = valor("cadastroKey");
-  const url = valor("workerUrl") || WORKER_URL;
 
   if (!key) {
     throw new Error("Informe a chave de autorização.");
   }
 
-  const resposta = await fetch(url, {
+  const resposta = await fetch(WORKER_URL, {
     method: metodo,
     headers: {
       "Content-Type": "application/json",
