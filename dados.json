@@ -7640,5 +7640,17 @@
         "distancia": ""
       }
     ]
+  },
+  "JDP": {
+    "HL5-01": [
+      {
+        "portaEquipamento": "0/2/0",
+        "direcao": "NBD",
+        "dgo": "ÚNICO BTS3012",
+        "tx": 11,
+        "rx": 12,
+        "distancia": ""
+      }
+    ]
   }
 }
