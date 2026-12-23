@@ -4872,24 +4872,6 @@
     ]
   },
   "MLT": {
-    "I-BR-PB-JPA-MTL-HL5D-01": [
-      {
-        "portaEquipamento": "0/3/7",
-        "direcao": "ONY",
-        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
-        "tx": null,
-        "rx": null,
-        "distancia": 3016
-      },
-      {
-        "portaEquipamento": "",
-        "direcao": "ONY",
-        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
-        "tx": null,
-        "rx": null,
-        "distancia": 3741
-      }
-    ],
     "I-BR-PB-BEX-MLT-HL5G-01": [
       {
         "portaEquipamento": "0/2/1",
@@ -4988,6 +4970,22 @@
         "tx": 27,
         "rx": 28,
         "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/3/7",
+        "direcao": "ONY",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": null,
+        "rx": null,
+        "distancia": 3016
+      },
+      {
+        "portaEquipamento": "",
+        "direcao": "ONY",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": null,
+        "rx": null,
+        "distancia": 3741
       }
     ]
   },
