@@ -1649,6 +1649,16 @@
         "rx": 10,
         "distancia": 8247
       }
+    ],
+    "I-BR-PB-JPA-XBC-HL4-021": [
+      {
+        "portaEquipamento": "0/8/5",
+        "direcao": "OMR",
+        "dgo": "08",
+        "tx": 3,
+        "rx": 4,
+        "distancia": 8271
+      }
     ]
   },
   "XTL": {
