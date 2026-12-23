@@ -1312,7 +1312,7 @@
       {
         "portaEquipamento": "0/7/6",
         "direcao": "XAS",
-        "dgo": "06 | GABINETE OMIBRA | FILA A | BT 02",
+        "dgo": "06 | GABINETE OMIBRA | FILA. A | BASTIDOR. 02",
         "tx": 19,
         "rx": 20,
         "distancia": ""
