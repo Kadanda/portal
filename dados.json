@@ -7730,6 +7730,14 @@
         "tx": 33,
         "rx": 34,
         "distancia": 14.167
+      },
+      {
+        "portaEquipamento": "ESAT: 1/1/2",
+        "direcao": "ALA",
+        "dgo": "08 | GABINETE: SWITCH | FL: F | BT: 01",
+        "tx": 33,
+        "rx": 34,
+        "distancia": 14.167
       }
     ]
   }
