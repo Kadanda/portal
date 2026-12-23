@@ -1420,6 +1420,14 @@
         "tx": null,
         "rx": null,
         "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/8/5",
+        "direcao": "OMR",
+        "dgo": "08 | GABINETE OMIBRA | FILA. A | BASTIDOR. 02",
+        "tx": 2,
+        "rx": 3,
+        "distancia": ""
       }
     ],
     "I-BR-PB-JPA-XBC-HL5D-01": [
