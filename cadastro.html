@@ -290,7 +290,7 @@ tbody tr:hover{background:var(--card2)}
 
 .status{
   padding:12px;
-  background:var(--status);
+  background:var(--input);
   border:1px solid var(--line);
   color:var(--muted);
   font-size:11px;
@@ -305,7 +305,7 @@ tbody tr:hover{background:var(--card2)}
   display:grid;
   grid-template-columns:1fr auto;
   gap:10px;
-  align-items:end
+  align-items:center
 }
 
 .json{
@@ -460,7 +460,7 @@ footer{
  </div>
 
  <div class="toolbar">
-  <button class="btn neutral" id="reload" type="button">↻ ATUALIZAR INVENTÁRIO</button> <div id="status" class="status" role="status" aria-live="polite">Carregando inventário do GitHub...</div>
+  <button class="btn neutral" id="reload" type="button">↻ Atualizar inventario</button> <div id="status" class="status" role="status" aria-live="polite">Carregando inventário do GitHub...</div>
  </div>
 </section>
 
@@ -479,8 +479,8 @@ footer{
  <div id="newPorts"></div>
 
  <div class="toolbar">
-  <button class="btn neutral" id="addPort" type="button">＋ ADICIONAR OUTRA PORTA</button>
-  <button class="btn neutral" id="duplicatePort" type="button">⧉ DUPLICAR ÚLTIMA PORTA</button>
+  <button class="btn neutral" id="addPort" type="button">＋ Adicionar outra porta</button>
+  <button class="btn neutral" id="duplicatePort" type="button">⧉ Duplicar ultima porta</button>
  </div>
 
  <div class="divider"></div>
@@ -492,7 +492,7 @@ footer{
    <label for="key">CÓDIGO DE ACESSO DO WORKER</label>
    <input id="key" type="password" autocomplete="off" placeholder="Código definido no Worker">
   </div>
-  <button class="btn primary" id="reviewAdd" type="button">REVISAR NOVAS PORTAS</button>
+  <button class="btn primary" id="reviewAdd" type="button" style="margin-top: 7px;">Confirmar</button>
  </div>
 
  <p class="muted">O código é enviado somente na requisição ao Worker e não é armazenado pela página.</p>
@@ -505,7 +505,7 @@ footer{
  </div>
  <pre class="json" id="jsonPreview">{}</pre>
  <div class="toolbar">
-  <button class="btn neutral" id="copyJson" type="button">COPIAR JSON</button>
+  <button class="btn neutral" id="copyJson" type="button">Copiar json</button>
  </div>
 </section>
 
@@ -800,7 +800,7 @@ function portCard(p={},i){
  <div class="port-card" data-port-card>
   <div class="port-card-head">
    <strong>PORTA NOVA ${i+1}</strong>
-   <button type="button" class="btn danger small" data-remove>REMOVER</button>
+   <button type="button" class="btn danger small" data-remove>Remover</button>
   </div>
   <div class="port-grid">
    ${portInput('porta','PORTA',p.porta)}
