@@ -38,12 +38,11 @@ html[data-theme="light"] {
   --danger: #cf222e;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
+  padding: 0 12px;
   background: var(--bg);
   color: var(--text);
 }
@@ -79,8 +78,7 @@ h3 {
   margin-bottom: 14px;
 }
 
-.subtitle,
-.help {
+.subtitle, .help {
   color: var(--muted);
   font-size: 12px;
 }
@@ -93,9 +91,7 @@ label {
   margin-bottom: 5px;
 }
 
-input,
-textarea,
-select {
+input, textarea, select {
   width: 100%;
   min-width: 0;
   border: 1px solid var(--border);
@@ -107,9 +103,7 @@ select {
   outline: none;
 }
 
-input:focus,
-textarea:focus,
-select:focus {
+input:focus, textarea:focus, select:focus {
   border-color: var(--primary);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
 }
@@ -127,21 +121,11 @@ textarea {
   margin-bottom: 11px;
 }
 
-.linha.duas {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
+.linha.duas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.linha.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.linha.cinco { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
-.linha.tres {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.linha.cinco {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-.campo {
-  min-width: 0;
-}
+.campo { min-width: 0; }
 
 .endpoint {
   border: 1px solid var(--border);
@@ -158,9 +142,7 @@ textarea {
   margin-bottom: 14px;
 }
 
-.endpoint-header strong {
-  font-size: 15px;
-}
+.endpoint-header strong { font-size: 15px; }
 
 .tag {
   font-size: 10px;
@@ -186,9 +168,7 @@ button {
   cursor: pointer;
 }
 
-button:hover {
-  filter: brightness(1.12);
-}
+button:hover { filter: brightness(1.12); }
 
 button.primary {
   background: var(--primary);
@@ -222,24 +202,11 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
-.status.success {
-  border-color: var(--success);
-  color: var(--success);
-}
+.status.success { border-color: var(--success); color: var(--success); }
+.status.warning { border-color: var(--warning); color: var(--warning); }
+.status.error { border-color: var(--danger); color: var(--danger); }
 
-.status.warning {
-  border-color: var(--warning);
-  color: var(--warning);
-}
-
-.status.error {
-  border-color: var(--danger);
-  color: var(--danger);
-}
-
-.hidden {
-  display: none !important;
-}
+.hidden { display: none !important; }
 
 .badge-status {
   display: inline-block;
@@ -249,15 +216,8 @@ button:disabled {
   margin-left: 5px;
 }
 
-.badge-ok {
-  background: #23863625;
-  color: var(--success);
-}
-
-.badge-pending {
-  background: #d2992225;
-  color: var(--warning);
-}
+.badge-ok { background: #23863625; color: var(--success); }
+.badge-pending { background: #d2992225; color: var(--warning); }
 
 pre {
   background: var(--input);
@@ -278,31 +238,18 @@ hr {
 }
 
 @media(max-width:1000px) {
-  .linha,
-  .linha.cinco {
+  .linha, .linha.cinco {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media(max-width:600px) {
-  body {
-    padding: 10px;
-  }
-
-  .card {
-    padding: 12px;
-  }
-
-  .linha,
-  .linha.duas,
-  .linha.tres,
-  .linha.cinco {
+  body { padding: 10px; }
+  .card { padding: 12px; }
+  .linha, .linha.duas, .linha.tres, .linha.cinco {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  button {
-    flex: 1;
-  }
+  button { flex: 1; }
 }
 </style>
 </head>
@@ -330,86 +277,37 @@ hr {
     <div id="parserStatus" class="status hidden"></div>
   </section>
 
-  <!-- Informações do enlace mantidas no DOM, mas ocultas -->
   <section class="card hidden">
     <div class="card-title">
       <h2>Informações do enlace</h2>
     </div>
 
     <div class="linha">
-      <div class="campo">
-        <label>Rota</label>
-        <input id="m_rota">
-      </div>
-      <div class="campo">
-        <label>TA</label>
-        <input id="m_ta">
-      </div>
-      <div class="campo">
-        <label>Rede</label>
-        <input id="m_rede">
-      </div>
-      <div class="campo">
-        <label>Tipo de rede</label>
-        <input id="m_tipoRede">
-      </div>
+      <div class="campo"><label>Rota</label><input id="m_rota"></div>
+      <div class="campo"><label>TA</label><input id="m_ta"></div>
+      <div class="campo"><label>Rede</label><input id="m_rede"></div>
+      <div class="campo"><label>Tipo de rede</label><input id="m_tipoRede"></div>
     </div>
 
     <div class="linha">
-      <div class="campo">
-        <label>Afetação (Isolado)</label>
-        <input id="m_afetacao">
-      </div>
-      <div class="campo">
-        <label>Tipo de falha</label>
-        <input id="m_falha">
-      </div>
-      <div class="campo">
-        <label>Distância do enlace</label>
-        <input id="m_distanciaEnlace">
-      </div>
-      <div class="campo">
-        <label>Distância da falha</label>
-        <input id="m_distanciaFalha">
-      </div>
+      <div class="campo"><label>Afetação (Isolado)</label><input id="m_afetacao"></div>
+      <div class="campo"><label>Tipo de falha</label><input id="m_falha"></div>
+      <div class="campo"><label>Distância do enlace</label><input id="m_distanciaEnlace"></div>
+      <div class="campo"><label>Distância da falha</label><input id="m_distanciaFalha"></div>
     </div>
 
     <div class="linha">
-      <div class="campo">
-        <label>Técnico</label>
-        <input id="m_tecnico">
-      </div>
-      <div class="campo">
-        <label>Contato</label>
-        <input id="m_contato">
-      </div>
-      <div class="campo">
-        <label>Data</label>
-        <input id="m_data">
-      </div>
-      <div class="campo">
-        <label>Hora</label>
-        <input id="m_hora">
-      </div>
+      <div class="campo"><label>Técnico</label><input id="m_tecnico"></div>
+      <div class="campo"><label>Contato</label><input id="m_contato"></div>
+      <div class="campo"><label>Data</label><input id="m_data"></div>
+      <div class="campo"><label>Hora</label><input id="m_hora"></div>
     </div>
 
     <div class="linha">
-      <div class="campo">
-        <label>Cordão óptico testado?</label>
-        <input id="m_cordao">
-      </div>
-      <div class="campo">
-        <label>Fotos em anexo?</label>
-        <input id="m_fotos">
-      </div>
-      <div class="campo">
-        <label>Curvas em anexo?</label>
-        <input id="m_curvas">
-      </div>
-      <div class="campo">
-        <label>Acesso ao site</label>
-        <input id="m_acesso">
-      </div>
+      <div class="campo"><label>Cordão óptico testado?</label><input id="m_cordao"></div>
+      <div class="campo"><label>Fotos em anexo?</label><input id="m_fotos"></div>
+      <div class="campo"><label>Curvas em anexo?</label><input id="m_curvas"></div>
+      <div class="campo"><label>Acesso ao site</label><input id="m_acesso"></div>
     </div>
 
     <div class="campo">
@@ -431,41 +329,17 @@ hr {
       </div>
 
       <div class="linha">
-        <div class="campo">
-          <label>Site</label>
-          <input id="a_site">
-        </div>
-        <div class="campo">
-          <label>Equipamento</label>
-          <input id="a_equipamento">
-        </div>
-        <div class="campo">
-          <label>Porta do equipamento</label>
-          <input id="a_porta" placeholder="0/2/0">
-        </div>
-        <div class="campo">
-          <label>Direção</label>
-          <input id="a_direcao">
-        </div>
+        <div class="campo"><label>Site</label><input id="a_site"></div>
+        <div class="campo"><label>Equipamento</label><input id="a_equipamento"></div>
+        <div class="campo"><label>Porta do equipamento</label><input id="a_porta" placeholder="0/2/0"></div>
+        <div class="campo"><label>Direção</label><input id="a_direcao"></div>
       </div>
 
       <div class="linha">
-        <div class="campo">
-          <label>DGO</label>
-          <input id="a_dgo">
-        </div>
-        <div class="campo">
-          <label>TX — posição física</label>
-          <input id="a_tx">
-        </div>
-        <div class="campo">
-          <label>RX — posição física</label>
-          <input id="a_rx">
-        </div>
-        <div class="campo">
-          <label>Distância do enlace (km)</label>
-          <input id="a_distancia">
-        </div>
+        <div class="campo"><label>DGO</label><input id="a_dgo"></div>
+        <div class="campo"><label>TX — posição física</label><input id="a_tx"></div>
+        <div class="campo"><label>RX — posição física</label><input id="a_rx"></div>
+        <div class="campo"><label>Distância do enlace (km)</label><input id="a_distancia"></div>
       </div>
 
       <div id="a_pendencias" class="help"></div>
@@ -478,41 +352,17 @@ hr {
       </div>
 
       <div class="linha">
-        <div class="campo">
-          <label>Site</label>
-          <input id="b_site">
-        </div>
-        <div class="campo">
-          <label>Equipamento</label>
-          <input id="b_equipamento">
-        </div>
-        <div class="campo">
-          <label>Porta do equipamento</label>
-          <input id="b_porta" placeholder="1/1/C14/01">
-        </div>
-        <div class="campo">
-          <label>Direção</label>
-          <input id="b_direcao">
-        </div>
+        <div class="campo"><label>Site</label><input id="b_site"></div>
+        <div class="campo"><label>Equipamento</label><input id="b_equipamento"></div>
+        <div class="campo"><label>Porta do equipamento</label><input id="b_porta" placeholder="1/1/C14/01"></div>
+        <div class="campo"><label>Direção</label><input id="b_direcao"></div>
       </div>
 
       <div class="linha">
-        <div class="campo">
-          <label>DGO</label>
-          <input id="b_dgo">
-        </div>
-        <div class="campo">
-          <label>TX — posição física</label>
-          <input id="b_tx">
-        </div>
-        <div class="campo">
-          <label>RX — posição física</label>
-          <input id="b_rx">
-        </div>
-        <div class="campo">
-          <label>Distância do enlace (km)</label>
-          <input id="b_distancia">
-        </div>
+        <div class="campo"><label>DGO</label><input id="b_dgo"></div>
+        <div class="campo"><label>TX — posição física</label><input id="b_tx"></div>
+        <div class="campo"><label>RX — posição física</label><input id="b_rx"></div>
+        <div class="campo"><label>Distância do enlace (km)</label><input id="b_distancia"></div>
       </div>
 
       <div id="b_pendencias" class="help"></div>
@@ -554,9 +404,7 @@ hr {
 <script>
 "use strict";
 
-/* =========================================================
-   CONFIGURAÇÕES
-========================================================= */
+/* CONFIGURAÇÕES */
 
 const JSON_URL =
   "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
@@ -564,9 +412,7 @@ const JSON_URL =
 const WORKER_URL =
   "https://cadastro-json.somosmugiwara.workers.dev/registro";
 
-/* =========================================================
-   TEMA HERDADO DO INDEX
-========================================================= */
+/* TEMA HERDADO DO INDEX */
 
 function aplicarTema(tema) {
   document.documentElement.setAttribute(
@@ -587,13 +433,8 @@ try {
 } catch (e) {}
 
 window.addEventListener("storage", event => {
-  if (event.key === "optical-theme") {
-    aplicarTema(event.newValue || "dark");
-  }
-
-  if (event.key === "optical-primary-color") {
-    aplicarCorPrimaria(event.newValue);
-  }
+  if (event.key === "optical-theme") aplicarTema(event.newValue || "dark");
+  if (event.key === "optical-primary-color") aplicarCorPrimaria(event.newValue);
 });
 
 window.addEventListener("message", event => {
@@ -606,9 +447,7 @@ window.addEventListener("message", event => {
   if (data.primaryColor) aplicarCorPrimaria(data.primaryColor);
 });
 
-/* =========================================================
-   UTILITÁRIOS
-========================================================= */
+/* UTILITÁRIOS */
 
 const $ = id => document.getElementById(id);
 
@@ -621,9 +460,7 @@ function preencher(id, value) {
 }
 
 function normalizar(texto) {
-  return String(texto || "")
-    .replace(/\u00a0/g, " ")
-    .trim();
+  return String(texto || "").replace(/\u00a0/g, " ").trim();
 }
 
 function semAcentos(texto) {
@@ -659,41 +496,24 @@ function obterLinhas(texto) {
     .filter(Boolean);
 }
 
-/* =========================================================
-   VALIDAÇÃO AMPLIADA DA PORTA
-========================================================= */
+/* VALIDAÇÃO DA PORTA */
 
 function validarPorta(valorPorta) {
   const porta = String(valorPorta || "").trim();
 
   if (!porta || porta.length > 100) return false;
 
-  /*
-    Aceita:
-    0/2/0
-    0/6/3
-    0/0/0/19
-    ESAT 1/1/2
-    1/1/C14/01
-    NT-B:XFP:1
-    NT-B:XFP:1/1
-    SLOT 0/6/3
-  */
-
   const permitido = /^[A-Za-zÀ-ÿ0-9\s./:_-]+$/;
 
   if (!permitido.test(porta)) return false;
   if (!/\d/.test(porta)) return false;
-
   if (/^[/:._-]|[/:._-]$/.test(porta)) return false;
   if (/[/:._-]{2,}/.test(porta)) return false;
 
   return true;
 }
 
-/* =========================================================
-   LEITURA DE CAMPOS
-========================================================= */
+/* LEITURA DE CAMPOS */
 
 function separarCampo(linha) {
   let texto = normalizar(linha)
@@ -738,30 +558,13 @@ function campoPorAlias(linhas, aliases) {
   return "";
 }
 
-function campoQueContem(linhas, termo) {
-  for (const linha of linhas) {
-    const campo = separarCampo(linha);
-    if (!campo) continue;
-
-    if (chaveNormalizada(campo.chave).includes(termo)) {
-      return campo.valor;
-    }
-  }
-
-  return "";
-}
-
-/* =========================================================
-   IDENTIFICAÇÃO DAS PONTAS
-========================================================= */
+/* IDENTIFICAÇÃO DAS PONTAS */
 
 function identificarMarcadores(linhas) {
   const resultado = { A: -1, B: -1 };
 
   linhas.forEach((linha, index) => {
-    const texto = semAcentos(linha)
-      .replace(/^\*+/, "")
-      .trim();
+    const texto = semAcentos(linha).replace(/^\*+/, "").trim();
 
     if (
       resultado.A < 0 &&
@@ -787,9 +590,7 @@ function siteDoMarcador(linha) {
   return campo.valor.replace(/[<>]/g, "").trim().toUpperCase();
 }
 
-/* =========================================================
-   POSIÇÕES FÍSICAS
-========================================================= */
+/* POSIÇÕES FÍSICAS DAS FIBRAS */
 
 function extrairPosicoes(linhas) {
   for (const linha of linhas) {
@@ -810,7 +611,7 @@ function extrairPosicoes(linhas) {
 
     const texto = campo.valor;
 
-    let match = texto.match(
+    const match = texto.match(
       /(?:FO\.?\s*)?(\d+)\s*[|/]\s*(?:FO\.?\s*)?(\d+)/i
     );
 
@@ -837,9 +638,7 @@ function extrairPosicoes(linhas) {
 
     const chave = chaveNormalizada(campo.chave);
 
-    if (/POTENCIA|DBM|LOSS|ATENUACAO|LIMIAR/.test(chave)) {
-      continue;
-    }
+    if (/POTENCIA|DBM|LOSS|ATENUACAO|LIMIAR/.test(chave)) continue;
 
     if (/^(TX|POSICAO TX|FIBRA TX)$/.test(chave)) {
       tx = (campo.valor.match(/\d+/) || [""])[0];
@@ -853,33 +652,76 @@ function extrairPosicoes(linhas) {
   return { tx, rx };
 }
 
-/* =========================================================
-   INTERPRETAÇÃO DA PONTA
-========================================================= */
+/* DGO: NÚMERO + COMPLEMENTO DA POSIÇÃO */
+
+function extrairDGO(linhas) {
+  const numero = campoPorAlias(linhas, [
+    "DGO",
+    "DISTRIBUIDOR GERAL OPTICO"
+  ]);
+
+  const posicao = campoPorAlias(linhas, [
+    "POSIÇÃO DO DGO",
+    "POSICAO DO DGO",
+    "POSIÇÃO DGO",
+    "POSICAO DGO"
+  ]);
+
+  /*
+    Retira do complemento somente a parte das fibras FO.
+    Exemplo:
+    APM30 | FILA. ÚNICA | BASTIDOR. ÚNICO | FO. 13/14
+
+    Resultado:
+    APM30 | FILA. ÚNICA | BASTIDOR. ÚNICO
+  */
+
+  const complemento = String(posicao || "")
+    .replace(/\s*\|\s*FO\.?\s*[\d\s/.-]+\s*$/i, "")
+    .replace(/\s+FO\.?\s*[\d\s/.-]+\s*$/i, "")
+    .trim()
+    .replace(/^\|+|\|+$/g, "")
+    .trim();
+
+  const numeroLimpo = String(numero || "").trim();
+
+  if (numeroLimpo && complemento) {
+    return (numeroLimpo + " | " + complemento).toUpperCase();
+  }
+
+  if (numeroLimpo) return numeroLimpo.toUpperCase();
+  return complemento.toUpperCase();
+}
+
+/* INTERPRETAÇÃO DA PONTA */
 
 function interpretarPonta(linhas, site) {
   const posicoes = extrairPosicoes(linhas);
 
   return {
     site: String(site || "").toUpperCase(),
+
     equipamento: campoPorAlias(linhas, [
       "EQUIPAMENTO",
+      "EQUPAMENTO",
+      "EQUIPAMNETO",
+      "EQUPAMNETO",
       "NE",
       "ELEMENTO DE REDE"
     ]).toUpperCase(),
 
     portaEquipamento: campoPorAlias(linhas, [
       "PORTA",
+      "PORTAS",
       "PORTA DO EQUIPAMENTO",
+      "PORTAS DO EQUIPAMENTO",
       "INTERFACE",
+      "INTERFACES",
       "INTERFACE DO EQUIPAMENTO"
     ]).toUpperCase(),
 
     direcao: "",
-    dgo: campoPorAlias(linhas, [
-      "DGO",
-      "DISTRIBUIDOR GERAL OPTICO"
-    ]).toUpperCase(),
+    dgo: extrairDGO(linhas),
 
     tx: posicoes.tx,
     rx: posicoes.rx,
@@ -887,9 +729,7 @@ function interpretarPonta(linhas, site) {
   };
 }
 
-/* =========================================================
-   DISTÂNCIA DO ENLACE E DA FALHA
-========================================================= */
+/* DISTÂNCIA DO ENLACE E DA FALHA */
 
 function extrairDistanciaEnlace(linhas) {
   for (const linha of linhas) {
@@ -902,9 +742,7 @@ function extrairDistanciaEnlace(linhas) {
       !chave.includes("DISTANCIA DO ENLACE") &&
       !chave.includes("DISTANCIA TOTAL DO ENLACE") &&
       !chave.includes("DISTANCIA DO LINK")
-    ) {
-      continue;
-    }
+    ) continue;
 
     const match = campo.valor.match(/\d+(?:[.,]\d+)?/);
     if (!match) return "";
@@ -935,17 +773,13 @@ function extrairDistanciaFalha(linhas) {
     if (
       chave.includes("DISTANCIA DA FALHA") ||
       chave.includes("DISTANCIA ATE A FALHA")
-    ) {
-      return campo.valor;
-    }
+    ) return campo.valor;
   }
 
   return "";
 }
 
-/* =========================================================
-   METADADOS
-========================================================= */
+/* METADADOS */
 
 function extrairMetadados(linhas) {
   return {
@@ -955,53 +789,31 @@ function extrairMetadados(linhas) {
     tipoRede: campoPorAlias(linhas, ["TIPO DE REDE"]),
 
     afetacao: campoPorAlias(linhas, [
-      "AFETACAO (ISOLADO)",
-      "AFETACAO",
-      "ISOLADO"
+      "AFETACAO (ISOLADO)", "AFETACAO", "ISOLADO"
     ]),
 
-    falha: campoPorAlias(linhas, [
-      "TIPO DE FALHA",
-      "FALHA"
-    ]),
-
+    falha: campoPorAlias(linhas, ["TIPO DE FALHA", "FALHA"]),
     tecnico: campoPorAlias(linhas, ["TECNICO", "RESPONSAVEL"]),
     contato: campoPorAlias(linhas, ["CONTATO", "TELEFONE"]),
     data: campoPorAlias(linhas, ["DATA"]),
     hora: campoPorAlias(linhas, ["HORA"]),
 
     cordao: campoPorAlias(linhas, [
-      "CORDAO OPTICO TESTADO?",
-      "CORDAO OPTICO TESTADO"
+      "CORDAO OPTICO TESTADO?", "CORDAO OPTICO TESTADO"
     ]),
 
-    fotos: campoPorAlias(linhas, [
-      "FOTOS EM ANEXO?",
-      "FOTOS EM ANEXO"
-    ]),
+    fotos: campoPorAlias(linhas, ["FOTOS EM ANEXO?", "FOTOS EM ANEXO"]),
 
     curvas: campoPorAlias(linhas, [
-      "CURVAS EM ANEXO?",
-      "CURVAS EM ANEXO",
-      "CURVA EM ANEXO?"
+      "CURVAS EM ANEXO?", "CURVAS EM ANEXO", "CURVA EM ANEXO?"
     ]),
 
-    acesso: campoPorAlias(linhas, [
-      "ACESSO AO SITE",
-      "ACESSO"
-    ]),
-
-    obs: campoPorAlias(linhas, [
-      "OBS",
-      "OBSERVACAO",
-      "OBSERVACOES"
-    ])
+    acesso: campoPorAlias(linhas, ["ACESSO AO SITE", "ACESSO"]),
+    obs: campoPorAlias(linhas, ["OBS", "OBSERVACAO", "OBSERVACOES"])
   };
 }
 
-/* =========================================================
-   PREENCHIMENTO DA TELA
-========================================================= */
+/* PREENCHIMENTO DA TELA */
 
 function preencherPonta(letra, ponta) {
   preencher(letra + "_site", ponta.site);
@@ -1034,9 +846,7 @@ function preencherMeta(meta, distancia, distanciaFalha) {
   preencher("m_distanciaFalha", distanciaFalha);
 }
 
-/* =========================================================
-   INTERPRETAR CARIMBO
-========================================================= */
+/* INTERPRETAR CARIMBO */
 
 function interpretarCarimbo() {
   ocultarStatus("parserStatus");
@@ -1061,11 +871,7 @@ function interpretarCarimbo() {
   }
 
   if (marcadores.B <= marcadores.A) {
-    mostrarStatus(
-      "parserStatus",
-      "A Ponta B precisa aparecer depois da Ponta A.",
-      "error"
-    );
+    mostrarStatus("parserStatus", "A Ponta B precisa aparecer depois da Ponta A.", "error");
     return;
   }
 
@@ -1091,14 +897,9 @@ function interpretarCarimbo() {
 
   const meta = extrairMetadados(linhas);
 
-  preencherMeta(
-    meta,
-    distancia,
-    extrairDistanciaFalha(linhas)
-  );
+  preencherMeta(meta, distancia, extrairDistanciaFalha(linhas));
 
   atualizarPrevia();
-  atualizarPendencias();
 
   mostrarStatus(
     "parserStatus",
@@ -1107,9 +908,7 @@ function interpretarCarimbo() {
   );
 }
 
-/* =========================================================
-   REGISTROS
-========================================================= */
+/* REGISTROS */
 
 function obterRegistro(letra) {
   return {
@@ -1204,32 +1003,21 @@ function atualizarPendencias() {
   }
 }
 
-/* =========================================================
-   PRÉVIA JSON
-========================================================= */
+/* PRÉVIA JSON */
 
 function montarPrevia() {
-  const pontas = [
-    obterRegistro("a"),
-    obterRegistro("b")
-  ];
-
+  const pontas = [obterRegistro("a"), obterRegistro("b")];
   const resultado = {};
 
   for (const ponta of pontas) {
     if (!ponta.site || !ponta.equipamento) continue;
 
-    if (!resultado[ponta.site]) {
-      resultado[ponta.site] = {};
-    }
-
+    if (!resultado[ponta.site]) resultado[ponta.site] = {};
     if (!resultado[ponta.site][ponta.equipamento]) {
       resultado[ponta.site][ponta.equipamento] = [];
     }
 
-    resultado[ponta.site][ponta.equipamento].push(
-      prepararRegistro(ponta)
-    );
+    resultado[ponta.site][ponta.equipamento].push(prepararRegistro(ponta));
   }
 
   return resultado;
@@ -1249,9 +1037,7 @@ async function copiarJSON() {
   }
 }
 
-/* =========================================================
-   CONSULTA DO INVENTÁRIO
-========================================================= */
+/* CONSULTA DO INVENTÁRIO */
 
 async function carregarInventario() {
   const resposta = await fetch(JSON_URL + "?t=" + Date.now(), {
@@ -1279,22 +1065,15 @@ function localizarRegistro(dados, ponta) {
 
   if (indice < 0) return null;
 
-  return {
-    indice,
-    registro: lista[indice]
-  };
+  return { indice, registro: lista[indice] };
 }
 
-/* =========================================================
-   WORKER
-========================================================= */
+/* WORKER */
 
 async function requisicaoWorker(metodo, payload) {
   const key = valor("cadastroKey");
 
-  if (!key) {
-    throw new Error("Informe a chave de autorização.");
-  }
+  if (!key) throw new Error("Informe a chave de autorização.");
 
   const resposta = await fetch(WORKER_URL, {
     method: metodo,
@@ -1357,9 +1136,7 @@ async function salvarPonta(ponta) {
   return await requisicaoWorker("POST", payload);
 }
 
-/* =========================================================
-   SALVAR AS DUAS PONTAS
-========================================================= */
+/* SALVAR AS DUAS PONTAS */
 
 async function salvarDuasPontas() {
   const botao = $("saveButton");
@@ -1439,53 +1216,47 @@ async function salvarDuasPontas() {
   }
 }
 
-/* =========================================================
-   EXEMPLO DE TESTE
-========================================================= */
+/* EXEMPLO DE TESTE */
 
 function carregarExemplo() {
   $("carimbo").value =
 `============= CARIMBO REDE EXTERNA =============
 
-ROTA = MLT <> ALA
-TA = 372233355
+ROTA = XBC <> PB_OMR
+TA = 372585485
 REDE: VIVO 1
-TIPO DE REDE: METRO
+TIPO DE REDE: FUSION
 AFETAÇÃO (ISOLADO): NÃO
 TIPO DE FALHA: ANEL COMUTADO
 
-(PONTA A) = MLT
-EQUIPAMENTO: I-BR-PB-BEX-MLT-HL5G-01
-PORTA: 0/2/0
+(PONTA A) = XBC
+EQUIPAMENTO: I-BR-PB-JPA-XBC-HL4-01
+PORTAS: 0/8/5
+DGO: 08
+POSIÇÃO DO DGO: GABINETE OMIBRA | FILA. A | BASTIDOR. 02 | FO. 3/4
+POTÊNCIA DE TX FO.04 = -02.75 dbm
+POTÊNCIA DE RX FO.03 = LOS
+
+(PONTA B) = OMR
+EQUPAMENTO: I-BR-PB-JPA-OMR-HL5D-01
+PORTAS: 0/4/0
 DGO: 01
-POSIÇÃO DO DGO: APM30 | FILA ÚNICA | BASTIDOR ÚNICO | FO. 1/2
-POTÊNCIA DE TX FO.01 = +00.02 dbm
-POTÊNCIA DE RX FO.02 = -14.32 dbm
+POSIÇÃO DO DGO: APM30 | FILA. ÚNICA | BASTIDOR. ÚNICO | FO. 13/14
+POTÊNCIA DE TX FO.13 = -01.77 dbm
+POTÊNCIA DE RX FO.14 = LOS
 
-(PONTA B) = ALA
-EQUIPAMENTO: I-BR-PB-JPA-ALA-HL5D-01
-PORTA: 1/1/C14/01
-DGO: 02
-POSIÇÃO DO DGO: GABINETE VIVIAN | FILA A | BASTIDOR 02 | FO. 9/10
-POTÊNCIA DE TX FO.10 = +00.54 dbm
-POTÊNCIA DE RX FO.09 = -12.59 dbm
-
-OBS: Limiar -11.00 dbm
-
-TÉCNICO = JEZRAEL OSCAR
-CONTATO = 11 91631-9884
-DATA = 17/12/2026
-HORA = 16:31
+TÉCNICO = DANIEL ALVES
+CONTATO = 11 97201-9387
+DATA = 23/12/2026
+HORA = 17:10
 CORDÃO ÓPTICO TESTADO? = SIM
-CURVAS EM ANEXO? = SIM
+CURVAS EM ANEXO? = NÃO
 ================================================`;
 
   interpretarCarimbo();
 }
 
-/* =========================================================
-   LIMPAR
-========================================================= */
+/* LIMPAR */
 
 function limparTudo() {
   const ids = [
@@ -1511,9 +1282,7 @@ function limparTudo() {
   atualizarPendencias();
 }
 
-/* =========================================================
-   EVENTOS
-========================================================= */
+/* EVENTOS */
 
 const camposAtualizacao = [
   "a_site", "a_equipamento", "a_porta", "a_direcao",
