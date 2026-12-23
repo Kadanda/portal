@@ -3914,10 +3914,10 @@
       {
         "portaEquipamento": "0/3/0",
         "direcao": "JPA (CCC)",
-        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
+        "dgo": "01 | GABINETE: BTS3012 | FL: ÚNICA | BT: 01",
         "tx": 9,
         "rx": 10,
-        "distancia": 17333
+        "distancia": 17.333
       }
     ]
   },
