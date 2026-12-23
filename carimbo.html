@@ -3,193 +3,315 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Optical Network | Cadastro por Carimbo</title>
 
 <style>
-:root{
-  font-family:Inter,"Segoe UI",Arial,sans-serif;
-  color-scheme:dark;
-  --bg:#22272e;
-  --card:#2d333b;
-  --card2:#373e47;
-  --input:#22272e;
-  --text:#adbac7;
-  --muted:#768390;
-  --border:#444c56;
-  --primary:#539bf5;
-  --success:#3fb950;
-  --warning:#d29922;
-  --danger:#f85149;
-  --shadow:0 8px 28px #0003;
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color-scheme: dark;
+  --bg: #22272e;
+  --card: #2d333b;
+  --card2: #373e47;
+  --input: #22272e;
+  --text: #adbac7;
+  --muted: #768390;
+  --border: #444c56;
+  --primary: #539bf5;
+  --success: #3fb950;
+  --warning: #d29922;
+  --danger: #f85149;
 }
-html[data-theme="light"]{
-  color-scheme:light;
-  --bg:#f2f5fa;
-  --card:#fff;
-  --card2:#f5f7fa;
-  --input:#fff;
-  --text:#24292f;
-  --muted:#667085;
-  --border:#d0d7de;
-  --primary:#0969da;
-  --success:#1a7f37;
-  --warning:#9a6700;
-  --danger:#cf222e;
-  --shadow:0 8px 28px #1f293310;
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f2f5fa;
+  --card: #ffffff;
+  --card2: #f6f8fa;
+  --input: #ffffff;
+  --text: #24292f;
+  --muted: #667085;
+  --border: #d0d7de;
+  --primary: #0969da;
+  --success: #1a7f37;
+  --warning: #9a6700;
+  --danger: #cf222e;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;
-  padding:20px;
-  background:var(--bg);
-  color:var(--text);
+
+* {
+  box-sizing: border-box;
 }
-.container{max-width:1450px;margin:auto}
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  flex-wrap:wrap;
-  margin-bottom:22px;
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: var(--bg);
+  color: var(--text);
 }
-h1{font-size:25px;margin:0;color:var(--text)}
-.subtitle{color:var(--muted);margin-top:6px;font-size:13px}
-h2{font-size:17px;margin:0 0 15px}
-h3{font-size:15px;margin:0 0 12px}
-.card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:18px;
-  margin-bottom:18px;
-  box-shadow:var(--shadow);
+
+.container {
+  max-width: 1500px;
+  margin: auto;
 }
-.card-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:14px;
+
+h2 {
+  font-size: 17px;
+  margin: 0 0 15px;
 }
-label{
-  display:block;
-  font-size:12px;
-  font-weight:700;
-  color:var(--muted);
-  margin-bottom:6px;
+
+h3 {
+  font-size: 14px;
+  margin: 0;
 }
-input,textarea,select{
-  width:100%;
-  background:var(--input);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:7px;
-  padding:10px 11px;
-  font:inherit;
-  font-size:13px;
-  outline:none;
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
 }
-input:focus,textarea:focus,select:focus{
-  border-color:var(--primary);
-  box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 20%,transparent);
+
+.card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
 }
-textarea{resize:vertical;min-height:230px;line-height:1.5}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
+
+.subtitle,
+.help {
+  color: var(--muted);
+  font-size: 12px;
 }
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.field{min-width:0}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
-button{
-  border:1px solid var(--border);
-  border-radius:7px;
-  background:var(--card2);
-  color:var(--text);
-  padding:10px 15px;
-  cursor:pointer;
-  font-weight:700;
-  font-size:13px;
+
+label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 5px;
 }
-button:hover{filter:brightness(1.12)}
-button.primary{background:var(--primary);border-color:var(--primary);color:white}
-button.success{background:var(--success);border-color:var(--success);color:white}
-button.danger{background:var(--danger);border-color:var(--danger);color:white}
-button:disabled{opacity:.55;cursor:not-allowed}
-.endpoint-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
+
+input,
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--input);
+  color: var(--text);
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
 }
-.endpoint{
-  background:var(--card2);
-  border:1px solid var(--border);
-  border-radius:10px;
-  padding:16px;
-  min-width:0;
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
 }
-.endpoint-title{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:15px;
+
+textarea {
+  resize: vertical;
+  min-height: 220px;
+  line-height: 1.5;
 }
-.endpoint-title strong{font-size:16px}
-.tag{
-  font-size:11px;
-  padding:4px 8px;
-  border-radius:20px;
-  background:var(--primary);
-  color:white;
+
+.linha {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 11px;
 }
-.status{
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:12px;
-  margin-top:12px;
-  font-size:13px;
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
+
+.linha.duas {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.status.success{border-color:var(--success);color:var(--success)}
-.status.error{border-color:var(--danger);color:var(--danger)}
-.status.warning{border-color:var(--warning);color:var(--warning)}
-pre{
-  white-space:pre-wrap;
-  overflow-wrap:anywhere;
-  background:var(--input);
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:14px;
-  font-size:12px;
-  line-height:1.5;
-  max-height:500px;
-  overflow:auto;
-  color:var(--text);
+
+.linha.tres {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-small,.muted{color:var(--muted);font-size:12px}
-hr{border:0;border-top:1px solid var(--border);margin:18px 0}
-.meta-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:12px;
+
+.linha.cinco {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
-details summary{cursor:pointer;font-weight:700;color:var(--primary)}
-.hidden{display:none!important}
-@media(max-width:850px){
-  .endpoint-grid{grid-template-columns:1fr}
-  .meta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.campo {
+  min-width: 0;
 }
-@media(max-width:600px){
-  body{padding:12px}
-  h1{font-size:21px}
-  .grid,.grid-3,.meta-grid{grid-template-columns:1fr}
-  .card{padding:13px}
-  button{flex:1}
+
+.endpoint {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 14px;
+  background: var(--card2);
+}
+
+.endpoint-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.endpoint-header strong {
+  font-size: 15px;
+}
+
+.tag {
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: var(--primary);
+  color: white;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 9px 14px;
+  background: var(--card2);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.12);
+}
+
+button.primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+button.success {
+  background: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+
+button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: white;
+}
+
+button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.status {
+  padding: 11px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  margin-top: 12px;
+  font-size: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.status.success {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.status.warning {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.status.error {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.badge-status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-left: 5px;
+}
+
+.badge-ok {
+  background: #23863625;
+  color: var(--success);
+}
+
+.badge-pending {
+  background: #d2992225;
+  color: var(--warning);
+}
+
+pre {
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 13px;
+  max-height: 450px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  color: var(--text);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 16px 0;
+}
+
+@media(max-width:1000px) {
+  .linha,
+  .linha.cinco {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:600px) {
+  body {
+    padding: 10px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .linha,
+  .linha.duas,
+  .linha.tres,
+  .linha.cinco {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  button {
+    flex: 1;
+  }
 }
 </style>
 </head>
@@ -197,184 +319,247 @@ details summary{cursor:pointer;font-weight:700;color:var(--primary)}
 <body>
 <div class="container">
 
-<header>
-  <div>
-    <h1>Optical Network | Cadastro por Carimbo</h1>
-    <div class="subtitle">Interpretação automática de carimbos e cadastro das duas pontas do enlace.</div>
-  </div>
-  <button type="button" onclick="alternarTema()">Alternar tema</button>
-</header>
+  <section class="card">
+    <div class="card-title">
+      <div>
+        <h2>Cadastro por carimbo</h2>
+        <div class="subtitle">Cole o carimbo para identificar automaticamente as informações do enlace.</div>
+      </div>
+    </div>
 
-<section class="card">
-  <div class="card-head">
-    <h2>1. Carimbo da rede externa</h2>
-    <span class="tag">Leitura automática</span>
-  </div>
+    <label for="carimbo">Carimbo da ocorrência</label>
+    <textarea id="carimbo" placeholder="Cole aqui o carimbo completo..."></textarea>
 
-  <label for="carimbo">Cole o carimbo completo</label>
-  <textarea id="carimbo" placeholder="Cole aqui o carimbo da ocorrência..."></textarea>
+    <div class="actions">
+      <button class="primary" onclick="interpretarCarimbo()">Interpretar carimbo</button>
+      <button onclick="carregarExemplo()">Carregar exemplo</button>
+      <button onclick="limparTudo()">Limpar</button>
+    </div>
 
-  <div class="actions">
-    <button class="primary" type="button" onclick="interpretarCarimbo()">Interpretar carimbo</button>
-    <button type="button" onclick="carregarExemplo()">Carregar exemplo</button>
-    <button type="button" onclick="limparTudo()">Limpar</button>
-  </div>
+    <div id="parserStatus" class="status hidden"></div>
+  </section>
 
-  <div id="parserStatus" class="status hidden"></div>
-</section>
+  <section class="card">
+    <div class="card-title">
+      <h2>Informações do enlace</h2>
+    </div>
 
-<section class="card">
-  <div class="card-head">
-    <h2>2. Dados das pontas</h2>
-    <small>Confira e ajuste os dados antes de salvar.</small>
-  </div>
+    <div class="linha">
+      <div class="campo">
+        <label>Rota</label>
+        <input id="m_rota">
+      </div>
+      <div class="campo">
+        <label>TA</label>
+        <input id="m_ta">
+      </div>
+      <div class="campo">
+        <label>Rede</label>
+        <input id="m_rede">
+      </div>
+      <div class="campo">
+        <label>Tipo de rede</label>
+        <input id="m_tipoRede">
+      </div>
+    </div>
 
-  <div class="endpoint-grid">
+    <div class="linha">
+      <div class="campo">
+        <label>Afetação (Isolado)</label>
+        <input id="m_afetacao">
+      </div>
+      <div class="campo">
+        <label>Tipo de falha</label>
+        <input id="m_falha">
+      </div>
+      <div class="campo">
+        <label>Distância do enlace</label>
+        <input id="m_distanciaEnlace">
+      </div>
+      <div class="campo">
+        <label>Distância da falha</label>
+        <input id="m_distanciaFalha">
+      </div>
+    </div>
+
+    <div class="linha">
+      <div class="campo">
+        <label>Técnico</label>
+        <input id="m_tecnico">
+      </div>
+      <div class="campo">
+        <label>Contato</label>
+        <input id="m_contato">
+      </div>
+      <div class="campo">
+        <label>Data</label>
+        <input id="m_data">
+      </div>
+      <div class="campo">
+        <label>Hora</label>
+        <input id="m_hora">
+      </div>
+    </div>
+
+    <div class="linha">
+      <div class="campo">
+        <label>Cordão óptico testado?</label>
+        <input id="m_cordao">
+      </div>
+      <div class="campo">
+        <label>Fotos em anexo?</label>
+        <input id="m_fotos">
+      </div>
+      <div class="campo">
+        <label>Curvas em anexo?</label>
+        <input id="m_curvas">
+      </div>
+      <div class="campo">
+        <label>Acesso ao site</label>
+        <input id="m_acesso">
+      </div>
+    </div>
+
+    <div class="campo">
+      <label>Observações</label>
+      <textarea id="m_obs" style="min-height:85px"></textarea>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-title">
+      <h2>Cadastro das pontas</h2>
+      <span class="help">Confira os campos identificados antes de salvar.</span>
+    </div>
+
     <div class="endpoint">
-      <div class="endpoint-title">
+      <div class="endpoint-header">
         <strong>Ponta A</strong>
         <span class="tag">Origem</span>
       </div>
-      <div class="grid">
-        <div class="field">
+
+      <div class="linha">
+        <div class="campo">
           <label>Site</label>
           <input id="a_site">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>Equipamento</label>
           <input id="a_equipamento">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>Porta do equipamento</label>
-          <input id="a_porta" placeholder="Ex.: 0/2/0 ou NT-B:XFP:1">
+          <input id="a_porta" placeholder="0/2/0">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>Direção</label>
           <input id="a_direcao">
         </div>
-        <div class="field">
+      </div>
+
+      <div class="linha">
+        <div class="campo">
           <label>DGO</label>
           <input id="a_dgo">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>TX — posição física</label>
-          <input id="a_tx" placeholder="Ex.: 1">
+          <input id="a_tx">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>RX — posição física</label>
-          <input id="a_rx" placeholder="Ex.: 2">
+          <input id="a_rx">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>Distância do enlace (km)</label>
-          <input id="a_distancia" placeholder="Ex.: 7.975">
+          <input id="a_distancia">
         </div>
       </div>
+
+      <div id="a_pendencias" class="help"></div>
     </div>
 
     <div class="endpoint">
-      <div class="endpoint-title">
+      <div class="endpoint-header">
         <strong>Ponta B</strong>
         <span class="tag">Destino</span>
       </div>
-      <div class="grid">
-        <div class="field">
+
+      <div class="linha">
+        <div class="campo">
           <label>Site</label>
           <input id="b_site">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>Equipamento</label>
           <input id="b_equipamento">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>Porta do equipamento</label>
-          <input id="b_porta" placeholder="Ex.: 1/1/C14/01">
+          <input id="b_porta" placeholder="1/1/C14/01">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>Direção</label>
           <input id="b_direcao">
         </div>
-        <div class="field">
+      </div>
+
+      <div class="linha">
+        <div class="campo">
           <label>DGO</label>
           <input id="b_dgo">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>TX — posição física</label>
-          <input id="b_tx" placeholder="Ex.: 9">
+          <input id="b_tx">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>RX — posição física</label>
-          <input id="b_rx" placeholder="Ex.: 10">
+          <input id="b_rx">
         </div>
-        <div class="field">
+        <div class="campo">
           <label>Distância do enlace (km)</label>
-          <input id="b_distancia" placeholder="Ex.: 7.975">
+          <input id="b_distancia">
         </div>
       </div>
+
+      <div id="b_pendencias" class="help"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="card">
-  <div class="card-head">
-    <h2>3. Informações do carimbo</h2>
-    <small>Dados complementares não são gravados no inventário das portas.</small>
-  </div>
-
-  <div class="meta-grid">
-    <div class="field"><label>Rota</label><input id="m_rota"></div>
-    <div class="field"><label>TA</label><input id="m_ta"></div>
-    <div class="field"><label>Rede</label><input id="m_rede"></div>
-    <div class="field"><label>Tipo de rede</label><input id="m_tipoRede"></div>
-    <div class="field"><label>Afetação (isolado)</label><input id="m_afetacao"></div>
-    <div class="field"><label>Tipo de falha</label><input id="m_falha"></div>
-    <div class="field"><label>Técnico</label><input id="m_tecnico"></div>
-    <div class="field"><label>Contato</label><input id="m_contato"></div>
-    <div class="field"><label>Data</label><input id="m_data"></div>
-    <div class="field"><label>Hora</label><input id="m_hora"></div>
-    <div class="field"><label>Cordão óptico testado?</label><input id="m_cordao"></div>
-    <div class="field"><label>Fotos em anexo?</label><input id="m_fotos"></div>
-    <div class="field"><label>Curvas em anexo?</label><input id="m_curvas"></div>
-    <div class="field"><label>Distância da falha</label><input id="m_distanciaFalha"></div>
-    <div class="field"><label>Acesso ao site</label><input id="m_acesso"></div>
-    <div class="field"><label>Distância do enlace</label><input id="m_distanciaEnlace"></div>
-  </div>
-
-  <div style="margin-top:13px">
-    <label>Observações</label>
-    <textarea id="m_obs" style="min-height:100px"></textarea>
-  </div>
-</section>
-
-<section class="card">
-  <div class="card-head">
-    <h2>4. Prévia dos registros JSON</h2>
-    <button type="button" onclick="atualizarPrevia()">Atualizar prévia</button>
-  </div>
-  <pre id="jsonPreview">{}</pre>
-  <div class="actions">
-    <button type="button" onclick="copiarJSON()">Copiar JSON</button>
-  </div>
-</section>
-
-<section class="card">
-  <h2>5. Salvar no inventário</h2>
-
-  <div class="grid">
-    <div class="field">
-      <label>Chave de autorização do Worker</label>
-      <input id="cadastroKey" type="password" autocomplete="off" placeholder="Informe a chave de cadastro">
+  <section class="card">
+    <div class="card-title">
+      <h2>Prévia do JSON</h2>
+      <button onclick="atualizarPrevia()">Atualizar</button>
     </div>
-    <div class="field">
-      <label>Endpoint do Worker</label>
-      <input id="workerUrl" value="https://cadastro-json.somosmugiwara.workers.dev/registro">
-    </div>
-  </div>
 
-  <div class="actions">
-    <button class="success" id="saveButton" type="button" onclick="salvarDuasPontas()">Salvar as duas pontas</button>
-  </div>
-  <div id="saveStatus" class="status hidden"></div>
-</section>
+    <pre id="jsonPreview">{}</pre>
+
+    <div class="actions">
+      <button onclick="copiarJSON()">Copiar JSON</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Salvar no inventário</h2>
+
+    <div class="linha duas">
+      <div class="campo">
+        <label>Chave de autorização</label>
+        <input id="cadastroKey" type="password" autocomplete="off">
+      </div>
+      <div class="campo">
+        <label>Endpoint do Worker</label>
+        <input id="workerUrl" value="https://cadastro-json.somosmugiwara.workers.dev/registro">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="success" id="saveButton" onclick="salvarDuasPontas()">Salvar as duas pontas</button>
+    </div>
+
+    <div id="saveStatus" class="status hidden"></div>
+  </section>
 
 </div>
 
@@ -388,214 +573,179 @@ details summary{cursor:pointer;font-weight:700;color:var(--primary)}
 const JSON_URL =
   "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
 
-const WORKER_DEFAULT =
+const WORKER_URL =
   "https://cadastro-json.somosmugiwara.workers.dev/registro";
 
 /* =========================================================
-   TEMA
+   TEMA HERDADO DO INDEX
 ========================================================= */
 
-function aplicarTema(tema){
-  const escolhido = tema === "light" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", escolhido);
-  try{
-    localStorage.setItem("optical-theme", escolhido);
-  }catch(e){}
+function aplicarTema(tema) {
+  document.documentElement.setAttribute(
+    "data-theme",
+    tema === "light" ? "light" : "dark"
+  );
 }
 
-function alternarTema(){
-  const atual = document.documentElement.getAttribute("data-theme");
-  aplicarTema(atual === "dark" ? "light" : "dark");
+function aplicarCorPrimaria(cor) {
+  if (cor && /^#[0-9a-f]{6}$/i.test(cor)) {
+    document.documentElement.style.setProperty("--primary", cor);
+  }
 }
 
-try{
+try {
   aplicarTema(localStorage.getItem("optical-theme") || "dark");
-}catch(e){
-  aplicarTema("dark");
-}
+  aplicarCorPrimaria(localStorage.getItem("optical-primary-color"));
+} catch (e) {}
 
-window.addEventListener("storage", event=>{
-  if(event.key === "optical-theme" && event.newValue){
-    document.documentElement.setAttribute(
-      "data-theme",
-      event.newValue === "light" ? "light" : "dark"
-    );
+window.addEventListener("storage", event => {
+  if (event.key === "optical-theme") {
+    aplicarTema(event.newValue || "dark");
+  }
+
+  if (event.key === "optical-primary-color") {
+    aplicarCorPrimaria(event.newValue);
   }
 });
 
-window.addEventListener("message", event=>{
-  if(event.origin !== "https://kadanda.github.io") return;
+window.addEventListener("message", event => {
+  if (event.origin !== "https://kadanda.github.io") return;
 
   const data = event.data;
-  if(!data || typeof data !== "object") return;
+  if (!data || typeof data !== "object") return;
 
-  if(data.theme){
-    document.documentElement.setAttribute(
-      "data-theme",
-      data.theme === "light" ? "light" : "dark"
-    );
-  }
+  if (data.theme) aplicarTema(data.theme);
+  if (data.primaryColor) aplicarCorPrimaria(data.primaryColor);
 });
 
 /* =========================================================
-   FUNÇÕES GERAIS
+   UTILITÁRIOS
 ========================================================= */
 
 const $ = id => document.getElementById(id);
 
-function valor(id){
+function valor(id) {
   return String($(id)?.value || "").trim();
 }
 
-function preencher(id, conteudo){
-  $(id).value = conteudo == null ? "" : String(conteudo).trim();
+function preencher(id, value) {
+  $(id).value = value == null ? "" : String(value).trim();
 }
 
-function normalizarTexto(texto){
+function normalizar(texto) {
   return String(texto || "")
-    .normalize("NFC")
-    .replace(/\u00a0/g," ")
+    .replace(/\u00a0/g, " ")
     .trim();
 }
 
-function semAcentos(texto){
-  return normalizarTexto(texto)
+function semAcentos(texto) {
+  return normalizar(texto)
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[\u0300-\u036f]/g, "")
     .toUpperCase();
 }
 
-function limparValor(texto){
-  return normalizarTexto(texto)
-    .replace(/^[\s:=\-–—|]+/,"")
-    .replace(/[\s|]+$/,"")
-    .replace(/^["']|["']$/g,"")
+function chaveNormalizada(texto) {
+  return semAcentos(texto)
+    .replace(/[*?()]/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
-function mostrarStatus(id, mensagem, tipo){
+function mostrarStatus(id, mensagem, tipo) {
   const el = $(id);
   el.textContent = mensagem;
   el.className = "status " + (tipo || "");
   el.classList.remove("hidden");
 }
 
-function ocultarStatus(id){
+function ocultarStatus(id) {
   $(id).classList.add("hidden");
 }
 
-function normalizarSite(texto){
-  return limparValor(texto)
-    .replace(/[<>]/g," ")
-    .replace(/\s+/g," ")
-    .toUpperCase()
-    .trim();
-}
-
-function numeroValido(texto){
-  if(String(texto).trim() === "") return false;
-  return Number.isFinite(Number(String(texto).replace(",", ".")));
+function obterLinhas(texto) {
+  return String(texto || "")
+    .replace(/\r/g, "")
+    .split("\n")
+    .map(l => l.trim())
+    .filter(Boolean);
 }
 
 /* =========================================================
-   VALIDAÇÃO FLEXÍVEL DAS PORTAS
+   VALIDAÇÃO AMPLIADA DA PORTA
 ========================================================= */
 
-function validarPorta(valorPorta){
+function validarPorta(valorPorta) {
   const porta = String(valorPorta || "").trim();
 
-  if(!porta) return false;
+  if (!porta || porta.length > 100) return false;
 
   /*
-    Aceita formatos variados:
+    Aceita:
     0/2/0
     0/6/3
     0/0/0/19
     ESAT 1/1/2
     1/1/C14/01
     NT-B:XFP:1
+    NT-B:XFP:1/1
     SLOT 0/6/3
   */
 
-  const formatoPermitido = /^[A-Za-zÀ-ÿ0-9\s./:_-]+$/;
+  const permitido = /^[A-Za-zÀ-ÿ0-9\s./:_-]+$/;
 
-  if(!formatoPermitido.test(porta)) return false;
+  if (!permitido.test(porta)) return false;
+  if (!/\d/.test(porta)) return false;
 
-  // A porta precisa conter pelo menos um número.
-  if(!/\d/.test(porta)) return false;
+  // Não permite separadores nas extremidades.
+  if (/^[/:._-]|[/:._-]$/.test(porta)) return false;
 
-  // Não permite separadores no início ou no fim.
-  if(/^[/:._-]|[/:._-]$/.test(porta)) return false;
-
-  // Não permite separadores repetidos em sequência.
-  if(/[/:._-]{2,}/.test(porta)) return false;
-
-  // Limite compatível com o cadastro do Worker.
-  if(porta.length > 100) return false;
+  // Não permite separadores repetidos.
+  if (/[/:._-]{2,}/.test(porta)) return false;
 
   return true;
 }
 
 /* =========================================================
-   LEITURA DO CARIMBO
+   LEITURA DE CAMPOS
 ========================================================= */
 
-function obterLinhas(texto){
-  return String(texto || "")
-    .replace(/\r/g,"")
-    .split("\n")
-    .map(linha=>linha.trim())
-    .filter(Boolean);
-}
-
-/*
-  Aceita campos separados por dois-pontos ou igual.
-  Também ignora asteriscos, parênteses e divisórias.
-*/
-function separarCampo(linha){
-  let texto = normalizarTexto(linha);
-
-  texto = texto
-    .replace(/^\*+/,"")
-    .replace(/\*+$/,"")
+function separarCampo(linha) {
+  let texto = normalizar(linha)
+    .replace(/^\*+/, "")
+    .replace(/\*+$/, "")
     .trim();
 
-  const posDois = texto.indexOf(":");
+  const posColon = texto.indexOf(":");
   const posIgual = texto.indexOf("=");
 
   let pos = -1;
 
-  if(posDois >= 0 && posIgual >= 0){
-    pos = Math.min(posDois,posIgual);
-  }else{
-    pos = Math.max(posDois,posIgual);
+  if (posColon >= 0 && posIgual >= 0) {
+    pos = Math.min(posColon, posIgual);
+  } else {
+    pos = Math.max(posColon, posIgual);
   }
 
-  if(pos < 0) return null;
+  if (pos < 0) return null;
 
   return {
-    chave: texto.slice(0,pos).trim(),
-    valor: limparValor(texto.slice(pos+1))
+    chave: texto.slice(0, pos).trim(),
+    valor: texto.slice(pos + 1)
+      .replace(/^[\s:=]+/, "")
+      .replace(/[\s*]+$/, "")
+      .trim()
   };
 }
 
-function chaveNormalizada(chave){
-  return semAcentos(chave)
-    .replace(/[?*()]/g," ")
-    .replace(/\s+/g," ")
-    .trim();
-}
+function campoPorAlias(linhas, aliases) {
+  const procurados = aliases.map(chaveNormalizada);
 
-function localizarCampo(linhas, aliases){
-  const lista = aliases.map(chaveNormalizada);
-
-  for(const linha of linhas){
+  for (const linha of linhas) {
     const campo = separarCampo(linha);
-    if(!campo) continue;
+    if (!campo) continue;
 
-    const chave = chaveNormalizada(campo.chave);
-
-    if(lista.some(alias=>chave === alias)){
+    if (procurados.includes(chaveNormalizada(campo.chave))) {
       return campo.valor;
     }
   }
@@ -603,14 +753,12 @@ function localizarCampo(linhas, aliases){
   return "";
 }
 
-function localizarCampoContendo(linhas, termos){
-  for(const linha of linhas){
+function campoQueContem(linhas, termo) {
+  for (const linha of linhas) {
     const campo = separarCampo(linha);
-    if(!campo) continue;
+    if (!campo) continue;
 
-    const chave = chaveNormalizada(campo.chave);
-
-    if(termos.some(termo=>chave.includes(termo))){
+    if (chaveNormalizada(campo.chave).includes(termo)) {
       return campo.valor;
     }
   }
@@ -622,223 +770,189 @@ function localizarCampoContendo(linhas, termos){
    IDENTIFICAÇÃO DAS PONTAS
 ========================================================= */
 
-function identificarMarcadores(linhas){
-  const marcadores = {A:-1,B:-1};
+function identificarMarcadores(linhas) {
+  const resultado = { A: -1, B: -1 };
 
-  linhas.forEach((linha,index)=>{
+  linhas.forEach((linha, index) => {
     const texto = semAcentos(linha)
-      .replace(/^\*+/,"")
+      .replace(/^\*+/, "")
       .trim();
 
-    /*
-      Marcador precisa estar no início da linha.
-      Assim, "Ponta B" dentro de OBS não cria outra ponta.
-    */
-    if(marcadores.A < 0 &&
-       /^\s*\(?\s*PONTA\s+A\s*\)?\s*[:=]/.test(texto)){
-      marcadores.A = index;
+    if (
+      resultado.A < 0 &&
+      /^\(?\s*PONTA\s+A\s*\)?\s*[:=]/.test(texto)
+    ) {
+      resultado.A = index;
     }
 
-    if(marcadores.B < 0 &&
-       /^\s*\(?\s*PONTA\s+B\s*\)?\s*[:=]/.test(texto)){
-      marcadores.B = index;
+    if (
+      resultado.B < 0 &&
+      /^\(?\s*PONTA\s+B\s*\)?\s*[:=]/.test(texto)
+    ) {
+      resultado.B = index;
     }
   });
 
-  return marcadores;
+  return resultado;
 }
 
-function extrairSiteMarcador(linha){
+function siteDoMarcador(linha) {
   const campo = separarCampo(linha);
-  if(!campo) return "";
-  return normalizarSite(campo.valor);
-}
-
-function extrairBlocoPonta(linhas,inicio,fim){
-  if(inicio < 0) return [];
-
-  const bloco = linhas.slice(inicio,fim < 0 ? undefined : fim);
-  return bloco;
+  if (!campo) return "";
+  return campo.valor.replace(/[<>]/g, "").trim().toUpperCase();
 }
 
 /* =========================================================
-   POSIÇÕES FÍSICAS DO DGO
+   POSIÇÕES FÍSICAS
 ========================================================= */
 
-function extrairPosicoes(linhas){
-  /*
-    A extração ocorre somente em campos de posição física.
-    POTÊNCIA DE TX/RX e valores em dBm são ignorados.
-  */
-
-  for(const linha of linhas){
+function extrairPosicoes(linhas) {
+  for (const linha of linhas) {
     const campo = separarCampo(linha);
-    if(!campo) continue;
+    if (!campo) continue;
 
     const chave = chaveNormalizada(campo.chave);
 
-    const ehPosicao =
-      chave === "POSICAO" ||
-      chave === "POSICAO DO DGO" ||
-      chave === "POSICAO DGO" ||
-      chave === "FIBRAS" ||
-      chave === "FIBRA";
+    const ehPosicao = [
+      "POSICAO",
+      "POSICAO DO DGO",
+      "POSICAO DGO",
+      "FIBRAS",
+      "FIBRA"
+    ].includes(chave);
 
-    if(!ehPosicao) continue;
+    if (!ehPosicao) continue;
 
     const texto = campo.valor;
 
-    // Formato 11|12 ou 11 / 12.
-    let match = texto.match(/(?:FO\.?\s*)?(\d+)\s*[|/]\s*(?:FO\.?\s*)?(\d+)/i);
+    // Exemplos: 11|12, 11/12, FO. 1/2.
+    let match = texto.match(
+      /(?:FO\.?\s*)?(\d+)\s*[|/]\s*(?:FO\.?\s*)?(\d+)/i
+    );
 
-    if(match){
-      return {tx:match[1],rx:match[2]};
+    if (match) {
+      return { tx: match[1], rx: match[2] };
     }
 
-    // Formato FO. 1/2 dentro de uma descrição do DGO.
-    match = texto.match(/\bFO\.?\s*(\d+)\s*[|/]\s*(\d+)/i);
+    const fibras = [...texto.matchAll(/\bFO\.?\s*(\d+)\b/gi)];
 
-    if(match){
-      return {tx:match[1],rx:match[2]};
-    }
-
-    // Formato com FO identificado individualmente.
-    const fo = [...texto.matchAll(/\bFO\.?\s*(\d+)\b/gi)];
-
-    if(fo.length >= 2){
-      return {tx:fo[0][1],rx:fo[1][1]};
+    if (fibras.length >= 2) {
+      return {
+        tx: fibras[0][1],
+        rx: fibras[1][1]
+      };
     }
   }
 
-  /*
-    Alternativa: posições podem vir em linhas próprias,
-    como TX = 1 e RX = 2.
-    Não aceitar potência, dBm, loss ou atenuação.
-  */
+  // Alternativa para campos individuais TX e RX.
   let tx = "";
   let rx = "";
 
-  for(const linha of linhas){
+  for (const linha of linhas) {
     const campo = separarCampo(linha);
-    if(!campo) continue;
+    if (!campo) continue;
 
     const chave = chaveNormalizada(campo.chave);
 
-    if(/POTENCIA|DBM|LOSS|ATENUACAO|LIMIAR/.test(chave)){
+    if (/POTENCIA|DBM|LOSS|ATENUACAO|LIMIAR/.test(chave)) {
       continue;
     }
 
-    if(/^(TX|POSICAO TX|FIBRA TX)$/.test(chave)){
-      const m = campo.valor.match(/\d+/);
-      if(m) tx = m[0];
+    if (/^(TX|POSICAO TX|FIBRA TX)$/.test(chave)) {
+      tx = (campo.valor.match(/\d+/) || [""])[0];
     }
 
-    if(/^(RX|POSICAO RX|FIBRA RX)$/.test(chave)){
-      const m = campo.valor.match(/\d+/);
-      if(m) rx = m[0];
+    if (/^(RX|POSICAO RX|FIBRA RX)$/.test(chave)) {
+      rx = (campo.valor.match(/\d+/) || [""])[0];
     }
   }
 
-  return {tx,rx};
+  return { tx, rx };
 }
 
 /* =========================================================
-   INTERPRETAÇÃO DE CADA PONTA
+   INTERPRETAÇÃO DA PONTA
 ========================================================= */
 
-function interpretarPonta(linhas,siteMarcador){
-  const site = normalizarSite(siteMarcador);
-
-  const equipamento = localizarCampo(linhas,[
-    "EQUIPAMENTO",
-    "NE",
-    "ELEMENTO DE REDE"
-  ]).toUpperCase();
-
-  const porta = localizarCampo(linhas,[
-    "PORTA",
-    "PORTA DO EQUIPAMENTO",
-    "INTERFACE",
-    "INTERFACE DO EQUIPAMENTO"
-  ]);
-
-  const dgo = localizarCampo(linhas,[
-    "DGO",
-    "DISTRIBUIDOR GERAL OPTICO"
-  ]);
-
+function interpretarPonta(linhas, site) {
   const posicoes = extrairPosicoes(linhas);
 
   return {
-    site,
-    equipamento,
-    porta,
-    direcao:"",
-    dgo,
-    tx:posicoes.tx,
-    rx:posicoes.rx,
-    distancia:""
+    site: String(site || "").toUpperCase(),
+    equipamento: campoPorAlias(linhas, [
+      "EQUIPAMENTO",
+      "NE",
+      "ELEMENTO DE REDE"
+    ]).toUpperCase(),
+
+    portaEquipamento: campoPorAlias(linhas, [
+      "PORTA",
+      "PORTA DO EQUIPAMENTO",
+      "INTERFACE",
+      "INTERFACE DO EQUIPAMENTO"
+    ]).toUpperCase(),
+
+    direcao: "",
+    dgo: campoPorAlias(linhas, [
+      "DGO",
+      "DISTRIBUIDOR GERAL OPTICO"
+    ]).toUpperCase(),
+
+    tx: posicoes.tx,
+    rx: posicoes.rx,
+    distancia: ""
   };
 }
 
 /* =========================================================
-   DISTÂNCIAS
+   DISTÂNCIA DO ENLACE E DA FALHA
 ========================================================= */
 
-function extrairNumeroDistancia(texto){
-  const match = String(texto || "").match(/-?\d+(?:[.,]\d+)?/);
-  if(!match) return "";
-
-  const numero = Number(match[0].replace(",","."));
-  if(!Number.isFinite(numero)) return "";
-
-  return numero;
-}
-
-function extrairDistanciaEnlace(linhas){
-  const aliases = [
-    "DISTANCIA DO ENLACE",
-    "DISTANCIA TOTAL DO ENLACE",
-    "DISTANCIA DO LINK",
-    "DISTANCIA TOTAL",
-    "COMPRIMENTO DO ENLACE"
-  ];
-
-  for(const linha of linhas){
+function extrairDistanciaEnlace(linhas) {
+  for (const linha of linhas) {
     const campo = separarCampo(linha);
-    if(!campo) continue;
+    if (!campo) continue;
 
     const chave = chaveNormalizada(campo.chave);
 
-    if(!aliases.map(chaveNormalizada).includes(chave)) continue;
-
-    const numero = extrairNumeroDistancia(campo.valor);
-    if(numero === "") return "";
-
-    if(/\bM\b|METRO/i.test(campo.chave)){
-      return (numero/1000).toFixed(3);
+    if (
+      !chave.includes("DISTANCIA DO ENLACE") &&
+      !chave.includes("DISTANCIA TOTAL DO ENLACE") &&
+      !chave.includes("DISTANCIA DO LINK")
+    ) {
+      continue;
     }
 
-    if(/\bKM\b|QUILOMET/i.test(campo.chave)){
+    const match = campo.valor.match(/\d+(?:[.,]\d+)?/);
+    if (!match) return "";
+
+    const numero = Number(match[0].replace(",", "."));
+
+    if (/\bM\b|METRO/i.test(campo.chave)) {
+      return (numero / 1000).toFixed(3);
+    }
+
+    if (/\bKM\b|QUILOMET/i.test(campo.chave)) {
       return numero.toFixed(3);
     }
 
-    // Se a unidade não estiver especificada, não presumir.
     return "";
   }
 
   return "";
 }
 
-function extrairDistanciaFalha(linhas){
-  for(const linha of linhas){
+function extrairDistanciaFalha(linhas) {
+  for (const linha of linhas) {
     const campo = separarCampo(linha);
-    if(!campo) continue;
+    if (!campo) continue;
 
     const chave = chaveNormalizada(campo.chave);
 
-    if(chave.includes("DISTANCIA DA FALHA") ||
-       chave.includes("DISTANCIA ATE A FALHA")){
+    if (
+      chave.includes("DISTANCIA DA FALHA") ||
+      chave.includes("DISTANCIA ATE A FALHA")
+    ) {
       return campo.valor;
     }
   }
@@ -850,40 +964,51 @@ function extrairDistanciaFalha(linhas){
    METADADOS
 ========================================================= */
 
-function extrairMetadados(linhas){
+function extrairMetadados(linhas) {
   return {
-    rota:localizarCampo(linhas,["ROTA","ENLACE","TRECHO"]),
-    ta:localizarCampo(linhas,["TA","TICKET","TICKET DE ATENDIMENTO"]),
-    rede:localizarCampo(linhas,["REDE"]),
-    tipoRede:localizarCampo(linhas,["TIPO DE REDE"]),
-    afetacao:localizarCampo(linhas,[
+    rota: campoPorAlias(linhas, ["ROTA"]),
+    ta: campoPorAlias(linhas, ["TA", "TICKET"]),
+    rede: campoPorAlias(linhas, ["REDE"]),
+    tipoRede: campoPorAlias(linhas, ["TIPO DE REDE"]),
+
+    afetacao: campoPorAlias(linhas, [
       "AFETACAO (ISOLADO)",
       "AFETACAO",
       "ISOLADO"
     ]),
-    falha:localizarCampo(linhas,["TIPO DE FALHA","FALHA"]),
-    tecnico:localizarCampo(linhas,["TECNICO","RESPONSAVEL"]),
-    contato:localizarCampo(linhas,["CONTATO","TELEFONE"]),
-    data:localizarCampo(linhas,["DATA"]),
-    hora:localizarCampo(linhas,["HORA"]),
-    cordao:localizarCampo(linhas,[
+
+    falha: campoPorAlias(linhas, [
+      "TIPO DE FALHA",
+      "FALHA"
+    ]),
+
+    tecnico: campoPorAlias(linhas, ["TECNICO", "RESPONSAVEL"]),
+    contato: campoPorAlias(linhas, ["CONTATO", "TELEFONE"]),
+    data: campoPorAlias(linhas, ["DATA"]),
+    hora: campoPorAlias(linhas, ["HORA"]),
+
+    cordao: campoPorAlias(linhas, [
       "CORDAO OPTICO TESTADO?",
       "CORDAO OPTICO TESTADO"
     ]),
-    fotos:localizarCampo(linhas,[
+
+    fotos: campoPorAlias(linhas, [
       "FOTOS EM ANEXO?",
       "FOTOS EM ANEXO"
     ]),
-    curvas:localizarCampo(linhas,[
+
+    curvas: campoPorAlias(linhas, [
       "CURVAS EM ANEXO?",
       "CURVAS EM ANEXO",
       "CURVA EM ANEXO?"
     ]),
-    acesso:localizarCampo(linhas,[
+
+    acesso: campoPorAlias(linhas, [
       "ACESSO AO SITE",
       "ACESSO"
     ]),
-    obs:localizarCampo(linhas,[
+
+    obs: campoPorAlias(linhas, [
       "OBS",
       "OBSERVACAO",
       "OBSERVACOES"
@@ -891,206 +1016,231 @@ function extrairMetadados(linhas){
   };
 }
 
-function preencherMetadados(meta,distanciaEnlace,distanciaFalha){
-  preencher("m_rota",meta.rota);
-  preencher("m_ta",meta.ta);
-  preencher("m_rede",meta.rede);
-  preencher("m_tipoRede",meta.tipoRede);
-  preencher("m_afetacao",meta.afetacao);
-  preencher("m_falha",meta.falha);
-  preencher("m_tecnico",meta.tecnico);
-  preencher("m_contato",meta.contato);
-  preencher("m_data",meta.data);
-  preencher("m_hora",meta.hora);
-  preencher("m_cordao",meta.cordao);
-  preencher("m_fotos",meta.fotos);
-  preencher("m_curvas",meta.curvas);
-  preencher("m_acesso",meta.acesso);
-  preencher("m_obs",meta.obs);
-  preencher("m_distanciaEnlace",distanciaEnlace);
-  preencher("m_distanciaFalha",distanciaFalha);
+/* =========================================================
+   PREENCHIMENTO DA TELA
+========================================================= */
+
+function preencherPonta(letra, ponta) {
+  preencher(letra + "_site", ponta.site);
+  preencher(letra + "_equipamento", ponta.equipamento);
+  preencher(letra + "_porta", ponta.portaEquipamento);
+  preencher(letra + "_direcao", ponta.direcao);
+  preencher(letra + "_dgo", ponta.dgo);
+  preencher(letra + "_tx", ponta.tx);
+  preencher(letra + "_rx", ponta.rx);
+  preencher(letra + "_distancia", ponta.distancia);
+}
+
+function preencherMeta(meta, distancia, distanciaFalha) {
+  preencher("m_rota", meta.rota);
+  preencher("m_ta", meta.ta);
+  preencher("m_rede", meta.rede);
+  preencher("m_tipoRede", meta.tipoRede);
+  preencher("m_afetacao", meta.afetacao);
+  preencher("m_falha", meta.falha);
+  preencher("m_tecnico", meta.tecnico);
+  preencher("m_contato", meta.contato);
+  preencher("m_data", meta.data);
+  preencher("m_hora", meta.hora);
+  preencher("m_cordao", meta.cordao);
+  preencher("m_fotos", meta.fotos);
+  preencher("m_curvas", meta.curvas);
+  preencher("m_acesso", meta.acesso);
+  preencher("m_obs", meta.obs);
+  preencher("m_distanciaEnlace", distancia);
+  preencher("m_distanciaFalha", distanciaFalha);
 }
 
 /* =========================================================
    INTERPRETAR CARIMBO
 ========================================================= */
 
-function preencherPonta(letra,ponta){
-  preencher(letra+"_site",ponta.site);
-  preencher(letra+"_equipamento",ponta.equipamento);
-  preencher(letra+"_porta",ponta.porta);
-  preencher(letra+"_direcao",ponta.direcao);
-  preencher(letra+"_dgo",ponta.dgo);
-  preencher(letra+"_tx",ponta.tx);
-  preencher(letra+"_rx",ponta.rx);
-  preencher(letra+"_distancia",ponta.distancia);
-}
-
-function interpretarCarimbo(){
+function interpretarCarimbo() {
   ocultarStatus("parserStatus");
 
   const texto = valor("carimbo");
-  if(!texto){
-    mostrarStatus("parserStatus","Cole o carimbo antes de interpretar.","warning");
+
+  if (!texto) {
+    mostrarStatus("parserStatus", "Cole o carimbo antes de interpretar.", "warning");
     return;
   }
 
   const linhas = obterLinhas(texto);
   const marcadores = identificarMarcadores(linhas);
 
-  if(marcadores.A < 0 || marcadores.B < 0){
+  if (marcadores.A < 0 || marcadores.B < 0) {
     mostrarStatus(
       "parserStatus",
-      "Não encontrei os marcadores das duas pontas. Verifique se existem linhas iniciadas por PONTA A e PONTA B.",
+      "Não foi possível identificar as duas pontas. Verifique os marcadores PONTA A e PONTA B.",
       "error"
     );
     return;
   }
 
-  if(marcadores.B <= marcadores.A){
+  if (marcadores.B <= marcadores.A) {
     mostrarStatus(
       "parserStatus",
-      "A ordem dos marcadores está incorreta. A Ponta A deve aparecer antes da Ponta B.",
+      "A Ponta B precisa aparecer depois da Ponta A.",
       "error"
     );
     return;
   }
 
-  const blocoA = extrairBlocoPonta(
-    linhas,
-    marcadores.A,
-    marcadores.B
-  );
+  const blocoA = linhas.slice(marcadores.A, marcadores.B);
+  const blocoB = linhas.slice(marcadores.B);
 
-  const blocoB = extrairBlocoPonta(
-    linhas,
-    marcadores.B,
-    -1
-  );
+  const siteA = siteDoMarcador(linhas[marcadores.A]);
+  const siteB = siteDoMarcador(linhas[marcadores.B]);
 
-  const siteA = extrairSiteMarcador(linhas[marcadores.A]);
-  const siteB = extrairSiteMarcador(linhas[marcadores.B]);
-
-  const pontaA = interpretarPonta(blocoA,siteA);
-  const pontaB = interpretarPonta(blocoB,siteB);
+  const pontaA = interpretarPonta(blocoA, siteA);
+  const pontaB = interpretarPonta(blocoB, siteB);
 
   pontaA.direcao = siteB;
   pontaB.direcao = siteA;
 
   const distancia = extrairDistanciaEnlace(linhas);
 
-  // A distância total do enlace é replicada nas duas pontas.
-  // Distância da falha não é usada como distância do enlace.
   pontaA.distancia = distancia;
   pontaB.distancia = distancia;
 
-  preencherPonta("a",pontaA);
-  preencherPonta("b",pontaB);
+  preencherPonta("a", pontaA);
+  preencherPonta("b", pontaB);
 
   const meta = extrairMetadados(linhas);
-  preencherMetadados(
+
+  preencherMeta(
     meta,
     distancia,
     extrairDistanciaFalha(linhas)
   );
 
   atualizarPrevia();
+  atualizarPendencias();
 
-  const avisos = [];
-
-  if(!pontaA.porta) avisos.push("Porta da Ponta A não identificada.");
-  if(!pontaB.porta) avisos.push("Porta da Ponta B não identificada.");
-  if(!pontaA.tx || !pontaA.rx) avisos.push("Posições físicas da Ponta A não identificadas.");
-  if(!pontaB.tx || !pontaB.rx) avisos.push("Posições físicas da Ponta B não identificadas.");
-  if(!distancia) avisos.push("Distância total do enlace não identificada.");
-
-  if(avisos.length){
-    mostrarStatus(
-      "parserStatus",
-      "Carimbo interpretado, mas existem campos para conferir:\n• " + avisos.join("\n• "),
-      "warning"
-    );
-  }else{
-    mostrarStatus(
-      "parserStatus",
-      "Carimbo interpretado. Confira os dados das duas pontas e a prévia JSON antes de salvar.",
-      "success"
-    );
-  }
+  mostrarStatus(
+    "parserStatus",
+    "Carimbo interpretado. Confira os campos identificados e as pendências antes de salvar.",
+    "success"
+  );
 }
 
 /* =========================================================
-   REGISTROS DO INVENTÁRIO
+   REGISTROS
 ========================================================= */
 
-function obterRegistro(letra){
+function obterRegistro(letra) {
   return {
-    site:normalizarSite(valor(letra+"_site")),
-    equipamento:valor(letra+"_equipamento").toUpperCase(),
-    portaEquipamento:valor(letra+"_porta").toUpperCase(),
-    direcao:normalizarSite(valor(letra+"_direcao")),
-    dgo:valor(letra+"_dgo").toUpperCase(),
-    tx:valor(letra+"_tx"),
-    rx:valor(letra+"_rx"),
-    distancia:valor(letra+"_distancia")
+    site: valor(letra + "_site").toUpperCase(),
+    equipamento: valor(letra + "_equipamento").toUpperCase(),
+    portaEquipamento: valor(letra + "_porta").toUpperCase(),
+    direcao: valor(letra + "_direcao").toUpperCase(),
+    dgo: valor(letra + "_dgo").toUpperCase(),
+    tx: valor(letra + "_tx"),
+    rx: valor(letra + "_rx"),
+    distancia: valor(letra + "_distancia")
   };
 }
 
-function prepararRegistro(ponta){
+function prepararRegistro(ponta) {
   return {
-    portaEquipamento:ponta.portaEquipamento,
-    direcao:ponta.direcao,
-    dgo:ponta.dgo,
-    tx:ponta.tx,
-    rx:ponta.rx,
-    distancia:ponta.distancia
+    portaEquipamento: ponta.portaEquipamento,
+    direcao: ponta.direcao,
+    dgo: ponta.dgo,
+    tx: ponta.tx,
+    rx: ponta.rx,
+    distancia: ponta.distancia
   };
 }
 
-function validarRegistro(ponta,nome){
+function validarRegistro(ponta, nome) {
   const erros = [];
 
-  if(!ponta.site) erros.push(nome+": site não informado.");
-  if(!ponta.equipamento) erros.push(nome+": equipamento não informado.");
+  if (!ponta.site) erros.push(nome + ": site não informado.");
+  if (!ponta.equipamento) erros.push(nome + ": equipamento não informado.");
 
-  if(!ponta.portaEquipamento){
-    erros.push(nome+": porta não informada.");
-  }else if(!validarPorta(ponta.portaEquipamento)){
-    erros.push(nome+": formato de porta inválido: \""+ponta.portaEquipamento+"\".");
+  if (!ponta.portaEquipamento) {
+    erros.push(nome + ": porta não informada.");
+  } else if (!validarPorta(ponta.portaEquipamento)) {
+    erros.push(nome + ': formato de porta inválido: "' + ponta.portaEquipamento + '".');
   }
 
-  if(!ponta.direcao) erros.push(nome+": direção não informada.");
-  if(!ponta.dgo) erros.push(nome+": DGO não informado.");
-  if(!ponta.tx) erros.push(nome+": posição TX não informada.");
-  if(!ponta.rx) erros.push(nome+": posição RX não informada.");
+  if (!ponta.direcao) erros.push(nome + ": direção não informada.");
+  if (!ponta.dgo) erros.push(nome + ": DGO não informado.");
+  if (!ponta.tx) erros.push(nome + ": posição TX não informada.");
+  if (!ponta.rx) erros.push(nome + ": posição RX não informada.");
 
-  if(ponta.tx && !/^\d+$/.test(ponta.tx)){
-    erros.push(nome+": TX deve ser uma posição numérica.");
+  if (ponta.tx && !/^\d+$/.test(ponta.tx)) {
+    erros.push(nome + ": TX deve ser numérico.");
   }
 
-  if(ponta.rx && !/^\d+$/.test(ponta.rx)){
-    erros.push(nome+": RX deve ser uma posição numérica.");
+  if (ponta.rx && !/^\d+$/.test(ponta.rx)) {
+    erros.push(nome + ": RX deve ser numérico.");
   }
 
-  if(ponta.distancia && !numeroValido(ponta.distancia)){
-    erros.push(nome+": distância do enlace inválida.");
+  if (
+    ponta.distancia &&
+    !Number.isFinite(Number(ponta.distancia.replace(",", ".")))
+  ) {
+    erros.push(nome + ": distância inválida.");
   }
 
   return erros;
 }
 
-function montarPrevia(){
+function pendencias(ponta) {
+  const faltando = [];
+
+  if (!ponta.site) faltando.push("Site");
+  if (!ponta.equipamento) faltando.push("Equipamento");
+  if (!ponta.portaEquipamento) faltando.push("Porta");
+  if (!ponta.direcao) faltando.push("Direção");
+  if (!ponta.dgo) faltando.push("DGO");
+  if (!ponta.tx) faltando.push("TX");
+  if (!ponta.rx) faltando.push("RX");
+
+  return faltando;
+}
+
+function atualizarPendencias() {
   const a = obterRegistro("a");
   const b = obterRegistro("b");
 
+  for (const [letra, ponta] of [["a", a], ["b", b]]) {
+    const faltando = pendencias(ponta);
+    const el = $(letra + "_pendencias");
+
+    if (faltando.length) {
+      el.innerHTML =
+        '<span class="badge-status badge-pending">PENDENTE</span> ' +
+        "Verificar: " + faltando.join(", ");
+    } else {
+      el.innerHTML =
+        '<span class="badge-status badge-ok">IDENTIFICADO</span> ' +
+        "Campos obrigatórios preenchidos.";
+    }
+  }
+}
+
+/* =========================================================
+   PRÉVIA JSON
+========================================================= */
+
+function montarPrevia() {
+  const pontas = [
+    obterRegistro("a"),
+    obterRegistro("b")
+  ];
+
   const resultado = {};
 
-  for(const ponta of [a,b]){
-    if(!ponta.site || !ponta.equipamento) continue;
+  for (const ponta of pontas) {
+    if (!ponta.site || !ponta.equipamento) continue;
 
-    if(!resultado[ponta.site]) resultado[ponta.site] = {};
+    if (!resultado[ponta.site]) {
+      resultado[ponta.site] = {};
+    }
 
-    if(!resultado[ponta.site][ponta.equipamento]){
+    if (!resultado[ponta.site][ponta.equipamento]) {
       resultado[ponta.site][ponta.equipamento] = [];
     }
 
@@ -1102,161 +1252,135 @@ function montarPrevia(){
   return resultado;
 }
 
-function atualizarPrevia(){
-  $("jsonPreview").textContent = JSON.stringify(montarPrevia(),null,2);
+function atualizarPrevia() {
+  $("jsonPreview").textContent = JSON.stringify(montarPrevia(), null, 2);
+  atualizarPendencias();
 }
 
-async function copiarJSON(){
-  const texto = $("jsonPreview").textContent;
-
-  try{
-    await navigator.clipboard.writeText(texto);
-    mostrarStatus("saveStatus","JSON copiado para a área de transferência.","success");
-  }catch(e){
-    mostrarStatus("saveStatus","Não foi possível copiar automaticamente. Selecione e copie o JSON manualmente.","warning");
+async function copiarJSON() {
+  try {
+    await navigator.clipboard.writeText($("jsonPreview").textContent);
+    mostrarStatus("saveStatus", "JSON copiado.", "success");
+  } catch (e) {
+    mostrarStatus("saveStatus", "Não foi possível copiar automaticamente.", "warning");
   }
 }
 
 /* =========================================================
-   COMUNICAÇÃO COM O WORKER
+   CONSULTA DO INVENTÁRIO
 ========================================================= */
 
-function obterConfiguracaoWorker(){
-  const url = valor("workerUrl") || WORKER_DEFAULT;
-  const key = valor("cadastroKey");
-
-  return {url,key};
-}
-
-async function requisicaoWorker(metodo,payload){
-  const {url,key} = obterConfiguracaoWorker();
-
-  if(!key){
-    throw new Error("Informe a chave de autorização do Worker.");
-  }
-
-  const opcoes = {
-    method:metodo,
-    headers:{
-      "Content-Type":"application/json",
-      "X-Cadastro-Key":key
-    }
-  };
-
-  if(payload !== undefined){
-    opcoes.body = JSON.stringify(payload);
-  }
-
-  const resposta = await fetch(url,opcoes);
-  const texto = await resposta.text();
-
-  let dados;
-  try{
-    dados = texto ? JSON.parse(texto) : {};
-  }catch(e){
-    dados = {mensagem:texto};
-  }
-
-  if(!resposta.ok || dados.ok === false || dados.erro){
-    const mensagem =
-      dados.erro ||
-      dados.mensagem ||
-      dados.error ||
-      ("Erro HTTP "+resposta.status);
-
-    throw new Error(mensagem);
-  }
-
-  return dados;
-}
-
-async function carregarInventario(){
-  /*
-    O Worker é a fonte principal para a consulta autenticada.
-    O JSON público é utilizado como alternativa de leitura.
-  */
-  try{
-    const resposta = await requisicaoWorker("GET");
-    if(resposta && resposta.dados && typeof resposta.dados === "object"){
-      return resposta.dados;
-    }
-  }catch(erroWorker){
-    console.warn("Consulta autenticada do Worker falhou:",erroWorker);
-  }
-
-  const resposta = await fetch(JSON_URL+"?t="+Date.now(),{
-    cache:"no-store"
+async function carregarInventario() {
+  const resposta = await fetch(JSON_URL + "?t=" + Date.now(), {
+    cache: "no-store"
   });
 
-  if(!resposta.ok){
-    throw new Error("Não foi possível consultar o inventário JSON.");
+  if (!resposta.ok) {
+    throw new Error("Não foi possível consultar o inventário atual.");
   }
 
   return await resposta.json();
 }
 
-function localizarRegistro(dados,ponta){
-  const equipamentos = dados?.[ponta.site]?.[ponta.equipamento];
+function localizarRegistro(dados, ponta) {
+  const lista = dados?.[ponta.site]?.[ponta.equipamento];
 
-  if(!Array.isArray(equipamentos)) return null;
+  if (!Array.isArray(lista)) return null;
 
-  const indice = equipamentos.findIndex(item=>
+  const indice = lista.findIndex(item =>
     String(item.portaEquipamento || "").trim().toUpperCase() ===
       ponta.portaEquipamento.toUpperCase() &&
     String(item.direcao || "").trim().toUpperCase() ===
       ponta.direcao.toUpperCase()
   );
 
-  if(indice < 0) return null;
+  if (indice < 0) return null;
 
-  return {indice,registro:equipamentos[indice]};
+  return {
+    indice,
+    registro: lista[indice]
+  };
 }
 
-async function salvarPonta(ponta){
-  const dados = await carregarInventario();
-  const existente = localizarRegistro(dados,ponta);
-  const registro = prepararRegistro(ponta);
+/* =========================================================
+   WORKER
+========================================================= */
 
-  if(existente){
-    /*
-      Atualiza o registro existente.
-      Os campos antigos são enviados para identificação.
-    */
-    const payload = {
-      site:ponta.site,
-      equipamento:ponta.equipamento,
-      portaAntiga:existente.registro.portaEquipamento,
-      direcaoAntiga:existente.registro.direcao,
-      portaEquipamento:registro.portaEquipamento,
-      direcao:registro.direcao,
-      dgo:registro.dgo,
-      tx:registro.tx,
-      rx:registro.rx,
-      distancia:registro.distancia
-    };
+async function requisicaoWorker(metodo, payload) {
+  const key = valor("cadastroKey");
+  const url = valor("workerUrl") || WORKER_URL;
 
-    return await requisicaoWorker("PUT",payload);
+  if (!key) {
+    throw new Error("Informe a chave de autorização.");
   }
 
-  /*
-    Novo registro.
-  */
+  const resposta = await fetch(url, {
+    method: metodo,
+    headers: {
+      "Content-Type": "application/json",
+      "X-Cadastro-Key": key
+    },
+    body: payload === undefined ? undefined : JSON.stringify(payload)
+  });
+
+  const texto = await resposta.text();
+
+  let dados = {};
+
+  try {
+    dados = texto ? JSON.parse(texto) : {};
+  } catch (e) {
+    dados = { mensagem: texto };
+  }
+
+  if (!resposta.ok || dados.ok === false || dados.erro) {
+    throw new Error(
+      dados.erro ||
+      dados.mensagem ||
+      dados.error ||
+      "Erro HTTP " + resposta.status
+    );
+  }
+
+  return dados;
+}
+
+async function salvarPonta(ponta) {
+  const inventario = await carregarInventario();
+  const existente = localizarRegistro(inventario, ponta);
+  const registro = prepararRegistro(ponta);
+
+  if (existente) {
+    const payload = {
+      site: ponta.site,
+      equipamento: ponta.equipamento,
+      indice: existente.indice,
+      portaEquipamento: registro.portaEquipamento,
+      direcao: registro.direcao,
+      dgo: registro.dgo,
+      tx: registro.tx,
+      rx: registro.rx,
+      distancia: registro.distancia
+    };
+
+    return await requisicaoWorker("PUT", payload);
+  }
+
   const payload = {
-    site:ponta.site,
-    equipamento:ponta.equipamento,
+    site: ponta.site,
+    equipamento: ponta.equipamento,
     ...registro
   };
 
-  return await requisicaoWorker("POST",payload);
+  return await requisicaoWorker("POST", payload);
 }
 
 /* =========================================================
    SALVAR AS DUAS PONTAS
 ========================================================= */
 
-async function salvarDuasPontas(){
+async function salvarDuasPontas() {
   const botao = $("saveButton");
-  const status = $("saveStatus");
 
   ocultarStatus("saveStatus");
 
@@ -1264,41 +1388,35 @@ async function salvarDuasPontas(){
   const pontaB = obterRegistro("b");
 
   const erros = [
-    ...validarRegistro(pontaA,"Ponta A"),
-    ...validarRegistro(pontaB,"Ponta B")
+    ...validarRegistro(pontaA, "Ponta A"),
+    ...validarRegistro(pontaB, "Ponta B")
   ];
 
-  if(erros.length){
+  if (erros.length) {
     mostrarStatus(
       "saveStatus",
-      "Corrija os seguintes campos antes de salvar:\n• "+erros.join("\n• "),
+      "Corrija os campos:\n• " + erros.join("\n• "),
       "error"
     );
     return;
   }
 
-  if(
+  if (
     pontaA.site === pontaB.site &&
     pontaA.equipamento === pontaB.equipamento &&
     pontaA.portaEquipamento === pontaB.portaEquipamento &&
     pontaA.direcao === pontaB.direcao
-  ){
+  ) {
     mostrarStatus(
       "saveStatus",
-      "As duas pontas estão com os mesmos dados de identificação. Confira o cadastro.",
+      "As duas pontas possuem a mesma identificação. Confira os dados.",
       "error"
     );
     return;
   }
 
-  const {key} = obterConfiguracaoWorker();
-
-  if(!key){
-    mostrarStatus(
-      "saveStatus",
-      "Informe a chave de autorização do Worker.",
-      "error"
-    );
+  if (!valor("cadastroKey")) {
+    mostrarStatus("saveStatus", "Informe a chave de autorização.", "error");
     return;
   }
 
@@ -1307,43 +1425,43 @@ async function salvarDuasPontas(){
 
   const resultados = [];
 
-  try{
-    try{
+  try {
+    try {
       await salvarPonta(pontaA);
-      resultados.push("Ponta A: salva/atualizada com sucesso.");
-    }catch(erro){
-      resultados.push("Ponta A: ERRO — "+erro.message);
+      resultados.push("Ponta A: operação concluída.");
+    } catch (erro) {
+      resultados.push("Ponta A: ERRO — " + erro.message);
     }
 
-    try{
+    try {
       await salvarPonta(pontaB);
-      resultados.push("Ponta B: salva/atualizada com sucesso.");
-    }catch(erro){
-      resultados.push("Ponta B: ERRO — "+erro.message);
+      resultados.push("Ponta B: operação concluída.");
+    } catch (erro) {
+      resultados.push("Ponta B: ERRO — " + erro.message);
     }
 
-    const houveErro = resultados.some(item=>item.includes("ERRO"));
+    const houveErro = resultados.some(item => item.includes("ERRO"));
 
     mostrarStatus(
       "saveStatus",
       resultados.join("\n") +
-      (houveErro
-        ? "\n\nUma ou mais operações não foram concluídas. Confira os erros acima."
-        : "\n\nAs duas pontas foram processadas."),
+        (houveErro
+          ? "\n\nUma ou mais operações não foram concluídas."
+          : "\n\nAs duas pontas foram processadas."),
       houveErro ? "error" : "success"
     );
 
-  }finally{
+  } finally {
     botao.disabled = false;
     botao.textContent = "Salvar as duas pontas";
   }
 }
 
 /* =========================================================
-   EXEMPLO DE CARIMBO
+   EXEMPLO DE TESTE
 ========================================================= */
 
-function carregarExemplo(){
+function carregarExemplo() {
   $("carimbo").value =
 `============= CARIMBO REDE EXTERNA =============
 
@@ -1387,42 +1505,45 @@ CURVAS EM ANEXO? = SIM
    LIMPAR
 ========================================================= */
 
-function limparTudo(){
+function limparTudo() {
   const ids = [
     "carimbo",
-    "a_site","a_equipamento","a_porta","a_direcao",
-    "a_dgo","a_tx","a_rx","a_distancia",
-    "b_site","b_equipamento","b_porta","b_direcao",
-    "b_dgo","b_tx","b_rx","b_distancia",
-    "m_rota","m_ta","m_rede","m_tipoRede",
-    "m_afetacao","m_falha","m_tecnico","m_contato",
-    "m_data","m_hora","m_cordao","m_fotos",
-    "m_curvas","m_distanciaFalha","m_acesso",
-    "m_distanciaEnlace","m_obs"
+    "m_rota", "m_ta", "m_rede", "m_tipoRede",
+    "m_afetacao", "m_falha", "m_distanciaEnlace",
+    "m_distanciaFalha", "m_tecnico", "m_contato",
+    "m_data", "m_hora", "m_cordao", "m_fotos",
+    "m_curvas", "m_acesso", "m_obs",
+    "a_site", "a_equipamento", "a_porta", "a_direcao",
+    "a_dgo", "a_tx", "a_rx", "a_distancia",
+    "b_site", "b_equipamento", "b_porta", "b_direcao",
+    "b_dgo", "b_tx", "b_rx", "b_distancia"
   ];
 
-  ids.forEach(id=>preencher(id,""));
+  ids.forEach(id => preencher(id, ""));
 
   $("jsonPreview").textContent = "{}";
 
   ocultarStatus("parserStatus");
   ocultarStatus("saveStatus");
+
+  atualizarPendencias();
 }
 
 /* =========================================================
    EVENTOS
 ========================================================= */
 
-[
-  "a_site","a_equipamento","a_porta","a_direcao",
-  "a_dgo","a_tx","a_rx","a_distancia",
-  "b_site","b_equipamento","b_porta","b_direcao",
-  "b_dgo","b_tx","b_rx","b_distancia"
-].forEach(id=>{
-  $(id).addEventListener("input",atualizarPrevia);
+const camposAtualizacao = [
+  "a_site", "a_equipamento", "a_porta", "a_direcao",
+  "a_dgo", "a_tx", "a_rx", "a_distancia",
+  "b_site", "b_equipamento", "b_porta", "b_direcao",
+  "b_dgo", "b_tx", "b_rx", "b_distancia"
+];
+
+camposAtualizacao.forEach(id => {
+  $(id).addEventListener("input", atualizarPrevia);
 });
 
-$("workerUrl").value = WORKER_DEFAULT;
 atualizarPrevia();
 </script>
 </body>
