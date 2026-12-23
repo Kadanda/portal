@@ -340,7 +340,7 @@ pre {
           <strong id="totalPendencias">0</strong>
         </div>
         <div class="summary-item">
-          <span>Registros encontrados</span>
+          <span>Registros existentes</span>
           <strong id="totalExistentes">-</strong>
         </div>
       </div>
@@ -483,7 +483,7 @@ let inventario = {};
 let interpretado = false;
 
 /* =====================================================
-   TEMA HERDADO DO INDEX
+   TEMA
 ===================================================== */
 
 function aplicarTema() {
@@ -491,62 +491,60 @@ function aplicarTema() {
   const cor = localStorage.getItem("optical-primary-color") || "#539bf5";
 
   document.documentElement.dataset.theme = tema;
-  document.documentElement.style.setProperty("--primary", cor);
+  document.documentElement.style.setProperty("--primary",cor);
 }
 
 aplicarTema();
 
-window.addEventListener("storage", event => {
+window.addEventListener("storage",event => {
   if (
-    event.key === "optical-theme" ||
-    event.key === "optical-primary-color"
-  ) {
-    aplicarTema();
-  }
+    event.key==="optical-theme" ||
+    event.key==="optical-primary-color"
+  ) aplicarTema();
 });
 
-window.addEventListener("message", event => {
-  if (event.origin !== "https://kadanda.github.io") return;
+window.addEventListener("message",event => {
+  if (event.origin!=="https://kadanda.github.io") return;
 
-  const data = event.data;
-  if (!data || typeof data !== "object") return;
+  const data=event.data;
+  if (!data || typeof data!=="object") return;
 
   if (data.theme) {
-    document.documentElement.dataset.theme = data.theme;
+    document.documentElement.dataset.theme=data.theme;
   }
 
   if (data.primaryColor) {
-    document.documentElement.style.setProperty("--primary", data.primaryColor);
+    document.documentElement.style.setProperty("--primary",data.primaryColor);
   }
 });
 
 /* =====================================================
-   NORMALIZAÇÃO SEMÂNTICA
+   NORMALIZAÇÃO
 ===================================================== */
 
 function semAcentos(valor) {
   return String(valor ?? "")
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+    .replace(/[\u0300-\u036f]/g,"");
 }
 
 function normalizar(valor) {
   return semAcentos(valor)
     .toUpperCase()
-    .replace(/\s+/g, " ")
+    .replace(/\s+/g," ")
     .trim();
 }
 
 function limparValor(valor) {
   return String(valor ?? "")
-    .replace(/\r/g, "")
+    .replace(/\r/g,"")
     .trim()
-    .replace(/^\*+|\*+$/g, "")
+    .replace(/^\*+|\*+$/g,"")
     .trim();
 }
 
 function escaparHTML(valor) {
-  return String(valor ?? "").replace(/[&<>"']/g, c => ({
+  return String(valor ?? "").replace(/[&<>"']/g,c=>({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
@@ -556,9 +554,9 @@ function escaparHTML(valor) {
 }
 
 function mostrarStatus(id,mensagem,tipo="") {
-  const el = document.getElementById(id);
-  el.textContent = mensagem;
-  el.className = "status " + tipo;
+  const el=document.getElementById(id);
+  el.textContent=mensagem;
+  el.className="status "+tipo;
   el.classList.remove("hidden");
 }
 
@@ -567,14 +565,14 @@ function ocultarStatus(id) {
 }
 
 /* =====================================================
-   LEITURA DE LINHAS E CAMPOS
+   LEITURA DOS CAMPOS
 ===================================================== */
 
 function linhasDoTexto(texto) {
-  return String(texto || "")
+  return String(texto||"")
     .replace(/\r/g,"")
     .split("\n")
-    .map(linha => linha.trim())
+    .map(linha=>linha.trim())
     .filter(Boolean);
 }
 
@@ -587,26 +585,26 @@ function limparNomeCampo(linha) {
 }
 
 function separarNomeEValor(linha) {
-  const s = limparNomeCampo(linha);
+  const s=limparNomeCampo(linha);
 
-  const posDoisPontos = s.indexOf(":");
-  const posIgual = s.indexOf("=");
+  const posDoisPontos=s.indexOf(":");
+  const posIgual=s.indexOf("=");
 
-  let pos = -1;
+  let pos=-1;
 
-  if (posDoisPontos >= 0 && posIgual >= 0) {
-    pos = Math.min(posDoisPontos,posIgual);
+  if(posDoisPontos>=0 && posIgual>=0) {
+    pos=Math.min(posDoisPontos,posIgual);
   } else {
-    pos = Math.max(posDoisPontos,posIgual);
+    pos=Math.max(posDoisPontos,posIgual);
   }
 
-  if (pos < 0) return null;
+  if(pos<0) return null;
 
-  const nome = s.slice(0,pos)
+  const nome=s.slice(0,pos)
     .replace(/^[*(\s]+|[)*\s]+$/g,"")
     .trim();
 
-  const valor = s.slice(pos+1)
+  const valor=s.slice(pos+1)
     .replace(/^\s*[*: =]+\s*/,"")
     .replace(/\s*\*+\s*$/,"")
     .trim();
@@ -622,19 +620,16 @@ function nomeNormalizado(nome) {
 }
 
 function nomeEquivalente(nome,aliases) {
-  const n = nomeNormalizado(nome);
-
-  return aliases.some(alias => n === nomeNormalizado(alias));
+  const n=nomeNormalizado(nome);
+  return aliases.some(alias=>n===nomeNormalizado(alias));
 }
 
 function obterCampo(linhas,aliases) {
-  for (const linha of linhas) {
-    const par = separarNomeEValor(linha);
-    if (!par) continue;
+  for(const linha of linhas) {
+    const par=separarNomeEValor(linha);
+    if(!par) continue;
 
-    if (nomeEquivalente(par.nome,aliases)) {
-      return par.valor;
-    }
+    if(nomeEquivalente(par.nome,aliases)) return par.valor;
   }
 
   return "";
@@ -645,25 +640,25 @@ function obterCampo(linhas,aliases) {
 ===================================================== */
 
 function analisarMarcadorPonta(linha) {
-  let s = semAcentos(String(linha || "")).trim();
+  let s=semAcentos(String(linha||"")).trim();
 
-  s = s
+  s=s
     .replace(/^[\s*#•\-_=]+/,"")
     .replace(/[\s*#•\-_=]+$/,"")
     .trim();
 
-  const match = s.match(
+  const match=s.match(
     /^(?:\(\s*)?(?:SITE\s*)?PONTA\s*([AB])(?:\s*\))?\s*(?::|=|->|–|—|-)?\s*(.*?)\s*$/i
   );
 
-  if (!match) return null;
+  if(!match) return null;
 
-  let site = String(match[2] || "")
+  let site=String(match[2]||"")
     .replace(/^[\s*:;=*]+/,"")
     .replace(/[\s*]+$/,"")
     .trim();
 
-  site = site.replace(/^\((.*?)\)$/,"$1").trim();
+  site=site.replace(/^\((.*?)\)$/,"$1").trim();
 
   return {
     letra:match[1].toUpperCase(),
@@ -671,26 +666,15 @@ function analisarMarcadorPonta(linha) {
   };
 }
 
-function identificarMarcadorPonta(linha) {
-  const marcador = analisarMarcadorPonta(linha);
-  return marcador ? marcador.letra : null;
-}
-
-function extrairSiteDoMarcador(linha) {
-  const marcador = analisarMarcadorPonta(linha);
-  return marcador ? marcador.site : "";
-}
-
 function separarBlocosPontas(texto) {
-  const linhas = linhasDoTexto(texto);
-  const marcadores = [];
+  const linhas=linhasDoTexto(texto);
+  const marcadores=[];
 
-  linhas.forEach((linha,indice) => {
-    const marcador = analisarMarcadorPonta(linha);
-    if (!marcador) return;
+  linhas.forEach((linha,indice)=>{
+    const marcador=analisarMarcadorPonta(linha);
+    if(!marcador) return;
 
-    // A primeira identificação válida de cada ponta é preservada.
-    if (marcadores.some(item => item.letra === marcador.letra)) return;
+    if(marcadores.some(item=>item.letra===marcador.letra)) return;
 
     marcadores.push({
       letra:marcador.letra,
@@ -699,19 +683,19 @@ function separarBlocosPontas(texto) {
     });
   });
 
-  marcadores.sort((a,b) => a.indice-b.indice);
+  marcadores.sort((a,b)=>a.indice-b.indice);
 
-  const resultado = {};
+  const resultado={};
 
-  for (let i=0;i<marcadores.length;i++) {
-    const atual = marcadores[i];
-    const proximo = marcadores[i+1];
+  for(let i=0;i<marcadores.length;i++) {
+    const atual=marcadores[i];
+    const proximo=marcadores[i+1];
 
-    resultado[atual.letra] = {
+    resultado[atual.letra]={
       site:atual.site,
       linhas:linhas.slice(
         atual.indice+1,
-        proximo ? proximo.indice : linhas.length
+        proximo?proximo.indice:linhas.length
       )
     };
   }
@@ -720,22 +704,11 @@ function separarBlocosPontas(texto) {
 }
 
 /* =====================================================
-   POSIÇÕES DAS FIBRAS TX / RX
+   EXTRAÇÃO DAS POSIÇÕES TX / RX
 ===================================================== */
 
-/*
-  Reconhece:
-  POSIÇÃO: 11|12
-  POSIÇÃO DO DGO: ... FO. 1/2
-  POSIÇÃO DO DGO: ... FO. 9/10
-  FO 01 / FO 02
-  FIBRAS: 1/2
-
-  Não utiliza potência TX/RX ou valores em dBm.
-*/
-
 function extrairPosicoes(linhas) {
-  const aliases = [
+  const aliases=[
     "POSICAO",
     "POSICOES",
     "POSICAO DAS FIBRAS",
@@ -748,92 +721,74 @@ function extrairPosicoes(linhas) {
     "TX/RX"
   ];
 
-  for (const linha of linhas) {
-    const par = separarNomeEValor(linha);
-    if (!par) continue;
+  for(const linha of linhas) {
+    const par=separarNomeEValor(linha);
+    if(!par) continue;
 
-    const nome = nomeNormalizado(par.nome);
+    const nome=nomeNormalizado(par.nome);
 
-    const campoPosicao = aliases.some(alias => {
-      const a = nomeNormalizado(alias);
-      return nome === a || nome.startsWith(a + " ");
+    const campoPosicao=aliases.some(alias=>{
+      const a=nomeNormalizado(alias);
+      return nome===a || nome.startsWith(a+" ");
     });
 
-    if (!campoPosicao) continue;
+    if(!campoPosicao) continue;
 
-    const valor = semAcentos(par.valor).toUpperCase();
+    const valor=semAcentos(par.valor).toUpperCase();
 
-    // FO. 1/2 ou FO 9/10
-    let match = valor.match(
+    let match=valor.match(
       /\bFO\.?\s*(\d+)\s*[/|\\;,–—-]\s*(\d+)\b/i
     );
 
-    if (match) {
-      return {
-        tx:match[1],
-        rx:match[2]
-      };
+    if(match) {
+      return {tx:match[1],rx:match[2]};
     }
 
-    // FO.01 e FO.02 em qualquer ordem no texto do campo.
-    const fibras = [...valor.matchAll(/\bFO\.?\s*(\d+)\b/gi)];
+    const fibras=[...valor.matchAll(/\bFO\.?\s*(\d+)\b/gi)];
 
-    if (fibras.length >= 2) {
-      return {
-        tx:fibras[0][1],
-        rx:fibras[1][1]
-      };
+    if(fibras.length>=2) {
+      return {tx:fibras[0][1],rx:fibras[1][1]};
     }
 
-    // Posição simples 11|12, 1/2, 9/10.
-    match = valor.match(
+    match=valor.match(
       /^\s*(\d+)\s*[/|\\;,–—-]\s*(\d+)\s*$/
     );
 
-    if (match) {
-      return {
-        tx:match[1],
-        rx:match[2]
-      };
+    if(match) {
+      return {tx:match[1],rx:match[2]};
     }
 
-    // TX e RX informados dentro do campo de posição.
-    match = valor.match(
+    match=valor.match(
       /TX\s*[:=]?\s*(\d+).*?RX\s*[:=]?\s*(\d+)/i
     );
 
-    if (match) {
-      return {
-        tx:match[1],
-        rx:match[2]
-      };
+    if(match) {
+      return {tx:match[1],rx:match[2]};
     }
   }
 
-  // Alternativa: TX e RX em campos independentes.
-  let tx = "";
-  let rx = "";
+  let tx="";
+  let rx="";
 
-  for (const linha of linhas) {
-    const par = separarNomeEValor(linha);
-    if (!par) continue;
+  for(const linha of linhas) {
+    const par=separarNomeEValor(linha);
+    if(!par) continue;
 
-    const nome = normalizar(par.nome);
-    const valor = normalizar(par.valor);
+    const nome=normalizar(par.nome);
+    const valor=normalizar(par.valor);
 
-    // Impede o uso de valores de potência.
-    if (/POTENCIA|DBM|LOSS|ATENUACAO/.test(nome+" "+valor)) {
+    if(/POTENCIA|DBM|LOSS|ATENUACAO/.test(nome+" "+valor)) {
       continue;
     }
 
-    if (/^(TX|TX FO|FIBRA TX)$/.test(nome)) {
-      const m = par.valor.match(/^\s*(\d+)\s*$/);
-      if (m) tx = m[1];
+    if(/^(TX|TX FO|FIBRA TX)$/.test(nome)) {
+      const m=par.valor.match(/^\s*(\d+)\s*$/);
+      if(m) tx=m[1];
     }
 
-    if (/^(RX|RX FO|FIBRA RX)$/.test(nome)) {
-      const m = par.valor.match(/^\s*(\d+)\s*$/);
-      if (m) rx = m[1];
+    if(/^(RX|RX FO|FIBRA RX)$/.test(nome)) {
+      const m=par.valor.match(/^\s*(\d+)\s*$/);
+      if(m) rx=m[1];
     }
   }
 
@@ -841,31 +796,31 @@ function extrairPosicoes(linhas) {
 }
 
 /* =====================================================
-   DISTÂNCIAS
+   DISTÂNCIA
 ===================================================== */
 
 function converterDistanciaParaKm(valor,unidadePadrao="") {
-  if (!valor) return "";
+  if(!valor) return "";
 
-  const s = normalizar(valor);
-  const numero = s.match(/(\d+(?:[.,]\d+)?)/);
+  const s=normalizar(valor);
+  const numero=s.match(/(\d+(?:[.,]\d+)?)/);
 
-  if (!numero) return "";
+  if(!numero) return "";
 
-  const n = Number(numero[1].replace(",","."));
-  if (!Number.isFinite(n)) return "";
+  const n=Number(numero[1].replace(",","."));
+  if(!Number.isFinite(n)) return "";
 
-  if (/\bKM\b/.test(s)) return String(n);
-  if (/\bM\b|\bMETROS?\b/.test(s)) return String(n/1000);
+  if(/\bKM\b/.test(s)) return String(n);
+  if(/\bM\b|\bMETROS?\b/.test(s)) return String(n/1000);
 
-  if (unidadePadrao==="M") return String(n/1000);
-  if (unidadePadrao==="KM") return String(n);
+  if(unidadePadrao==="M") return String(n/1000);
+  if(unidadePadrao==="KM") return String(n);
 
   return "";
 }
 
 function extrairDistanciaEnlace(linhas) {
-  const aliases = [
+  const aliases=[
     "DISTANCIA DO ENLACE",
     "DISTANCIA ENLACE",
     "COMPRIMENTO DO ENLACE",
@@ -873,15 +828,15 @@ function extrairDistanciaEnlace(linhas) {
     "DISTANCIA TOTAL"
   ];
 
-  for (const linha of linhas) {
-    const par = separarNomeEValor(linha);
-    if (!par) continue;
+  for(const linha of linhas) {
+    const par=separarNomeEValor(linha);
+    if(!par) continue;
 
-    const nome = normalizar(par.nome);
+    const nome=normalizar(par.nome);
 
-    if (aliases.some(a => nome.includes(normalizar(a)))) {
-      const unidade = /\bM\b|\bMETRO/.test(nome) ? "M" :
-                      /\bKM\b/.test(nome) ? "KM" : "";
+    if(aliases.some(a=>nome.includes(normalizar(a)))) {
+      const unidade=/\bM\b|\bMETRO/.test(nome)?"M":
+                    /\bKM\b/.test(nome)?"KM":"";
 
       return converterDistanciaParaKm(par.valor,unidade);
     }
@@ -891,22 +846,22 @@ function extrairDistanciaEnlace(linhas) {
 }
 
 function extrairDistanciaFalha(linhas) {
-  const aliases = [
+  const aliases=[
     "DISTANCIA DA FALHA",
     "DISTANCIA ATE A FALHA",
     "DISTANCIA DO ROMPIMENTO",
     "DISTANCIA DO DEFEITO"
   ];
 
-  for (const linha of linhas) {
-    const par = separarNomeEValor(linha);
-    if (!par) continue;
+  for(const linha of linhas) {
+    const par=separarNomeEValor(linha);
+    if(!par) continue;
 
-    const nome = normalizar(par.nome);
+    const nome=normalizar(par.nome);
 
-    if (aliases.some(a => nome.includes(normalizar(a)))) {
-      const unidade = /\bM\b|\bMETRO/.test(nome) ? "M" :
-                      /\bKM\b/.test(nome) ? "KM" : "";
+    if(aliases.some(a=>nome.includes(normalizar(a)))) {
+      const unidade=/\bM\b|\bMETRO/.test(nome)?"M":
+                    /\bKM\b/.test(nome)?"KM":"";
 
       return converterDistanciaParaKm(par.valor,unidade);
     }
@@ -916,37 +871,35 @@ function extrairDistanciaFalha(linhas) {
 }
 
 /* =====================================================
-   INTERPRETAR UMA PONTA
+   INTERPRETAR PONTA
 ===================================================== */
 
 function interpretarPonta(bloco) {
-  if (!bloco) return null;
+  if(!bloco) return null;
 
-  const linhas = bloco.linhas;
+  const linhas=bloco.linhas;
 
-  const equipamento = obterCampo(linhas,[
-    "EQUIPAMENTO",
-    "NE",
-    "ELEMENTO DE REDE"
+  const equipamento=obterCampo(linhas,[
+    "EQUIPAMENTO","NE","ELEMENTO DE REDE"
   ]);
 
-  const porta = obterCampo(linhas,[
+  const porta=obterCampo(linhas,[
     "PORTA",
     "PORTA DO EQUIPAMENTO",
     "INTERFACE",
     "INTERFACE DO EQUIPAMENTO"
   ]);
 
-  const dgo = obterCampo(linhas,[
+  const dgo=obterCampo(linhas,[
     "DGO",
     "DISTRIBUIDOR GERAL OPTICO",
     "DISTRIBUIDOR OPTICO"
   ]);
 
-  const posicoes = extrairPosicoes(linhas);
+  const posicoes=extrairPosicoes(linhas);
 
   return {
-    site:String(bloco.site || "").toUpperCase(),
+    site:String(bloco.site||"").toUpperCase(),
     equipamento:equipamento.toUpperCase(),
     portaEquipamento:porta.toUpperCase(),
     direcao:"",
@@ -962,37 +915,35 @@ function interpretarPonta(bloco) {
 ===================================================== */
 
 function extrairMetadados(texto) {
-  const linhas = linhasDoTexto(texto);
+  const linhas=linhasDoTexto(texto);
 
-  let observacao = "";
-  let inicioObs = -1;
+  let observacao="";
+  let inicioObs=-1;
 
-  for (let i=0;i<linhas.length;i++) {
-    const par = separarNomeEValor(linhas[i]);
+  for(let i=0;i<linhas.length;i++) {
+    const par=separarNomeEValor(linhas[i]);
 
-    if (par && nomeEquivalente(par.nome,[
-      "OBS",
-      "OBSERVACAO",
-      "OBSERVACOES"
+    if(par && nomeEquivalente(par.nome,[
+      "OBS","OBSERVACAO","OBSERVACOES"
     ])) {
-      inicioObs = i;
-      observacao = par.valor;
+      inicioObs=i;
+      observacao=par.valor;
       break;
     }
   }
 
-  if (inicioObs>=0) {
-    const complementos = [];
+  if(inicioObs>=0) {
+    const complementos=[];
 
-    for (let i=inicioObs+1;i<linhas.length;i++) {
-      const par = separarNomeEValor(linhas[i]);
+    for(let i=inicioObs+1;i<linhas.length;i++) {
+      const par=separarNomeEValor(linhas[i]);
 
-      if (!par) {
+      if(!par) {
         complementos.push(linhas[i]);
         continue;
       }
 
-      if (nomeEquivalente(par.nome,[
+      if(nomeEquivalente(par.nome,[
         "TECNICO",
         "CONTATO",
         "DATA",
@@ -1004,14 +955,12 @@ function extrairMetadados(texto) {
         "CORDAO TESTADO",
         "FOTOS EM ANEXO?",
         "CURVAS EM ANEXO?"
-      ])) {
-        break;
-      }
+      ])) break;
 
       complementos.push(linhas[i]);
     }
 
-    observacao = [observacao,...complementos].filter(Boolean).join(" ");
+    observacao=[observacao,...complementos].filter(Boolean).join(" ");
   }
 
   return {
@@ -1020,24 +969,16 @@ function extrairMetadados(texto) {
     rede:obterCampo(linhas,["REDE","OPERADORA"]),
     tipoRede:obterCampo(linhas,["TIPO DE REDE","TECNOLOGIA"]),
     afetacao:obterCampo(linhas,[
-      "AFETACAO",
-      "AFETACAO ISOLADO",
-      "ISOLADO"
+      "AFETACAO","AFETACAO ISOLADO","ISOLADO"
     ]),
     falha:obterCampo(linhas,[
-      "TIPO DE FALHA",
-      "FALHA",
-      "DEFEITO"
+      "TIPO DE FALHA","FALHA","DEFEITO"
     ]),
     tecnico:obterCampo(linhas,[
-      "TECNICO",
-      "RESPONSAVEL",
-      "EXECUTANTE"
+      "TECNICO","RESPONSAVEL","EXECUTANTE"
     ]),
     contato:obterCampo(linhas,[
-      "CONTATO",
-      "TELEFONE",
-      "CELULAR"
+      "CONTATO","TELEFONE","CELULAR"
     ]),
     data:obterCampo(linhas,["DATA"]),
     hora:obterCampo(linhas,["HORA"]),
@@ -1056,9 +997,7 @@ function extrairMetadados(texto) {
     distanciaEnlace:extrairDistanciaEnlace(linhas),
     distanciaFalha:extrairDistanciaFalha(linhas),
     acesso:obterCampo(linhas,[
-      "ACESSO AO SITE",
-      "ACESSO",
-      "LIBERACAO DE ACESSO"
+      "ACESSO AO SITE","ACESSO","LIBERACAO DE ACESSO"
     ]),
     observacao
   };
@@ -1072,9 +1011,9 @@ function interpretar() {
   ocultarStatus("statusInterpretacao");
   ocultarStatus("statusSalvamento");
 
-  const texto = document.getElementById("carimbo").value.trim();
+  const texto=document.getElementById("carimbo").value.trim();
 
-  if (!texto) {
+  if(!texto) {
     mostrarStatus(
       "statusInterpretacao",
       "Cole o carimbo antes de interpretar.",
@@ -1083,9 +1022,9 @@ function interpretar() {
     return;
   }
 
-  const blocos = separarBlocosPontas(texto);
+  const blocos=separarBlocosPontas(texto);
 
-  if (!blocos.A || !blocos.B) {
+  if(!blocos.A || !blocos.B) {
     mostrarStatus(
       "statusInterpretacao",
       "Não encontrei as duas pontas. Verifique os marcadores Ponta A e Ponta B.",
@@ -1094,10 +1033,10 @@ function interpretar() {
     return;
   }
 
-  const a = interpretarPonta(blocos.A);
-  const b = interpretarPonta(blocos.B);
+  const a=interpretarPonta(blocos.A);
+  const b=interpretarPonta(blocos.B);
 
-  if (!a || !b || !a.site || !b.site) {
+  if(!a || !b || !a.site || !b.site) {
     mostrarStatus(
       "statusInterpretacao",
       "As pontas foram encontradas, mas não consegui identificar os respectivos sites.",
@@ -1106,19 +1045,18 @@ function interpretar() {
     return;
   }
 
-  a.direcao = b.site;
-  b.direcao = a.site;
+  a.direcao=b.site;
+  b.direcao=a.site;
 
-  metadados = extrairMetadados(texto);
+  metadados=extrairMetadados(texto);
 
-  // Somente a distância total do enlace é usada no inventário.
-  const distancia = metadados.distanciaEnlace;
+  const distancia=metadados.distanciaEnlace;
 
-  a.distancia = distancia;
-  b.distancia = distancia;
+  a.distancia=distancia;
+  b.distancia=distancia;
 
-  registros = [a,b];
-  interpretado = true;
+  registros=[a,b];
+  interpretado=true;
 
   preencherMetadados();
 
@@ -1144,31 +1082,31 @@ function interpretar() {
 ===================================================== */
 
 function pendenciasRegistro(r) {
-  const obrigatorios = [
+  // Distância é opcional: nem todo carimbo informa esse dado.
+  const obrigatorios=[
     "site",
     "equipamento",
     "portaEquipamento",
     "direcao",
     "dgo",
     "tx",
-    "rx",
-    "distancia"
+    "rx"
   ];
 
-  return obrigatorios.filter(campo =>
-    !String(r[campo] || "").trim()
+  return obrigatorios.filter(campo=>
+    !String(r[campo]||"").trim()
   );
 }
 
 function renderizarPontas() {
-  const area = document.getElementById("pontas");
-  let pendencias = 0;
+  const area=document.getElementById("pontas");
+  let pendencias=0;
 
-  area.innerHTML = registros.map((r,indice) => {
-    const faltantes = pendenciasRegistro(r);
-    pendencias += faltantes.length;
+  area.innerHTML=registros.map((r,indice)=>{
+    const faltantes=pendenciasRegistro(r);
+    pendencias+=faltantes.length;
 
-    const badge = faltantes.length
+    const badge=faltantes.length
       ? `<span class="badge warn">${faltantes.length} pendência(s)</span>`
       : `<span class="badge ok">Dados identificados</span>`;
 
@@ -1178,7 +1116,7 @@ function renderizarPontas() {
           <div>
             <h3>PONTA ${indice===0?"A":"B"} — ${escaparHTML(r.site)}</h3>
             <span class="field-status">
-              Direção remota: ${escaparHTML(r.direcao || "Não identificada")}
+              Direção remota: ${escaparHTML(r.direcao||"Não identificada")}
             </span>
           </div>
           ${badge}
@@ -1200,12 +1138,12 @@ function renderizarPontas() {
     `;
   }).join("");
 
-  document.getElementById("totalPontas").textContent = registros.length;
-  document.getElementById("totalPendencias").textContent = pendencias;
+  document.getElementById("totalPontas").textContent=registros.length;
+  document.getElementById("totalPendencias").textContent=pendencias;
 }
 
 function campoHTML(indice,propriedade,titulo,valor,classe="") {
-  const faltando = !String(valor || "").trim();
+  const faltando=!String(valor||"").trim();
 
   return `
     <div class="field ${classe}">
@@ -1226,22 +1164,22 @@ function campoHTML(indice,propriedade,titulo,valor,classe="") {
 }
 
 function alterarCampo(input) {
-  const indice = Number(input.dataset.indice);
-  const propriedade = input.dataset.propriedade;
+  const indice=Number(input.dataset.indice);
+  const propriedade=input.dataset.propriedade;
 
-  registros[indice][propriedade] = input.value.trim();
+  registros[indice][propriedade]=input.value.trim();
 
   atualizarPreview();
   atualizarPendenciasSemRenderizar();
 }
 
 function atualizarPendenciasSemRenderizar() {
-  const total = registros.reduce(
-    (soma,r) => soma+pendenciasRegistro(r).length,
+  const total=registros.reduce(
+    (soma,r)=>soma+pendenciasRegistro(r).length,
     0
   );
 
-  document.getElementById("totalPendencias").textContent = total;
+  document.getElementById("totalPendencias").textContent=total;
 }
 
 /* =====================================================
@@ -1249,7 +1187,7 @@ function atualizarPendenciasSemRenderizar() {
 ===================================================== */
 
 function preencherMetadados() {
-  const mapa = {
+  const mapa={
     metaRota:"rota",
     metaTA:"ta",
     metaRede:"rede",
@@ -1267,12 +1205,12 @@ function preencherMetadados() {
     metaAcesso:"acesso"
   };
 
-  Object.entries(mapa).forEach(([id,chave]) => {
-    document.getElementById(id).value = metadados[chave] || "";
+  Object.entries(mapa).forEach(([id,chave])=>{
+    document.getElementById(id).value=metadados[chave]||"";
   });
 
-  document.getElementById("metaObs").value =
-    metadados.observacao || "";
+  document.getElementById("metaObs").value=
+    metadados.observacao||"";
 }
 
 /* =====================================================
@@ -1281,24 +1219,24 @@ function preencherMetadados() {
 
 function prepararRegistro(r) {
   return {
-    portaEquipamento:String(r.portaEquipamento || "").trim(),
-    direcao:String(r.direcao || "").trim().toUpperCase(),
-    dgo:String(r.dgo || "").trim().toUpperCase(),
-    tx:String(r.tx || "").trim(),
-    rx:String(r.rx || "").trim(),
-    distancia:String(r.distancia || "").trim()
+    portaEquipamento:String(r.portaEquipamento||"").trim(),
+    direcao:String(r.direcao||"").trim().toUpperCase(),
+    dgo:String(r.dgo||"").trim().toUpperCase(),
+    tx:String(r.tx||"").trim(),
+    rx:String(r.rx||"").trim(),
+    distancia:String(r.distancia||"").trim()
   };
 }
 
 function gerarPreview() {
-  const resultado = {};
+  const resultado={};
 
-  registros.forEach(r => {
-    const site = String(r.site || "").trim().toUpperCase();
-    const equipamento = String(r.equipamento || "").trim().toUpperCase();
+  registros.forEach(r=>{
+    const site=String(r.site||"").trim().toUpperCase();
+    const equipamento=String(r.equipamento||"").trim().toUpperCase();
 
-    if (!resultado[site]) resultado[site] = {};
-    if (!resultado[site][equipamento]) resultado[site][equipamento] = [];
+    if(!resultado[site]) resultado[site]={};
+    if(!resultado[site][equipamento]) resultado[site][equipamento]=[];
 
     resultado[site][equipamento].push(prepararRegistro(r));
   });
@@ -1307,7 +1245,7 @@ function gerarPreview() {
 }
 
 function atualizarPreview() {
-  document.getElementById("preview").textContent =
+  document.getElementById("preview").textContent=
     JSON.stringify(gerarPreview(),null,2);
 }
 
@@ -1332,87 +1270,119 @@ async function copiarJSON() {
 ===================================================== */
 
 async function carregarInventario() {
-  const resposta = await fetch(JSON_URL+"?t="+Date.now(),{
+  const resposta=await fetch(JSON_URL+"?t="+Date.now(),{
     cache:"no-store"
   });
 
-  if (!resposta.ok) {
+  if(!resposta.ok) {
     throw new Error("Falha ao consultar o inventário: HTTP "+resposta.status);
   }
 
-  const dados = await resposta.json();
+  const dados=await resposta.json();
 
-  if (!dados || typeof dados!=="object" || Array.isArray(dados)) {
+  if(!dados || typeof dados!=="object" || Array.isArray(dados)) {
     throw new Error("O JSON do inventário não possui a estrutura esperada.");
   }
 
-  inventario = dados;
+  inventario=dados;
   return dados;
 }
 
 function localizarRegistro(r) {
-  const lista = inventario?.[r.site]?.[r.equipamento];
+  const lista=inventario?.[r.site]?.[r.equipamento];
 
-  if (!Array.isArray(lista)) return -1;
+  if(!Array.isArray(lista)) return -1;
 
-  return lista.findIndex(item =>
+  return lista.findIndex(item=>
     normalizar(item.portaEquipamento)===normalizar(r.portaEquipamento) &&
     normalizar(item.direcao)===normalizar(r.direcao)
   );
 }
 
 function atualizarStatusExistentes() {
-  let existentes = 0;
+  let existentes=0;
 
-  registros.forEach(r => {
-    if (localizarRegistro(r)>=0) existentes++;
+  registros.forEach(r=>{
+    if(localizarRegistro(r)>=0) existentes++;
   });
 
-  document.getElementById("totalExistentes").textContent =
+  document.getElementById("totalExistentes").textContent=
     existentes+" de "+registros.length;
 }
 
 /* =====================================================
-   VALIDAÇÃO
+   VALIDAÇÃO DE PORTAS
+===================================================== */
+
+/*
+  Aceita:
+  0/2/0
+  0/6/3
+  0/0/0/19
+  ESAT 1/1/2
+  ESAT-1/1/2
+  SLOT 0/6/3
+  PORTA-01/02/03
+
+  Não limita a quantidade de níveis separados por barras.
+*/
+
+function validarPorta(valor) {
+  const porta=String(valor||"").trim();
+
+  if(!porta) return false;
+
+  // Exige pelo menos dois grupos numéricos separados por barra.
+  // Aceita prefixos textuais e sufixos identificadores.
+  return /^[A-Z0-9][A-Z0-9._ -]*\d+(?:\/\d+)+(?:[A-Z0-9._-]*)$/i.test(porta);
+}
+
+/* =====================================================
+   VALIDAÇÃO DOS REGISTROS
 ===================================================== */
 
 function validarRegistros() {
-  const obrigatorios = [
+  const obrigatorios=[
     "site",
     "equipamento",
     "portaEquipamento",
     "direcao",
     "dgo",
     "tx",
-    "rx",
-    "distancia"
+    "rx"
   ];
 
-  registros.forEach((r,indice) => {
-    for (const campo of obrigatorios) {
-      if (!String(r[campo] || "").trim()) {
+  registros.forEach((r,indice)=>{
+    const ponta=indice===0?"A":"B";
+
+    for(const campo of obrigatorios) {
+      if(!String(r[campo]||"").trim()) {
         throw new Error(
-          `Ponta ${indice===0?"A":"B"}: campo "${campo}" não identificado.`
+          `Ponta ${ponta}: campo "${campo}" não identificado.`
         );
       }
     }
 
-    // Aceita portas numéricas e identificadores como ESAT 1/1/2.
-    if (!/^[A-Z0-9][A-Z0-9._ -]*\d+(?:\/\d+)+(?:[A-Z0-9._-]*)$/i.test(r.portaEquipamento)) {
+    if(!validarPorta(r.portaEquipamento)) {
       throw new Error(
-        `Ponta ${indice===0?"A":"B"}: formato da porta inválido.`
+        `Ponta ${ponta}: formato da porta inválido: "${r.portaEquipamento}".`
       );
     }
 
-    if (!/^\d+$/.test(r.tx) || !/^\d+$/.test(r.rx)) {
+    if(!/^\d+$/.test(r.tx)||!/^\d+$/.test(r.rx)) {
       throw new Error(
-        `Ponta ${indice===0?"A":"B"}: TX e RX devem conter posições numéricas das fibras.`
+        `Ponta ${ponta}: TX e RX devem conter posições numéricas das fibras.`
       );
     }
 
-    if (!/^\d+(?:[.,]\d+)?$/.test(r.distancia)) {
+    // Distância não é obrigatória.
+    // Quando preenchida, deve ser numérica.
+    if(
+      String(r.distancia||"").trim() &&
+      !/^\d+(?:[.,]\d+)?$/.test(String(r.distancia).trim())
+    ) {
       throw new Error(
-        `Ponta ${indice===0?"A":"B"}: distância inválida.`
+        `Ponta ${ponta}: distância inválida.`
       );
     }
   });
@@ -1423,31 +1393,31 @@ function validarRegistros() {
 ===================================================== */
 
 async function enviarRegistro(r,apiKey) {
-  const site = r.site.trim().toUpperCase();
-  const equip = r.equipamento.trim().toUpperCase();
+  const site=r.site.trim().toUpperCase();
+  const equip=r.equipamento.trim().toUpperCase();
 
-  const registro = prepararRegistro(r);
+  const registro=prepararRegistro(r);
 
-  const indice = localizarRegistro({
+  const indice=localizarRegistro({
     ...r,
     site,
     equipamento:equip
   });
 
-  let metodo = "POST";
+  let metodo="POST";
 
-  let payload = {
+  let payload={
     site,
     equip,
     ...registro
   };
 
-  if (indice>=0) {
-    metodo = "PUT";
+  if(indice>=0) {
+    metodo="PUT";
 
-    const original = inventario[site][equip][indice];
+    const original=inventario[site][equip][indice];
 
-    payload = {
+    payload={
       original:{
         site,
         equip,
@@ -1459,7 +1429,7 @@ async function enviarRegistro(r,apiKey) {
     };
   }
 
-  const resposta = await fetch(WORKER_URL,{
+  const resposta=await fetch(WORKER_URL,{
     method:metodo,
     headers:{
       "Content-Type":"application/json",
@@ -1468,33 +1438,33 @@ async function enviarRegistro(r,apiKey) {
     body:JSON.stringify(payload)
   });
 
-  const texto = await resposta.text();
+  const texto=await resposta.text();
 
-  let resultado = {};
+  let resultado={};
 
   try {
-    resultado = texto ? JSON.parse(texto) : {};
+    resultado=texto?JSON.parse(texto):{};
   } catch {
-    resultado = {message:texto};
+    resultado={message:texto};
   }
 
-  if (!resposta.ok) {
+  if(!resposta.ok) {
     throw new Error(
-      resultado.error ||
-      resultado.message ||
+      resultado.error||
+      resultado.message||
       "Erro HTTP "+resposta.status
     );
   }
 
-  if (resultado.ok===false || resultado.success===false) {
+  if(resultado.ok===false||resultado.success===false) {
     throw new Error(
-      resultado.error ||
-      resultado.message ||
+      resultado.error||
+      resultado.message||
       "O Worker informou que a operação falhou."
     );
   }
 
-  return indice>=0 ? "Atualizado" : "Cadastrado";
+  return indice>=0?"Atualizado":"Cadastrado";
 }
 
 /* =====================================================
@@ -1502,36 +1472,36 @@ async function enviarRegistro(r,apiKey) {
 ===================================================== */
 
 async function salvar() {
-  const botao = document.getElementById("btnSalvar");
+  const botao=document.getElementById("btnSalvar");
 
   ocultarStatus("statusSalvamento");
 
   try {
-    if (!interpretado || registros.length!==2) {
+    if(!interpretado||registros.length!==2) {
       throw new Error("Interprete o carimbo antes de salvar.");
     }
 
     validarRegistros();
 
-    const apiKey = document.getElementById("apiKey").value.trim();
+    const apiKey=document.getElementById("apiKey").value.trim();
 
-    if (!apiKey) {
+    if(!apiKey) {
       throw new Error("Informe a chave de autorização.");
     }
 
-    botao.disabled = true;
-    botao.textContent = "Salvando...";
+    botao.disabled=true;
+    botao.textContent="Salvando...";
 
     await carregarInventario();
     atualizarStatusExistentes();
 
-    const resultados = [];
+    const resultados=[];
 
-    for (let i=0;i<registros.length;i++) {
-      const r = registros[i];
+    for(let i=0;i<registros.length;i++) {
+      const r=registros[i];
 
       try {
-        const acao = await enviarRegistro(r,apiKey);
+        const acao=await enviarRegistro(r,apiKey);
 
         resultados.push(
           `Ponta ${i===0?"A":"B"} (${r.site}): ${acao}.`
@@ -1539,7 +1509,7 @@ async function salvar() {
 
         await carregarInventario();
 
-      } catch (erro) {
+      } catch(erro) {
         resultados.push(
           `Ponta ${i===0?"A":"B"} (${r.site}): ERRO — ${erro.message}`
         );
@@ -1560,7 +1530,7 @@ async function salvar() {
       "ok"
     );
 
-  } catch (erro) {
+  } catch(erro) {
     console.error(erro);
 
     mostrarStatus(
@@ -1570,8 +1540,8 @@ async function salvar() {
     );
 
   } finally {
-    botao.disabled = false;
-    botao.textContent = "Salvar as duas pontas";
+    botao.disabled=false;
+    botao.textContent="Salvar as duas pontas";
   }
 }
 
@@ -1580,7 +1550,7 @@ async function salvar() {
 ===================================================== */
 
 function carregarExemplo() {
-  document.getElementById("carimbo").value =
+  document.getElementById("carimbo").value=
 `====== CARIMBO REDE EXTERNA ======
 *ROTA:* ALA <--> CZS
 *TA:* 1234567890
@@ -1623,23 +1593,23 @@ function carregarExemplo() {
 ===================================================== */
 
 function limpar() {
-  document.getElementById("carimbo").value = "";
+  document.getElementById("carimbo").value="";
   document.getElementById("areaResultado").classList.add("hidden");
 
-  document.getElementById("pontas").innerHTML = "";
-  document.getElementById("preview").textContent = "";
+  document.getElementById("pontas").innerHTML="";
+  document.getElementById("preview").textContent="";
 
-  registros = [];
-  metadados = {};
-  inventario = {};
-  interpretado = false;
+  registros=[];
+  metadados={};
+  inventario={};
+  interpretado=false;
 
   ocultarStatus("statusInterpretacao");
   ocultarStatus("statusSalvamento");
 
-  document.getElementById("totalPontas").textContent = "0";
-  document.getElementById("totalPendencias").textContent = "0";
-  document.getElementById("totalExistentes").textContent = "-";
+  document.getElementById("totalPontas").textContent="0";
+  document.getElementById("totalPendencias").textContent="0";
+  document.getElementById("totalExistentes").textContent="-";
 }
 </script>
 </body>
