@@ -4576,10 +4576,10 @@
       {
         "portaEquipamento": "0/6/3",
         "direcao": "SRB",
-        "dgo": "15 | GABINETE CONTAINER 2 | FILA A | BT 07",
+        "dgo": "15 | GABINETE: CONTAINER 2 | FL: A | BT: 07",
         "tx": 11,
         "rx": 12,
-        "distancia": 17333
+        "distancia": 17.333
       },
       {
         "portaEquipamento": "0/7/6",
