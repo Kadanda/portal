@@ -3550,6 +3550,14 @@
         "tx": 5,
         "rx": 6,
         "distancia": 2639
+      },
+      {
+        "portaEquipamento": "0/4/0",
+        "direcao": "XBC",
+        "dgo": "01",
+        "tx": 13,
+        "rx": 14,
+        "distancia": 8271
       }
     ],
     "I-BR-PB-JPA-OMR-HL5G-01": [
