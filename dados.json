@@ -414,6 +414,22 @@
         "tx": 33,
         "rx": 34,
         "distancia": ""
+      },
+      {
+        "portaEquipamento": "ESAT 1/1/2",
+        "direcao": "ALA",
+        "dgo": "08 | GABINETE: SWITCH | FL: F | BT: 01",
+        "tx": 33,
+        "rx": 34,
+        "distancia": 14.167
+      },
+      {
+        "portaEquipamento": "ESAT: 1/1/2",
+        "direcao": "ALA",
+        "dgo": "08 | GABINETE: SWITCH | FL: F | BT: 01",
+        "tx": 33,
+        "rx": 34,
+        "distancia": 14.167
       }
     ],
     "I-BR-PB-JPA-YEX-HL4-01": [
@@ -7718,26 +7734,6 @@
         "tx": 11,
         "rx": 12,
         "distancia": 17.333
-      }
-    ]
-  },
-  "YEX": {
-    "I-BR-PB-JPA-YEX-HL3-01": [
-      {
-        "portaEquipamento": "ESAT 1/1/2",
-        "direcao": "ALA",
-        "dgo": "08 | GABINETE: SWITCH | FL: F | BT: 01",
-        "tx": 33,
-        "rx": 34,
-        "distancia": 14.167
-      },
-      {
-        "portaEquipamento": "ESAT: 1/1/2",
-        "direcao": "ALA",
-        "dgo": "08 | GABINETE: SWITCH | FL: F | BT: 01",
-        "tx": 33,
-        "rx": 34,
-        "distancia": 14.167
       }
     ]
   },
