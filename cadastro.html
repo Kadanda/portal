@@ -70,7 +70,6 @@ body{
   background:var(--card);
   border:1px solid var(--line);
   padding:21px;
-  box-shadow:var(--shadow);
   min-width:0;
   margin-bottom:17px;
 }
@@ -128,7 +127,6 @@ input,select{
   outline:none;
   font:inherit;
   font-size:12px;
-  transition:border-color .2s,box-shadow .2s
 }
 
 input:not([type=number]):not([type=password]){text-transform:uppercase}
@@ -137,7 +135,6 @@ input[type=number]{text-transform:none}
 input:focus,select:focus{
   border-color:var(--primary);
   outline:none;
-  box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 16%,transparent)
 }
 
 button:focus-visible{
@@ -337,7 +334,6 @@ tbody tr:hover{background:var(--card2)}
   overflow:auto;
   background:var(--card);
   border:1px solid var(--line);
-  box-shadow:0 25px 80px rgba(0,0,0,.45);
   padding:20px
 }
 
