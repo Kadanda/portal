@@ -7740,5 +7740,17 @@
         "distancia": 14.167
       }
     ]
+  },
+  "PMI": {
+    "HL5D": [
+      {
+        "portaEquipamento": "0/3/3",
+        "direcao": "CTR",
+        "dgo": "02 GABINETE NOVO | 17/18",
+        "tx": 17,
+        "rx": 18,
+        "distancia": ""
+      }
+    ]
   }
 }
