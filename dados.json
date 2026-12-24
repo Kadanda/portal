@@ -360,14 +360,6 @@
         "distancia": 7721
       },
       {
-        "portaEquipamento": "esat: 1/1/2",
-        "direcao": "ALA",
-        "dgo": "GABINETE SWITCH",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
-      },
-      {
         "portaEquipamento": "1/1/c14/4",
         "direcao": "CLU",
         "dgo": "12 | GABINETE SWITCH | FILA F | BT 01",
