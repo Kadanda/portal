@@ -147,14 +147,11 @@ button:focus-visible{
 
 .hidden{display:none!important}
 
-.btn{
-  border:0;
-  padding:10px 13px;
-  font-size:10px;
-  font-weight:850;
-  letter-spacing:.2px;
-  cursor:pointer;
-  transition:filter .2s,transform .2s,border-color .2s
+.btn {
+    border: 0;
+    padding: 10px 13px;
+    font-weight: 100;
+    cursor: pointer;
 }
 
 .btn:hover:not(:disabled){filter:brightness(.9)}
@@ -164,8 +161,12 @@ button:focus-visible{
 .primary{background:var(--primary);color:white}
 .green{background:var(--green);color:white}
 
-.neutral{
-background: var(--primary);
+.neutral {
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: 100;
+    cursor: pointer;
+    background: var(--primary);
     color: white;
     border-color: 
 color-mix(in srgb, var(--primary) 30%, transparent);
