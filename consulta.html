@@ -361,16 +361,18 @@ color-mix(in srgb, var(--primary) 82%, black);
 
 .site-card{
   background:var(--card);
-  border:1px solid var(--line);
+  border:2px solid var(--line);
   padding:19px;
   cursor:pointer;
-  transition:.2s;
+  transition:border-color .25s,box-shadow .25s,transform .2s;
   position:relative;
   overflow:hidden;
+  border-top: 0
 }
 
+/* Ao passar o mouse, a borda acompanha a cor do preenchimento do site. */
 .site-card:hover{
-  transform:translateY(-3px);
+  border-color:var(--site-color);
 }
 
 .site-card::before{
@@ -1081,22 +1083,22 @@ tr:hover td{background:var(--table-hover)}
     <h3>Fundir sites</h3>
 
     <p>
-      Selecione pelo menos dois sites. Os equipamentos e todas as portas
-      dos sites de origem serão incorporados ao site de destino.
+      Selecione pelo menos dois sites de ORIGEM e escolha um site de DESTINO diferente.
+      Todos os equipamentos e portas das origens serão incorporados ao destino.
       Os sites de origem serão removidos após a gravação no GitHub.
     </p>
 
     <div class="merge-layout">
       <div class="merge-left">
         <div class="form-field">
-          <label>1. Selecione os sites que participarão da fusão</label>
+          <label>1. Selecione pelo menos dois sites de ORIGEM</label>
           <div class="merge-sites-list" id="listaSitesFusao"></div>
         </div>
         <div class="form-field">
-          <label for="siteDestinoFusao">2. Site que permanecerá como destino</label>
+          <label for="siteDestinoFusao">2. Site de DESTINO (não marque como origem)</label>
           <select id="siteDestinoFusao" onchange="atualizarJsonFusao()"
             style="width:100%;padding:12px 14px;border:1px solid var(--input-border);background:var(--input);color:var(--text);font:inherit;">
-            <option value="">Selecione primeiro os sites</option>
+            <option value="">Selecione primeiro as origens</option>
           </select>
         </div>
         <div class="form-field">
@@ -1186,7 +1188,7 @@ tr:hover td{background:var(--table-hover)}
 
 <script>
 const URL_DADOS =
-  "https://raw.githubusercontent.com/Kadanda/meu-formulario/main/dados.json";
+  "https://raw.githubusercontent.com/Kadanda/portal/main/dados.json";
 
 const URL_WORKER =
   "https://cadastro-json.somosmugiwara.workers.dev/registro";
@@ -2220,7 +2222,7 @@ function abrirModalFusao() {
   document.getElementById("acoesFusao").style.display = "flex";
   atualizarDestinoFusao();
   modal.style.display = "flex";
-  if (sites.length < 2) mostrarStatusFusao("É necessário ter pelo menos dois sites cadastrados para realizar uma fusão.", "error");
+  if (sites.length < 3) mostrarStatusFusao("O Worker exige pelo menos dois sites de origem e um site de destino diferente (três sites no total).", "error");
 }
 
 function sitesSelecionadosFusao() {
@@ -2228,31 +2230,40 @@ function sitesSelecionadosFusao() {
 }
 
 function atualizarDestinoFusao() {
-  const selecionados = sitesSelecionadosFusao();
+  const origens = sitesSelecionadosFusao();
   const select = document.getElementById("siteDestinoFusao");
   const destinoAnterior = select.value;
-  if (selecionados.length < 2) {
-    select.innerHTML = '<option value="">Selecione pelo menos dois sites</option>';
+  const todosSites = Object.keys(dados).sort((a,b) => a.localeCompare(b,"pt-BR",{numeric:true,sensitivity:"base"}));
+  const destinosDisponiveis = todosSites.filter(site => !origens.includes(site));
+
+  if (origens.length < 2) {
+    select.innerHTML = '<option value="">Selecione pelo menos duas origens</option>';
+    select.disabled = true;
+  } else if (!destinosDisponiveis.length) {
+    select.innerHTML = '<option value="">Nenhum destino disponível</option>';
     select.disabled = true;
   } else {
     select.disabled = false;
-    select.innerHTML = '<option value="">Escolha o site de destino</option>' + selecionados.map(site => `<option value="${escaparHTML(site)}">${escaparHTML(site)}</option>`).join("");
-    select.value = selecionados.includes(destinoAnterior) ? destinoAnterior : selecionados[0];
+    select.innerHTML = '<option value="">Escolha o site de destino</option>' + destinosDisponiveis.map(site => `<option value="${escaparHTML(site)}">${escaparHTML(site)}</option>`).join("");
+    select.value = destinosDisponiveis.includes(destinoAnterior) ? destinoAnterior : destinosDisponiveis[0];
   }
-  renderizarPreviewFusao(selecionados);
+  renderizarPreviewFusao(origens);
 }
 
 function renderizarPreviewFusao(selecionados) {
   const preview = document.getElementById("previewSitesFusao");
   const resumo = document.getElementById("resumoFusao");
+  const destino = document.getElementById("siteDestinoFusao").value;
+  const sitesPreview = [...selecionados];
+  if (destino && !sitesPreview.includes(destino)) sitesPreview.push(destino);
   let totalEquipamentos = 0, totalPortas = 0;
-  if (!selecionados.length) {
-    preview.innerHTML = '<div class="merge-empty">Marque os sites acima para ver os equipamentos e suas portas.</div>';
+  if (!sitesPreview.length) {
+    preview.innerHTML = '<div class="merge-empty">Marque pelo menos dois sites de origem para ver os equipamentos e suas portas.</div>';
     resumo.textContent = "Aguardando seleção";
     atualizarJsonFusao(selecionados);
     return;
   }
-  preview.innerHTML = selecionados.map(site => {
+  preview.innerHTML = sitesPreview.map(site => {
     const equipamentos = Object.entries(dados[site] || {}).sort((a,b) => a[0].localeCompare(b[0],"pt-BR",{numeric:true,sensitivity:"base"}));
     const portasSite = equipamentos.reduce((n,[,lista]) => n + (Array.isArray(lista) ? lista.length : 0),0);
     totalEquipamentos += equipamentos.length;
@@ -2262,15 +2273,16 @@ function renderizarPreviewFusao(selecionados) {
         <strong>${escaparHTML(equip)}</strong>
         <div class="merge-preview-ports">${(Array.isArray(lista)?lista:[]).map(reg => `<span class="merge-preview-port">${escaparHTML(reg?.portaEquipamento || "Porta não informada")} · ${escaparHTML(reg?.direcao || "Sem direção")}</span>`).join("") || '<span class="merge-preview-port">Sem portas cadastradas</span>'}</div>
       </div>`).join("") : '<div class="merge-empty">Nenhum equipamento cadastrado.</div>';
-    return `<details class="merge-preview-site" open><summary><span>${escaparHTML(site)}</span><small>${equipamentos.length} equipamento(s) · ${portasSite} porta(s)</small></summary>${conteudo}</details>`;
+    const papel = site === destino ? "DESTINO" : "ORIGEM";
+    return `<details class="merge-preview-site" open><summary><span>${escaparHTML(site)} · ${papel}</span><small>${equipamentos.length} equipamento(s) · ${portasSite} porta(s)</small></summary>${conteudo}</details>`;
   }).join("");
-  resumo.textContent = `${selecionados.length} sites · ${totalEquipamentos} equipamentos · ${totalPortas} portas`;
+  resumo.textContent = `${selecionados.length} origem(ns) + ${destino ? "1 destino" : "destino pendente"} · ${totalEquipamentos} equipamentos · ${totalPortas} portas`;
   atualizarJsonFusao(selecionados);
 }
 
 function gerarObjetoJsonFusao(selecionados) {
   const destino = document.getElementById("siteDestinoFusao").value;
-  if (selecionados.length < 2 || !destino || !selecionados.includes(destino)) return null;
+  if (selecionados.length < 2 || !destino || selecionados.includes(destino)) return null;
   const resultado = JSON.parse(JSON.stringify(dados));
   if (!resultado[destino] || typeof resultado[destino] !== "object") resultado[destino] = {};
   selecionados.filter(site => site !== destino).forEach(site => {
@@ -2289,7 +2301,7 @@ function atualizarJsonFusao(selecionados = sitesSelecionadosFusao()) {
   const objeto = gerarObjetoJsonFusao(selecionados);
   jsonEl.textContent = objeto
     ? JSON.stringify(objeto, null, 2)
-    : "Selecione pelo menos dois sites e escolha o site de destino para gerar a prévia do JSON.";
+    : "Selecione pelo menos dois sites de origem e um destino diferente para gerar a prévia do JSON.";
 }
 
 function alternarJsonFusao() {
@@ -2330,14 +2342,14 @@ function confirmarFusao() {
   const selecionados = sitesSelecionadosFusao();
   const destino = document.getElementById("siteDestinoFusao").value;
   const chave = document.getElementById("senhaFusao").value.trim();
-  if (selecionados.length < 2) return mostrarStatusFusao("Selecione pelo menos dois sites.", "error");
-  if (!destino || !selecionados.includes(destino)) return mostrarStatusFusao("Escolha um dos sites selecionados como destino.", "error");
+  if (selecionados.length < 2) return mostrarStatusFusao("Selecione pelo menos dois sites de origem.", "error");
+  if (!destino || selecionados.includes(destino)) return mostrarStatusFusao("Escolha um site de destino diferente das origens.", "error");
   if (!chave) {
     mostrarStatusFusao("Informe a senha de autorização.", "error");
     document.getElementById("senhaFusao").focus();
     return;
   }
-  const origens = selecionados.filter(site => site !== destino);
+  const origens = selecionados.slice();
   const equipamentos = selecionados.reduce((n,site) => n + Object.keys(dados[site] || {}).length,0);
   const portas = selecionados.reduce((n,site) => n + contarPortasSite(site),0);
   document.getElementById("textoConfirmacaoFusao").textContent = `O site ${destino} será mantido. ${origens.join(", ")} será(ão) incorporado(s) e removido(s). Serão processados ${equipamentos} equipamento(s) e ${portas} porta(s). Esta alteração será gravada no GitHub.`;
@@ -2350,7 +2362,7 @@ async function executarFusao() {
   const selecionados = sitesSelecionadosFusao();
   const destino = document.getElementById("siteDestinoFusao").value;
   const chave = document.getElementById("senhaFusao").value.trim();
-  const origens = selecionados.filter(site => site !== destino);
+  const origens = selecionados.slice();
   fusaoEmAndamento = true;
   const botao = document.getElementById("btnExecutarFusao");
   botao.disabled = true;
@@ -2370,7 +2382,7 @@ async function executarFusao() {
     document.getElementById("senhaFusao").value = "";
     mostrarStatusFusao("Fusão gravada com sucesso.", "success");
     const box = document.getElementById("resultadoFusao");
-    box.innerHTML = `<strong>Fusão concluída!</strong><br>Site mantido: <b>${escaparHTML(destino)}</b><br>Sites incorporados: ${origens.map(escaparHTML).join(", ")}<br>Equipamentos transferidos: <b>${resultado.quantidadeEquipamentosTransferidos ?? "—"}</b><br>Portas transferidas: <b>${resultado.quantidadePortasTransferidas ?? "—"}</b><div class="merge-actions-secondary"><button class="btn-merge" type="button" onclick="fecharModalFusao()">Concluir</button></div>`;
+    box.innerHTML = `<strong>Fusão concluída!</strong><br>Site mantido: <b>${escaparHTML(destino)}</b><br>Sites incorporados: ${origens.map(escaparHTML).join(", ")}<br>Equipamentos transferidos: <b>${resultado.equipamentosTransferidos ?? "—"}</b><br>Portas transferidas: <b>${resultado.portasTransferidas ?? "—"}</b><div class="merge-actions-secondary"><button class="btn-merge" type="button" onclick="fecharModalFusao()">Concluir</button></div>`;
     box.classList.add("show");
     siteAtual = "";
     document.getElementById("detailView").style.display = "none";
