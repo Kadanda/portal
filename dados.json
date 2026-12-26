@@ -7752,5 +7752,17 @@
         "distancia": ""
       }
     ]
+  },
+  "JPA": {
+    "I-BR-PB-JPA-JPA-HL5D-01": [
+      {
+        "portaEquipamento": "0/1/5",
+        "direcao": "TWR",
+        "dgo": "08 | CONTAINER 2 | FILA. B | BASTIDOR. 04",
+        "tx": 1,
+        "rx": 2,
+        "distancia": 1050
+      }
+    ]
   }
 }
