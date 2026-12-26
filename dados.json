@@ -7762,6 +7762,14 @@
         "tx": 1,
         "rx": 2,
         "distancia": 1050
+      },
+      {
+        "portaEquipamento": "0/4/6",
+        "direcao": "ONE",
+        "dgo": "08 | CONTAINER 2 | FILA. B | BASTIDOR. 04",
+        "tx": 5,
+        "rx": 6,
+        "distancia": 2323
       }
     ]
   }
