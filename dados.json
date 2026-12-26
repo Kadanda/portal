@@ -6354,10 +6354,10 @@
       {
         "portaEquipamento": "0/3/2",
         "direcao": "RGL",
-        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
+        "dgo": "02 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
+        "tx": 9,
+        "rx": 10,
+        "distancia": 7.42
       },
       {
         "portaEquipamento": "0/3/4",
