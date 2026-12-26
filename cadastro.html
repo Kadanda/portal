@@ -1161,7 +1161,35 @@ async function commitQueue(){
 function handleConfirm(){
  try{
   const rows=readNewPorts();
-  if(rows.length){reviewAdd();return;}
+
+  // Portas novas entram diretamente na fila local. Não exigem código
+  // nem uma segunda confirmação em modal nesta etapa.
+  if(rows.length){
+   const site=chosenSite(),equip=chosenEquip();
+   if(!site||!equip){
+    throw Error('Selecione um site e equipamento ou informe os nomes do novo site/equipamento.');
+   }
+
+   const existing=inventario?.[site]?.[equip]||[];
+   const known=new Set(existing.map(r=>
+    String(r.portaEquipamento||'').toUpperCase()+'|'+String(r.direcao||'').toUpperCase()
+   ));
+   for(const op of queued){
+    if(op.kind==='add'&&op.site===site&&op.equip===equip){
+     known.add(String(op.row.portaEquipamento||'').toUpperCase()+'|'+String(op.row.direcao||'').toUpperCase());
+    }
+   }
+   for(const row of rows){
+    const key=String(row.portaEquipamento).toUpperCase()+'|'+String(row.direcao).toUpperCase();
+    if(known.has(key)) throw Error(`A porta ${row.portaEquipamento} / ${row.direcao} já existe ou já está pendente neste equipamento.`);
+    known.add(key);
+   }
+
+   pending={kind:'add',site,equip,rows};
+   enqueueReviewed();
+   return;
+  }
+
   if(queued.length){commitQueue();return;}
   message('Adicione uma porta ou edite uma porta existente antes de confirmar.','error');
  }catch(e){message(e.message,'error');}
