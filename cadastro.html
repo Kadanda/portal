@@ -480,6 +480,7 @@ footer{
  <div class="divider"></div>
 
  <h2 class="section-title"><span class="num">03</span> Autorização e revisão</h2>
+  <div id="queueStatus" class="status" role="status" aria-live="polite" style="margin-bottom:10px">Nenhuma alteração pendente.</div>
 
  <div class="keyrow">
   <div class="field">
@@ -489,7 +490,7 @@ footer{
   <button class="btn primary" id="reviewAdd" type="button" style="margin-top: 7px;">Confirmar</button>
  </div>
 
- <p class="muted">O código é enviado somente na requisição ao Worker e não é armazenado pela página.</p>
+ <p class="muted">Você pode revisar várias portas antes de gravar. O código será solicitado somente na gravação definitiva.</p>
 </section>
 
 <section class="card">
@@ -558,7 +559,7 @@ const INVENTARIO_URL='https://raw.githubusercontent.com/Kadanda/portal/refs/head
 
 const $=id=>document.getElementById(id);
 
-let inventario={},selectedSite='',selectedEquip='',editingIndex=null,busy=false;
+let inventario={},selectedSite='',selectedEquip='',editingIndex=null,busy=false,queued=[];
 
 const blank=()=>({porta:'',direcao:'',dgo:'',tx:'',rx:'',distancia:''});
 
@@ -1048,105 +1049,123 @@ async function request(method,payload){
  return j;
 }
 
+function updateQueueStatus(){
+ const edits=queued.filter(x=>x.kind==='edit').length;
+ const adds=queued.filter(x=>x.kind==='add').length;
+ $('queueStatus').textContent=queued.length
+  ?`${queued.length} operação(ões) pendente(s): ${edits} edição(ões) e ${adds} porta(s) nova(s). Clique em Confirmar para gravar quando terminar.`
+  :'Nenhuma alteração pendente.';
+}
+
+function enqueueReviewed(){
+ if(!pending)return;
+ const op=pending;
+ if(op.kind==='edit'){
+  const current=inventario?.[op.site]?.[op.equip]?.[op.idx];
+  if(!current)throw Error('A porta selecionada não existe mais no inventário local.');
+  const previous=queued.find(x=>x.kind==='edit'&&x.site===op.site&&x.equip===op.equip&&x.idx===op.idx);
+  const old=previous?previous.old:{portaEquipamento:current.portaEquipamento,direcao:current.direcao};
+  queued=queued.filter(x=>!(x.kind==='edit'&&x.site===op.site&&x.equip===op.equip&&x.idx===op.idx));
+  queued.push({kind:'edit',site:op.site,equip:op.equip,idx:op.idx,old,row:op.rows[0]});
+  inventario[op.site][op.equip][op.idx]=op.rows[0];
+ }else{
+  if(!inventario[op.site]||typeof inventario[op.site]!=='object')inventario[op.site]={};
+  if(!Array.isArray(inventario[op.site][op.equip]))inventario[op.site][op.equip]=[];
+  for(const row of op.rows){
+   const duplicate=inventario[op.site][op.equip].some(r=>
+    String(r.portaEquipamento||'').toUpperCase()===row.portaEquipamento.toUpperCase()&&
+    String(r.direcao||'').toUpperCase()===row.direcao.toUpperCase());
+   if(duplicate)throw Error(`A porta ${row.portaEquipamento} / ${row.direcao} já existe no inventário local.`);
+   queued.push({kind:'add',site:op.site,equip:op.equip,row});
+   inventario[op.site][op.equip].push(row);
+  }
+  $('newPorts').replaceChildren();
+  addPort();
+ }
+ editingIndex=null;
+ renderExisting();
+ refreshJson();
+ updateQueueStatus();
+ $('confirmModal').classList.remove('open');
+ $('confirmModal').setAttribute('aria-hidden','true');
+ message('Alteração adicionada à fila. Você pode continuar editando outras portas.','success');
+ pending=null;
+}
+
 async function save(){
  if(busy||!pending)return;
+ try{enqueueReviewed();}
+ catch(e){modalMsg(e.message,true);}
+}
 
+async function requestWithKey(method,payload,key){
+ const r=await fetch(API_URL+'/registro',{
+  method,
+  headers:{'Content-Type':'application/json','X-Cadastro-Key':key},
+  body:JSON.stringify(payload)
+ });
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error((j.erro||j.message||'Worker recusou a operação')+(j.detalhe?' | '+j.detalhe:'')+' | HTTP '+r.status);
+ return j;
+}
+
+async function commitQueue(){
+ if(busy||!queued.length)return;
+ const key=$('key').value.trim();
+ if(!key){message('Informe o código de acesso do Worker para gravar as alterações.','error');$('key').focus();return;}
  busy=true;
-
- $('confirmSave').disabled=true;
- $('back').disabled=true;
- $('closeModal').disabled=true;
- $('progressWrap').classList.remove('hidden');
-
+ $('reviewAdd').disabled=true;
+ const completed=[];
  try{
-
-  if(pending.kind==='edit'){
-
-   const old=inventario[pending.site][pending.equip][pending.idx];
-   const p=pending.rows[0];
-
-   await request('PUT',{
-    site:pending.site,
-    equipamento:pending.equip,
-    portaAntiga:old.portaEquipamento,
-    direcaoAntiga:old.direcao,
-    indice:pending.idx,
-    portaEquipamento:p.portaEquipamento,
-    direcao:p.direcao,
-    dgo:p.dgo,
-    tx:p.tx,
-    rx:p.rx,
-    distancia:p.distancia
-   });
-
-   $('progressBar').style.width='100%';
-   modalMsg('✓ Porta atualizada no GitHub.');
-
-  }else{
-
-   for(let i=0;i<pending.rows.length;i++){
-
-    const p=pending.rows[i];
-
-    await request('POST',{
-     site:pending.site,
-     equipamento:pending.equip,
-     portaEquipamento:p.portaEquipamento,
-     direcao:p.direcao,
-     dgo:p.dgo,
-     tx:p.tx,
-     rx:p.rx,
-     distancia:p.distancia
-    });
-
-    $('progressBar').style.width=((i+1)/pending.rows.length*100)+'%';
-
-    modalMsg(`Gravando portas: ${i+1} de ${pending.rows.length}...`);
+  for(let i=0;i<queued.length;i++){
+   const op=queued[i];
+   if(op.kind==='edit'){
+    await requestWithKey('PUT',{
+     site:op.site,equipamento:op.equip,
+     portaAntiga:op.old.portaEquipamento,direcaoAntiga:op.old.direcao,
+     indice:op.idx,portaEquipamento:op.row.portaEquipamento,
+     direcao:op.row.direcao,dgo:op.row.dgo,tx:op.row.tx,rx:op.row.rx,distancia:op.row.distancia
+    },key);
+   }else{
+    await requestWithKey('POST',{
+     site:op.site,equipamento:op.equip,portaEquipamento:op.row.portaEquipamento,
+     direcao:op.row.direcao,dgo:op.row.dgo,tx:op.row.tx,rx:op.row.rx,distancia:op.row.distancia
+    },key);
    }
-
-   modalMsg(`✓ Cadastro concluído. ${pending.rows.length} porta(s) gravada(s) no GitHub.`);
+   completed.push(op);
+   $('queueStatus').textContent=`Gravando no GitHub: ${completed.length} de ${queued.length}...`;
   }
-
+  queued=[];
+  $('key').value='';
+  const keepSite=selectedSite,keepEquip=selectedEquip;
   await loadInventory();
-
-  $('siteSelect').value=pending.site;
-  siteChanged();
-
-  if([...$('equipSelect').options].some(o=>o.value===pending.equip)){
-   $('equipSelect').value=pending.equip;
+  if($('siteSelect').options.length){
+   if([...$('siteSelect').options].some(o=>o.value===keepSite))$('siteSelect').value=keepSite;
+   siteChanged();
+   if([...$('equipSelect').options].some(o=>o.value===keepEquip))$('equipSelect').value=keepEquip;
+   equipChanged();
   }
-
-  equipChanged();
-
-  if(pending.kind==='add'){
-   $('newPorts').replaceChildren();
-   addPort();
-  }else{
-   editingIndex=null;
-  }
-
-  refreshJson();
-
-  message('✓ Operação concluída. Inventário atualizado.','success');
-
-  $('confirmSave').textContent='CONCLUÍDO';
-  $('confirmSave').disabled=true;
-  $('back').disabled=false;
-  $('closeModal').disabled=false;
-
+  updateQueueStatus();
+  message('✓ Todas as alterações foram gravadas no GitHub.','success');
  }catch(e){
-
-  modalMsg('Falha ao salvar: '+e.message,true);
-  message('Falha ao salvar: '+e.message,'error');
-
-  $('confirmSave').disabled=false;
-  $('confirmSave').textContent='TENTAR NOVAMENTE';
-  $('back').disabled=false;
-  $('closeModal').disabled=false;
-
+  queued=queued.filter(x=>!completed.includes(x));
+  $('key').value='';
+  updateQueueStatus();
+  message(`Falha ao gravar: ${e.message}. As operações não concluídas continuam pendentes.`,'error');
  }finally{
   busy=false;
+  $('reviewAdd').disabled=false;
+  updateQueueStatus();
  }
+}
+
+function handleConfirm(){
+ try{
+  const rows=readNewPorts();
+  if(rows.length){reviewAdd();return;}
+  if(queued.length){commitQueue();return;}
+  message('Adicione uma porta ou edite uma porta existente antes de confirmar.','error');
+ }catch(e){message(e.message,'error');}
 }
 
 $('siteSelect').addEventListener('change',siteChanged);
@@ -1191,7 +1210,7 @@ $('duplicatePort').addEventListener('click',()=>{
  addPort(p);
 });
 
-$('reviewAdd').addEventListener('click',reviewAdd);
+$('reviewAdd').addEventListener('click',handleConfirm);
 $('confirmSave').addEventListener('click',save);
 $('closeModal').addEventListener('click',closeModal);
 $('back').addEventListener('click',closeModal);
