@@ -937,7 +937,6 @@ function openModal(kind,rows,idx=null){
  const site=chosenSite(),equip=chosenEquip();
 
  if(!site||!equip)throw Error('Selecione um site e equipamento ou crie novos.');
- if(!$('key').value)throw Error('Informe o código de acesso do Worker.');
 
  pending={kind,site,equip,rows,idx};
 
