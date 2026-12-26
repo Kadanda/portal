@@ -2699,44 +2699,6 @@
       }
     ]
   },
-  "JPAO1I01": {
-    "JPA_I06_1_GPON": [
-      {
-        "portaEquipamento": "0/9/1",
-        "direcao": "YEX (SWITCH)",
-        "dgo": "01 | GABINETE SALA TX | FILA 2A | BT 01",
-        "tx": 15,
-        "rx": 16,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "0/9/0",
-        "direcao": "YEX (SWITCH)",
-        "dgo": "01 | GABINETE SALA TX | FILA 2A | BT 01",
-        "tx": 13,
-        "rx": 14,
-        "distancia": ""
-      }
-    ],
-    "SW-PBJPA_O1I01": [
-      {
-        "portaEquipamento": "1/2/2_4/9",
-        "direcao": "YEX (SWITCH)",
-        "dgo": "01 | GABINETE SALA TX | FILA 2A | BT 01",
-        "tx": 7,
-        "rx": 8,
-        "distancia": ""
-      },
-      {
-        "portaEquipamento": "7345_1/2/1 (6325_5/9)",
-        "direcao": "YEX (SWITCH)",
-        "dgo": "01 | GABINETE SALA TX | FILA 2A | BT 01",
-        "tx": 5,
-        "rx": 6,
-        "distancia": 10675.51
-      }
-    ]
-  },
   "SRI_A10(G77)": {
     "SW-PBSRI_01A10": [
       {
@@ -7040,6 +7002,42 @@
         "tx": 11,
         "rx": 12,
         "distancia": 10955.77
+      }
+    ],
+    "JPA_I06_1_GPON": [
+      {
+        "portaEquipamento": "0/9/1",
+        "direcao": "YEX (SWITCH)",
+        "dgo": "01 | GABINETE SALA TX | FILA 2A | BT 01",
+        "tx": 15,
+        "rx": 16,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/9/0",
+        "direcao": "YEX (SWITCH)",
+        "dgo": "01 | GABINETE SALA TX | FILA 2A | BT 01",
+        "tx": 13,
+        "rx": 14,
+        "distancia": ""
+      }
+    ],
+    "SW-PBJPA_O1I01": [
+      {
+        "portaEquipamento": "1/2/2_4/9",
+        "direcao": "YEX (SWITCH)",
+        "dgo": "01 | GABINETE SALA TX | FILA 2A | BT 01",
+        "tx": 7,
+        "rx": 8,
+        "distancia": ""
+      },
+      {
+        "portaEquipamento": "7345_1/2/1 (6325_5/9)",
+        "direcao": "YEX (SWITCH)",
+        "dgo": "01 | GABINETE SALA TX | FILA 2A | BT 01",
+        "tx": 5,
+        "rx": 6,
+        "distancia": 10675.51
       }
     ]
   },
