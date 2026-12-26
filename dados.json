@@ -6414,10 +6414,10 @@
       {
         "portaEquipamento": "0/2/0",
         "direcao": "DTJ",
-        "dgo": "",
-        "tx": null,
-        "rx": null,
-        "distancia": ""
+        "dgo": "01 | GABINETE APM30 | FILA ÚNICA | BT UNICO",
+        "tx": 3,
+        "rx": 4,
+        "distancia": 7.42
       }
     ]
   },
