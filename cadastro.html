@@ -829,12 +829,16 @@ function addPort(p=blank()){
  });
 
  node.querySelectorAll('input').forEach(x=>
-  x.addEventListener('input',refreshJson)
+  x.addEventListener('input',()=>{
+   refreshJson();
+   updateQueueStatus();
+  })
  );
 
  $('newPorts').append(node);
  renumber();
  refreshJson();
+ updateQueueStatus();
 }
 
 function renumber(){
@@ -1051,8 +1055,17 @@ async function request(method,payload){
 function updateQueueStatus(){
  const edits=queued.filter(x=>x.kind==='edit').length;
  const adds=queued.filter(x=>x.kind==='add').length;
- $('queueStatus').textContent=queued.length
-  ?`${queued.length} operação(ões) pendente(s): ${edits} edição(ões) e ${adds} porta(s) nova(s). Clique em Confirmar para gravar quando terminar.`
+ let drafts=0;
+ try{ drafts=readNewPorts().length; }catch(_){ 
+  drafts=[...$('newPorts').querySelectorAll('.port-card')].filter(card=>
+   [...card.querySelectorAll('[data-field]')].some(input=>input.value.trim()!=='')
+  ).length;
+ }
+ const parts=[];
+ if(edits||adds) parts.push(`${queued.length} operação(ões) na fila: ${edits} edição(ões) e ${adds} porta(s) nova(s)`);
+ if(drafts) parts.push(`${drafts} porta(s) nova(s) preenchida(s), aguardando confirmação para entrar na fila`);
+ $('queueStatus').textContent=parts.length
+  ?parts.join('. ')+'.'
   :'Nenhuma alteração pendente.';
 }
 
@@ -1087,7 +1100,9 @@ function enqueueReviewed(){
  updateQueueStatus();
  $('confirmModal').classList.remove('open');
  $('confirmModal').setAttribute('aria-hidden','true');
- message('Alteração adicionada à fila. Você pode continuar editando outras portas.','success');
+ message(op.kind==='add'
+  ?`${op.rows.length} porta(s) nova(s) adicionada(s) à fila. Você pode continuar preenchendo e editando.`
+  :'Edição adicionada à fila. Você pode continuar editando outras portas.','success');
  pending=null;
 }
 
