@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
@@ -37,7 +38,7 @@
   --bg:#f2f5fa;
   --panel:#ffffff;
   --panel2:#f2f6fc;
-  --:#ffffff;
+  --input:#ffffff;
   --line:#d8dee8;
   --text:#17243a;
   --muted:#718096;
@@ -219,11 +220,11 @@ textarea{
 }
 
 button {
-    border: 0;
-    padding: 10px;
-    font-weight: 100;
-    cursor: pointer;
-    font-size: 12px;
+  border: 0;
+  padding: 10px;
+  font-weight: 100;
+  cursor: pointer;
+  font-size: 12px;
 }
 
 button:hover{
@@ -556,7 +557,7 @@ footer{
 'use strict';
 
 /* =========================================
-   TEMA E COR CONTROLADOS PELO INDEX
+  TEMA E COR CONTROLADOS PELO INDEX
 ========================================= */
 
 const THEME_KEY = 'optical-theme';
@@ -639,7 +640,7 @@ window.addEventListener('storage',event=>{
 });
 
 /* =========================================
-   DADOS E INTEGRAÇÕES
+  DADOS E INTEGRAÇÕES
 ========================================= */
 
 const URL_INVENTARIO =
@@ -944,12 +945,14 @@ function tecnicoSelecionado(){
 }
 
 /* =========================================
-   POTÊNCIA TX / RX
-   ACEITA +, -, PONTO E VÍRGULA
+  POTÊNCIA TX / RX
+  RX ACEITA NÚMERO OU LOSS
 ========================================= */
 
 function normalizarPotencia(id){
   const v = valor(id).replace(',', '.');
+
+  if(v.toUpperCase() === 'LOSS') return -55;
 
   if(v === '') return null;
 
@@ -971,11 +974,32 @@ function potencia(id){
 }
 
 function formatarRX(id){
-  return potencia(id);
+  const n = normalizarPotencia(id);
+
+  if(n === null) return 'Não informado';
+
+  if(n <= -55) return 'Loss';
+
+  return (n >= 0 ? '+' : '')+n.toFixed(2)+' dBm';
+}
+
+function converterRXParaLoss(id){
+  const campo = $(id);
+  const texto = campo.value.trim().replace(',', '.');
+
+  if(texto === '') return;
+
+  const numero = Number(texto);
+
+  if(Number.isFinite(numero) && numero === -55){
+    campo.value = 'Loss';
+  }
+
+  gerarMensagem();
 }
 
 /* =========================================
-   CLASSIFICAÇÃO AUTOMÁTICA DA ROTA
+  CLASSIFICAÇÃO AUTOMÁTICA DA ROTA
 ========================================= */
 
 function classificarOcorrencia(){
@@ -1052,7 +1076,7 @@ function textoPonta(s){
     'DGO: '+(r?.dgo || 'Não informado'),
     'POSIÇÃO: '+formatarPosicao(r),
     'POTÊNCIA DE TX: '+potencia('valorTx'+s),
-    'POTÊNCIA DE RX: '+potencia('valorRx'+s)
+    'POTÊNCIA DE RX: '+formatarRX('valorRx'+s)
   ].join('\n');
 }
 
@@ -1087,7 +1111,7 @@ function gerarMensagem(){
 }
 
 /* =========================================
-   COPIAR MENSAGEM
+  COPIAR MENSAGEM
 ========================================= */
 
 async function copiarMensagem(){
@@ -1126,7 +1150,7 @@ function compartilharWhatsApp(){
 }
 
 /* =========================================
-   EVENTOS
+  EVENTOS
 ========================================= */
 
 $('siteA').addEventListener('change',()=>{
@@ -1185,6 +1209,18 @@ $('obs').addEventListener('input',()=>{
   gerarMensagem();
 });
 
+/* CONVERSÃO AUTOMÁTICA DE RX PARA LOSS */
+
+['valorRxA', 'valorRxB'].forEach(id => {
+  $(id).addEventListener('blur', () => {
+    converterRXParaLoss(id);
+  });
+
+  $(id).addEventListener('change', () => {
+    converterRXParaLoss(id);
+  });
+});
+
 /* ATUALIZAÇÃO DOS DEMAIS CAMPOS */
 
 document.querySelectorAll('input,select,textarea').forEach(el=>{
@@ -1199,7 +1235,7 @@ $('copiar').addEventListener('click',copiarMensagem);
 $('whatsapp').addEventListener('click',compartilharWhatsApp);
 
 /* =========================================
-   INICIALIZAÇÃO
+  INICIALIZAÇÃO
 ========================================= */
 
 async function iniciar(){
