@@ -2278,6 +2278,14 @@
         "tx": 1,
         "rx": 2,
         "distancia": 100
+      },
+      {
+        "portaEquipamento": "2",
+        "direcao": "TESTE",
+        "dgo": "02",
+        "tx": 1,
+        "rx": 2,
+        "distancia": 100
       }
     ]
   },
