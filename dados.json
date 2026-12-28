@@ -2892,10 +2892,10 @@
       {
         "portaEquipamento": "0/6/6",
         "direcao": "ONR",
-        "dgo": "01 | GABINETE OMIBRA | FILA A | BT 02",
-        "tx": 1,
-        "rx": 2,
-        "distancia": ""
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
+        "tx": 21,
+        "rx": 22,
+        "distancia": 16166
       },
       {
         "portaEquipamento": "0/3/3",
