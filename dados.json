@@ -2968,6 +2968,14 @@
         "tx": 29,
         "rx": 30,
         "distancia": 7914
+      },
+      {
+        "portaEquipamento": "0/3/8",
+        "direcao": "OMY",
+        "dgo": "05 | GABINETE OMIBRA | FILA A | BT 02",
+        "tx": 5,
+        "rx": 6,
+        "distancia": ""
       }
     ],
     "I-BR-PB-JPA-ALA-HL5D-02": [
