@@ -2960,6 +2960,14 @@
         "tx": 9,
         "rx": 10,
         "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/3/5",
+        "direcao": "OLF",
+        "dgo": "06 | GABINETE OMIBRA | FILA A | BT 02",
+        "tx": 29,
+        "rx": 30,
+        "distancia": 7914
       }
     ],
     "I-BR-PB-JPA-ALA-HL5D-02": [
