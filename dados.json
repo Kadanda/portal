@@ -7810,5 +7810,17 @@
         "distancia": 2323
       }
     ]
+  },
+  "OLC": {
+    "I-BR-PB-BEX-OLC-HL5G-01": [
+      {
+        "portaEquipamento": "0/2/1",
+        "direcao": "MLT",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": 9,
+        "rx": 10,
+        "distancia": 0
+      }
+    ]
   }
 }
