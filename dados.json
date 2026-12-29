@@ -1670,7 +1670,7 @@
       {
         "portaEquipamento": "0/8/5",
         "direcao": "OMR",
-        "dgo": "08",
+        "dgo": "08 | GABINETE OMIBRA | FILA A | BT 02",
         "tx": 3,
         "rx": 4,
         "distancia": 8271
