@@ -4996,6 +4996,14 @@
         "tx": null,
         "rx": null,
         "distancia": 3741
+      },
+      {
+        "portaEquipamento": "0/3/8",
+        "direcao": "OLC",
+        "dgo": "01 | GABINETE APM30 | FILA UNICA | BT UNICO",
+        "tx": 5,
+        "rx": 6,
+        "distancia": 0
       }
     ]
   },
