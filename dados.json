@@ -3808,10 +3808,10 @@
       {
         "portaEquipamento": "0/0/0/19",
         "direcao": "BSM",
-        "dgo": "01 | GABINETE BTS3012 | FILA UNICA | BT UNICO",
-        "tx": 1,
-        "rx": 2,
-        "distancia": ""
+        "dgo": "01 | BTS3012 | FILA. ÚNICA | BASTIDOR. ÚNICO",
+        "tx": 13,
+        "rx": 14,
+        "distancia": 7409
       }
     ]
   },
