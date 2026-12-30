@@ -2104,10 +2104,10 @@
       {
         "portaEquipamento": "0/4/2",
         "direcao": "ECL",
-        "dgo": "01 | GABINETE ARMÁRIO GPON | FILA A | BT 02",
-        "tx": 27,
-        "rx": 28,
-        "distancia": ""
+        "dgo": "02 | POP_V2 | FILA. A | BASTIDOR. 02",
+        "tx": 21,
+        "rx": 22,
+        "distancia": 7409
       },
       {
         "portaEquipamento": "0/3/3",
