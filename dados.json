@@ -7822,5 +7822,17 @@
         "distancia": 0
       }
     ]
+  },
+  "GPE": {
+    "GPEPEA32/04": [
+      {
+        "portaEquipamento": "SL.02 LNE IN/ SL.03 LINE OUT",
+        "direcao": "XAA",
+        "dgo": "10 | SWITCH | FILA. M | BASTIDOR. 01",
+        "tx": 18,
+        "rx": 19,
+        "distancia": ""
+      }
+    ]
   }
 }
