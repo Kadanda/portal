@@ -7834,5 +7834,17 @@
         "distancia": ""
       }
     ]
+  },
+  "XAA": {
+    "XAAPBA32/01": [
+      {
+        "portaEquipamento": "SL.03 LNE IN/ SL.02 LINE OUT",
+        "direcao": "GPE",
+        "dgo": "02 | GABINETE ELTEK | FILA. A | BASTIDOR. 01",
+        "tx": 3,
+        "rx": 5,
+        "distancia": ""
+      }
+    ]
   }
 }
