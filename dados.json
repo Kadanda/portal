@@ -4428,6 +4428,22 @@
         "tx": 7,
         "rx": 8,
         "distancia": 3103
+      },
+      {
+        "portaEquipamento": "0/1/5",
+        "direcao": "TWR",
+        "dgo": "08 | CONTAINER 2 | FILA. B | BASTIDOR. 04",
+        "tx": 1,
+        "rx": 2,
+        "distancia": 1050
+      },
+      {
+        "portaEquipamento": "0/4/6",
+        "direcao": "ONE",
+        "dgo": "08 | CONTAINER 2 | FILA. B | BASTIDOR. 04",
+        "tx": 5,
+        "rx": 6,
+        "distancia": 2323
       }
     ],
     "M-BR-PB-JPA-JPA-GWD-01": [
@@ -4598,6 +4614,14 @@
         "tx": 1,
         "rx": 9,
         "distancia": ""
+      },
+      {
+        "portaEquipamento": "0/6/3",
+        "direcao": "SRB",
+        "dgo": "15 | GABINETE: CONTAINER 2 | FL: A | BT: 07",
+        "tx": 11,
+        "rx": 12,
+        "distancia": 17.333
       }
     ],
     "I-BR-PB-JPA-JPA-HL4-01": [
@@ -7755,18 +7779,6 @@
       }
     ]
   },
-  "JPA(CCC)": {
-    "I-BR-PB-JPA-JPA-HL4-02": [
-      {
-        "portaEquipamento": "0/6/3",
-        "direcao": "SRB",
-        "dgo": "15 | GABINETE: CONTAINER 2 | FL: A | BT: 07",
-        "tx": 11,
-        "rx": 12,
-        "distancia": 17.333
-      }
-    ]
-  },
   "PMI": {
     "HL5D": [
       {
@@ -7788,26 +7800,6 @@
         "tx": 5,
         "rx": 6,
         "distancia": ""
-      }
-    ]
-  },
-  "JPA": {
-    "I-BR-PB-JPA-JPA-HL5D-01": [
-      {
-        "portaEquipamento": "0/1/5",
-        "direcao": "TWR",
-        "dgo": "08 | CONTAINER 2 | FILA. B | BASTIDOR. 04",
-        "tx": 1,
-        "rx": 2,
-        "distancia": 1050
-      },
-      {
-        "portaEquipamento": "0/4/6",
-        "direcao": "ONE",
-        "dgo": "08 | CONTAINER 2 | FILA. B | BASTIDOR. 04",
-        "tx": 5,
-        "rx": 6,
-        "distancia": 2323
       }
     ]
   },
